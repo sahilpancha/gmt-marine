@@ -14,7 +14,7 @@ export default function Header({ locale }: { locale: string }) {
     const positionClass = pathname?.includes('/became-a-partner') ? 'flex' : 'sticky';
 
     return (
-        <header className={`${positionClass} w-full top-0 z-30 bg-white/72 backdrop-blur-sm border-b border-[#e5eee9]`}>
+        <header className={`${positionClass} w-full top-0 z-30 bg-[#e3facc] backdrop-blur-sm border-b border-[#e5eee9]`}>
             <div className="container">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center font-extrabold">

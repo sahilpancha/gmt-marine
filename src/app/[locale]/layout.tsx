@@ -34,9 +34,9 @@ export default async function LocaleLayout({ children, params }: {
                 <NextIntlClientProvider messages={messages} locale={locale}>
                     <Providers>
                         <main>
-                            <RouteAware hideOn={['became-a-partner', 'reseller']}>
+                            {/* <RouteAware hideOn={['became-a-partner', 'reseller']}>
                                 <TrustBar locale={locale} />
-                            </RouteAware>
+                            </RouteAware> */}
                             <RouteAware hideOn={['reseller']}>
                                 <Header locale={locale} />
                             </RouteAware>
