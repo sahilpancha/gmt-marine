@@ -1,0 +1,53 @@
+import { NextIntlClientProvider, hasLocale } from 'next-intl';
+import { notFound } from 'next/navigation';
+import { Providers } from '../providers';
+import '../globals.css';
+import { Metadata } from "next";
+import { setRequestLocale } from 'next-intl/server';
+import { routing } from '@/i18n/routing';
+import TrustBar from '@/components/TrustBar';
+import Header from '@/components/Header';
+import RouteAware from '@/components/RouteAware';
+import Footer from '@/components/Footer';
+
+export const metadata: Metadata = {
+    title: "Dima Handle",
+    description: "Dima Handle",
+};
+
+export default async function LocaleLayout({ children, params }: {
+    children: React.ReactNode;
+    params: Promise<{ locale: string }>;
+}) {
+    const { locale } = await params;
+    if (!hasLocale(routing.locales, locale)) {
+        notFound();
+    }
+
+    setRequestLocale(locale);
+
+    const messages = (await import(`../../messages/${locale}.json`)).default;
+
+    return (
+        <html lang={locale}>
+            <body>
+                <NextIntlClientProvider messages={messages} locale={locale}>
+                    <Providers>
+                        <main>
+                            <RouteAware hideOn={['became-a-partner', 'reseller']}>
+                                <TrustBar locale={locale} />
+                            </RouteAware>
+                            <RouteAware hideOn={['reseller']}>
+                                <Header locale={locale} />
+                            </RouteAware>
+                            {children}
+                            <RouteAware hideOn={['became-a-partner', 'reseller']}>
+                                <Footer locale={locale} />
+                            </RouteAware>
+                        </main>
+                    </Providers>
+                </NextIntlClientProvider>
+            </body>
+        </html>
+    );
+}

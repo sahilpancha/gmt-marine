@@ -1,0 +1,195 @@
+import ClientButton from '@/components/ClientButton';
+import { getTranslations } from 'next-intl/server';
+import Image from 'next/image';
+import Link from 'next/link';
+
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+    const { locale } = await params;
+    const t = await getTranslations({ locale });
+
+    // WhatsApp number and URL
+    const WA_NUMBER = '905XXXXXXXXX';
+    const WA_URL = `https://wa.me/${WA_NUMBER}?text=Hello%20Dima%20Handle%20—%20I%20want%20B2B%20pricing`;
+
+    return (
+        <>
+            {/* Hero */}
+            <section className="py-14 bg-[radial-gradient(900px_420px_at_25%_-10%,#e8f5ec_0,transparent_60%)]" id="home">
+                <div className="container grid grid-cols-[1.05fr_0.95fr] gap-9 [@media(max-width:980px)]:grid-cols-1 [@media(min-width:981px)]:grid-cols-[1.05fr_0.95fr]">
+                    <div>
+                        <span className="inline-flex items-center gap-2 py-2 px-3 rounded-full bg-[#e9f6ee] text-primary border border-[#cfe9d8] font-bold">
+                            <span className='w-[8px] h-[8px] rounded-full bg-primary inline-block'></span>
+                            <span>{t('hero_badge')}</span>
+                        </span>
+                        <h1>{t('hero_title')}</h1>
+                        <p className="text-[#5b6a67]">{t('hero_sub')}</p>
+                        <div className='flex gap-2 mt-3 flex-wrap'>
+                            <ClientButton
+                                as={Link}
+                                href="#partner"
+                                variant="solid"
+                                className="bg-gradient-primary font-bold"
+                            >
+                                {t('cta_partner')}
+                            </ClientButton>
+                            <ClientButton
+                                as={Link}
+                                href="#pro"
+                                variant="bordered"
+                                color="primary"
+                                className="font-bold"
+                            >
+                                {t('cta_pro')}
+                            </ClientButton>
+                        </div>
+                        <div className='flex gap-2 mt-3 flex-wrap'>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-[10px] py-1 text-[12px] bg-[#e8f3ed]">{t('hero_badge1')}</span>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-[10px] py-1 text-[12px] bg-[#e8f3ed]">{t('hero_badge2')}</span>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-[10px] py-1 text-[12px] bg-[#e8f3ed]">{t('hero_badge3')}</span>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-[10px] py-1 text-[12px] bg-[#e8f3ed]">{t('hero_badge4')}</span>
+                        </div>
+                    </div>
+                    <div className="border border-[#e5eee9] p-4 bg-white h-[300px] rounded-[20px] bg-[linear-gradient(180deg,#f1f6f3,#e7f1ec)]">
+                        <Image
+                            src="/hero-img.jpeg"
+                            alt="Dima Handle Eco"
+                            height={300}
+                            width={400}
+                            className='w-full h-full object-cover rounded-[20px]'
+                        />
+                    </div>
+                </div>
+            </section>
+
+            {/* Why */}
+            <section id="about" className="py-14 border-t border-[#e5eee9]">
+                <div className="container">
+                    <h2>{t('why_title')}</h2>
+                    <p className="text-[#5b6a67]">{t('why_sub')}</p>
+                    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                        {[1, 2, 3, 4].map(i => (
+                            <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4" key={i}>
+                                <div className='flex gap-2 items-start'>
+                                    <div className='w-[14px] h-[14px] rounded-[4px] bg-[#d7f2e0] border border-[#c3e7d0] mt-1'></div>
+                                    <div>
+                                        <b>{t(`why_feature${i}_title`)}</b>
+                                        <p className="text-[#5b6a67] mt-2">{t(`why_feature${i}_desc`)}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Partner + MOQ */}
+            <section id="partner" className="py-14 border-t border-[#e5eee9] bg-white">
+                <div className="container">
+                    <h2>{t('partner_title')}</h2>
+                    <p className="text-[#5b6a67]">{t('partner_sub')}</p>
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+                        {[1, 2, 3].map(i => (
+                            <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4" key={i}>
+                                <b>{t(`partner_card${i}_title`)}</b>
+                                <p className="text-[#5b6a67] mt-2">{t(`partner_card${i}_desc`)}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="bg-[#fff7e6] border border-[#ffe2a8] rounded-xl p-4 flex gap-3 items-start mt-4">
+                        <div className='text-[22px]'>📦</div>
+                        <div>
+                            <div className='font-bold text-primary'>{t('moq_title')}</div>
+                            <div className="text-[12px] text-[#5b6a67]">{t('moq_note')}</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Warranty / Certifications */}
+            <section id="warranty" className="py-14 border-t border-[#e5eee9]">
+                <div className="container">
+                    <h2>{t('w_header')}</h2>
+                    <h3 className='mt-4'>{t('w_blockTitle')}</h3>
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mt-3">
+                        <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4">
+                            <h4>{t('w_structTitle')}</h4>
+                            <ul className='ml-4 mt-2'>
+                                <li>{t('w_struct1')}</li>
+                                <li>{t('w_struct2')}</li>
+                                <li>{t('w_struct3')}</li>
+                                <li>{t('w_struct4')}</li>
+                            </ul>
+                        </div>
+                        <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4">
+                            <h4>{t('w_finishTitle')}</h4>
+                            <ul className='ml-4 mt-2'>
+                                <li>{t('w_finish1')}</li>
+                                <li>{t('w_finish2')}</li>
+                                <li>{t('w_finish3')}</li>
+                                <li>{t('w_finish4')}</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h3 className='mt-6'>{t('w_certsTitle')}</h3>
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mt-3">
+                        <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4">
+                            <h4>{t('w_isoTitle')}</h4>
+                            <p><b>{t('w_isoLead')}</b></p>
+                            <ul className='ml-4 mt-2'>
+                                <li>{t('w_iso1')}</li>
+                                <li>{t('w_iso2')}</li>
+                                <li>{t('w_iso3')}</li>
+                                <li>{t('w_iso4')}</li>
+                            </ul>
+                        </div>
+                        <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4">
+                            <h4>{t('w_acetTitle')}</h4>
+                            <p><b>{t('w_acetLead')}</b></p>
+                            <ul className='ml-4 mt-2'>
+                                <li>{t('w_acet1')}</li>
+                                <li>{t('w_acet2')}</li>
+                                <li>{t('w_acet3')}</li>
+                                <li>{t('w_acet4')}</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h3 className='mt-6'>{t('w_ecoTitle')}</h3>
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mt-3">
+                        <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4">
+                            <h4>{t('w_screwTitle')}</h4>
+                            <p className="text-[#5b6a67]">{t('w_screwLead')}</p>
+                            <ul className='ml-4 mt-2'>
+                                <li>{t('w_screw1')}</li>
+                                <li>{t('w_screw2')}</li>
+                                <li>{t('w_screw3')}</li>
+                                <li>{t('w_screw4')}</li>
+                            </ul>
+                        </div>
+                        <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4">
+                            <h4>{t('w_pvdTitle')}</h4>
+                            <ul className='ml-4 mt-2'>
+                                <li>{t('w_pvd1')}</li>
+                                <li>{t('w_pvd2')}</li>
+                                <li>{t('w_pvd3')}</li>
+                                <li>{t('w_pvd4')}</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Contact */}
+            <section id="contact" className="py-14 border-t border-[#e5eee9] bg-white">
+                <div className="container">
+                    <h2>{t('contact_title')}</h2>
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 mt-3">
+                        <Link className="border border-[#e5eee9] rounded-[20px] p-4 bg-white" href="#partner">{t('contact_cta1')}</Link>
+                        <Link className="border border-[#e5eee9] rounded-[20px] p-4 bg-white" href={WA_URL} target="_blank" rel="noopener noreferrer">{t('contact_cta2')}</Link>
+                        <Link className="border border-[#e5eee9] rounded-[20px] p-4 bg-white" href="mailto:partners@dimahandle.eco">{t('contact_cta3')}</Link>
+                    </div>
+                    <p className="text-[12px] text-[#5b6a67] mt-2">partners@dimahandle.eco</p>
+                </div>
+            </section>
+        </>
+    );
+}
