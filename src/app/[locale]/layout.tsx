@@ -9,6 +9,9 @@ import TrustBar from '@/components/TrustBar';
 import Header from '@/components/Header';
 import RouteAware from '@/components/RouteAware';
 import Footer from '@/components/Footer';
+import { Quando } from 'next/font/google';
+
+const quando = Quando({ weight: '400', subsets: ['latin'], display: 'swap' });
 
 export const metadata: Metadata = {
     title: "Dima Handle",
@@ -30,7 +33,7 @@ export default async function LocaleLayout({ children, params }: {
 
     return (
         <html lang={locale}>
-            <body>
+            <body className={quando.className}>
                 <NextIntlClientProvider messages={messages} locale={locale}>
                     <Providers>
                         <main>

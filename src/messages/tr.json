@@ -105,6 +105,15 @@
     "form_phone_placeholder": "Telefon numaranız (isteğe bağlı)",
     "form_confirm_password_label": "Parolayı onayla",
     "form_confirm_password_placeholder": "••••••••",
+    "form_address1_label": "Adres Satırı 1",
+    "form_address1_placeholder": "Sokak adresi",
+    "form_address2_label": "Adres Satırı 2",
+    "form_address2_placeholder": "Apartman, daire, vb. (isteğe bağlı)",
+    "form_country_label": "Ülke",
+    "form_province_label": "İl/Eyalet",
+    "form_city_label": "Şehir",
+    "form_zip_label": "Posta Kodu",
+    "form_next_button": "Sonraki",
     "form_signup_button": "Kayıt Ol",
     "form_login_switch": "Zaten hesabınız var mı"
 }

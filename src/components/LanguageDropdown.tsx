@@ -53,7 +53,7 @@ export default function LanguageDropdown() {
 
     return (
         <Dropdown>
-            <DropdownTrigger className="min-w-[10px]">
+            <DropdownTrigger className="min-w-[10px] bg-white">
                 <Button className="capitalize" variant="bordered">
                     {value}
                 </Button>

@@ -12,8 +12,18 @@ const config: Config = {
                 primary: {
                     // DEFAULT: "#0F512D",
                     DEFAULT: "#8DC84B",
-                    50: "#8DC84B",
+                    50: "#e3facc",
                     foreground: "#ffffff"
+                },
+                text: {
+                    DEFAULT: "#000000",
+                    secondary: "#5b6a67",
+                    muted: "#7f8c8a",
+                    link: "#0c68ff",
+                    danger: "#fc0303"
+                },
+                background: {
+                    DEFAULT: "#F7F3EE",
                 }
             }
         },
@@ -24,12 +34,12 @@ const config: Config = {
                 extend: "light", // <- inherit default values from dark theme
                 colors: {
                     background: {
-                        DEFAULT: "#f5f8f6",
+                        DEFAULT: "#F7F3EE",
                         foreground: "#111418"
                     },
                     primary: {
                         DEFAULT: "#8DC84B",
-                        50: "#8DC84B",
+                        50: "#e3facc",
                         foreground: "#ffffff"
                     },
                     secondary: {

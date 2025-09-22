@@ -29,7 +29,7 @@ const CustomPhoneNumberInput: React.FC<CustomPhoneNumberInputProps> = ({
 
     return (
         <div className={className}>
-            {label && <label>{label}</label>}
+            {label && <label data-slot="label" className="z-10 origin-top-left shrink-0 rtl:origin-top-right subpixel-antialiased block text-small relative pointer-events-auto will-change-auto !duration-200 !ease-out motion-reduce:transition-none transition-[transform,color,left,opacity,translate,scale] !text-black !pb-0">{label}</label>}
             <PhoneInput
                 {...fields}
                 {...rest}

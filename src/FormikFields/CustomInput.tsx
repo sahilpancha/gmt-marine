@@ -55,10 +55,10 @@ const CustomInput: React.FC<CustomInputProps> = ({
                     </button>)
                 }
                 classNames={{
-                    label: "!text-black"
+                    label: "!text-black !pb-0"
                 }}
             />
-            {error && <span className="text-sm text-danger ms-2">{errors[fields?.name] as string}</span>}
+            {error && <span className="text-[12px] text-danger ms-2">{errors[fields?.name] as string}</span>}
         </>
     )
 }

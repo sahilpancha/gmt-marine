@@ -105,6 +105,15 @@
     "form_phone_placeholder": "Votre numéro de téléphone (optionnel)",
     "form_confirm_password_label": "Confirmer le mot de passe",
     "form_confirm_password_placeholder": "••••••••",
+    "form_address1_label": "Adresse ligne 1",
+    "form_address1_placeholder": "Adresse de rue",
+    "form_address2_label": "Adresse ligne 2",
+    "form_address2_placeholder": "Appartement, suite, etc. (facultatif)",
+    "form_country_label": "Pays",
+    "form_province_label": "Province/État",
+    "form_city_label": "Ville",
+    "form_zip_label": "Code postal",
+    "form_next_button": "Suivant",
     "form_signup_button": "S'inscrire",
     "form_login_switch": "Vous avez déjà un compte"
 }

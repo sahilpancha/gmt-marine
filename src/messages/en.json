@@ -105,6 +105,15 @@
     "form_phone_placeholder": "Your phone number (optional)",
     "form_confirm_password_label": "Confirm password",
     "form_confirm_password_placeholder": "••••••••",
+    "form_address1_label": "Address Line 1",
+    "form_address1_placeholder": "Street address",
+    "form_address2_label": "Address Line 2",
+    "form_address2_placeholder": "Apartment, suite, etc. (optional)",
+    "form_country_label": "Country",
+    "form_province_label": "Province/State",
+    "form_city_label": "City",
+    "form_zip_label": "ZIP/Postal",
+    "form_next_button": "Next",
     "form_signup_button": "Sign up",
     "form_login_switch": "Already have an account"
 }
