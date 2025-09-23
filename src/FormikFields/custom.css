@@ -34,7 +34,7 @@ input[type="number"] {
   border: none;
   border-radius: 10px 0 0 10px !important;
   outline: none;
-  background-color: #ffffff !important;
+  background-color: #f7f3ee !important;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -47,6 +47,7 @@ input[type="number"] {
 
 .react-tel-input .flag-dropdown .selected-flag:hover {
   border-radius: 10px 0 0 10px !important;
+  background-color: #f7f3ee !important;
 }
 
 .react-tel-input .flag-dropdown .country-list {
@@ -78,6 +79,6 @@ input[type="number"] {
   flex-grow: 1;
   border-radius: 10px !important;
   padding-left: 55px !important;
-  background: #ffffff !important;
+  background: #f7f3ee !important;
   height: 40px !important;
 }

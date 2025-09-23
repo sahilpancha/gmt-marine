@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { useRouter, useParams } from 'next/navigation';
+import { useParams } from 'next/navigation';
+import { useRouter } from 'next13-progressbar';
 import { useTranslations } from 'next-intl';
 import { Formik, Form, Field } from 'formik';
 import * as Yup from 'yup';

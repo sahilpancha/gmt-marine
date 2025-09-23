@@ -11,6 +11,7 @@ import RouteAware from '@/components/RouteAware';
 import Footer from '@/components/Footer';
 import { Quando } from 'next/font/google';
 
+
 const quando = Quando({ weight: '400', subsets: ['latin'], display: 'swap' });
 
 export const metadata: Metadata = {

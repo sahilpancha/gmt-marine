@@ -2,7 +2,8 @@
 
 import React from "react";
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Button, Selection } from "@heroui/react";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useRouter } from "next13-progressbar";
 
 const locales = [
     { key: "en", label: "EN" },

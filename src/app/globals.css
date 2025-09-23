@@ -26,6 +26,26 @@ body {
   font-family: 'Poppins', sans-serif !important;
 }
 
+/* #nprogress .bar {
+  z-index: 9999999 !important;
+} */
+
+main::-webkit-scrollbar {
+  width: 10px;
+  background: #8DC84B;
+}
+
+main::-webkit-scrollbar-track {
+  background-color: #e3facc !important;
+  border-radius: 10px;
+  padding: 0px 2px;
+}
+
+main::-webkit-scrollbar-thumb {
+  background: #8DC84B;
+  border-radius: 10px;
+}
+
 .container {
   max-width: 1280px;
   margin: 0 auto;

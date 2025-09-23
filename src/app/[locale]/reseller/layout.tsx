@@ -12,9 +12,9 @@ export default function Layout({ children, params }: Props) {
     const locale = params?.locale || 'en'
 
     return (
-        <div className="min-h-screen flex flex-col bg-gray-50">
+        <div className="h-screen flex flex-col bg-gray-50">
             {/* Top header */}
-            <header className="w-full bg-primary-50 shadow-sm">
+            <header className="w-full bg-primary-50 shadow-sm overflow-hidden">
                 <div className="w-full px-4 sm:px-6 lg:px-8">
                     <div className="flex items-center justify-between h-16">
                         <div className="flex items-center gap-3">
@@ -30,7 +30,7 @@ export default function Layout({ children, params }: Props) {
                 </div>
             </header>
 
-            <div className="flex flex-1">
+            <div className="flex flex-1 overflow-hidden">
                 {/* Sidebar */}
                 <aside className="w-80 bg-white shadow-md p-6 border-r">
                     <div className="flex flex-col h-full justify-between">
@@ -41,7 +41,7 @@ export default function Layout({ children, params }: Props) {
                 </aside>
 
                 {/* Main content area */}
-                <main className="flex-1 p-8 overflow-auto bg-background">
+                <main className="flex-1 p-4 overflow-auto bg-background">
                     {children}
                 </main>
             </div>

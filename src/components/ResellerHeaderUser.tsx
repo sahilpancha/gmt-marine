@@ -2,7 +2,8 @@
 
 import React from 'react';
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, User } from '@heroui/react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
+import { useRouter } from 'next13-progressbar';
 
 type Props = {
   name?: string;
