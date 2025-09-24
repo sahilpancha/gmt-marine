@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import {
   Card,
   CardBody,
@@ -9,13 +9,15 @@ import {
   Chip
 } from '@heroui/react'
 import { useParams } from 'next/navigation';
-import { useState } from 'react';
 import { FaMinus, FaPlus } from 'react-icons/fa6';
 import { IoMdClose } from 'react-icons/io';
+import productService from '@/services/product-service';
+import { HttpStatusCode } from '@/utils/enums';
+import { IProductModel } from '@/models/product';
 
 const AddProduct = () => {
   const params = useParams();
-  const slug = (params && (params as any).slug) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[3] : 'product');
+  const slug = (params && (params as any).slug) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[3] : '1');
   const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
 
   const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
@@ -27,44 +29,31 @@ const AddProduct = () => {
     { name: 'Blue', value: '#1E40AF' },
   ];
 
-  const productDetails = [
-    {
-      slug: 'pulls',
-      title: 'Pulls',
-      price: '$49.99',
-      image: '/generate_product.png',
-      hover_image: '/hover_generate_product.png',
-      description: 'The T-Bar aluminium handle shown above features a sleek, modern cylindrical design, offering durability and a comfortable grip. Available in multiple sizes, it’s perfect for cabinets, drawers, and doors, enhancing both style and functionality.'
-    },
-    {
-      slug: 'knobs',
-      title: 'Knobs',
-      price: '$39.99',
-      image: '/generate_product2.png',
-      hover_image: '/hover_generate_product.png',
-      description: 'The T-Bar aluminium handle shown above features a sleek, modern cylindrical design, offering durability and a comfortable grip. Available in multiple sizes, it’s perfect for cabinets, drawers, and doors, enhancing both style and functionality.'
-    }
-  ]
+  const [product, setProduct] = useState<IProductModel | null>(null);
 
-  // state for matched product based on slug
-  const [matchedProduct, setMatchedProduct] = useState<typeof productDetails[number] | null>(null);
-  console.log("🚀 ~ AddProduct ~ matchedProduct:", matchedProduct)
-
-  // find product by slug when slug changes
   useEffect(() => {
-    if (!slug) {
-      setMatchedProduct(null);
-      return;
+    if(slug) {
+      fetchProductById(+slug)
     }
-    const found = productDetails.find(p => p.slug === slug) || null;
-    setMatchedProduct(found);
-  }, [slug]);
+    }, []);
+  
+    const fetchProductById = async (id: number) => {
+      await productService
+        .getProductById(id)
+        .then((response) => {
+          if (response?.data?.statusCode === HttpStatusCode.Success) {
+            setProduct(response?.data?.data);
+          } else {
+            setProduct(null);
+          }
+        });
+    };
 
   // State for current selection and created boxes
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
   // price per box (could be dynamic later)
-  const pricePerBox = Number(matchedProduct?.price.replace('$', '')) || 49.99;
+  const pricePerBox = product?.price || 49.99;
 
   const [preQuantity, setPreQuantity] = useState<number>(1);
 
@@ -111,7 +100,7 @@ const AddProduct = () => {
             className="object-cover"
             height={450}
             shadow="md"
-            src={matchedProduct?.hover_image || '/hover_generate_product.png'}
+            src='/hover_generate_product.png'
             width="100%"
           />
           <div className="absolute z-10 top-1/2 -right-1/2 -translate-x-1/2 -translate-y-1/2 w-[50%] h-[50%]">
@@ -120,7 +109,7 @@ const AddProduct = () => {
               className="object-cover"
               height={275}
               shadow="md"
-              src={matchedProduct?.image || '/generate_product.png'}
+              src='/generate_product.png'
               width="100%"
             />
           </div>
@@ -133,8 +122,8 @@ const AddProduct = () => {
           shadow="md"
         >
           <CardBody className="relative">
-            <h2>{matchedProduct?.title ?? 'Pulls'}</h2>
-            <p className="text-small text-text-secondary border-b-1 border-b-[#e5eee9] py-3">{matchedProduct?.description ?? 'The T-Bar aluminium handle shown above features a sleek, modern cylindrical design, offering durability and a comfortable grip. Available in multiple sizes, it’s perfect for cabinets, drawers, and doors, enhancing both style and functionality.'}</p>
+            <h2>{product?.name ?? 'Pulls'}</h2>
+            <p className="text-small text-text-secondary border-b-1 border-b-[#e5eee9] py-3">{product?.description ?? 'The T-Bar aluminium handle shown above features a sleek, modern cylindrical design, offering durability and a comfortable grip. Available in multiple sizes, it’s perfect for cabinets, drawers, and doors, enhancing both style and functionality.'}</p>
             <div className="py-4">
               <h4 className="mb-2">Select Size</h4>
               <div className="flex flex-wrap gap-2">
@@ -166,7 +155,7 @@ const AddProduct = () => {
             </div>
 
             <div className="flex justify-between items-center py-4">
-              <h4>{matchedProduct?.price ?? '$49.99'}</h4>
+              <h4>{product?.price ?? '$49.99'}</h4>
               <div className='flex items-center gap-2'>
                 <FaMinus className="text-xl cursor-pointer" onClick={() => setPreQuantity(q => Math.max(1, q - 1))} />
                 <div className="px-4 py-2 min-w-[48px] text-center">{preQuantity}</div>

@@ -1,4 +1,6 @@
-
+export const getBaseURL = (url: string) => {
+    return url + "/";
+};
 
 export const convertPhoneNumberValue = (phone: string, countryCode: string) => {
     let phoneNumber = phone;

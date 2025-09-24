@@ -1,19 +1,24 @@
 'use client';
 
-import React from 'react';
+import { CustomInput } from '@/FormikFields';
+import { ILoginResponseModel } from '@/models/auth';
+import { HttpStatusCode } from '@/utils/enums';
+import authService from '@/services/auth-service';
+import { adminLogin } from '@/store/slices/authSlice';
+import { Button, Link } from '@heroui/react';
+import { Field, Form, Formik } from 'formik';
+import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { useRouter } from 'next13-progressbar';
-import { useTranslations } from 'next-intl';
-import { Formik, Form, Field } from 'formik';
+import { useDispatch } from 'react-redux';
 import * as Yup from 'yup';
-import { Button, Link } from '@heroui/react';
-import { CustomInput } from '@/FormikFields';
 
 export default function LoginPage() {
     const router = useRouter();
     const params = useParams();
     const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
     const t = useTranslations();
+    const dispatch = useDispatch();
 
     const initialValues = { email: '', password: '' };
     const schema = Yup.object({
@@ -22,8 +27,14 @@ export default function LoginPage() {
     });
 
     const handleSignIn = async (values: any) => {
-        console.log('login values', values);
-        router.push(`/${locale}/reseller/dashboard`);
+        await authService
+            .login(values)
+            .then((response) => {
+                if (response?.data?.statusCode === HttpStatusCode.Success) {
+                    dispatch(adminLogin(response?.data?.data));
+                    router.push(`/${locale}/reseller/dashboard`);
+                }
+            });
     };
 
     return (

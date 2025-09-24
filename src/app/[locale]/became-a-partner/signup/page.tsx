@@ -1,34 +1,40 @@
 'use client';
 
-import React from 'react';
+import { CustomInput, CustomPhoneNumberInput } from '@/FormikFields';
+import { ISellerSignupModel } from '@/models/seller';
+import resellerService from '@/services/reseller-service';
+import { adminLogin } from '@/store/slices/authSlice';
+import { convertPhoneNumberValue } from '@/utils/common-function';
+import { HttpStatusCode } from '@/utils/enums';
+import { Button, Link } from '@heroui/react';
+import { Field, Form, Formik } from 'formik';
+import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { useRouter } from 'next13-progressbar';
-import { useTranslations } from 'next-intl';
-import { Formik, Form, Field } from 'formik';
+import React from 'react';
+import { useDispatch } from 'react-redux';
 import * as Yup from 'yup';
-import { Button, Link } from '@heroui/react';
-import { CustomInput, CustomPhoneNumberInput } from '@/FormikFields';
-import { convertPhoneNumberValue } from '@/utils/common-function';
 
 export default function SignupPage() {
     const router = useRouter();
     const params = useParams();
     const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
     const t = useTranslations();
+    const dispatch = useDispatch();
 
     const [step, setStep] = React.useState<number>(1);
 
-    const initialValues: any = {
+    const initialValues: ISellerSignupModel = {
         first_name: '',
         last_name: '',
         email: '',
-        phone: '',
-        mobile: '',
         country_code: '',
+        phone_number: '',
+        mobile: '',
         password: '',
         confirm_password: '',
-        address1: '',
-        address2: '',
+        address_line1: '',
+        address_line2: '',
         country: '',
         province: '',
         city: '',
@@ -39,13 +45,16 @@ export default function SignupPage() {
         first_name: Yup.string().required(t('validation_required')),
         last_name: Yup.string().required(t('validation_required')),
         email: Yup.string().email(t('validation_invalid_email')).required(t('validation_required')),
+        phone_number: Yup.string().required(t('validation_required')),
         password: Yup.string().min(6, t('validation_min', { min: 6 })).required(t('validation_required')),
         confirm_password: Yup.string().oneOf([Yup.ref('password')], t('validation_passwords_match')).required(t('validation_required')),
     });
 
     const step2Schema = Yup.object({
-        address1: Yup.string().required(t('validation_required')),
+        address_line1: Yup.string().required(t('validation_required')),
+        address_line2: Yup.string().required(t('validation_required')),
         country: Yup.string().required(t('validation_required')),
+        province: Yup.string().required(t('validation_required')),
         city: Yup.string().required(t('validation_required')),
         zip: Yup.string().required(t('validation_required')),
     });
@@ -63,12 +72,19 @@ export default function SignupPage() {
     const handleSignUp = async (values: any) => {
         const payload = {
             ...values,
-            phone: convertPhoneNumberValue(values?.mobile, values?.country_code)
+            phone_number: convertPhoneNumberValue(values?.mobile, values?.country_code)
         };
         delete payload.mobile;
         delete payload.confirm_password;
-        console.log('signup payload', payload);
-        // navigate or show success
+
+        await resellerService
+            .signup(payload)
+            .then((response) => {
+                if (response?.data?.statusCode === HttpStatusCode.Success) {
+                    dispatch(adminLogin(response?.data?.data));
+                    router.push(`/${locale}/reseller/dashboard`);
+                }
+            });
     };
 
     return (
@@ -81,7 +97,7 @@ export default function SignupPage() {
                     try {
                         if (step === 1) {
                             // validate step 1
-                            // await step1Schema.validate(values, { abortEarly: false });
+                            await step1Schema.validate(values, { abortEarly: false });
                             setErrors({});
                             setStep(2);
                             setSubmitting(false);
@@ -144,20 +160,20 @@ export default function SignupPage() {
                                             <Field
                                                 country={'in'}
                                                 type="tel"
-                                                name='phone'
+                                                name='phone_number'
                                                 label={t('form_phone_label', { defaultValue: 'Phone' })}
                                                 placeholder={t('form_phone_label', { defaultValue: 'Phone' })}
                                                 inputProps={{
-                                                    name: 'phone',
+                                                    name: 'phone_number',
                                                     required: true,
                                                     autoFocus: true,
                                                 }}
                                                 countryCodeEditable={false}
-                                                value={values?.phone}
+                                                value={values?.phone_number}
                                                 onChange={(value: string, country: any, e: any, formattedValue: any) => {
                                                     setFieldValue('country_code', country?.dialCode || '');
                                                     setFieldValue('mobile', formattedValue);
-                                                    setFieldValue('phone', value);
+                                                    setFieldValue('phone_number', value);
                                                 }}
                                                 component={CustomPhoneNumberInput}
                                             />
@@ -210,21 +226,21 @@ export default function SignupPage() {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
                                         <div>
                                             <Field
-                                                name="address1"
+                                                name="address_line1"
                                                 label={t('form_address1_label', { defaultValue: 'Address Line 1' })}
                                                 placeholder={t('form_address1_label', { defaultValue: 'Address Line 1' })}
-                                                value={values.address1}
-                                                onChange={(value: string) => setFieldValue('address1', value)}
+                                                value={values.address_line1}
+                                                onChange={(value: string) => setFieldValue('address_line1', value)}
                                                 component={CustomInput}
                                             />
                                         </div>
                                         <div>
                                             <Field
-                                                name="address2"
+                                                name="address_line2"
                                                 label={t('form_address2_label', { defaultValue: 'Address Line 2' })}
                                                 placeholder={t('form_address2_label', { defaultValue: 'Address Line 2' })}
-                                                value={values.address2}
-                                                onChange={(value: string) => setFieldValue('address2', value)}
+                                                value={values.address_line2}
+                                                onChange={(value: string) => setFieldValue('address_line2', value)}
                                                 component={CustomInput}
                                             />
                                         </div>
