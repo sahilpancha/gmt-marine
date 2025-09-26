@@ -12,6 +12,7 @@ import { useParams } from 'next/navigation';
 import { useRouter } from 'next13-progressbar';
 import { useDispatch } from 'react-redux';
 import * as Yup from 'yup';
+import toast from 'react-hot-toast';
 
 export default function LoginPage() {
     const router = useRouter();
@@ -31,6 +32,7 @@ export default function LoginPage() {
             .login(values)
             .then((response) => {
                 if (response?.data?.statusCode === HttpStatusCode.Success) {
+                    toast.success(response?.data?.message)
                     dispatch(adminLogin(response?.data?.data));
                     router.push(`/${locale}/reseller/dashboard`);
                 }

@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { useRouter } from 'next13-progressbar';
 import React from 'react';
+import toast from 'react-hot-toast';
 import { useDispatch } from 'react-redux';
 import * as Yup from 'yup';
 
@@ -81,6 +82,7 @@ export default function SignupPage() {
             .signup(payload)
             .then((response) => {
                 if (response?.data?.statusCode === HttpStatusCode.Success) {
+                    toast.success(response?.data?.message)
                     dispatch(adminLogin(response?.data?.data));
                     router.push(`/${locale}/reseller/dashboard`);
                 }

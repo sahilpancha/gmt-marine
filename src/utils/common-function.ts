@@ -11,3 +11,7 @@ export const convertPhoneNumberValue = (phone: string, countryCode: string) => {
     phoneNumber = phoneNumber.replace(")", '');
     return phoneNumber;
 }
+
+export const convertlbhValue = (length: number, width: number, height: number) => {
+    return `${length}x${width}${height ? `x${height}` : ''} mm`;
+}

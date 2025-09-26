@@ -75,8 +75,6 @@ axios.interceptors.response.use(
         hideLoader();
         if (response?.data?.statusCode !== HttpStatusCode.Success) {
             toast.error(response?.data?.message);
-        } else {
-            toast.success(response?.data?.message);
         }
         return response;
     },

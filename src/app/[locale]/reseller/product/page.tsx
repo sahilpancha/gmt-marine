@@ -58,7 +58,7 @@ const Product = () => {
                     className="absolute top-0 right-0"
                     variant="shadow"
                   >
-                    {product.price}
+                    ${product.price}
                   </Chip>
 
                   <div className="relative col-span-6 md:col-span-5">

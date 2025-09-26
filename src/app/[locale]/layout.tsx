@@ -34,18 +34,20 @@ export default async function LocaleLayout({ children, params }: {
 
     return (
         <html lang={locale}>
-            <body className={quando.className}>
+            <body 
+            // className={quando.className}
+            >
                 <NextIntlClientProvider messages={messages} locale={locale}>
                     <Providers>
                         <main>
                             {/* <RouteAware hideOn={['became-a-partner', 'reseller']}>
                                 <TrustBar locale={locale} />
                             </RouteAware> */}
-                            <RouteAware hideOn={['reseller']}>
+                            <RouteAware hideOn={['reseller', 'admin']}>
                                 <Header locale={locale} />
                             </RouteAware>
                             {children}
-                            <RouteAware hideOn={['became-a-partner', 'reseller']}>
+                            <RouteAware hideOn={['became-a-partner', 'reseller', 'admin']}>
                                 <Footer locale={locale} />
                             </RouteAware>
                         </main>
