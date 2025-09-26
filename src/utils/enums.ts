@@ -9,3 +9,28 @@ export enum HttpStatusCode {
     Forbidden = 403,
     NotFound = 404,
 }
+
+export enum Digits {
+    Zero = 0,
+    One = 1,
+    Two = 2,
+    Three = 3,
+    Four = 4,
+    Five = 5,
+    Six = 6,
+    Seven = 7,
+    Eight = 8,
+    Nine = 9,
+    Ten = 10,
+    Fifteen = 15,
+    Hundred = 100,
+    Thousand = 1000,
+    TenThousand = 10000,
+}
+
+export enum PageActions {
+    OrderDetailChange,
+    PageChange,
+    RowsPerPageChange,
+    PageActions,
+}

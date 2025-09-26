@@ -66,19 +66,19 @@ const Product = () => {
                       className="w-full h-[350px] overflow-hidden rounded-lg"
                       onMouseEnter={(e) => {
                         const img = (e.currentTarget.querySelector('img') as HTMLImageElement | null)
-                        if (img) img.src = '/hover_generate_product.png'
+                        if (img) img.src = '/hover_generate_product.jpeg'
                       }}
                       onMouseLeave={(e) => {
                         const img = (e.currentTarget.querySelector('img') as HTMLImageElement | null)
-                        if (img) img.src = '/generate_product.png'
+                        if (img) img.src = '/generate_product.jpeg'
                       }}
                       onFocus={(e) => {
                         const img = (e.currentTarget.querySelector('img') as HTMLImageElement | null)
-                        if (img) img.src = '/hover_generate_product.png'
+                        if (img) img.src = '/hover_generate_product.jpeg'
                       }}
                       onBlur={(e) => {
                         const img = (e.currentTarget.querySelector('img') as HTMLImageElement | null)
-                        if (img) img.src = '/generate_product.png'
+                        if (img) img.src = '/generate_product.jpeg'
                       }}
                       tabIndex={0}
                       role="group"
@@ -88,7 +88,7 @@ const Product = () => {
                         className="object-cover w-full h-full"
                         height={350}
                         shadow="md"
-                        src="/generate_product.png"
+                        src="/generate_product.jpeg"
                         width="100%"
                       />
                     </div>

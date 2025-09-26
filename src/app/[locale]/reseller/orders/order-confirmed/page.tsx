@@ -8,10 +8,9 @@ type Props = {
 
 const OrderConfirmed = ({ params, searchParams }: Props) => {
   const locale = params?.locale || 'en'
-  const orderId = searchParams?.orderId
 
   const createNewUrl = `/${locale}/reseller/product`
-  const viewOrderUrl = orderId ? `/${locale}/reseller/orders/${orderId}` : `/${locale}/reseller/orders`
+  const viewOrderUrl = `/${locale}/reseller/orders`
 
   return (
     <div className="min-h-[60vh] flex items-center justify-center py-12 px-4">

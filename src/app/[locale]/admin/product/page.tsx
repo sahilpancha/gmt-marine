@@ -36,9 +36,19 @@ const Product = () => {
       });
   };
 
+  const handleAddClick = () => {
+  }
+
   return (
     <>
-      <h3>Product</h3>
+      <div className='flex justify-between items-center w-full mb-5'>
+        <p className='text-2xl'>Products</p>
+        <div className='flex justify-between items-center gap-4'>
+          <Button variant="solid" color='primary' className='text-black' onClick={handleAddClick}>
+            Add
+          </Button>
+        </div>
+      </div>
       <div className="p-6 flex flex-col justify-center items-center gap-5">
         {products.length > 0 && (
           products.map((product) => (
