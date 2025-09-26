@@ -3,7 +3,6 @@
 import { CustomInput, CustomPhoneNumberInput } from '@/FormikFields';
 import { ISellerSignupModel } from '@/models/seller';
 import resellerService from '@/services/reseller-service';
-import { adminLogin } from '@/store/slices/authSlice';
 import { convertPhoneNumberValue } from '@/utils/common-function';
 import { HttpStatusCode } from '@/utils/enums';
 import { Button, Link } from '@heroui/react';
@@ -21,7 +20,6 @@ export default function SignupPage() {
     const params = useParams();
     const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
     const t = useTranslations();
-    const dispatch = useDispatch();
 
     const [step, setStep] = React.useState<number>(1);
 
@@ -83,8 +81,7 @@ export default function SignupPage() {
             .then((response) => {
                 if (response?.data?.statusCode === HttpStatusCode.Success) {
                     toast.success(response?.data?.message)
-                    dispatch(adminLogin(response?.data?.data));
-                    router.push(`/${locale}/reseller/dashboard`);
+                    router.push(`/${locale}/after-signup`);
                 }
             });
     };

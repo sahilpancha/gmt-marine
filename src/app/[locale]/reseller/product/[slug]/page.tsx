@@ -83,6 +83,7 @@ const AddProduct = () => {
 
   const [selectedSize, setSelectedSize] = useState<ISizeModel | null>(null);
   const [selectedColor, setSelectedColor] = useState<string>('');
+  console.log("🚀 ~ AddProduct ~ selectedColor:", selectedColor)
 
   const piecesPerBox = (product as any)?.pieces_per_box ?? (product as any)?.piecesPerBox ?? 240;
   const unitPrice = product?.price ?? 0.2; // per piece
@@ -281,7 +282,7 @@ const AddProduct = () => {
                   {selectedSize ? `Selected size: ${convertlbhValue(selectedSize.length, selectedSize.width, selectedSize.height)}` : 'No size'}
                 </div>
                 <div className="text-small text-text-secondary">
-                  {selectedColor ? `Selected finish: ${finishes?.find(f => f.id == selectedColor)?.name}` : 'No finish'}
+                  {(selectedColor && selectedColor != '0') ? `Selected finish: ${finishes?.find(f => f.id == selectedColor)?.name}` : 'No finish'}
                 </div>
               </div>
             </div>
