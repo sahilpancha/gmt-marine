@@ -52,12 +52,11 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
                 }}
                 className={`${className}`}
                 classNames={{
-                    label: "!text-black"
+                    label: "!text-black top-[70%]"
                 }}
             >
                 {(options ?? []).map((option: ISelectOption) => (
                     <SelectItem
-                        className="h-[100]"
                         key={option.value}
                         textValue={option.title}
                     >

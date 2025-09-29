@@ -34,3 +34,16 @@ export enum PageActions {
     RowsPerPageChange,
     PageActions,
 }
+
+
+export enum OrderType {
+    Pending = 'pending',
+    Shipped = 'shipped',
+    Delivered = 'delivered',
+    Cancelled = 'cancelled',
+}
+
+export enum OrderPaymentType {
+    Unpaid = 'unpaid',
+    Paid = 'paid',
+}

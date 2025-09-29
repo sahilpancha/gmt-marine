@@ -1,13 +1,13 @@
 'use client';
 
 import CustomTable from '@/components/CustomTable'
-import { CustomInput } from '@/FormikFields';
+import { CustomInput, CustomSelect, CustomDatePicker } from '@/FormikFields';
 import { IColumn, Pagination } from '@/models/base-type';
 import { IOrderModel } from '@/models/order';
 import orderService from '@/services/order-service';
 import { PAGINATION } from '@/utils/constant';
-import { DateTimeToDate_String } from '@/utils/dateFormat';
-import { HttpStatusCode } from '@/utils/enums';
+import { DateTimeToDate_String, DateToLocalDateString } from '@/utils/dateFormat';
+import { Digits, HttpStatusCode, OrderType, OrderPaymentType } from '@/utils/enums';
 import { Button } from '@heroui/react';
 import { Field, Form, Formik } from 'formik';
 import { debounce } from 'lodash';
@@ -15,6 +15,9 @@ import React from 'react'
 
 interface IFilter {
   search: string;
+  date: string;
+  status: string;
+  payment_status: string;
 }
 
 interface IOrderTableRow {
@@ -31,6 +34,7 @@ interface IOrderTableRow {
 }
 
 const Orders = () => {
+  const totalCountRef = React.useRef(Digits.One);
   const pageRef = React.useRef<Pagination>(PAGINATION);
   const formRef = React.useRef<any>(null);
 
@@ -38,6 +42,9 @@ const Orders = () => {
 
   const initialState: IFilter = {
     search: '',
+    date: '',
+    status: '',
+    payment_status: ''
   };
 
   const columns: Array<IColumn> = React.useMemo(
@@ -78,6 +85,10 @@ const Orders = () => {
         name: 'Grace Period',
         data: 'grace_period',
       },
+      {
+        name: 'Action',
+        data: 'actions',
+      },
     ],
     [],
   );
@@ -93,9 +104,17 @@ const Orders = () => {
 
   const getAllResellerOrders = async (filter: IFilter) => {
     await orderService
-      .getAllResellerOrders()
-      .then((response) => {
-        if(response?.data?.statusCode === HttpStatusCode.Success) {
+      .getAllResellerOrders(
+        filter?.search ? filter?.search : '',
+        filter?.date ? DateToLocalDateString(filter?.date) : '',
+        filter?.status ? filter?.status : '',
+        filter?.payment_status ? filter?.payment_status : '',
+        pageRef.current,
+      )
+      .then((response: any) => {
+        if (response?.data?.statusCode === HttpStatusCode.Success) {
+          totalCountRef.current = response?.data?.data?.total;
+          const responseData = response?.data?.data?.rows;
           const mapResponseToColumns = (res: IOrderModel, index: number) => {
             return {
               id: res.id,
@@ -111,11 +130,19 @@ const Orders = () => {
             };
           };
 
-          const customResponse = response?.data?.data.map(mapResponseToColumns);
+          const customResponse = responseData.map(mapResponseToColumns);
           setResellerOrders(customResponse);
         }
       })
       .catch((error: Error) => console.log(error?.message));
+  };
+
+  const handleViewClick = (id: string) => {
+  };
+
+  const handleSetPageDetails = async (filter: IFilter, pageDetail: Pagination) => {
+    pageRef.current = pageDetail;
+    await getAllResellerOrders(filter || initialState);
   };
 
   const debouncedResults = React.useMemo(() => {
@@ -139,11 +166,13 @@ const Orders = () => {
         initialValues={initialState}
         onSubmit={(data) => {
           formRef.current = { values: data };
+          pageRef.current = { ...pageRef.current, page: Digits.One };
           getAllResellerOrders(data);
         }}
         enableReinitialize
         onReset={() => {
           formRef.current = { values: null };
+          pageRef.current = { ...pageRef.current, page: Digits.One };
           getAllResellerOrders(initialState);
         }}
       >
@@ -163,12 +192,77 @@ const Orders = () => {
                   const values = formRef.current?.values
                     ? formRef.current.values
                     : initialState;
+                  pageRef.current = { ...pageRef.current, page: Digits.One };
                   formRef.current = {
                     values: { ...values, search: value },
                   };
                   debouncedResults(formRef.current?.values);
                 }}
-                className="form-input w-[300px]"
+                className="form-input w-[250px]"
+              />
+              <Field
+                label="Date"
+                name="status"
+                value={values?.date}
+                component={CustomDatePicker}
+                onChange={(value: string) => {
+                  setFieldValue('date', value);
+                  const values = formRef.current?.values
+                    ? formRef.current.values
+                    : initialState;
+                  pageRef.current = { ...pageRef.current, page: Digits.One };
+                  formRef.current = {
+                    values: { ...values, date: value },
+                  };
+                  debouncedResults(formRef.current?.values);
+                }}
+                className="form-input w-[250px]"
+              />
+              <Field
+                label="Select Status"
+                placeholder="Select Status"
+                name="status"
+                value={values?.status}
+                options={Object.entries(OrderType).map(([type, value]) => ({
+                  title: type,
+                  value: value,
+                }))}
+                component={CustomSelect}
+                onChange={(value: string) => {
+                  setFieldValue('status', value);
+                  const values = formRef.current?.values
+                    ? formRef.current.values
+                    : initialState;
+                  pageRef.current = { ...pageRef.current, page: Digits.One };
+                  formRef.current = {
+                    values: { ...values, status: value },
+                  };
+                  debouncedResults(formRef.current?.values);
+                }}
+                className="form-input w-[250px]"
+              />
+              <Field
+                label="Select Payment Status"
+                placeholder="Select Payment Status"
+                name="payment_status"
+                value={values?.payment_status}
+                options={Object.entries(OrderPaymentType).map(([type, value]) => ({
+                  title: type,
+                  value: value,
+                }))}
+                component={CustomSelect}
+                onChange={(value: string) => {
+                  setFieldValue('payment_status', value);
+                  const values = formRef.current?.values
+                    ? formRef.current.values
+                    : initialState;
+                  pageRef.current = { ...pageRef.current, page: Digits.One };
+                  formRef.current = {
+                    values: { ...values, payment_status: value },
+                  };
+                  debouncedResults(formRef.current?.values);
+                }}
+                className="form-input w-[250px]"
               />
               <Button
                 className='text-black'
@@ -188,8 +282,12 @@ const Orders = () => {
         <CustomTable
           columns={columns}
           data={resellerOrders}
+          totalCountRef={totalCountRef}
+          View
+          onViewClickReceived={handleViewClick}
           pageRef={pageRef}
           formRef={formRef}
+          onSetPageDetailsReceived={handleSetPageDetails}
         />
       </div>
     </div>

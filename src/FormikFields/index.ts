@@ -6,6 +6,7 @@ import CustomPhoneNumberInput from "./CustomPhoneNumberInput";
 import CustomRadio from "./CustomRadio";
 import CustomSelect from "./CustomSelect";
 import CustomTextArea from "./CustomTextArea";
+import CustomDatePicker from "./CustomDatePicker";
 
 export {
     CustomCheckBox,
@@ -15,6 +16,7 @@ export {
     CustomPhoneNumberInput,
     CustomRadio,
     CustomSelect,
-    CustomTextArea
+    CustomTextArea,
+    CustomDatePicker
 };
 

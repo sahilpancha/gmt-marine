@@ -11,8 +11,7 @@ export interface IBaseUpdateRequest {
 }
 
 export interface SearchResult<T> {
-    results: T[];
-    count: number;
+    rows: T[];
     total: number;
 }
 

@@ -23,6 +23,7 @@ import { FaMinus, FaPlus } from 'react-icons/fa6';
 import { IoMdClose } from 'react-icons/io';
 import { convertlbhValue } from '@/utils/common-function';
 import { useRouter } from 'next13-progressbar';
+import CounterInput from '@/FormikFields/CounterInput';
 
 const AddProduct = () => {
   const router = useRouter();
@@ -102,10 +103,10 @@ const AddProduct = () => {
 
     if (preQuantity <= 0) return;
 
-    if ((totalBoxesCount ?? 0) + preQuantity > 5) {
-      toast.error(`You can add up to 5 cartons per order. Remaining: ${Math.max(0, 5 - (totalBoxesCount ?? 0))}`);
-      return;
-    }
+    // if ((totalBoxesCount ?? 0) + preQuantity > 5) {
+    //   toast.error(`You can add up to 5 cartons per order. Remaining: ${Math.max(0, 5 - (totalBoxesCount ?? 0))}`);
+    //   return;
+    // }
     const newBox = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
       size_id: Number(selectedSize.id),
@@ -123,10 +124,10 @@ const AddProduct = () => {
   };
 
   const increaseQuantity = (id: string) => {
-    if (totalBoxesCount >= 5) {
-      toast.error(`Maximum of ${MAX_BOXES} cartons allowed per order.`);
-      return;
-    }
+    // if (totalBoxesCount >= 5) {
+    //   toast.error(`Maximum of ${MAX_BOXES} cartons allowed per order.`);
+    //   return;
+    // }
     setBoxes(prev => prev.map(b => b.id === id ? { ...b, quantity: b.quantity + 1, total_pieces: (b.quantity + 1) * piecesPerBox } : b));
   };
 
@@ -138,8 +139,7 @@ const AddProduct = () => {
 
   const subtotal = boxes.reduce((sum, b) => sum + b.quantity * pricePerBox, 0);
   const totalBoxesCount = boxes.reduce((sum, b) => sum + b.quantity, 0);
-  const MAX_BOXES = 5;
-  const remainingBoxes = Math.max(0, MAX_BOXES - totalBoxesCount);
+  // No maximum boxes limit enforced
   const discountPercent = totalBoxesCount >= 4 ? 0.10 : (totalBoxesCount >= 2 ? 0.05 : 0);
   const discountAmount = subtotal * discountPercent;
   const finalTotal = subtotal - discountAmount;
@@ -258,16 +258,11 @@ const AddProduct = () => {
                 <div className="font-medium">{piecesPerBox}</div>
               </div>
               <div className='flex items-center gap-2'>
-                <FaMinus className="text-xl cursor-pointer" onClick={() => setPreQuantity(q => Math.max(1, q - 1))} />
-                <div className="px-4 py-2 min-w-[48px] text-center">{preQuantity}</div>
-                <FaPlus className="text-xl cursor-pointer" onClick={() => {
-                  const maxAdd = Math.max(0, MAX_BOXES - totalBoxesCount);
-                  if (preQuantity >= maxAdd) {
-                    toast.error(`You can only add ${maxAdd} more box(es).`);
-                    return;
-                  }
-                  setPreQuantity(q => q + 1);
-                }} />
+                <CounterInput
+                  value={preQuantity}
+                  onChange={(v) => setPreQuantity(Math.max(1, v))}
+                  min={1}
+                />
               </div>
             </div>
 
@@ -328,9 +323,14 @@ const AddProduct = () => {
                           <div className="flex flex-col items-end gap-2">
                             <IoMdClose className='text-xl text-danger cursor-pointer' onClick={() => removeBox(b.id)} />
                             <div className="flex items-center gap-2">
-                              <FaMinus className="text-xl cursor-pointer" onClick={() => decreaseQuantity(b.id)} />
-                              <div className="px-3 py-1 text-center min-w-[36px]">{b.quantity}</div>
-                              <FaPlus className="text-xl cursor-pointer" onClick={() => increaseQuantity(b.id)} />
+                              <CounterInput
+                                value={b.quantity}
+                                onChange={(v) => {
+                                  const newQty = Math.max(1, v);
+                                  setBoxes(prev => prev.map(pb => pb.id === b.id ? { ...pb, quantity: newQty, total_pieces: newQty * piecesPerBox } : pb));
+                                }}
+                                min={1}
+                              />
                             </div>
                           </div>
                         </div>
