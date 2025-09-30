@@ -16,3 +16,26 @@ export interface ISellerSignupModel extends IBaseCreateRequest, IBaseUpdateReque
     mobile?: string;
     confirm_password?: string;
 }
+
+export interface Reseller {
+  id: number;
+  first_name: string;
+  last_name: string;
+  role: "admin" | "agent" | "reseller";
+  email: string;
+  country_code: string;
+  phone_number: string;
+  address_line1: string;
+  address_line2: string;
+  country: string;
+  province: string;
+  city: string;
+  zip: string;
+  status: "active" | "inactive";
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+export interface ResellerStatus {
+    status : string;
+}

@@ -17,14 +17,14 @@ html {
 
 body {
   margin: 0;
-  background: #F7F3EE;
+  background: #f7f3ee;
   color: #111418;
   /* font-family: "Quando", serif; */
   font-family: "Poppins", sans-serif;
 }
 
 .font-poppins {
-  font-family: 'Poppins', sans-serif !important;
+  font-family: "Poppins", sans-serif !important;
 }
 
 /* #nprogress .bar {
@@ -33,7 +33,7 @@ body {
 
 main::-webkit-scrollbar {
   width: 10px;
-  background: #8DC84B;
+  background: #8dc84b;
 }
 
 main::-webkit-scrollbar-track {
@@ -43,7 +43,7 @@ main::-webkit-scrollbar-track {
 }
 
 main::-webkit-scrollbar-thumb {
-  background: #8DC84B;
+  background: #8dc84b;
   border-radius: 10px;
 }
 
@@ -53,19 +53,20 @@ main::-webkit-scrollbar-thumb {
   padding: 0 20px;
 }
 
-section, footer {
+section,
+footer {
   padding: 60px 0;
   border-top: 1px solid #e5eee9;
 }
 
 .bg-gradient-primary {
   /* background: linear-gradient(135deg, #8DC84B, #ffffff); */
-  background: #8DC84B;
+  background: #8dc84b;
   color: #000000;
 }
 
 .bg-gradient-primary:hover {
-  background: #8DC84B;
+  background: #8dc84b;
   color: #000000;
 }
 

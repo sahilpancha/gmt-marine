@@ -80,7 +80,7 @@ axios.interceptors.response.use(
     },
     (error: AxiosErrors) => {
         hideLoader();
-
+        debugger;
         switch (error.response?.status) {
             case HttpStatusCode.BadRequest:
                 toast.error(error?.response?.data?.message);

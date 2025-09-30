@@ -13,8 +13,8 @@ interface CustomInputProps extends FieldProps {
     label?: string;
     disabled?: boolean;
     value?: any;
-    variant?: Variants;
     onChange?: (value: any) => void;
+    variant?: Variants;
     labelPlacement?: LabelPlacement;
     className?: string;
     placeholder?: string;
@@ -42,8 +42,8 @@ const CustomInput: React.FC<CustomInputProps> = ({
                 onChange={(e) => onChange && onChange(e?.target?.value)}
                 value={value}
                 disabled={disabled}
-                variant={variant || "bordered"} 
                 placeholder={placeholder}
+                variant={variant || "bordered"} 
                 labelPlacement={labelPlacement || 'outside-top'}
                 endContent={
                     type === 'password' && (<button className="focus:outline-none" type="button" onClick={toggleVisibility}>

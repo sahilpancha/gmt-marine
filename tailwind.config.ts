@@ -28,7 +28,9 @@ const config: Config = {
             }
         },
     },
-    plugins: [heroui({
+    plugins: [
+        // require('@tailwindcss/line-clamp'),
+        heroui({
         themes: {
             light: {
                 extend: "light", // <- inherit default values from dark theme

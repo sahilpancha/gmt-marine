@@ -68,6 +68,20 @@ const typeIconMap = {
     chat: <PiChatCircleTextFill size={18} />,
 };
 
+export enum ProviderStatusColor {
+    active = "#d27b3a",
+    inactive = "#209563",
+    // declined = "#c34a41",
+    // blocked = "#6f7983",
+}
+
+export enum ProviderStatus {
+    active = "active",
+    inactive = "inactive",
+    // Declined = "declined",
+    // Blocked = "blocked",
+}
+
 export function capitalize(str: string) {
     return str.charAt(0).toUpperCase() + str.slice(1);
 }
@@ -141,10 +155,12 @@ const CustomTable = (props: any) => {
                     />
                 );
             case "name":
+                console.log("user", user)
+                console.log("image", process.env.NEXT_IMAGE_URL + user?.primaryImage)
                 return (
                     <User
                         className="capitalize user-row"
-                        avatarProps={{ radius: "lg", src: user?.image }}
+                        avatarProps={{ radius: "lg", src: user?.image || process.env.NEXT_IMAGE_URL + user?.primaryImage }}
                         name={cellValue}
                     >
                     </User>
@@ -171,38 +187,45 @@ const CustomTable = (props: any) => {
                         {cellValue}
                     </Chip>
                 );
-            // case "statusDropdown":
-            //     return (
-            //         <Dropdown>
-            //             <DropdownTrigger>
-            //                 <Button
-            //                     variant="bordered"
-            //                     className="capitalize drop-down-btn min-w-[110px]"
-            //                 >
-            //                     <CgRadioChecked color={ProviderStatusColor[user?.status]} />
-            //                     {user?.status}
-            //                     {/* <img src={images.IcChevron} alt='' /> */}
-            //                 </Button>
-            //             </DropdownTrigger>
-            //             <DropdownMenu
-            //                 aria-label="selection"
-            //                 variant="flat"
-            //                 disallowEmptySelection
-            //                 selectionMode="single"
-            //                 selectedKeys={user?.status}
-            //                 onSelectionChange={(e: any) => handleStatusChangeClick(user?.id, e?.currentKey)}
-            //             >
-            //                 {Object.keys(ProviderStatus).map((status) => {
-            //                     const providerColor = Object.keys(ProviderStatusColor).find((color) => (color === ProviderStatus[status]))
-            //                     return (
-            //                         <DropdownItem textValue={ProviderStatus[status]} key={ProviderStatus[status]} className="drop-down-btn-li">
-            //                             <CgRadioChecked color={ProviderStatusColor[providerColor]} />
-            //                             {status}
-            //                         </DropdownItem>)
-            //                 })}
-            //             </DropdownMenu>
-            //         </Dropdown>
-            //     );
+            case "statusDropdown":
+                return (
+                    <Dropdown>
+                        <DropdownTrigger>
+                            <Button
+                                variant="bordered"
+                                className="capitalize drop-down-btn min-w-[110px]"
+                            >
+                                <CgRadioChecked color={ProviderStatusColor[user?.status as keyof typeof ProviderStatusColor]} />
+                                {user?.status}
+                                <img src='/back.svg' alt='' />
+                            </Button>
+                        </DropdownTrigger>
+                        <DropdownMenu
+                            aria-label="selection"
+                            variant="flat"
+                            disallowEmptySelection
+                            selectionMode="single"
+                            selectedKeys={user?.status}
+                            onSelectionChange={(e: any) =>
+                                handleStatusChangeClick(user?.id, e?.currentKey)
+                            }
+                        >
+                            {Object.values(ProviderStatus).map((status) => (
+                                <DropdownItem
+                                    textValue={status}
+                                    key={status}
+                                    className="drop-down-btn-li"
+                                >
+                                    <CgRadioChecked
+                                        color={ProviderStatusColor[status as keyof typeof ProviderStatusColor]}
+                                    />
+                                    {status}
+                                </DropdownItem>
+                            ))}
+                        </DropdownMenu>
+                    </Dropdown>
+                );
+
             case "actions":
                 return (
                     <div className="relative flex items-center gap-2 justify-center">
@@ -239,7 +262,7 @@ const CustomTable = (props: any) => {
                         </Tooltip>}
                         {Edit && <Tooltip content="Edit">
                             <span
-                                className="text-lg text-default-400 cursor-pointer active:opacity-50 sidebar-icon bg-primary-200"
+                                className="text-lg text-default-400 cursor-pointer active:opacity-50 sidebar-icon "
                                 onClick={() => handleEditClick(user)}
                             >
                                 <AiOutlineEdit className="edit-icon" />
@@ -247,7 +270,7 @@ const CustomTable = (props: any) => {
                         </Tooltip>}
                         {Delete && <Tooltip color="danger" content="Delete">
                             <span
-                                className="text-lg text-danger cursor-pointer active:opacity-50 sidebar-icon bg-danger-50"
+                                className="text-lg text-danger cursor-pointer active:opacity-50 sidebar-icon "
                                 onClick={() => handleDeleteClick(user?.id)}
                             >
                                 <AiOutlineDelete />
@@ -255,12 +278,18 @@ const CustomTable = (props: any) => {
                         </Tooltip>}
                         {View && <Tooltip color="foreground" content="Details">
                             <span
-                                className="text-lg text-foreground cursor-pointer active:opacity-50 sidebar-icon bg-foreground-200"
+                                className="text-lg text-foreground cursor-pointer active:opacity-50 sidebar-icon "
                                 onClick={() => handleViewClick(user?.id)}
                             >
                                 <AiOutlineEye />
                             </span>
                         </Tooltip>}
+                    </div>
+                );
+            case "description":
+                return (
+                    <div className="max-w-lg truncate" >
+                        {cellValue}
                     </div>
                 );
             default:

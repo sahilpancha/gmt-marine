@@ -24,3 +24,5 @@ export interface IOrderItemModel extends IBaseCreateRequest, IBaseUpdateRequest 
     pieces_per_box: number;
     price_per_piece: number;
 }
+
+
