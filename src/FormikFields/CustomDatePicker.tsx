@@ -49,6 +49,9 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                 variant={variant || "bordered"}
                 labelPlacement={labelPlacement || "outside"}
                 className={className}
+                classNames={{
+                    base: "gap-y-0"
+                }}
                 onChange={(date) => onChange(formatMomentDate(date as CalendarDate))}
             />
             {error && (

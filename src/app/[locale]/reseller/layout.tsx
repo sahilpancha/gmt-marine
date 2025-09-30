@@ -32,7 +32,7 @@ export default function Layout({ children, params }: Props) {
 
             <div className="flex flex-1 overflow-hidden">
                 {/* Sidebar */}
-                <aside className="w-80 bg-white shadow-md p-6 border-r">
+                <aside className="w-60 bg-white shadow-md p-6 border-r">
                     <div className="flex flex-col h-full justify-between">
                         <div>
                             <ResellerNav locale={locale} />

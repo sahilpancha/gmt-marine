@@ -115,5 +115,80 @@
     "form_zip_label": "ZIP/Postal",
     "form_next_button": "Next",
     "form_signup_button": "Sign up",
-    "form_login_switch": "Already have an account"
+    "form_login_switch": "Already have an account",
+
+
+    "my_profile": "My Profile",
+    "change_password": "Change Password",
+    "logout": "Log Out",
+
+    "sidebar_dashboard": "Dashboard",
+
+    "sidebar_product": "Product",
+    "buy_now_btn": "Buy Now",
+    "select_size": "Select Size",
+    "select_finish": "Select Finish",
+    "unit_price": "Unit price (per piece)",
+    "pieces_per_carton": "Pieces per carton",
+    "create_carton": "Create Carton",
+    "selected_size": "Selected size",
+    "no_size": "No size",
+    "selected_finish": "Selected finish",
+    "no_finish": "No finish",
+    "created_cartons": "Created cartons",
+    "size": "Size",
+    "finish": "Finish",
+    "total_pieces": "Total Pieces",
+    "price_per_piece": "Price per Piece",
+    "price_details": "Price Details",
+    "subtotal": "Subtotal",
+    "based_on_pieces_carton": "(based on {piecesPerBox} pieces / carton)",
+    "discount": "Discount",
+    "final_total": "Final Total",
+    "processing": "Processing...",
+
+    "sidebar_orders": "Orders",
+    "order_confirmed": "Order Confirmed",
+    "order_confirmed_subtitle_1": "Your order has been successfully created. You can create a new order or view the details of this one.",
+    "order_confirmed_subtitle_2": "If you don't see your order yet, please refresh the orders list in a few moments.",
+    "create_new_order": "Create New Order",
+    "view_order": "View Order",
+    "search": "Search",
+    "date": "Date",
+    "select_status": "Select Status",
+    "select_payment_status": "Select Payment Status",
+    "clear": "Clear",
+    
+    "sidebar_resellers": "Resellers",
+    
+    "sidebar_agent": "Agent",
+
+
+
+
+
+    "index": "No.",
+    "order_number": "Order Number",
+    "sub_total": "Sub Total",
+    "total": "Total",
+    "status": "Status",
+    "payment_status": "Payment Status",
+    "grace_period": "Grace Period",
+    "actions": "Actions",
+
+    "info": "Info",
+    "edit": "Edit",
+    "delete": "Delete",
+    "details": "Details",
+    "active": "Active",
+    "inactive": "InActive",
+    "pending": "Pending",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "cancelled": "Cancelled",
+    "paid": "Paid",
+    "unpaid": "Unpaid",
+    
+    "rows_per_page": "Rows per page",
+    "out_of": "out of"
 }

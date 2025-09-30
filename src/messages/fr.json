@@ -115,5 +115,80 @@
     "form_zip_label": "Code postal",
     "form_next_button": "Suivant",
     "form_signup_button": "S'inscrire",
-    "form_login_switch": "Vous avez déjà un compte"
+    "form_login_switch": "Vous avez déjà un compte",
+
+
+    "my_profile": "Mon profil",
+    "change_password": "Changer le mot de passe",
+    "logout": "Se déconnecter",
+
+    "sidebar_dashboard": "Tableau de bord",
+
+    "sidebar_product": "Produit",
+    "buy_now_btn": "Acheter maintenant",
+    "select_size": "Sélectionner la taille",
+    "select_finish": "Sélectionner la finition",
+    "unit_price": "Prix unitaire (par pièce)",
+    "pieces_per_carton": "Pièces par carton",
+    "create_carton": "Créer un carton",
+    "selected_size": "Taille sélectionnée",
+    "no_size": "Aucune taille",
+    "selected_finish": "Finition sélectionnée",
+    "no_finish": "Aucune finition",
+    "created_cartons": "Cartons créés",
+    "size": "Taille",
+    "finish": "Finition",
+    "total_pieces": "Total des pièces",
+    "price_per_piece": "Prix par pièce",
+    "price_details": "Détails du prix",
+    "subtotal": "Sous-total",
+    "based_on_pieces_carton": "(basé sur {piecesPerBox} pièces / carton)",
+    "discount": "Remise",
+    "final_total": "Total final",
+    "processing": "Traitement...",
+
+    "sidebar_orders": "Commandes",
+    "order_confirmed": "Commande confirmée",
+    "order_confirmed_subtitle_1": "Votre commande a été créée avec succès. Vous pouvez créer une nouvelle commande ou voir les détails de celle-ci.",
+    "order_confirmed_subtitle_2": "Si vous ne voyez pas encore votre commande, veuillez actualiser la liste des commandes dans quelques instants.",
+    "create_new_order": "Créer une nouvelle commande",
+    "view_order": "Voir la commande",
+    "search": "Rechercher",
+    "date": "Date",
+    "select_status": "Sélectionner le statut",
+    "select_payment_status": "Sélectionner le statut de paiement",
+    "clear": "Effacer",
+
+    "sidebar_resellers": "Revendeurs",
+
+    "sidebar_agent": "Agent",
+
+
+
+
+
+    "index": "Non.",
+    "order_number": "Numéro de commande",
+    "sub_total": "Sous-total",
+    "total": "Total",
+    "status": "Statut",
+    "payment_status": "Statut de paiement",
+    "grace_period": "Période de grâce",
+    "actions": "Actions",
+
+    "info": "Info",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "details": "Détails",
+    "active": "Actif",
+    "inactive": "Inactif",
+    "pending": "En attente",
+    "shipped": "Expédié",
+    "delivered": "Livré",
+    "cancelled": "Annulé",
+    "paid": "Payé",
+    "unpaid": "Impayé",
+
+    "rows_per_page": "Lignes par page",
+    "out_of": "sur"
 }
