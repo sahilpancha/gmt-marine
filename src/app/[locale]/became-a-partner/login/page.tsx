@@ -68,6 +68,12 @@ export default function LoginPage() {
                             />
                         </div>
 
+                        <p className="text-end text-small">
+                            <Link size="sm" className="cursor-pointer" href={`/${locale}/became-a-partner/forgot-password`}>
+                                {t('form_forgot_password_button', { defaultValue: 'Forgot Password' })}?
+                            </Link>
+                        </p>
+
                         <div>
                             <Button type="submit" variant="solid" disabled={isSubmitting} className="bg-gradient-primary w-full font-semibold">
                                 {t('form_login_button', { defaultValue: 'Login' })}

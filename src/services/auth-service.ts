@@ -13,6 +13,12 @@ const login = async (requestBody: ILoginRequestModel): Promise<AxiosResponse<Api
 const forgotPassword = async (requestBody: IForgotPasswordEmailModel): Promise<AxiosResponse<ApiResponseModel<any>>> =>
     httpService.post<ApiResponseModel<any>>(`${endPointBaseURL}/forgot-password/`, requestBody);
 
+const resendOTP = async (): Promise<AxiosResponse<ApiResponseModel<any>>> =>
+    httpService.post<ApiResponseModel<any>>(`${endPointBaseURL}/resend-otp/`);
+
+const verifyOTP = async (requestBody: IForgotPasswordEmailModel): Promise<AxiosResponse<ApiResponseModel<any>>> =>
+    httpService.post<ApiResponseModel<any>>(`${endPointBaseURL}/verify-otp/`, requestBody);
+
 const resetPassword = async (requestBody: IResetPasswordModel): Promise<AxiosResponse<ApiResponseModel<any>>> =>
     httpService.post<ApiResponseModel<any>>(`${endPointBaseURL}/reset-password`, requestBody);
 
@@ -26,6 +32,8 @@ export default {
     login,
     logout,
     forgotPassword,
+    resendOTP,
+    verifyOTP,
     resetPassword,
     changePassword,
 };
