@@ -1,13 +1,14 @@
 import React from 'react'
 import Link from 'next/link'
+import { getTranslations } from 'next-intl/server';
 
 type Props = {
   params: { locale: string }
-  searchParams?: { orderId?: string }
 }
 
-const OrderConfirmed = ({ params, searchParams }: Props) => {
+const OrderConfirmed = async ({ params }: Props) => {
   const locale = params?.locale || 'en'
+  const t = await getTranslations({ locale });
 
   const createNewUrl = `/${locale}/reseller/product`
   const viewOrderUrl = `/${locale}/reseller/orders`
@@ -19,22 +20,22 @@ const OrderConfirmed = ({ params, searchParams }: Props) => {
           <img className='m-auto' src="/success.gif" width={300} />
         </div>
 
-        <h1 className="text-2xl font-semibold mt-6">Order Confirmed</h1>
+        <h1 className="text-2xl font-semibold mt-6">{t('order_confirmed')}</h1>
         <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
-          Your order has been successfully created. You can create a new order or view the details of this one.
+          {t('order_confirmed_subtitle_1')}
         </p>
 
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link href={createNewUrl} className="inline-flex items-center justify-center px-5 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">
-            Create New Order
+            {t('create_new_order')}
           </Link>
 
           <Link href={viewOrderUrl} className="inline-flex items-center justify-center px-5 py-2 border border-gray-300 rounded-md hover:bg-gray-50">
-            View Order
+            {t('view_order')}
           </Link>
         </div>
 
-        <p className="mt-4 text-xs text-gray-400">If you don't see your order yet, please refresh the orders list in a few moments.</p>
+        <p className="mt-4 text-xs text-gray-400">{t('order_confirmed_subtitle_2')}</p>
       </div>
     </div>
   )

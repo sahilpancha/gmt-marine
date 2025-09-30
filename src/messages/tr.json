@@ -97,6 +97,11 @@
     "form_password_placeholder": "••••••••",
     "form_login_button": "Giriş Yap",
     "form_signup_switch": "Bir hesap oluşturmanız gerekiyor",
+    "form_forgot_password_button": "Parolamı Unuttum",
+    "form_verify_otp_button": "OTP'yi Doğrula",
+    "form_resend_otp_button": "OTP'yi Yeniden Gönder",
+    "form_reset_password_button": "Parolayı Sıfırla",
+    "form_new_password_label": "Yeni Parola",
     "form_firstname_label": "İlk adı",
     "form_lastname_label": "Soy isim",
     "form_firstname_placeholder": "John",
@@ -115,5 +120,80 @@
     "form_zip_label": "Posta Kodu",
     "form_next_button": "Sonraki",
     "form_signup_button": "Kayıt Ol",
-    "form_login_switch": "Zaten hesabınız var mı"
+    "form_login_switch": "Zaten hesabınız var mı",
+
+
+    "my_profile": "Profilim",
+    "change_password": "Parolayı Değiştir",
+    "logout": "Çıkış Yap",
+
+    "sidebar_dashboard": "Gösterge Paneli",
+
+    "sidebar_product": "Ürün",
+    "buy_now_btn": "Hemen Satın Al",
+    "select_size": "Boyut Seçin",
+    "select_finish": "Kaplama Seçin",
+    "unit_price": "Birim fiyat (adet başına)",
+    "pieces_per_carton": "Karton başına parça",
+    "create_carton": "Karton Oluştur",
+    "selected_size": "Seçilen boyut",
+    "no_size": "Boyut yok",
+    "selected_finish": "Seçilmiş bitiş",
+    "no_finish": "Bitiş yok",
+    "created_cartons": "Oluşturulan kartonlar",
+    "size": "Boyut",
+    "finish": "Kaplama",
+    "total_pieces": "Toplam parça",
+    "price_per_piece": "Parça başı fiyat",
+    "price_details": "Fiyat detayları",
+    "subtotal": "Ara toplam",
+    "based_on_pieces_carton": "(basit olarak {piecesPerBox} parça / karton)",
+    "discount": "İndirim",
+    "final_total": "Son toplam",
+    "processing": "İşleniyor...",
+
+    "sidebar_orders": "Siparişler",
+    "order_confirmed": "Sipariş Onaylandı",
+    "order_confirmed_subtitle_1": "Siparişiniz başarıyla oluşturuldu. Yeni bir sipariş oluşturabilir veya bu siparişin ayrıntılarını görebilirsiniz.",
+    "order_confirmed_subtitle_2": "Siparişinizi henüz görmüyorsanız, lütfen birkaç dakika içinde siparişler listesini yenileyin.",
+    "create_new_order": "Yeni Sipariş Oluştur",
+    "view_order": "Siparişi Görüntüle",
+    "search": "Ara",
+    "date": "Tarih",
+    "select_status": "Durum Seçin",
+    "select_payment_status": "Ödeme Durumu Seçin",
+    "clear": "Temizle",
+
+    "sidebar_resellers": "Bayiler",
+
+    "sidebar_agent": "Ajan",
+
+
+
+
+
+    "index": "HAYIR.",
+    "order_number": "Sipariş Numarası",
+    "sub_total": "Ara Toplam",
+    "total": "Toplam",
+    "status": "Durum",
+    "payment_status": "Ödeme Durumu",
+    "grace_period": "Muafiyet Süresi",
+    "actions": "Eylemler",
+
+    "info": "Bilgi",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "details": "Ayrıntılar",
+    "active": "Aktif",
+    "inactive": "Aktif Değil",
+    "pending": "Beklemede",
+    "shipped": "Gönderildi",
+    "delivered": "Teslim Edildi",
+    "cancelled": "İptal Edildi",
+    "paid": "Ödendi",
+    "unpaid": "Ödenmedi",
+
+    "rows_per_page": "Sayfa başına satır",
+    "out_of": "içinde"
 }

@@ -28,6 +28,7 @@ import './custom-table.css'
 import { CgRadioChecked } from 'react-icons/cg'
 import { IoIosVideocam } from "react-icons/io";
 import { IoCall } from "react-icons/io5";
+import { useTranslations } from "next-intl";
 
 const CustomUserComponent = (props: any) => {
     const { className, description, name, src } = props;
@@ -35,9 +36,9 @@ const CustomUserComponent = (props: any) => {
         <div tabIndex={-1} className={`${className} inline-flex items-center justify-center gap-2 rounded-small outline-none data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 capitalize user-row`}>
             <span tabIndex={-1} className="flex relative justify-center items-center box-border overflow-hidden align-middle z-0 outline-none data-[focus-visible=true]:z-10 data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-focus data-[focus-visible=true]:outline-offset-2 w-10 h-10 text-tiny bg-default text-default-foreground rounded-large transition-none">
                 {src ?
-                    <img src={src} className="flex object-cover w-full h-full !duration-500 opacity-0 data-[loaded=true]:opacity-100 transition-none" alt="HASMUKHBHAI" data-loaded="true" />
+                    <img src={src} className="flex object-cover w-full h-full !duration-500 opacity-0 data-[loaded=true]:opacity-100 transition-none" alt="Dima Handle" data-loaded="true" />
                     :
-                    <span aria-label="Praget X" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-normal text-center text-inherit" role="img">
+                    <span aria-label="Dima Handle" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-normal text-center text-inherit" role="img">
                         {name?.trim()?.slice(0, 3)}
                     </span>
                 }
@@ -55,17 +56,12 @@ const CustomUserComponent = (props: any) => {
 };
 
 const statusColorMap: Record<string, "success" | "warning" | "danger" | "default" | "primary" | "secondary"> = {
-    success: "success",
+    shipped: "primary",
+    delivered: "success",
     pending: "warning",
     paid: "success",
     unpaid: "danger",
     cancelled: "danger",
-};
-
-const typeIconMap = {
-    video: <IoIosVideocam size={18} />,
-    call: <IoCall size={18} />,
-    chat: <PiChatCircleTextFill size={18} />,
 };
 
 export enum ProviderStatusColor {
@@ -87,14 +83,11 @@ export function capitalize(str: string) {
 }
 
 const CustomTable = (props: any) => {
-    const { columns, data, ActiveDeActiveSwitch, Info, Send, Edit, Delete, View, sortRef, formRef, pageRef, totalCountRef } = props;
+    const { columns, data, ActiveDeActiveSwitch, Info, Edit, Delete, View, sortRef, formRef, pageRef, totalCountRef } = props;
+    const t = useTranslations();
 
     const handleActiveDeactiveClick = (row: any) => {
         props.onActiveDeactiveClickReceived(row);
-    };
-
-    const handleSendNotificationClick = (row: any) => {
-        props.onSendNotification(row);
     };
 
     const handleInfoClick = (row: any) => {
@@ -123,10 +116,6 @@ const CustomTable = (props: any) => {
 
     const handleStatusChangeClick = (userId: string, newStatus: string) => {
         props.onStatusChangeClickReceived(userId, newStatus)
-    };
-
-    const handleStatusChangeRemarkClick = (user: any, newStatus: string) => {
-        props.onStatusChangeRemarkClickReceived(user, newStatus)
     };
 
     const renderCell = React.useCallback((user: any, columnKey: any) => {
@@ -177,14 +166,14 @@ const CustomTable = (props: any) => {
                 );
             case "status":
                 return (
-                    <Chip className="capitalize chip" color={statusColorMap[user.status as keyof typeof statusColorMap]} size="sm" variant="flat">
-                        {cellValue}
+                    <Chip className="chip" color={statusColorMap[user.status as keyof typeof statusColorMap]} size="sm" variant="flat">
+                        {t(cellValue)}
                     </Chip>
                 );
             case "payment_status":
                 return (
-                    <Chip className="capitalize chip" color={statusColorMap[user.payment_status as keyof typeof statusColorMap]} size="sm" variant="flat">
-                        {cellValue}
+                    <Chip className="chip" color={statusColorMap[user.payment_status as keyof typeof statusColorMap]} size="sm" variant="flat">
+                        {t(cellValue)}
                     </Chip>
                 );
             case "statusDropdown":
@@ -193,10 +182,10 @@ const CustomTable = (props: any) => {
                         <DropdownTrigger>
                             <Button
                                 variant="bordered"
-                                className="capitalize drop-down-btn min-w-[110px]"
+                                className="drop-down-btn min-w-[110px]"
                             >
                                 <CgRadioChecked color={ProviderStatusColor[user?.status as keyof typeof ProviderStatusColor]} />
-                                {user?.status}
+                                {t(user?.status)}
                                 <img src='/back.svg' alt='' />
                             </Button>
                         </DropdownTrigger>
@@ -219,7 +208,7 @@ const CustomTable = (props: any) => {
                                     <CgRadioChecked
                                         color={ProviderStatusColor[status as keyof typeof ProviderStatusColor]}
                                     />
-                                    {status}
+                                    {t(status)}
                                 </DropdownItem>
                             ))}
                         </DropdownMenu>
@@ -252,7 +241,7 @@ const CustomTable = (props: any) => {
                                 onClick={() => handleActiveDeactiveClick(user)}
                             />
                         }
-                        {Info && <Tooltip color="warning" content="Info">
+                        {Info && <Tooltip color="warning" content={t('info')}>
                             <span
                                 className="text-lg text-warning cursor-pointer active:opacity-50"
                                 onClick={() => handleInfoClick(user)}
@@ -260,7 +249,7 @@ const CustomTable = (props: any) => {
                                 <div className="sidebar-icon bg-primary-200"><PiInfoBold /></div>
                             </span>
                         </Tooltip>}
-                        {Edit && <Tooltip content="Edit">
+                        {Edit && <Tooltip content={t('edit')}>
                             <span
                                 className="text-lg text-default-400 cursor-pointer active:opacity-50 sidebar-icon "
                                 onClick={() => handleEditClick(user)}
@@ -268,7 +257,7 @@ const CustomTable = (props: any) => {
                                 <AiOutlineEdit className="edit-icon" />
                             </span>
                         </Tooltip>}
-                        {Delete && <Tooltip color="danger" content="Delete">
+                        {Delete && <Tooltip color="danger" content={t('delete')}>
                             <span
                                 className="text-lg text-danger cursor-pointer active:opacity-50 sidebar-icon "
                                 onClick={() => handleDeleteClick(user?.id)}
@@ -276,7 +265,7 @@ const CustomTable = (props: any) => {
                                 <AiOutlineDelete />
                             </span>
                         </Tooltip>}
-                        {View && <Tooltip color="foreground" content="Details">
+                        {View && <Tooltip color="foreground" content={t('details')}>
                             <span
                                 className="text-lg text-foreground cursor-pointer active:opacity-50 sidebar-icon "
                                 onClick={() => handleViewClick(user?.id)}
@@ -325,7 +314,7 @@ const CustomTable = (props: any) => {
                             allowsSorting={column?.orderable}
                             className={column?.className}
                         >
-                            <span className="text-base text-black">{column?.name}</span>
+                            <span className="text-base text-black">{t(`${column?.name}`)}</span>
                         </TableColumn>
                     )}
                 </TableHeader>
@@ -339,8 +328,6 @@ const CustomTable = (props: any) => {
                     )}
                 </TableBody>
             </Table>
-            {/* className={`${columnKey?.width ? 'whitespace-normal' : ''}`} */}
-            {/* style={{ whiteSpace: `${columnKey?.width ? "normal" : "nowrap "}` }} */}
             {
                 props.onSetPageDetailsReceived && (
                     <TableFooter

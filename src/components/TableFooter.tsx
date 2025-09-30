@@ -1,6 +1,7 @@
 import { Pagination, Select, SelectItem } from '@heroui/react';
 import React from 'react'
 import { PAGE_OPTIONS } from '@/utils/constant';
+import { useTranslations } from "next-intl";
 
 interface ITableFooterProps {
     page?: number;
@@ -17,6 +18,7 @@ const TableFooter: React.FC<ITableFooterProps> = ({
     onPageChange,
     onRowsPerPageChange,
 }) => {
+    const t = useTranslations();
     const [selectedValue, setSelectedvalue] = React.useState(10)
     const start = ((page ?? 1) - 1) * (rowsPerPage ?? 10) + 1;
     let end = ((page ?? 1) - 1) * (rowsPerPage ?? 10) + (rowsPerPage ?? 10);
@@ -27,7 +29,7 @@ const TableFooter: React.FC<ITableFooterProps> = ({
     return (
         <div className="py-2 px-2 flex justify-between items-center table-pagination">
             <label className="flex items-center text-default-400 text-small">
-                <span className="label">Rows per page:</span>
+                <span className="label">{t('rows_per_page')}:</span>
                 <Select
                     className="bg-transparent outline-none text-default-400 text-small pagination-select w-full"
                     value={rowsPerPage}
@@ -55,7 +57,7 @@ const TableFooter: React.FC<ITableFooterProps> = ({
                     })}
                 </Select>
                 <span className="label ms-2">
-                    {`${totalCount && totalCount > 0 ? `${start} - ${end} out of ${totalCount}` : ''}`}
+                    {`${totalCount && totalCount > 0 ? `${start} - ${end} ${t('out_of')} ${totalCount}` : ''}`}
                 </span>
             </label>
             <Pagination

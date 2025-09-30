@@ -13,10 +13,12 @@ import { useParams } from 'next/navigation';
 import productService from '@/services/product-service';
 import { HttpStatusCode } from '@/utils/enums';
 import { IProductModel } from '@/models/product';
+import { useTranslations } from 'next-intl';
 
 const Product = () => {
   const params = useParams();
   const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
+  const t = useTranslations();
 
   const [products, setProducts] = useState<Array<IProductModel>>([])
 
@@ -38,7 +40,7 @@ const Product = () => {
 
   return (
     <>
-      <h3>Product</h3>
+      <h3>{t('sidebar_product')}</h3>
       <div className="p-6 flex flex-col justify-center items-center gap-5">
         {products.length > 0 && (
           products.map((product) => (
@@ -110,7 +112,7 @@ const Product = () => {
                         variant="shadow"
                         className="w-full"
                       >
-                        Buy Now
+                        {t('buy_now_btn')}
                       </Button>
                     </div>
                   </div>

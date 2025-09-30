@@ -1,7 +1,8 @@
-import React from 'react'
-import {InputOtp} from "@heroui/react";
+import { InputOtp } from "@heroui/react";
 import { FieldProps } from "formik";
 import _ from 'lodash';
+import React from 'react';
+import './custom.css';
 
 type Variants = "flat" | "bordered" | "underlined" | "faded";
 type TYPES = "number" | "password";
@@ -35,6 +36,14 @@ const CustomOtpInput: React.FC<CustomOTPInputProps> = ({
                 isDisabled={disabled}
                 className={className}
                 onValueChange={onChange}
+                className={{
+                    base: "",
+                    wrapper: "",
+                    input: "",
+                    segmentWrapper: "",
+                    segment: "",
+                    caret: ""
+                }}
             />
             {error && <span className="text-sm text-danger ms-2">{errors[fields?.name] as string}</span>}
         </div>

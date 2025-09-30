@@ -1,13 +1,14 @@
 'use client';
 
+import CounterInput from '@/FormikFields/CounterInput';
 import { IFinishModel } from '@/models/finish';
 import { IProductModel } from '@/models/product';
 import { ISizeModel } from '@/models/size';
 import finishService from '@/services/finish-service';
+import orderService from '@/services/order-service';
 import productService from '@/services/product-service';
 import sizeService from '@/services/size-service';
-import orderService from '@/services/order-service';
-import toast from 'react-hot-toast';
+import { convertlbhValue } from '@/utils/common-function';
 import { HttpStatusCode } from '@/utils/enums';
 import {
   Button,
@@ -17,17 +18,17 @@ import {
   Select,
   SelectItem,
 } from '@heroui/react';
+import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { FaMinus, FaPlus } from 'react-icons/fa6';
-import { IoMdClose } from 'react-icons/io';
-import { convertlbhValue } from '@/utils/common-function';
 import { useRouter } from 'next13-progressbar';
-import CounterInput from '@/FormikFields/CounterInput';
+import { useEffect, useState } from 'react';
+import toast from 'react-hot-toast';
+import { IoMdClose } from 'react-icons/io';
 
 const AddProduct = () => {
   const router = useRouter();
   const params = useParams();
+  const t = useTranslations();
   const slug = (params && (params as any).slug) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[3] : '1');
   const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
 
@@ -84,10 +85,9 @@ const AddProduct = () => {
 
   const [selectedSize, setSelectedSize] = useState<ISizeModel | null>(null);
   const [selectedColor, setSelectedColor] = useState<string>('');
-  console.log("🚀 ~ AddProduct ~ selectedColor:", selectedColor)
 
   const piecesPerBox = (product as any)?.pieces_per_box ?? (product as any)?.piecesPerBox ?? 240;
-  const unitPrice = product?.price ?? 0.2; // per piece
+  const unitPrice = product?.price ?? 0.2;
   const pricePerBox = +(unitPrice * piecesPerBox).toFixed(2);
 
   const [preQuantity, setPreQuantity] = useState<number>(1);
@@ -103,10 +103,6 @@ const AddProduct = () => {
 
     if (preQuantity <= 0) return;
 
-    // if ((totalBoxesCount ?? 0) + preQuantity > 5) {
-    //   toast.error(`You can add up to 5 cartons per order. Remaining: ${Math.max(0, 5 - (totalBoxesCount ?? 0))}`);
-    //   return;
-    // }
     const newBox = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
       size_id: Number(selectedSize.id),
@@ -123,23 +119,10 @@ const AddProduct = () => {
     setPreQuantity(1);
   };
 
-  const increaseQuantity = (id: string) => {
-    // if (totalBoxesCount >= 5) {
-    //   toast.error(`Maximum of ${MAX_BOXES} cartons allowed per order.`);
-    //   return;
-    // }
-    setBoxes(prev => prev.map(b => b.id === id ? { ...b, quantity: b.quantity + 1, total_pieces: (b.quantity + 1) * piecesPerBox } : b));
-  };
-
-  const decreaseQuantity = (id: string) => {
-    setBoxes(prev => prev.map(b => b.id === id ? { ...b, quantity: Math.max(1, b.quantity - 1), total_pieces: Math.max(1, b.quantity - 1) * piecesPerBox } : b));
-  };
-
   const removeBox = (id: string) => setBoxes(prev => prev.filter(b => b.id !== id));
 
   const subtotal = boxes.reduce((sum, b) => sum + b.quantity * pricePerBox, 0);
   const totalBoxesCount = boxes.reduce((sum, b) => sum + b.quantity, 0);
-  // No maximum boxes limit enforced
   const discountPercent = totalBoxesCount >= 4 ? 0.10 : (totalBoxesCount >= 2 ? 0.05 : 0);
   const discountAmount = subtotal * discountPercent;
   const finalTotal = subtotal - discountAmount;
@@ -153,7 +136,7 @@ const AddProduct = () => {
       size_id: b.size_id,
       finish_id: b.color_id,
       quantity: b.quantity,
-      unit_price: effectivePricePerBox, // price per box after discount
+      unit_price: effectivePricePerBox,
       total_price: +(b.quantity * effectivePricePerBox).toFixed(2),
       pieces_per_box: piecesPerBox,
       price_per_piece: effectiveUnitPrice,
@@ -184,6 +167,7 @@ const AddProduct = () => {
 
     setIsSubmitting(false);
   };
+
   return (
     <div className='grid grid-cols-6 md:grid-cols-12 gap-6 md:gap-4 justify-center p-4'>
       <div className="col-span-6 md:col-span-6">
@@ -218,7 +202,7 @@ const AddProduct = () => {
             <h2>{product?.name ?? 'Pulls'}</h2>
             <p className="text-small text-text-secondary border-b-1 border-b-[#e5eee9] py-3">{product?.description ?? 'The T-Bar aluminium handle shown above features a sleek, modern cylindrical design, offering durability and a comfortable grip. Available in multiple sizes, it’s perfect for cabinets, drawers, and doors, enhancing both style and functionality.'}</p>
             <div className="py-4">
-              <p className="mb-2 text-small">Select Size</p>
+              <p className="mb-2 text-small">{t('select_size')}</p>
               <div className="flex flex-wrap gap-2">
                 {sizes.map(sz => (
                   <button
@@ -236,8 +220,8 @@ const AddProduct = () => {
               <div className="flex flex-wrap gap-2 items-center">
                 <Select
                   className="max-w-xs"
-                  label="Select Finish"
-                  placeholder="Select Finish"
+                  label={t('select_finish')}
+                  placeholder={t('select_finish')}
                   labelPlacement='outside'
                   selectedKeys={selectedColor}
                   variant="bordered"
@@ -252,9 +236,9 @@ const AddProduct = () => {
 
             <div className="flex justify-between items-end py-4">
               <div>
-                <div className="text-small text-text-secondary">Unit price (per piece)</div>
+                <div className="text-small text-text-secondary">{t('unit_price')}</div>
                 <div className="font-medium">${unitPrice.toFixed(2)}</div>
-                <div className="text-small text-text-secondary">Pieces per carton</div>
+                <div className="text-small text-text-secondary">{t('pieces_per_carton')}</div>
                 <div className="font-medium">{piecesPerBox}</div>
               </div>
               <div className='flex items-center gap-2'>
@@ -269,15 +253,15 @@ const AddProduct = () => {
             <div className="flex gap-2 items-center">
               <div className="flex items-center gap-3">
                 <Button color="primary" variant="shadow" onClick={createCarton} isDisabled={!selectedSize || !selectedColor}>
-                  Create Carton
+                  {t('create_carton')}
                 </Button>
               </div>
               <div>
                 <div className="text-small text-text-secondary">
-                  {selectedSize ? `Selected size: ${convertlbhValue(selectedSize.length, selectedSize.width, selectedSize.height)}` : 'No size'}
+                  {selectedSize ? `${t('selected_size')}: ${convertlbhValue(selectedSize.length, selectedSize.width, selectedSize.height)}` : t('no_size')}
                 </div>
                 <div className="text-small text-text-secondary">
-                  {(selectedColor && selectedColor != '0') ? `Selected finish: ${finishes?.find(f => f.id == selectedColor)?.name}` : 'No finish'}
+                  {(selectedColor && selectedColor != '0') ? `${t('selected_finish')}: ${finishes?.find(f => f.id == selectedColor)?.name}` : t('no_finish')}
                 </div>
               </div>
             </div>
@@ -296,14 +280,14 @@ const AddProduct = () => {
               >
                 <CardBody>
                   <div className='pb-4'>
-                    <h4 className="mb-2">Created Cartons</h4>
+                    <h4 className="mb-2">{t('created_cartons')}</h4>
                     <div className="grid grid-cols-1 gap-3">
                       {boxes.map(b => (
                         <div key={b.id} className="flex items-center justify-between gap-3 p-3 border-b-1 border-[#e5eee9] last:border-b-0 bg-white/60 relative">
                           <div className="flex justify-center items-center gap-2">
                             <div className="flex flex-col items-start justify-center gap-2">
-                              <div className="text-small text-text-secondary">Size:</div>
-                              <div className="text-small text-text-secondary">Finish:</div>
+                              <div className="text-small text-text-secondary">{t('size')}:</div>
+                              <div className="text-small text-text-secondary">{t('finish')}:</div>
                             </div>
                             <div className="flex flex-col items-start justify-center gap-1">
                               <div className="font-medium text-black">{b.size_label}</div>
@@ -312,8 +296,8 @@ const AddProduct = () => {
                           </div>
                           <div className="flex justify-center items-center gap-2">
                             <div className="flex flex-col items-start justify-center gap-2">
-                              <div className="text-small text-text-secondary">Total Pieces:</div>
-                              <div className="text-small text-text-secondary">Price per Piece:</div>
+                              <div className="text-small text-text-secondary">{t('total_pieces')}:</div>
+                              <div className="text-small text-text-secondary">{t('price_per_piece')}:</div>
                             </div>
                             <div className="flex flex-col items-start justify-center gap-1">
                               <div className="font-medium text-black">{b.quantity * piecesPerBox}</div>
@@ -348,27 +332,27 @@ const AddProduct = () => {
               >
                 <CardBody>
                   <div>
-                    <h4 className="mb-2">Price Details</h4>
+                    <h4 className="mb-2">{t('price_details')}</h4>
                     <div className="space-y-2 mb-3">
                       <div className="flex justify-between items-center">
                         <div>
-                          <div className="text-small text-text-secondary">Subtotal</div>
-                          <div className="text-small text-text-secondary">(based on {piecesPerBox} pieces / carton)</div>
+                          <div className="text-small text-text-secondary">{t('subtotal')}</div>
+                          <div className="text-small text-text-secondary">{t('based_on_pieces_carton', {piecesPerBox: piecesPerBox})}</div>
                         </div>
                         <div className="font-medium">${subtotal.toFixed(2)}</div>
                       </div>
                       <div className="flex justify-between items-center">
-                        <div className="text-small text-text-secondary">Discount {discountPercent > 0 ? `(${(discountPercent * 100).toFixed(0)}%)` : ''}</div>
+                        <div className="text-small text-text-secondary">{t('discount')} {discountPercent > 0 ? `(${(discountPercent * 100).toFixed(0)}%)` : ''}</div>
                         <div className="font-medium text-danger">-${discountAmount.toFixed(2)}</div>
                       </div>
                       {/* don't show effective per-box price here; per-piece discounted price is shown per box */}
                       <div className="flex justify-between items-center border-t-1 border-t-[#e5eee9] pt-2">
-                        <div className="font-medium">Final Total</div>
+                        <div className="font-medium">{t('final_total')}</div>
                         <div className="font-medium">${finalTotal.toFixed(2)}</div>
                       </div>
                     </div>
                     <Button color="primary" variant="shadow" className="w-full" onClick={handleBuyNow} isDisabled={boxes.length === 0 || isSubmitting}>
-                      {isSubmitting ? 'Processing...' : 'Buy Now'}
+                      {isSubmitting ? t('processing') : t('buy_now_btn')}
                     </Button>
                   </div>
                 </CardBody>
