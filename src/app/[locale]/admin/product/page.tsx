@@ -13,7 +13,7 @@ import { debounce } from 'lodash';
 import { DateTimeToDate_String } from '@/utils/dateFormat';
 import { IProductModel } from '@/models/product';
 import { Button } from '@heroui/react';
-import AddUpdateProduct from '@/components/Product/AddUpdateProduct';
+import AddUpdateProduct from '@/app/[locale]/admin/product/AddUpdateProduct';
 import ConfirmBox from '@/components/ConfirmBox';
 import toast from 'react-hot-toast';
 

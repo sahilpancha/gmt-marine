@@ -1,26 +1,27 @@
 'use client';
 
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { useParams } from 'next/navigation';
-import { HttpStatusCode } from '@/utils/enums';
+import { Digits, HttpStatusCode } from '@/utils/enums';
 import { Field, Form, Formik } from 'formik';
 import CustomTable from '@/components/CustomTable';
 import { IColumn, Pagination } from '@/models/base-type';
 import { PAGINATION } from '@/utils/constant';
-import { CustomInput } from '@/FormikFields';
+import { CustomInput, CustomSelect } from '@/FormikFields';
 import { debounce } from 'lodash';
 import { DateTimeToDate_String } from '@/utils/dateFormat';
-import { IProductModel } from '@/models/product';
 import { Button } from '@heroui/react';
-import AddUpdateProduct from '@/components/Product/AddUpdateProduct';
 import ConfirmBox from '@/components/ConfirmBox';
 import toast from 'react-hot-toast';
 import resellerService from '@/services/reseller-service';
 import { Reseller } from '@/models/seller';
 import ViewReseller from '@/components/Reseller/ViewReseller';
+import UpdateReseller, { statusOptions } from '@/components/Reseller/UpdateReseller';
+import DialogForm from '@/components/CustomDialogue';
 
 interface IFilter {
   search: string;
+  status: string;
 }
 
 
@@ -41,12 +42,17 @@ const Resellers = () => {
 
   const params = useParams();
   const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
-  const [open, setOpen] = useState(false);
+  // const [open, setOpen] = useState(false);
+  const [openDialog, setOpenDialog] = React.useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [openView, setOpenView] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState([]);
+  const [selectedData, setSelectedData] = useState([]);
   const [selectedId, setSelectedId] = useState<number>();
   const [reseller, setReseller] = useState<Array<Reseller>>([])
+  const resellerRef = useRef(null)
+  const handleDialogOpen = () => setOpenDialog(true);
+  const handleDialogClose = () => setOpenDialog(false);
+
 
   React.useEffect(() => {
     (async function fetchAllResellerOrders() {
@@ -59,23 +65,29 @@ const Resellers = () => {
 
   const fetchAllReseller = async (filter: IFilter) => {
     await resellerService
-      .getAllReseller()
+      .getAllReseller(
+        filter?.search ? filter?.search : '',
+        filter?.status ? filter?.status : '',
+        pageRef.current,
+      )
       .then((response) => {
 
         if (response?.data?.statusCode === HttpStatusCode.Success) {
           const mapResponseToColumns = (res: Reseller, index: number) => {
+
             return {
               id: Number(res.id),
               index: index + 1,
               first_name: `${res.first_name}`,
               last_name: `${res.last_name}`,
               email: res.email ?? "",
+              country_code: `${res.country_code || ""}`,
               phone_number: `${res.phone_number || ""}`,
               address_line1: `${res.address_line1 || ""}`,
               address_line2: ` ${res.address_line2 || ""}`,
+              country: `${res.country || ""}`,
               province: `${res.province || ""}`,
               city: `${res.city || ""}`,
-              country: `${res.country || ""}`,
               zip: res.zip ?? "",
               role: res.role ?? "",
               status: res.status ?? "",
@@ -90,12 +102,9 @@ const Resellers = () => {
       });
   };
 
-  const handleAddClick = () => {
-    setOpen(true)
-  }
-
   const initialState: IFilter = {
     search: '',
+    status: ''
   };
 
   const columns: Array<IColumn> = React.useMemo(
@@ -142,10 +151,10 @@ const Resellers = () => {
     };
   });
 
-  const handleEditClick = (prod: any) => {
-    console.log("🚀 ~ handleEditClick ~ prod:", prod)
-    setSelectedProduct(prod)
-    setOpen(true)
+  const handleEditClick = (reseller: any) => {
+    console.log("🚀 ~ handleEditClick ~ reseller:", reseller)
+    resellerRef.current = reseller;
+    handleDialogOpen();
   }
 
   const handleDeleteClick = (id: number) => {
@@ -159,6 +168,11 @@ const Resellers = () => {
     setSelectedId(Number(id));
     setOpenView(true)
   }
+
+  const handleSetPageDetails = async (filter: IFilter, pageDetail: Pagination) => {
+    pageRef.current = pageDetail;
+    await fetchAllReseller(filter || initialState);
+  };
 
   const handleDeleteConfirm = async () => {
     if (!selectedId) return;
@@ -181,6 +195,11 @@ const Resellers = () => {
       console.log("🚀 ~ response:", response);
       await fetchAllReseller({} as IFilter)
     }
+  }
+
+  const onResellerUpdate = () => {
+    handleDialogClose();
+    fetchAllReseller({} as IFilter)
   }
 
   return (
@@ -224,6 +243,32 @@ const Resellers = () => {
                   }}
                   className="form-input w-[300px]"
                 />
+
+                <Field
+                  label="Select Status"
+                  placeholder="Select Status"
+                  name="status"
+                  value={values?.status}
+                  options={statusOptions.map((status) => ({
+                    title: status.title,
+                    value: status.value
+                  }))}
+                  component={CustomSelect}
+                  onChange={(value: string) => {
+                    setFieldValue('status', value);
+                    const values = formRef.current?.values
+                      ? formRef.current.values
+                      : initialState;
+                    pageRef.current = { ...pageRef.current, page: Digits.One };
+                    formRef.current = {
+                      values: { ...values, status: value },
+                    };
+                    debouncedResults(formRef.current?.values);
+                  }}
+                  className="form-input w-[250px]"
+                />
+
+
                 <Button
                   className='text-black'
                   variant="solid"
@@ -243,6 +288,7 @@ const Resellers = () => {
           columns={columns}
           data={reseller}
           pageRef={pageRef}
+          onSetPageDetailsReceived={handleSetPageDetails}
           formRef={formRef}
           Edit
           View
@@ -254,15 +300,15 @@ const Resellers = () => {
           onStatusChangeClickReceived={handleStatusChange}
 
         />
-
-        <AddUpdateProduct
-          product={selectedProduct ? selectedProduct : null}
-          open={open}
-          onOpenChange={setOpen}
-          onProductAdd={() => {
-            console.log("Product added!");
-          }}
-          refetch={() => fetchAllReseller({} as IFilter)}
+        <DialogForm
+          size='2xl'
+          title={'Update'}
+          openDialog={openDialog}
+          handleDialogClose={handleDialogClose}
+          bodyContent={<UpdateReseller
+            reseller={resellerRef.current}
+            onResellerUpdate={onResellerUpdate}
+          />}
         />
 
         <ConfirmBox

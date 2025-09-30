@@ -18,6 +18,7 @@ interface CustomInputProps extends FieldProps {
     labelPlacement?: LabelPlacement;
     className?: string;
     placeholder?: string;
+
 }
 
 
@@ -55,7 +56,8 @@ const CustomInput: React.FC<CustomInputProps> = ({
                     </button>)
                 }
                 classNames={{
-                    label: "!text-black !pb-0"
+                    label: "!text-black !pb-0",
+                    inputWrapper: `${disabled ? "!bg-gray-100 !cursor-not-allowed" : ""}`
                 }}
             />
             {error && <span className="text-[12px] text-danger ms-2">{errors[fields?.name] as string}</span>}

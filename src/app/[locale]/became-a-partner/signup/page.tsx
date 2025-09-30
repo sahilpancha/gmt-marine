@@ -3,16 +3,22 @@
 import { CustomInput, CustomPhoneNumberInput } from '@/FormikFields';
 import { ISellerSignupModel } from '@/models/seller';
 import resellerService from '@/services/reseller-service';
-import { convertPhoneNumberValue } from '@/utils/common-function';
+import { convertPhoneNumberValue, ExcludeCountryCode } from '@/utils/common-function';
 import { HttpStatusCode } from '@/utils/enums';
 import { Button, Link } from '@heroui/react';
 import { Field, Form, Formik } from 'formik';
 import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { useRouter } from 'next13-progressbar';
-import React from 'react';
+import React, { useState } from 'react';
 import toast from 'react-hot-toast';
-import { useDispatch } from 'react-redux';
+import {
+    CitySelect,
+    CountrySelect,
+    StateSelect,
+} from "react-country-state-city";
+import "react-country-state-city/dist/react-country-state-city.css";
+
 import * as Yup from 'yup';
 
 export default function SignupPage() {
@@ -21,7 +27,7 @@ export default function SignupPage() {
     const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
     const t = useTranslations();
 
-    const [step, setStep] = React.useState<number>(1);
+    const [step, setStep] = React.useState<number>(2);
 
     const initialValues: ISellerSignupModel = {
         first_name: '',
@@ -29,14 +35,16 @@ export default function SignupPage() {
         email: '',
         country_code: '',
         phone_number: '',
-        mobile: '',
         password: '',
         confirm_password: '',
         address_line1: '',
         address_line2: '',
         country: '',
+        countryId: 0,
         province: '',
+        provinceId: 0,
         city: '',
+        cityId: 0,
         zip: '',
     };
 
@@ -69,11 +77,12 @@ export default function SignupPage() {
     };
 
     const handleSignUp = async (values: any) => {
+        debugger;
         const payload = {
             ...values,
-            phone_number: convertPhoneNumberValue(values?.mobile, values?.country_code)
+            phone_number: ExcludeCountryCode(values?.phone_number, values?.country_code)
         };
-        delete payload.mobile;
+
         delete payload.confirm_password;
 
         await resellerService
@@ -171,7 +180,6 @@ export default function SignupPage() {
                                                 value={values?.phone_number}
                                                 onChange={(value: string, country: any, e: any, formattedValue: any) => {
                                                     setFieldValue('country_code', country?.dialCode || '');
-                                                    setFieldValue('mobile', formattedValue);
                                                     setFieldValue('phone_number', value);
                                                 }}
                                                 component={CustomPhoneNumberInput}
@@ -244,7 +252,7 @@ export default function SignupPage() {
                                             />
                                         </div>
 
-                                        <div>
+                                        {/* <div>
                                             <Field
                                                 name="country"
                                                 label={t('form_country_label', { defaultValue: 'Country' })}
@@ -272,6 +280,46 @@ export default function SignupPage() {
                                                 value={values.city}
                                                 onChange={(value: string) => setFieldValue('city', value)}
                                                 component={CustomInput}
+                                            />
+                                        </div> */}
+                                        <div>
+                                            <h6>Country</h6>
+                                            <CountrySelect
+                                                inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
+                                                onChange={(e: any) => {
+                                                    console.log(e)
+                                                    setFieldValue('countryId', e.id);
+                                                    setFieldValue('country', e.name);
+                                                }}
+                                                placeHolder="Select Country"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <h6>State</h6>
+                                            <StateSelect
+                                                inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
+                                                countryid={values.countryId}
+                                                onChange={(e: any) => {
+                                                    console.log(e)
+                                                    setFieldValue('provinceId', e.id);
+                                                    setFieldValue('province', e.name);
+                                                }}
+                                                placeHolder="Select State"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <h6>City</h6>
+                                            <CitySelect
+                                                inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
+                                                countryid={values.countryId}
+                                                stateid={values.provinceId}
+                                                onChange={(e: any) => {
+                                                    setFieldValue('cityId', e.id);
+                                                    setFieldValue('city', e.name);
+                                                }}
+                                                placeHolder="Select City"
                                             />
                                         </div>
                                         <div>

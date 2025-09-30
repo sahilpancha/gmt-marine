@@ -16,6 +16,20 @@ export const convertPhoneNumberValue = (phone: string, countryCode: string) => {
     return phoneNumber;
 }
 
+export const ExcludeCountryCode = (phone: string, countryCode: string): string => {
+    if (!phone || !countryCode) return phone;
+
+    // Remove "+" if it exists in the country code
+    const normalizedCode = countryCode.startsWith("+")
+        ? countryCode.slice(1)
+        : countryCode;
+
+    return phone.startsWith(normalizedCode)
+        ? phone.slice(normalizedCode.length)
+        : phone;
+};
+
+
 export const convertlbhValue = (length: number, width: number, height: number) => {
     return `${length} x ${width}${height ? ` x ${height}` : ''} mm`;
 }

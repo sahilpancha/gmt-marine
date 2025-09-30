@@ -30,7 +30,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
     }) => {
     const { value, label, onChange, multiple, variant, labelPlacement, placeholder, options, defaultOption, className, ...rest } = props; 
     const error = Boolean(_.get(touched, fields.name) && _.get(errors, fields.name));
-
+    
     return (
         <div>
             <Select
