@@ -101,6 +101,8 @@
     "form_verify_otp_button": "Vérifier le code OTP",
     "form_resend_otp_button": "Renvoyer le code OTP",
     "form_reset_password_button": "Réinitialiser le mot de passe",
+    "form_old_password_label": "Ancien mot de passe",
+    "form_submit_btn": "Soumettre",
     "form_new_password_label": "Nouveau mot de passe",
     "form_firstname_label": "Prénom",
     "form_firstname_placeholder": "John",
@@ -170,6 +172,7 @@
     "sidebar_resellers": "Revendeurs",
 
     "sidebar_agent": "Agent",
+    "agent_not_available_msg": "Désolé, l'agent n'est pas disponible dans votre pays. Veuillez contacter le support pour obtenir de l'aide.",
 
 
 

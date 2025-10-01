@@ -8,6 +8,8 @@ import authService from '@/services/auth-service';
 import { adminLogout } from '@/store/slices/authSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslations } from 'next-intl';
+import CustomDialogue from './CustomDialogue';
+import ChangePassword from './ChangePassword';
 
 export default function ResellerHeaderUser() {
   const avatar = 'https://i.pravatar.cc/150?u=a042581f4e29026024d';
@@ -19,6 +21,13 @@ export default function ResellerHeaderUser() {
   const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
 
   const userData = useSelector((state: any) => state?.UserData);
+  const [openChangePasswordDialog, setOpenChangePasswordDialog] = React.useState(false);
+  const [openUpdateProfileDialog, setOpenUpdateProfileDialog] = React.useState(false);
+
+  const handleDialogOpen = () => setOpenChangePasswordDialog(true);
+  const handleDialogClose = () => setOpenChangePasswordDialog(false);
+  const handleUpdateProfileDialogOpen = () => setOpenUpdateProfileDialog(true);
+  const handleUpdateProfileDialogClose = () => setOpenUpdateProfileDialog(false);
 
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
@@ -34,12 +43,8 @@ export default function ResellerHeaderUser() {
       });
   };
 
-  // safe translation accessor: next-intl may throw MISSING_MESSAGE at runtime
-  // if a key is not found in the loaded messages. Wrap calls so the UI
-  // still renders with sensible English fallbacks instead of crashing.
   const safeT = (key: string, fallback: string) => {
     try {
-      // t may throw if message is missing
       const res = t(key as any);
       return typeof res === 'string' && res ? res : fallback;
     } catch (e) {
@@ -48,24 +53,40 @@ export default function ResellerHeaderUser() {
   };
 
   return (
-    <Dropdown placement="bottom-start">
-      <DropdownTrigger>
-        <User
-          as="button"
-          avatarProps={{
-            isBordered: true,
-            src: avatar,
-          }}
-          className="transition-transform"
-          description={mounted ? `@${(userData?.first_name || '').toLowerCase()} ${(userData?.last_name || '').toLowerCase()}` : ''}
-          name={mounted ? `${(userData?.first_name || '')} ${(userData?.last_name || '')}` : ''}
-        />
-      </DropdownTrigger>
-      <DropdownMenu aria-label="User Actions" variant="flat">
-        <DropdownItem key="profile">{safeT('my_profile', 'My Profile')}</DropdownItem>
-        <DropdownItem key="changePassword">{safeT('change_password', 'Change Password')}</DropdownItem>
-        <DropdownItem key="logout" color="danger" onClick={handleLogoutClick}>{safeT('logout', 'Log Out')}</DropdownItem>
-      </DropdownMenu>
-    </Dropdown>
+    <div>
+      <Dropdown placement="bottom-start">
+        <DropdownTrigger>
+          <User
+            as="button"
+            avatarProps={{
+              isBordered: true,
+              src: avatar,
+            }}
+            className="transition-transform"
+            description={mounted ? `@${(userData?.first_name || '').toLowerCase()} ${(userData?.last_name || '').toLowerCase()}` : ''}
+            name={mounted ? `${(userData?.first_name || '')} ${(userData?.last_name || '')}` : ''}
+          />
+        </DropdownTrigger>
+        <DropdownMenu aria-label="User Actions" variant="flat">
+          <DropdownItem key="profile" onClick={handleUpdateProfileDialogOpen}>{safeT('my_profile', 'My Profile')}</DropdownItem>
+          <DropdownItem key="changePassword" onClick={handleDialogOpen}>{safeT('change_password', 'Change Password')}</DropdownItem>
+          <DropdownItem key="logout" color="danger" onClick={handleLogoutClick}>{safeT('logout', 'Log Out')}</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+      <CustomDialogue
+        size='2xl'
+        title={'Update Profile'}
+        openDialog={openUpdateProfileDialog}
+        handleDialogClose={handleUpdateProfileDialogClose}
+        bodyContent={"Update Profile F"}
+      />
+      <CustomDialogue
+        size='md'
+        title={'Change Password'}
+        openDialog={openChangePasswordDialog}
+        handleDialogClose={handleDialogClose}
+        bodyContent={<ChangePassword handleDialogClose={handleDialogClose} />}
+      />
+    </div>
   );
 }

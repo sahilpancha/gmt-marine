@@ -98,6 +98,8 @@
   "form_verify_otp_button": "Verify OTP",
   "form_resend_otp_button": "Resend OTP",
   "form_reset_password_button": "Reset Password",
+  "form_old_password_label": "Old Password",
+  "form_submit_btn": "Submit",
   "form_new_password_label": "New Password",
   "form_firstname_label": "First name",
   "form_lastname_label": "Last name",
@@ -166,6 +168,7 @@
   "sidebar_resellers": "Resellers",
 
   "sidebar_agent": "Agent",
+  "agent_not_available_msg": "Sorry, the agent is not available in your country. Please contact support for assistance.",
 
   "index": "No.",
   "order_number": "Order Number",

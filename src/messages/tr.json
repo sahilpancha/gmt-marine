@@ -101,6 +101,8 @@
     "form_verify_otp_button": "OTP'yi Doğrula",
     "form_resend_otp_button": "OTP'yi Yeniden Gönder",
     "form_reset_password_button": "Parolayı Sıfırla",
+    "form_old_password_label": "Eski Parola",
+    "form_submit_btn": "Gönder",
     "form_new_password_label": "Yeni Parola",
     "form_firstname_label": "İlk adı",
     "form_lastname_label": "Soy isim",
@@ -170,6 +172,7 @@
     "sidebar_resellers": "Bayiler",
 
     "sidebar_agent": "Ajan",
+    "agent_not_available_msg": "Üzgünüz, ajan ülkenizde mevcut değil. Yardım için lütfen destek ile iletişime geçin.",
 
 
 

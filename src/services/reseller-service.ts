@@ -22,6 +22,12 @@ const getAllReseller = async (
 ): Promise<AxiosResponse<ApiResponseModel<any>>> =>
     httpService.get<ApiResponseModel<any>>(`${endPointBaseURL}?limit=${pagination?.limit ?? 10}&page=${pagination?.page ?? 1}${search ? `&search=${search}` : ""}${status ? `&status=${status}` : ""}`);
 
+const getSearchedResellers = async (
+    size_id: number,
+    finish_id: number,
+): Promise<AxiosResponse<ApiResponseModel<any>>> =>
+    httpService.get<ApiResponseModel<any>>(`${endPointBaseURL}/find-searched-resellers?size_id=${size_id ?? ''}&finish_id=${finish_id ?? ''}`);
+
 const updateResellerStatus = async (id: number, requestBody: ResellerStatus): Promise<AxiosResponse<ApiResponseModel<any>>> =>
     httpService.put<ApiResponseModel<any>>(`${endPointBaseURL}/update-status/${id}`, requestBody);
 
@@ -32,6 +38,7 @@ export default {
     signup,
     updateReseller,
     getAllReseller,
+    getSearchedResellers,
     updateResellerStatus,
     deleteReseller
 };

@@ -28,10 +28,14 @@ const updateAgentStatus = async (id: number, requestBody: ResellerStatus): Promi
 const deleteAgent = async (id: number): Promise<AxiosResponse<ApiResponseModel<any>>> =>
     httpService.delete<ApiResponseModel<any>>(`${endPointBaseURL}/${id}`);
 
+const getCountryAgent = async (): Promise<AxiosResponse<ApiResponseModel<any>>> =>
+    httpService.get<ApiResponseModel<any>>(`${endPointBaseURL}/get-country-agent`);
+
 export default {
     addAgent,
     updateAgent,
     getAllAgent,
     updateAgentStatus,
-    deleteAgent
+    deleteAgent,
+    getCountryAgent
 };
