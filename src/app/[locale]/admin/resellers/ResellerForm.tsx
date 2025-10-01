@@ -1,30 +1,20 @@
-import React from 'react';
+import { CustomInput, CustomPhoneNumberInput, CustomSelect } from '@/FormikFields';
+import { ResellerSchema } from '@/Schema/Reseller';
+import resellerService from '@/services/reseller-service'; // create or point to your service
+import { ExcludeCountryCode } from '@/utils/common-function';
+import { HttpStatusCode, UserStatus } from '@/utils/enums';
 import { Button, ModalBody, ModalFooter } from '@heroui/react';
 import { Field, Form, Formik } from 'formik';
+import React from 'react';
 import toast from 'react-hot-toast';
-import { CustomInput, CustomPhoneNumberInput, CustomSelect, CustomTextArea } from '@/FormikFields';
-import { HttpStatusCode } from '@/utils/enums';
-import resellerService from '@/services/reseller-service'; // create or point to your service
-import { ResellerSchema } from '@/Schema/Reseller';
-import { convertPhoneNumberValue, ExcludeCountryCode } from '@/utils/common-function';
 
-interface UpdateResellerProps {
+interface ResellerFormProps {
     reseller: any;
     onResellerUpdate: () => void;
+    handleDialogClose: () => void;
 }
 
-export const statusOptions = [
-    {
-        title: 'Active',
-        value: 'active'
-    },
-    {
-        title: 'Inactive',
-        value: 'inactive'
-    },
-]
-
-const UpdateReseller: React.FC<UpdateResellerProps> = ({ reseller, onResellerUpdate }) => {
+const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate, handleDialogClose }) => {
 
     const initialState = {
         first_name: "",
@@ -44,9 +34,7 @@ const UpdateReseller: React.FC<UpdateResellerProps> = ({ reseller, onResellerUpd
     const getData = () => (reseller ? { ...reseller, status: [reseller.status], phone_number: reseller.country_code + reseller.phone_number } : initialState);
 
     const handleSubmit = async (values: any) => {
-
         const payload = {
-
             first_name: values.first_name,
             last_name: values.last_name,
             email: values.email,
@@ -61,18 +49,16 @@ const UpdateReseller: React.FC<UpdateResellerProps> = ({ reseller, onResellerUpd
             status: values.status[0] ?? values.status,
             phone_number: ExcludeCountryCode(values?.phone_number, values?.country_code)
         };
-        // if (values.mobile) {
-        //     delete payload.mobile;
-        // }
-        const response = await resellerService.updateReseller(reseller.id, payload);
-        if (response?.data?.statusCode === HttpStatusCode.Success) {
-            toast.success("Reseller updated successfully");
-            onResellerUpdate();
-        }
 
+        await resellerService
+            .updateReseller(reseller.id, payload as any)
+            .then(response => {
+                if (response?.data?.statusCode === HttpStatusCode.Success) {
+                    toast.success("Reseller updated successfully");
+                    onResellerUpdate();
+                }
+            })
     };
-
-
 
     return (
         <Formik
@@ -85,7 +71,6 @@ const UpdateReseller: React.FC<UpdateResellerProps> = ({ reseller, onResellerUpd
                 <Form onSubmit={handleSubmit}>
                     <ModalBody>
                         <div className="flex justify-between gap-1">
-
                             <Field
                                 name="first_name"
                                 label="First Name"
@@ -176,9 +161,9 @@ const UpdateReseller: React.FC<UpdateResellerProps> = ({ reseller, onResellerUpd
                             label="Status"
                             placeholder='Status'
                             value={values?.status}
-                            options={statusOptions?.map((status: any) => ({
-                                title: status?.title,
-                                value: status?.value,
+                            options={Object.entries(UserStatus).map(([type, value]) => ({
+                                title: type,
+                                value: value,
                             }))}
                             onChange={(value: string) => {
                                 return setFieldValue("status", value);
@@ -188,7 +173,7 @@ const UpdateReseller: React.FC<UpdateResellerProps> = ({ reseller, onResellerUpd
                     </ModalBody>
 
                     <ModalFooter className='!py-4 !px-6'>
-                        <Button color="danger" variant="solid" onClick={close}>
+                        <Button color="danger" variant="solid" onClick={handleDialogClose}>
                             Close
                         </Button>
                         <Button color="primary" variant="solid" type="submit">
@@ -201,4 +186,4 @@ const UpdateReseller: React.FC<UpdateResellerProps> = ({ reseller, onResellerUpd
     );
 };
 
-export default UpdateReseller;
+export default ResellerForm;

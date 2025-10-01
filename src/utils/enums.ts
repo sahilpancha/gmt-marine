@@ -47,3 +47,8 @@ export enum OrderPaymentType {
     Unpaid = 'unpaid',
     Paid = 'paid',
 }
+
+export enum UserStatus {
+    Active = 'active',
+    InActive = 'inactive',
+}

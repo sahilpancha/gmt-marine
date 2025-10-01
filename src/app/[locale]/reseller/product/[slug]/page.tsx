@@ -177,7 +177,7 @@ const AddProduct = () => {
             className="object-cover"
             height={450}
             shadow="md"
-            src='/hover_generate_product.jpeg'
+            src={product?.secondary_image ? (process.env.NEXT_IMAGE_URL + product?.secondary_image) : ''}
             width="100%"
           />
           <div className="absolute z-10 top-1/2 -right-1/2 -translate-x-1/2 -translate-y-1/2 w-[50%] h-[50%]">
@@ -186,7 +186,7 @@ const AddProduct = () => {
               className="object-cover"
               height={275}
               shadow="md"
-              src='/generate_product.jpeg'
+              src={product?.primary_image ? (process.env.NEXT_IMAGE_URL + product?.primary_image) : ''}
               width="100%"
             />
           </div>
