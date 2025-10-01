@@ -4,10 +4,11 @@ import { Field, Form, Formik } from 'formik';
 import toast from 'react-hot-toast';
 import { CustomInput, CustomPhoneNumberInput, CustomSelect, CustomTextArea } from '@/FormikFields';
 import { HttpStatusCode } from '@/utils/enums';
-import resellerService from '@/services/reseller-service'; // create or point to your service
-import { ResellerSchema } from '@/Schema/Reseller';
-import { convertPhoneNumberValue, ExcludeCountryCode } from '@/utils/common-function';
-
+import { AgentSchema, AgentUpdateSchema, ResellerSchema } from '@/Schema/Reseller';
+import {ExcludeCountryCode } from '@/utils/common-function';
+import { CitySelect, CountrySelect, StateSelect } from 'react-country-state-city';
+import agentService from '@/services/agent-service';
+import "react-country-state-city/dist/react-country-state-city.css";
 interface AgentFormProps {
     agent: any;
     onSubmit: () => void;
@@ -34,12 +35,18 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
         phone_number: "",
         address_line1: "",
         address_line2: "",
+        country: "",
+        countryId: "",
         province: "",
+        provinceId: "",
         city: "",
+        cityId: "",
         zip: "",
         status: [],
         country_code: '',
-        mobile: ''
+        mobile: '',
+        password: '',
+        confirm_password: ''
     };
 
     const getData = () => (agent ? { ...agent, status: [agent.status], phone_number: agent.country_code + agent.phone_number } : initialState);
@@ -55,36 +62,48 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
             address_line1: values.address_line1,
             address_line2: values.address_line2,
             country: values.country,
+            countryId: Number(values.countryId),
             province: values.province,
+            provinceId: Number(values.provinceId),
             city: values.city,
+            cityId: Number(values.cityId),
             zip: values.zip,
             status: values.status[0] ?? values.status,
-            phone_number: ExcludeCountryCode(values?.phone_number, values?.country_code)
+            phone_number: ExcludeCountryCode(values?.phone_number, values?.country_code),
+
         };
-        // if (values.mobile) {
-        //     delete payload.mobile;
-        // }
-        // const response = await resellerService.updateReseller(reseller.id, payload);
-        // if (response?.data?.statusCode === HttpStatusCode.Success) {
-        //     toast.success("Reseller updated successfully");
-        //     onSubmit();
-        // }
+        
+        if (agent && agent.id) {
+            delete payload.password;
+            delete payload.email;
+        }
 
+        if (agent && agent.id) {
+            const response = await agentService.updateAgent(agent.id, payload);
+            if (response?.data?.statusCode === HttpStatusCode.Success) {
+                toast.success("Agent updated successfully");
+                onSubmit();
+            }
+        } else {
+            const response = await agentService.addAgent(payload);
+            if (response?.data?.statusCode === HttpStatusCode.Success) {
+                toast.success("Agent Created successfully");
+                onSubmit();
+            }
+        }
     };
-
-
 
     return (
         <Formik
             initialValues={getData()}
             onSubmit={handleSubmit}
-            validationSchema={ResellerSchema}
+            validationSchema={(agent && agent.id) ? AgentUpdateSchema : AgentSchema}
             enableReinitialize
         >
             {({ values, setFieldValue, handleSubmit, errors }) => (
                 <Form onSubmit={handleSubmit}>
                     <ModalBody>
-                        {/* <div className="flex justify-between gap-1"> */}
+
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
                             <div>
                                 <Field
@@ -104,42 +123,72 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                                     component={CustomInput}
                                 />
                             </div>
-                            <div></div>
-                            <Field
-                                name="email"
-                                label="Email"
-                                disabled
-                                value={values?.email}
-                                onChange={(value: string) => setFieldValue("email", value)}
-                                type="email" component={CustomInput}
-                            />
-                            <Field
-                                country={'in'}
-                                type="tel"
-                                name='phone_number'
-                                label='Phone'
-                                placeholder='Phone'
-                                inputProps={{
-                                    name: 'phone_number',
-                                    required: true,
-                                    autoFocus: true,
-                                }}
-                                countryCodeEditable={false}
-                                value={values?.phone_number}
-                                onChange={(value: string, country: any, e: any, formattedValue: any) => {
-                                    setFieldValue('country_code', country?.dialCode || '');
-                                    setFieldValue('mobile', formattedValue);
-                                    setFieldValue('phone_number', value);
-                                }}
-                                component={CustomPhoneNumberInput}
-                            />
-                            <Field
-                                name="address_line1"
-                                label="Address Line 1"
-                                value={values?.address_line1}
-                                onChange={(value: string) => setFieldValue("address_line1", value)}
-                                component={CustomInput}
-                            />
+                            <div>
+                                <Field
+                                    name="email"
+                                    disabled={agent && agent.id}
+                                    label="Email"
+                                    value={values?.email}
+                                    onChange={(value: string) => setFieldValue("email", value)}
+                                    type="email" component={CustomInput}
+                                />
+                            </div>
+                            <div>
+                                <Field
+                                    country={'in'}
+                                    type="tel"
+                                    name='phone_number'
+                                    label='Phone'
+                                    placeholder='Phone'
+                                    inputProps={{
+                                        name: 'phone_number',
+                                        required: true,
+                                        autoFocus: true,
+                                    }}
+                                    countryCodeEditable={false}
+                                    value={values?.phone_number}
+                                    onChange={(value: string, country: any, e: any, formattedValue: any) => {
+                                        setFieldValue('country_code', country?.dialCode || '');
+                                        setFieldValue('mobile', formattedValue);
+                                        setFieldValue('phone_number', value);
+                                    }}
+                                    component={CustomPhoneNumberInput}
+                                />
+                            </div>
+                            {!agent &&
+                                <>
+                                    <div>
+                                        <Field
+                                            name="password"
+                                            type="password"
+                                            label={"Password"}
+                                            placeholder={"Password"}
+                                            value={values.password}
+                                            onChange={(v: any) => setFieldValue('password', v)}
+                                            component={CustomInput}
+                                        />
+                                    </div>
+                                    <div>
+                                        <Field
+                                            name="confirm_password"
+                                            type="password"
+                                            label={'Confirm Password'}
+                                            placeholder={'Confirm Password'}
+                                            value={values.confirm_password}
+                                            onChange={(v: any) => setFieldValue('confirm_password', v)}
+                                            component={CustomInput}
+                                        />
+                                    </div>
+                                </>}
+                            <div>
+                                <Field
+                                    name="address_line1"
+                                    label="Address Line 1"
+                                    value={values?.address_line1}
+                                    onChange={(value: string) => setFieldValue("address_line1", value)}
+                                    component={CustomInput}
+                                />
+                            </div>
                             <Field
                                 name="address_line2"
                                 label="Address Line 2"
@@ -147,48 +196,83 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                                 onChange={(value: string) => setFieldValue("address_line2", value)}
                                 component={CustomInput}
                             />
-                            <Field
-                                name="country"
-                                label="Country"
-                                value={values?.country}
-                                onChange={(value: string) => setFieldValue("country", value)}
-                                component={CustomInput}
-                            />
-                            <Field
-                                name="province"
-                                label="Province"
-                                value={values?.province}
-                                onChange={(value: string) => setFieldValue("province", value)}
-                                component={CustomInput}
-                            />
-                            <Field
-                                name="city"
-                                label="City"
-                                value={values?.city}
-                                onChange={(value: string) => setFieldValue("city", value)}
-                                component={CustomInput}
-                            />
-                            <Field
-                                name="zip"
-                                label="ZIP Code"
-                                value={values?.zip}
-                                onChange={(value: string) => setFieldValue("zip", value)}
-                                component={CustomInput}
-                            />
-                            <Field
-                                name="status"
-                                label="Status"
-                                placeholder='Status'
-                                value={values?.status}
-                                options={statusOptions?.map((status: any) => ({
-                                    title: status?.title,
-                                    value: status?.value,
-                                }))}
-                                onChange={(value: string) => {
-                                    return setFieldValue("status", value);
-                                }}
-                                component={CustomSelect}
-                            />
+                            <div>
+                                <h6>Country</h6>
+                                <CountrySelect
+                                    inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
+                                    defaultValue={{
+                                        id: values.countryId,
+                                        name: values.country
+                                    } as any}
+                                    onChange={(e: any) => {
+                                        console.log(e)
+                                        setFieldValue('countryId', e.id);
+                                        setFieldValue('country', e.name);
+                                    }}
+                                    placeHolder="Select Country"
+                                />
+                            </div>
+
+                            <div>
+                                <h6>State</h6>
+                                <StateSelect
+                                    inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
+                                    countryid={values.countryId}
+                                    defaultValue={{
+                                        id: values.provinceId,
+                                        name: values.province
+                                    } as any}
+                                    onChange={(e: any) => {
+                                        console.log(e)
+                                        setFieldValue('provinceId', e.id);
+                                        setFieldValue('province', e.name);
+                                    }}
+                                    placeHolder="Select State"
+                                />
+                            </div>
+
+                            <div>
+                                <h6>City</h6>
+                                <CitySelect
+                                    inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
+                                    countryid={values.countryId}
+                                    stateid={values.provinceId}
+                                    defaultValue={{
+                                        id: values.cityId,
+                                        name: values.city
+                                    } as any}
+                                    onChange={(e: any) => {
+                                        setFieldValue('cityId', e.id);
+                                        setFieldValue('city', e.name);
+                                    }}
+                                    placeHolder="Select City"
+                                />
+                            </div>
+                            <div>
+                                <Field
+                                    name="zip"
+                                    label="ZIP Code"
+                                    value={values?.zip}
+                                    onChange={(value: string) => setFieldValue("zip", value)}
+                                    component={CustomInput}
+                                />
+                            </div>
+                            <div>
+                                <Field
+                                    name="status"
+                                    label="Status"
+                                    placeholder='Status'
+                                    value={values?.status}
+                                    options={statusOptions?.map((status: any) => ({
+                                        title: status?.title,
+                                        value: status?.value,
+                                    }))}
+                                    onChange={(value: string) => {
+                                        return setFieldValue("status", value);
+                                    }}
+                                    component={CustomSelect}
+                                />
+                            </div>
                         </div>
                     </ModalBody>
 

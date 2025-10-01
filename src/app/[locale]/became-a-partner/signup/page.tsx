@@ -27,7 +27,7 @@ export default function SignupPage() {
     const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
     const t = useTranslations();
 
-    const [step, setStep] = React.useState<number>(2);
+    const [step, setStep] = React.useState<number>(1);
 
     const initialValues: ISellerSignupModel = {
         first_name: '',

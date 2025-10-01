@@ -31,8 +31,11 @@ export interface Reseller {
   address_line1: string;
   address_line2: string;
   country: string;
+  countryId: number;
   province: string;
+  provinceId: number;
   city: string;
+  cityId: number;
   zip: string;
   status: "active" | "inactive";
   createdAt?: Date;

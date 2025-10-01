@@ -5,8 +5,10 @@ import { ExcludeCountryCode } from '@/utils/common-function';
 import { HttpStatusCode, UserStatus } from '@/utils/enums';
 import { Button, ModalBody, ModalFooter } from '@heroui/react';
 import { Field, Form, Formik } from 'formik';
+import { CitySelect, CountrySelect, StateSelect } from 'react-country-state-city';
 import React from 'react';
 import toast from 'react-hot-toast';
+import "react-country-state-city/dist/react-country-state-city.css";
 
 interface ResellerFormProps {
     reseller: any;
@@ -70,106 +72,153 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
             {({ values, setFieldValue, handleSubmit, errors }) => (
                 <Form onSubmit={handleSubmit}>
                     <ModalBody>
-                        <div className="flex justify-between gap-1">
-                            <Field
-                                name="first_name"
-                                label="First Name"
-                                value={values?.first_name}
-                                onChange={(value: string) => setFieldValue("first_name", value)}
-                                component={CustomInput}
-                            />
-                            <Field
-                                name="last_name"
-                                label="Last Name"
-                                value={values?.last_name}
-                                onChange={(value: string) => setFieldValue("last_name", value)}
-                                component={CustomInput}
-                            />
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
+                            <div>
+                                <Field
+                                    name="first_name"
+                                    label="First Name"
+                                    value={values?.first_name}
+                                    onChange={(value: string) => setFieldValue("first_name", value)}
+                                    component={CustomInput}
+                                />
+                            </div>
+                            <div>
+                                <Field
+                                    name="last_name"
+                                    label="Last Name"
+                                    value={values?.last_name}
+                                    onChange={(value: string) => setFieldValue("last_name", value)}
+                                    component={CustomInput}
+                                />
+                            </div>
+                            <div>
+                                <Field
+                                    name="email"
+                                    label="Email"
+                                    disabled
+                                    value={values?.email}
+                                    onChange={(value: string) => setFieldValue("email", value)}
+                                    type="email" component={CustomInput}
+                                />
+                            </div>
+                            <div>
+                                <Field
+                                    country={'in'}
+                                    type="tel"
+                                    name='phone_number'
+                                    label='Phone'
+                                    placeholder='Phone'
+                                    inputProps={{
+                                        name: 'phone_number',
+                                        required: true,
+                                        autoFocus: true,
+                                    }}
+                                    countryCodeEditable={false}
+                                    value={values?.phone_number}
+                                    onChange={(value: string, country: any, e: any, formattedValue: any) => {
+                                        setFieldValue('country_code', country?.dialCode || '');
+                                        setFieldValue('mobile', formattedValue);
+                                        setFieldValue('phone_number', value);
+                                    }}
+                                    component={CustomPhoneNumberInput}
+                                />
+                            </div>
+                            <div>
+                                <Field
+                                    name="address_line1"
+                                    label="Address Line 1"
+                                    value={values?.address_line1}
+                                    onChange={(value: string) => setFieldValue("address_line1", value)}
+                                    component={CustomInput}
+                                />
+                            </div>
+                            <div>
+                                <Field
+                                    name="address_line2"
+                                    label="Address Line 2"
+                                    value={values?.address_line2}
+                                    onChange={(value: string) => setFieldValue("address_line2", value)}
+                                    component={CustomInput}
+                                />
+                            </div>
+                            <div>
+                                <h6>Country</h6>
+                                <CountrySelect
+                                    inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
+                                    defaultValue={{
+                                        id: values.countryId,
+                                        name: values.country
+                                    } as any}
+                                    onChange={(e: any) => {
+                                        console.log(e)
+                                        setFieldValue('countryId', e.id);
+                                        setFieldValue('country', e.name);
+                                    }}
+                                    placeHolder="Select Country"
+                                />
+                            </div>
+
+                            <div>
+                                <h6>State</h6>
+                                <StateSelect
+                                    inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
+                                    countryid={values.countryId}
+                                    defaultValue={{
+                                        id: values.provinceId,
+                                        name: values.province
+                                    } as any}
+                                    onChange={(e: any) => {
+                                        console.log(e)
+                                        setFieldValue('provinceId', e.id);
+                                        setFieldValue('province', e.name);
+                                    }}
+                                    placeHolder="Select State"
+                                />
+                            </div>
+
+                            <div>
+                                <h6>City</h6>
+                                <CitySelect
+                                    inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
+                                    countryid={values.countryId}
+                                    stateid={values.provinceId}
+                                    defaultValue={{
+                                        id: values.cityId,
+                                        name: values.city
+                                    } as any}
+                                    onChange={(e: any) => {
+                                        setFieldValue('cityId', e.id);
+                                        setFieldValue('city', e.name);
+                                    }}
+                                    placeHolder="Select City"
+                                />
+                            </div>
+                            <div>
+                                <Field
+                                    name="zip"
+                                    label="ZIP Code"
+                                    value={values?.zip}
+                                    onChange={(value: string) => setFieldValue("zip", value)}
+                                    component={CustomInput}
+                                />
+                            </div>
+                            <div>
+                                <Field
+                                    name="status"
+                                    label="Status"
+                                    placeholder='Status'
+                                    value={values?.status}
+                                    options={Object.entries(UserStatus).map(([type, value]) => ({
+                                        title: type,
+                                        value: value,
+                                    }))}
+                                    onChange={(value: string) => {
+                                        return setFieldValue("status", value);
+                                    }}
+                                    component={CustomSelect}
+                                />
+                            </div>
                         </div>
-                        <Field
-                            name="email"
-                            label="Email"
-                            disabled
-                            value={values?.email}
-                            onChange={(value: string) => setFieldValue("email", value)}
-                            type="email" component={CustomInput}
-                        />
-                        <Field
-                            country={'in'}
-                            type="tel"
-                            name='phone_number'
-                            label='Phone'
-                            placeholder='Phone'
-                            inputProps={{
-                                name: 'phone_number',
-                                required: true,
-                                autoFocus: true,
-                            }}
-                            countryCodeEditable={false}
-                            value={values?.phone_number}
-                            onChange={(value: string, country: any, e: any, formattedValue: any) => {
-                                setFieldValue('country_code', country?.dialCode || '');
-                                setFieldValue('mobile', formattedValue);
-                                setFieldValue('phone_number', value);
-                            }}
-                            component={CustomPhoneNumberInput}
-                        />
-                        <Field
-                            name="address_line1"
-                            label="Address Line 1"
-                            value={values?.address_line1}
-                            onChange={(value: string) => setFieldValue("address_line1", value)}
-                            component={CustomInput}
-                        />
-                        <Field
-                            name="address_line2"
-                            label="Address Line 2"
-                            value={values?.address_line2}
-                            onChange={(value: string) => setFieldValue("address_line2", value)}
-                            component={CustomInput}
-                        />
-                        {/* <Field
-                            name="country"
-                            label="Country"
-                            value={values?.country}
-                            onChange={(value: string) => setFieldValue("country", value)}
-                            component={CustomInput}
-                        /> */}
-                        <Field
-                            name="province"
-                            label="Province"
-                            value={values?.province}
-                            onChange={(value: string) => setFieldValue("province", value)}
-                            component={CustomInput}
-                        />
-                        <Field
-                            name="city"
-                            label="City"
-                            value={values?.city}
-                            onChange={(value: string) => setFieldValue("city", value)}
-                            component={CustomInput}
-                        />
-                        <Field
-                            name="zip"
-                            label="ZIP Code"
-                            value={values?.zip}
-                            onChange={(value: string) => setFieldValue("zip", value)}
-                            component={CustomInput}
-                        />
-                        <Field
-                            name="status"
-                            label="Status"
-                            placeholder='Status'
-                            value={values?.status}
-                            options={Object.entries(UserStatus).map(([type, value]) => ({
-                                title: type,
-                                value: value,
-                            }))}
-                            onChange={(value: string) => {
-                                return setFieldValue("status", value);
-                            }}
-                            component={CustomSelect}
-                        />
                     </ModalBody>
 
                     <ModalFooter className='!py-4 !px-6'>

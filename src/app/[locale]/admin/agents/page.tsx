@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from 'react'
 import { useParams } from 'next/navigation';
-import { Digits, HttpStatusCode } from '@/utils/enums';
+import { Digits, HttpStatusCode, UserStatus } from '@/utils/enums';
 import { Field, Form, Formik } from 'formik';
 import CustomTable from '@/components/CustomTable';
 import { IColumn, Pagination } from '@/models/base-type';
@@ -13,13 +13,8 @@ import { DateTimeToDate_String } from '@/utils/dateFormat';
 import { Button } from '@heroui/react';
 import ConfirmBox from '@/components/ConfirmBox';
 import toast from 'react-hot-toast';
-import resellerService from '@/services/reseller-service';
 import { Reseller } from '@/models/seller';
-import ViewReseller from '@/components/Reseller/ViewReseller';
-import UpdateReseller, { statusOptions } from '@/components/Reseller/UpdateReseller';
 import DialogForm from '@/components/CustomDialogue';
-import AddUpdateProduct from './AgentForm';
-import AddUpdateAgentForm from './AgentForm';
 import AgentForm from './AgentForm';
 import agentService from '@/services/agent-service';
 
@@ -28,14 +23,12 @@ interface IFilter {
   status: string;
 }
 
-
-
 const AgentPage = () => {
 
   const agentRef = useRef<any>(null);
   const pageRef = React.useRef<Pagination>(PAGINATION);
   const formRef = React.useRef<any>(null);
-
+  // const totalRef 
   const params = useParams();
   const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
   // const [open, setOpen] = useState(false);
@@ -80,8 +73,11 @@ const AgentPage = () => {
               address_line1: `${res.address_line1 || ""}`,
               address_line2: ` ${res.address_line2 || ""}`,
               country: `${res.country || ""}`,
+              countryId: `${res.countryId || ""}`,
               province: `${res.province || ""}`,
+              provinceId: `${res.provinceId || ""}`,
               city: `${res.city || ""}`,
+              cityId: `${res.cityId || ""}`,
               zip: res.zip ?? "",
               role: res.role ?? "",
               status: res.status ?? "",
@@ -146,7 +142,6 @@ const AgentPage = () => {
   });
 
   const handleEditClick = (reseller: any) => {
-    debugger;
     console.log("🚀 ~ handleEditClick ~ reseller:", reseller)
     agentRef.current = reseller;
     handleDialogOpen();
@@ -158,12 +153,6 @@ const AgentPage = () => {
     setDeleteOpen(true)
   }
 
-  const handleViewClick = (id: number) => {
-    console.log("🚀 ~ handleDeleteClick ~ id:", id)
-    // setSelectedId(Number(id));
-    // setOpenView(true)
-  }
-
   const handleSetPageDetails = async (filter: IFilter, pageDetail: Pagination) => {
     pageRef.current = pageDetail;
     await fetchAllAgents(filter || initialState);
@@ -171,9 +160,9 @@ const AgentPage = () => {
 
   const handleDeleteConfirm = async () => {
     if (!selectedId) return;
-    const response: any = await resellerService.deleteReseller(selectedId);
+    const response: any = await agentService.deleteAgent(selectedId);
     if (response?.data.statusCode === HttpStatusCode.Success) {
-      toast.success("Reseller Deleted successfully");
+      toast.success("Agent Deleted successfully");
       console.log("🚀 ~ response:", response);
       await fetchAllAgents({} as IFilter)
       setDeleteOpen(false)
@@ -184,7 +173,7 @@ const AgentPage = () => {
     console.log("🚀 ~ handleStatusChange ~ status:", status)
     console.log("🚀 ~ handleStatusChange ~ id:", id)
 
-    const response: any = await resellerService.updateResellerStatus(id, { status });
+    const response: any = await agentService.updateAgentStatus(id, { status });
     if (response?.data.statusCode === HttpStatusCode.Success) {
       toast.success("Status Changed successfully");
       console.log("🚀 ~ response:", response);
@@ -192,20 +181,21 @@ const AgentPage = () => {
     }
   }
 
-  const onResellerUpdate = () => {
-    handleDialogClose(); 
-    fetchAllAgents({} as IFilter)
-  }
 
   const handleAddClick = () => {
     agentRef.current = null
     setOpenForm(true);
   }
 
+  const handleSubmit = () => {
+    fetchAllAgents({} as IFilter)
+    setOpenForm(false);
+  }
+
   return (
     <>
       <div className='flex justify-between items-center w-full mb-5'>
-        <p className='text-2xl'>Resellers</p>
+        <p className='text-2xl'>Agents</p>
         <div className='flex justify-between items-center gap-4'>
           <Button variant="solid" color='primary' className='text-black' onClick={handleAddClick}>
             Add
@@ -254,9 +244,9 @@ const AgentPage = () => {
                   placeholder="Select Status"
                   name="status"
                   value={values?.status}
-                  options={statusOptions.map((status) => ({
-                    title: status.title,
-                    value: status.value
+                  options={Object.entries(UserStatus).map(([type, value]) => ({
+                    title: type,
+                    value: value,
                   }))}
                   component={CustomSelect}
                   onChange={(value: string) => {
@@ -296,42 +286,32 @@ const AgentPage = () => {
           onSetPageDetailsReceived={handleSetPageDetails}
           formRef={formRef}
           Edit
-          View
           statusDropdown
           Delete
           onEditClickReceived={handleEditClick}
           onDeleteClickReceived={handleDeleteClick}
-          onViewClickReceived={handleViewClick}
           onStatusChangeClickReceived={handleStatusChange}
 
         />
         <DialogForm
           size='2xl'
-          title={agentRef.current?.id ? 'Update' : 'Add' }
+          title={agentRef.current?.id ? 'Update' : 'Add'}
           openDialog={openForm}
           handleDialogClose={handleDialogClose}
           bodyContent={<AgentForm
             agent={agentRef.current}
-            onSubmit={() => {}}
+            onSubmit={handleSubmit}
             handleDialogClose={handleDialogClose}
           />}
         />
 
         <ConfirmBox
           title={'Confirm Delete '}
-          message={'Are You Sure You Want To Delete this Product !'}
+          message={'Are You Sure You Want To Delete this Agent !'}
           openDialog={deleteOpen}
           handleDialogClose={() => setDeleteOpen(false)}
           handleSuccess={handleDeleteConfirm}
         />
-
-        {/* <ViewReseller
-          title={'Reseller Details'}
-          openViewDialog={openView}
-          resellerId={selectedId}
-          reseller={reseller}
-          handleViewDialogClose={() => setOpenView(false)}
-        /> */}
 
 
       </div>
