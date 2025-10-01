@@ -18,8 +18,10 @@ import { Reseller } from '@/models/seller';
 import ViewReseller from '@/components/Reseller/ViewReseller';
 import UpdateReseller, { statusOptions } from '@/components/Reseller/UpdateReseller';
 import DialogForm from '@/components/CustomDialogue';
-import AddUpdateProduct from './AddUpdateAgentForm';
-import AddUpdateAgentForm from './AddUpdateAgentForm';
+import AddUpdateProduct from './AgentForm';
+import AddUpdateAgentForm from './AgentForm';
+import AgentForm from './AgentForm';
+import agentService from '@/services/agent-service';
 
 interface IFilter {
   search: string;
@@ -30,7 +32,7 @@ interface IFilter {
 
 const AgentPage = () => {
 
-  const agentRef = useRef(null);
+  const agentRef = useRef<any>(null);
   const pageRef = React.useRef<Pagination>(PAGINATION);
   const formRef = React.useRef<any>(null);
 
@@ -39,26 +41,25 @@ const AgentPage = () => {
   // const [open, setOpen] = useState(false);
   const [openDialog, setOpenDialog] = React.useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
-  const [openAddUpdate, setOpenAddUpdate] = useState(false);
-  const [selectedData, setSelectedData] = useState({});
+  const [openForm, setOpenForm] = useState(false);
   const [selectedId, setSelectedId] = useState<number>();
   const [reseller, setReseller] = useState<Array<Reseller>>([])
-  const handleDialogOpen = () => setOpenDialog(true);
-  const handleDialogClose = () => setOpenDialog(false);
+  const handleDialogOpen = () => setOpenForm(true);
+  const handleDialogClose = () => setOpenForm(false);
 
 
   React.useEffect(() => {
     (async function fetchAllResellerOrders() {
-      fetchAllReseller(formRef.current?.values || initialState);
+      fetchAllAgents(formRef.current?.values || initialState);
     })();
     return () => {
       setReseller([]);
     };
   }, []);
 
-  const fetchAllReseller = async (filter: IFilter) => {
-    await resellerService
-      .getAllReseller(
+  const fetchAllAgents = async (filter: IFilter) => {
+    await agentService
+      .getAllAgent(
         filter?.search ? filter?.search : '',
         filter?.status ? filter?.status : '',
         pageRef.current,
@@ -89,7 +90,7 @@ const AgentPage = () => {
           };
 
           const customResponse = response?.data?.data.map(mapResponseToColumns);
-          console.log("🚀 ~ fetchAllReseller ~ customResponse:", customResponse)
+          console.log("🚀 ~ fetchAllAgents ~ customResponse:", customResponse)
           setReseller(customResponse);
         }
       });
@@ -135,7 +136,7 @@ const AgentPage = () => {
   );
 
   const debouncedResults = React.useMemo(() => {
-    return debounce(fetchAllReseller, 300);
+    return debounce(fetchAllAgents, 300);
   }, []);
 
   React.useEffect(() => {
@@ -145,6 +146,7 @@ const AgentPage = () => {
   });
 
   const handleEditClick = (reseller: any) => {
+    debugger;
     console.log("🚀 ~ handleEditClick ~ reseller:", reseller)
     agentRef.current = reseller;
     handleDialogOpen();
@@ -164,7 +166,7 @@ const AgentPage = () => {
 
   const handleSetPageDetails = async (filter: IFilter, pageDetail: Pagination) => {
     pageRef.current = pageDetail;
-    await fetchAllReseller(filter || initialState);
+    await fetchAllAgents(filter || initialState);
   };
 
   const handleDeleteConfirm = async () => {
@@ -173,7 +175,7 @@ const AgentPage = () => {
     if (response?.data.statusCode === HttpStatusCode.Success) {
       toast.success("Reseller Deleted successfully");
       console.log("🚀 ~ response:", response);
-      await fetchAllReseller({} as IFilter)
+      await fetchAllAgents({} as IFilter)
       setDeleteOpen(false)
     }
   }
@@ -186,17 +188,18 @@ const AgentPage = () => {
     if (response?.data.statusCode === HttpStatusCode.Success) {
       toast.success("Status Changed successfully");
       console.log("🚀 ~ response:", response);
-      await fetchAllReseller({} as IFilter)
+      await fetchAllAgents({} as IFilter)
     }
   }
 
   const onResellerUpdate = () => {
     handleDialogClose(); 
-    fetchAllReseller({} as IFilter)
+    fetchAllAgents({} as IFilter)
   }
 
   const handleAddClick = () => {
-    setOpenAddUpdate(true);
+    agentRef.current = null
+    setOpenForm(true);
   }
 
   return (
@@ -214,12 +217,12 @@ const AgentPage = () => {
           initialValues={initialState}
           onSubmit={(data) => {
             formRef.current = { values: data };
-            fetchAllReseller(data);
+            fetchAllAgents(data);
           }}
           enableReinitialize
           onReset={() => {
             formRef.current = { values: null };
-            fetchAllReseller(initialState);
+            fetchAllAgents(initialState);
           }}
         >
           {(props) => {
@@ -304,13 +307,13 @@ const AgentPage = () => {
         />
         <DialogForm
           size='2xl'
-          title={selectedData ? 'Update' : 'Add' }
-          openDialog={openDialog}
+          title={agentRef.current?.id ? 'Update' : 'Add' }
+          openDialog={openForm}
           handleDialogClose={handleDialogClose}
-          bodyContent={<AddUpdateAgentForm
+          bodyContent={<AgentForm
             agent={agentRef.current}
-            onOpenChange={setOpenAddUpdate}
-            open={openAddUpdate}
+            onSubmit={() => {}}
+            handleDialogClose={handleDialogClose}
           />}
         />
 
