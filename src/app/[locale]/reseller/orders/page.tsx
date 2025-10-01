@@ -1,5 +1,6 @@
 'use client';
 
+import CustomDialogue from '@/components/CustomDialogue';
 import CustomTable from '@/components/CustomTable'
 import { CustomInput, CustomSelect, CustomDatePicker } from '@/FormikFields';
 import { IColumn, Pagination } from '@/models/base-type';
@@ -13,6 +14,7 @@ import { Field, Form, Formik } from 'formik';
 import { debounce } from 'lodash';
 import { useTranslations } from 'next-intl';
 import React from 'react'
+import OrderDetailPage from './OrderDetailPage';
 
 interface IFilter {
   search: string;
@@ -21,7 +23,7 @@ interface IFilter {
   payment_status: string;
 }
 
-interface IOrderTableRow {
+export interface IOrderTableRow {
   id?: number;
   index: number;
   order_number?: string;
@@ -32,16 +34,22 @@ interface IOrderTableRow {
   payment_status?: string;
   grace_period?: number | string;
   createdAt?: string;
+  order_items?: any[];
 }
 
 const Orders = () => {
   const totalCountRef = React.useRef(Digits.One);
   const pageRef = React.useRef<Pagination>(PAGINATION);
+  const orderRef = React.useRef<IOrderTableRow>(null);
   const formRef = React.useRef<any>(null);
 
   const t = useTranslations();
 
   const [resellerOrders, setResellerOrders] = React.useState<IOrderTableRow[]>([]);
+  const [openDialog, setOpenDialog] = React.useState(false);
+
+  const handleDialogOpen = () => setOpenDialog(true);
+  const handleDialogClose = () => setOpenDialog(false);
 
   const initialState: IFilter = {
     search: '',
@@ -118,6 +126,21 @@ const Orders = () => {
         if (response?.data?.statusCode === HttpStatusCode.Success) {
           totalCountRef.current = response?.data?.data?.total;
           const responseData = response?.data?.data?.rows;
+
+          const mapResponseToInnerMap = (res: any) => {
+            return {
+              finish: res?.finish.name ?? '',
+              pieces_per_box: res?.pieces_per_box ?? '',
+              price_per_piece: res?.price_per_piece ?? '',
+              quantity: res?.quantity ?? '',
+              size: res?.size?.height ? `${res?.size?.length} x ${res?.size?.width} x ${res?.size?.height}` : `${res?.size?.length} x ${res?.size?.width}`,
+              box_price: res?.unit_price ?? '',
+              total_boxes_price: res?.total_price ?? '',
+              product: res?.product?.name ?? '',
+              primary_image: res?.product?.primary_image ?? '',
+            };
+          };
+
           const mapResponseToColumns = (res: IOrderModel, index: number) => {
             return {
               id: res.id,
@@ -130,6 +153,7 @@ const Orders = () => {
               payment_status: res?.payment_status ?? '',
               grace_period: res?.grace_period ?? '-',
               createdAt: res?.createdAt ? DateTimeToDate_String(res?.createdAt) : ``,
+              order_items: res?.order_items?.map(mapResponseToInnerMap),
             };
           };
 
@@ -140,7 +164,9 @@ const Orders = () => {
       .catch((error: Error) => console.log(error?.message));
   };
 
-  const handleViewClick = (id: string) => {
+  const handleViewClick = (row: IOrderTableRow) => {
+    orderRef.current = row;
+    handleDialogOpen();
   };
 
   const handleSetPageDetails = async (filter: IFilter, pageDetail: Pagination) => {
@@ -291,6 +317,14 @@ const Orders = () => {
           pageRef={pageRef}
           formRef={formRef}
           onSetPageDetailsReceived={handleSetPageDetails}
+        />
+
+        <CustomDialogue
+          size='3xl'
+          title={`Order Details ${orderRef.current ? '- ' + orderRef.current.order_number : ''}`}
+          openDialog={openDialog}
+          handleDialogClose={handleDialogClose}
+          bodyContent={<OrderDetailPage order={orderRef.current} />}
         />
       </div>
     </div>

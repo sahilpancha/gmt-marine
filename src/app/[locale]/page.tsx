@@ -49,12 +49,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                             <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-[10px] py-1 text-[12px] bg-primary-50">{t('hero_badge4')}</span>
                         </div>
                     </div>
-                    <div className="border border-[#e5eee9] bg-white h-[300px] rounded-[20px]">
+                    <div className="border border-[#e5eee9] bg-white h-[400px] rounded-[20px]">
                         <Image
-                            src="/hero-img.jpeg"
+                            src="/8.jpg"
                             alt="Dima Handle Eco"
                             height={300}
-                            width={400}
+                            width={800}
                             className='w-full h-full object-cover rounded-[20px]'
                         />
                     </div>

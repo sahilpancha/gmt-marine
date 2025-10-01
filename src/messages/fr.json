@@ -151,6 +151,9 @@
     "discount": "Remise",
     "final_total": "Total final",
     "processing": "Traitement...",
+    "carton_quantity": "Quantité de cartons",
+    "carton_price": "Prix du carton",
+    "total_cartons_price": "Prix total des cartons",
 
     "sidebar_orders": "Commandes",
     "order_confirmed": "Commande confirmée",

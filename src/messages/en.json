@@ -147,6 +147,9 @@
   "discount": "Discount",
   "final_total": "Final Total",
   "processing": "Processing...",
+  "carton_quantity": "Carton Quantity",
+  "carton_price": "Carton price", 
+  "total_cartons_price": "Total cartons price", 
 
   "sidebar_orders": "Orders",
   "order_confirmed": "Order Confirmed",

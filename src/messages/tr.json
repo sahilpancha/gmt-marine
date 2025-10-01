@@ -151,6 +151,9 @@
     "discount": "İndirim",
     "final_total": "Son toplam",
     "processing": "İşleniyor...",
+    "carton_quantity": "Karton Miktarı",
+    "carton_price": "Karton fiyatı",
+    "total_cartons_price": "Toplam karton fiyatı",
 
     "sidebar_orders": "Siparişler",
     "order_confirmed": "Sipariş Onaylandı",

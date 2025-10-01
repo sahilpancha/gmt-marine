@@ -102,8 +102,8 @@ const CustomTable = (props: any) => {
         props.onDeleteClickReceived(id);
     };
 
-    const handleViewClick = (id: number) => {
-        props.onViewClickReceived(id);
+    const handleViewClick = (row: any) => {
+        props.onViewClickReceived(row);
     };
 
     const handleSetPageDetails = (a: any, b: any) => {
@@ -186,7 +186,7 @@ const CustomTable = (props: any) => {
                             >
                                 <CgRadioChecked color={ProviderStatusColor[user?.status as keyof typeof ProviderStatusColor]} />
                                 {t(user?.status)}
-                                <img src='/back.svg' alt='' />
+                                <img src='/back.svg' alt='Back'/>
                             </Button>
                         </DropdownTrigger>
                         <DropdownMenu
@@ -268,7 +268,7 @@ const CustomTable = (props: any) => {
                         {View && <Tooltip color="foreground" content={t('details')}>
                             <span
                                 className="text-lg text-foreground cursor-pointer active:opacity-50 sidebar-icon "
-                                onClick={() => handleViewClick(user?.id)}
+                                onClick={() => handleViewClick(user)}
                             >
                                 <AiOutlineEye />
                             </span>

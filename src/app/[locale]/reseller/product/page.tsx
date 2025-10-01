@@ -68,19 +68,19 @@ const Product = () => {
                       className="w-full h-[350px] overflow-hidden rounded-lg"
                       onMouseEnter={(e) => {
                         const img = (e.currentTarget.querySelector('img') as HTMLImageElement | null)
-                        if (img) img.src = '/hover_generate_product.jpeg'
+                        if (img) img.src = process.env.NEXT_IMAGE_URL + product?.secondary_image
                       }}
                       onMouseLeave={(e) => {
                         const img = (e.currentTarget.querySelector('img') as HTMLImageElement | null)
-                        if (img) img.src = '/generate_product.jpeg'
+                        if (img) img.src = process.env.NEXT_IMAGE_URL + product?.primary_image
                       }}
                       onFocus={(e) => {
                         const img = (e.currentTarget.querySelector('img') as HTMLImageElement | null)
-                        if (img) img.src = '/hover_generate_product.jpeg'
+                        if (img) img.src = process.env.NEXT_IMAGE_URL + product?.secondary_image
                       }}
                       onBlur={(e) => {
                         const img = (e.currentTarget.querySelector('img') as HTMLImageElement | null)
-                        if (img) img.src = '/generate_product.jpeg'
+                        if (img) img.src = process.env.NEXT_IMAGE_URL + product?.primary_image
                       }}
                       tabIndex={0}
                       role="group"
@@ -90,7 +90,7 @@ const Product = () => {
                         className="object-cover w-full h-full"
                         height={350}
                         shadow="md"
-                        src="/generate_product.jpeg"
+                        src={process.env.NEXT_IMAGE_URL + product?.primary_image}
                         width="100%"
                       />
                     </div>

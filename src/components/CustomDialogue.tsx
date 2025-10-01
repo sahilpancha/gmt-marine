@@ -1,6 +1,6 @@
 import { Modal, ModalContent, ModalHeader } from '@heroui/react'
 
-interface IDialogFormProps {
+interface IDialogProps {
     title?: string;
     size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl" | "full";
     openDialog?: boolean;
@@ -8,7 +8,7 @@ interface IDialogFormProps {
     bodyContent?: React.ReactNode;
 }
 
-const DialogForm: React.FC<IDialogFormProps> = ({
+const CustomDialogue: React.FC<IDialogProps> = ({
     title,
     size,
     openDialog,
@@ -17,7 +17,7 @@ const DialogForm: React.FC<IDialogFormProps> = ({
 }) => {
     return (
         <Modal
-            className='overflow-y-visible !mt-[400px] !py-0'
+            className='overflow-y-visible !mt-[100px] !py-0'
             backdrop="blur"
             size={size} 
             isOpen={openDialog}
@@ -51,4 +51,4 @@ const DialogForm: React.FC<IDialogFormProps> = ({
     )
 }
 
-export default DialogForm
+export default CustomDialogue
