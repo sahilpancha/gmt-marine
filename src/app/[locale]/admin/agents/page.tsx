@@ -18,6 +18,8 @@ import { Reseller } from '@/models/seller';
 import ViewReseller from '@/components/Reseller/ViewReseller';
 import UpdateReseller, { statusOptions } from '@/components/Reseller/UpdateReseller';
 import DialogForm from '@/components/CustomDialogue';
+import AddUpdateProduct from './AddUpdateAgentForm';
+import AddUpdateAgentForm from './AddUpdateAgentForm';
 
 interface IFilter {
   search: string;
@@ -28,6 +30,7 @@ interface IFilter {
 
 const AgentPage = () => {
 
+  const agentRef = useRef(null);
   const pageRef = React.useRef<Pagination>(PAGINATION);
   const formRef = React.useRef<any>(null);
 
@@ -36,11 +39,10 @@ const AgentPage = () => {
   // const [open, setOpen] = useState(false);
   const [openDialog, setOpenDialog] = React.useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
-  const [openView, setOpenView] = useState(false);
-  const [selectedData, setSelectedData] = useState([]);
+  const [openAddUpdate, setOpenAddUpdate] = useState(false);
+  const [selectedData, setSelectedData] = useState({});
   const [selectedId, setSelectedId] = useState<number>();
   const [reseller, setReseller] = useState<Array<Reseller>>([])
-  const resellerRef = useRef(null)
   const handleDialogOpen = () => setOpenDialog(true);
   const handleDialogClose = () => setOpenDialog(false);
 
@@ -101,31 +103,31 @@ const AgentPage = () => {
   const columns: Array<IColumn> = React.useMemo(
     () => [
       {
-        name: 'No.',
+        name: 'index',
         data: 'index',
       },
       {
-        name: 'First Name',
+        name: 'first_name',
         data: 'first_name',
       },
       {
-        name: 'Last Name',
+        name: 'last_name',
         data: 'last_name',
       },
       {
-        name: 'Email',
+        name: 'email',
         data: 'email'
       },
       {
-        name: 'Date',
+        name: 'createdAt',
         data: 'createdAt',
       },
       {
-        name: 'Status',
+        name: 'statusDropdown',
         data: 'statusDropdown',
       },
       {
-        name: 'Actions',
+        name: 'actions',
         data: 'actions',
       },
     ],
@@ -144,7 +146,7 @@ const AgentPage = () => {
 
   const handleEditClick = (reseller: any) => {
     console.log("🚀 ~ handleEditClick ~ reseller:", reseller)
-    resellerRef.current = reseller;
+    agentRef.current = reseller;
     handleDialogOpen();
   }
 
@@ -156,8 +158,8 @@ const AgentPage = () => {
 
   const handleViewClick = (id: number) => {
     console.log("🚀 ~ handleDeleteClick ~ id:", id)
-    setSelectedId(Number(id));
-    setOpenView(true)
+    // setSelectedId(Number(id));
+    // setOpenView(true)
   }
 
   const handleSetPageDetails = async (filter: IFilter, pageDetail: Pagination) => {
@@ -189,14 +191,23 @@ const AgentPage = () => {
   }
 
   const onResellerUpdate = () => {
-    handleDialogClose();
+    handleDialogClose(); 
     fetchAllReseller({} as IFilter)
+  }
+
+  const handleAddClick = () => {
+    setOpenAddUpdate(true);
   }
 
   return (
     <>
       <div className='flex justify-between items-center w-full mb-5'>
         <p className='text-2xl'>Resellers</p>
+        <div className='flex justify-between items-center gap-4'>
+          <Button variant="solid" color='primary' className='text-black' onClick={handleAddClick}>
+            Add
+          </Button>
+        </div>
       </div>
       <div className="bg-white rounded-xl p-4">
         <Formik
@@ -293,12 +304,13 @@ const AgentPage = () => {
         />
         <DialogForm
           size='2xl'
-          title={'Update'}
+          title={selectedData ? 'Update' : 'Add' }
           openDialog={openDialog}
           handleDialogClose={handleDialogClose}
-          bodyContent={<UpdateReseller
-            reseller={resellerRef.current}
-            onResellerUpdate={onResellerUpdate}
+          bodyContent={<AddUpdateAgentForm
+            agent={agentRef.current}
+            onOpenChange={setOpenAddUpdate}
+            open={openAddUpdate}
           />}
         />
 
@@ -310,13 +322,13 @@ const AgentPage = () => {
           handleSuccess={handleDeleteConfirm}
         />
 
-        <ViewReseller
+        {/* <ViewReseller
           title={'Reseller Details'}
           openViewDialog={openView}
           resellerId={selectedId}
           reseller={reseller}
           handleViewDialogClose={() => setOpenView(false)}
-        />
+        /> */}
 
 
       </div>

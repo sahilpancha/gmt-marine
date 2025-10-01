@@ -145,11 +145,11 @@ const CustomTable = (props: any) => {
                 );
             case "name":
                 console.log("user", user)
-                console.log("image", process.env.NEXT_IMAGE_URL + user?.primaryImage)
+                console.log("image", process.env.NEXT_IMAGE_URL + user?.primary_image)
                 return (
                     <User
                         className="capitalize user-row"
-                        avatarProps={{ radius: "lg", src: user?.image || process.env.NEXT_IMAGE_URL + user?.primaryImage }}
+                        avatarProps={{ radius: "lg", src: user?.image || process.env.NEXT_IMAGE_URL + user?.primary_image }}
                         name={cellValue}
                     >
                     </User>

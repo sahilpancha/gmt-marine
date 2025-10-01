@@ -5,6 +5,6 @@ export interface IProductModel extends IBaseCreateRequest, IBaseUpdateRequest {
     name: string;
     price: number;
     description: string;
-    primaryImage: string;
-    secondaryImage: string;
+    primary_image: string;
+    secondary_image: string;
 }

@@ -78,8 +78,8 @@ const Product = () => {
               name: res?.name ?? '',
               description: res?.description ?? '',
               price: res?.price ?? '',
-              primaryImage: res?.primaryImage ?? '',
-              secondaryImage: res?.secondaryImage ?? '',
+              primary_image: res?.primary_image ?? '',
+              secondary_image: res?.secondary_image ?? '',
               createdAt: res?.createdAt ? DateTimeToDate_String(res?.createdAt) : ``,
             };
           };
@@ -172,56 +172,7 @@ const Product = () => {
         </div>
       </div>
       <div className="bg-white rounded-xl p-4">
-        <Formik
-          initialValues={initialState}
-          onSubmit={(data) => {
-            formRef.current = { values: data };
-            fetchAllProducts(data);
-          }}
-          enableReinitialize
-          onReset={() => {
-            formRef.current = { values: null };
-            fetchAllProducts(initialState);
-          }}
-        >
-          {/* {(props) => {
-            const { values, setFieldValue, handleSubmit, resetForm } = props;
-            return (
-              <Form onSubmit={handleSubmit} noValidate className='flex items-end mb-5 gap-4 w-full max-[1300px]:flex-wrap'>
-                <Field
-                  label="Search"
-                  placeholder="Search"
-                  type="text"
-                  name="search"
-                  value={values?.search}
-                  component={CustomInput}
-                  onChange={(value: string) => {
-                    setFieldValue('search', value)
-                    const values = formRef.current?.values
-                      ? formRef.current.values
-                      : initialState;
-                    formRef.current = {
-                      values: { ...values, search: value },
-                    };
-                    debouncedResults(formRef.current?.values);
-                  }}
-                  className="form-input w-[300px]"
-                />
-                <Button
-                  className='text-black'
-                  variant="solid"
-                  color='primary'
-                  type="reset"
-                  onClick={() => {
-                    resetForm();
-                  }}
-                >
-                  Clear
-                </Button>
-              </Form>
-            );
-          }} */}
-        </Formik>
+        
         <CustomTable
           columns={columns}
           data={products}

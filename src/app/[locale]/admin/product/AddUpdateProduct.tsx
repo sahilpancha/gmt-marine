@@ -26,8 +26,8 @@ const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, open, onOpenCha
         name: "",
         description: "",
         price: "",
-        primaryImage: null,
-        secondaryImage: null,
+        primary_image: null,
+        secondary_image: null,
     };
 
     const newProduct = { ...product };
@@ -38,8 +38,8 @@ const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, open, onOpenCha
             name: value?.name,
             description: value?.description,
             price: parseFloat(value?.price) || 0,
-            primaryImage: value?.primaryImage,
-            secondaryImage: value?.secondaryImage,
+            primary_image: value?.primary_image,
+            secondary_image: value?.secondary_image,
         }
 
         console.log("dataToSave", dataToSave);
@@ -110,61 +110,66 @@ const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, open, onOpenCha
                                             component={CustomInput}
                                         />
 
-                                        <div className="flex mx-2 gap-2 justify-end">
+                                        <div className="flex mx-2 gap-6 justify-start">
+                                            {/* Primary Image */}
+                                            <div className="flex flex-col items-start">
+                                                <Field
+                                                    label="Primary Image"
+                                                    name="primary_image"
+                                                    value={values?.primary_image}
+                                                    accept="image/*"
+                                                    preview={
+                                                        values?.primary_image
+                                                            ? process.env.NEXT_IMAGE_URL + values?.primary_image
+                                                            : ''
+                                                    }
+                                                    onChange={async (file: File | null) => {
+                                                        if (!file) return;
 
-                                        {/* Primary Image */}
-                                        <Field
-                                            label="Primary Image"
-                                            name="primaryImage"
-                                            value={values?.primaryImage}
-                                            accept="image/*"
-                                            preview={process.env.NEXT_IMAGE_URL + values?.primaryImage}
-                                            onChange={async (file: File | null) => {
-                                                if (!file) return;
+                                                        const formData = new FormData();
+                                                        formData.append("file", file);
 
-                                                const formData = new FormData();
-                                                formData.append("file", file);
+                                                        const response: any = await uploadService.singleUpload(formData);
+                                                        if (response?.data.statusCode === HttpStatusCode.Success) {
+                                                            const uploadedPath = response.data.data.filePath;
+                                                            setFieldValue("primary_image", uploadedPath);
+                                                            toast.success(response?.data?.message);
+                                                        }
+                                                    }}
+                                                    component={CustomDropzoneInput}
+                                                />
+                                            </div>
 
-                                                const response: any = await uploadService.singleUpload(formData);
-                                                if (response?.data.statusCode === HttpStatusCode.Success) {
-                                                    const uploadedPath = response.data.data.filePath; // make sure backend returns this
-                                                    console.log("🚀 ~ uploadedPath:", uploadedPath)
-                                                    setFieldValue("primaryImage", uploadedPath);
-                                                    toast.success(response?.data?.message);
+                                            {/* Secondary Image */}
+                                            <div className="flex flex-col items-start">
+                                                <Field
+                                                    label="Secondary Image"
+                                                    name="secondary_image"
+                                                    value={values?.secondary_image}
+                                                    accept="image/*"
+                                                    preview={
+                                                        values?.secondary_image
+                                                            ? process.env.NEXT_IMAGE_URL + values?.secondary_image
+                                                            : ''
+                                                    }
+                                                    onChange={async (file: File | null) => {
+                                                        if (!file) return;
 
-                                                    console.log("🚀 ~ response:", response);
-                                                }
-                                            }}
-                                            component={CustomDropzoneInput}
-                                        />
+                                                        const formData = new FormData();
+                                                        formData.append("file", file);
 
-
-                                        {/* Secondary Image */}
-                                        <Field
-                                            label="Secondary Image"
-                                            name="secondaryImage"
-                                            value={values?.secondaryImage}
-                                            accept="image/*"
-                                            preview={process.env.NEXT_IMAGE_URL + values?.secondaryImage}
-                                            onChange={async (file: File | null) => {
-                                                if (!file) return;
-
-                                                const formData = new FormData();
-                                                formData.append("file", file);
-
-                                                const response: any = await uploadService.singleUpload(formData);
-                                                if (response?.data.statusCode === HttpStatusCode.Success) {
-                                                    const uploadedPath = response.data.data.filePath;
-                                                    console.log("🚀 ~ uploadedPath:", uploadedPath)
-                                                    setFieldValue("secondaryImage", uploadedPath);
-                                                    toast.success(response?.data?.message);
-
-                                                    console.log("🚀 ~ response:", response);
-                                                }
-                                            }}
-                                            component={CustomDropzoneInput}
-                                        />
+                                                        const response: any = await uploadService.singleUpload(formData);
+                                                        if (response?.data.statusCode === HttpStatusCode.Success) {
+                                                            const uploadedPath = response.data.data.filePath;
+                                                            setFieldValue("secondary_image", uploadedPath);
+                                                            toast.success(response?.data?.message);
+                                                        }
+                                                    }}
+                                                    component={CustomDropzoneInput}
+                                                />
+                                            </div>
                                         </div>
+
 
                                         <div className="flex mx-2 gap-2 justify-end">
                                             <Button color="danger" variant="solid" onPress={close}>

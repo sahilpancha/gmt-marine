@@ -11,8 +11,8 @@ export const ProductSchema = Yup.object().shape({
     price: Yup.number()
         .required("Price is required")
         .positive("Price must be greater than 0"),
-    primaryImage: Yup.string()
+    primary_image: Yup.string()
         .required("Primary Image Is Required !"),
-    secondaryImage: Yup.string()
+    secondary_image: Yup.string()
         .required("Secondary Image Is Required !"),
 });
