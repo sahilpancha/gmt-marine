@@ -34,16 +34,8 @@ const CustomOtpInput: React.FC<CustomOTPInputProps> = ({
                 value={value}
                 variant={variant || "bordered"}
                 isDisabled={disabled}
-                className={className}
                 onValueChange={onChange}
-                className={{
-                    base: "",
-                    wrapper: "",
-                    input: "",
-                    segmentWrapper: "",
-                    segment: "",
-                    caret: ""
-                }}
+                className={className}
             />
             {error && <span className="text-sm text-danger ms-2">{errors[fields?.name] as string}</span>}
         </div>

@@ -3,13 +3,12 @@ import Link from 'next/link'
 import ResellerNav from '@/components/ResellerNav'
 import ResellerHeaderUser from '@/components/ResellerHeaderUser'
 
-type Props = {
+export default async function Layout({ children, params }: {
     children: React.ReactNode
-    params: { locale: string }
-}
-
-export default function Layout({ children, params }: Props) {
-    const locale = params?.locale || 'en'
+    params: Promise<{ locale: string }>
+}) {
+    const { locale } = await params;
+    const _locale = locale || 'en'
 
     return (
         <div className="h-screen flex flex-col bg-gray-50">
@@ -35,7 +34,7 @@ export default function Layout({ children, params }: Props) {
                 <aside className="w-60 bg-white shadow-md p-6 border-r">
                     <div className="flex flex-col h-full justify-between">
                         <div>
-                            <ResellerNav locale={locale} />
+                            <ResellerNav locale={_locale} />
                         </div>
                     </div>
                 </aside>

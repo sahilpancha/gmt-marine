@@ -3,13 +3,12 @@ import Link from 'next/link'
 import ResellerHeaderUser from '@/components/ResellerHeaderUser'
 import AdminNav from '@/components/AdminNav'
 
-type Props = {
+export default async function Layout({ children, params }: {
     children: React.ReactNode
-    params: { locale: string }
-}
-
-export default function Layout({ children, params }: Props) {
-    const locale = params?.locale || 'en'
+    params: Promise<{ locale: string }>
+}) {
+    const { locale } = await params;
+    const _locale = locale || 'en'
 
     return (
         <div className="h-screen flex flex-col bg-gray-50">
@@ -32,10 +31,10 @@ export default function Layout({ children, params }: Props) {
 
             <div className="flex flex-1 overflow-hidden">
                 {/* Sidebar */}
-                <aside className="w-80 bg-white shadow-md p-6 border-r">
+                    <aside className="w-80 bg-white shadow-md p-6 border-r">
                     <div className="flex flex-col h-full justify-between">
                         <div>
-                            <AdminNav locale={locale} />
+                            <AdminNav locale={_locale} />
                         </div>
                     </div>
                 </aside>
