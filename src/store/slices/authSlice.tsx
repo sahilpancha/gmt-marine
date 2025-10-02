@@ -11,6 +11,15 @@ const initialState: IAuthState = {
     token: "",
     first_name: "",
     last_name: "",
+    address_line1: '',
+    address_line2: '',
+    country: '',
+    province: '',
+    city: '',
+    countryId: null,
+    provinceId: null,
+    cityId: null,
+    zip: '',
 };
 
 const authSlice = createSlice({
@@ -18,6 +27,7 @@ const authSlice = createSlice({
     initialState,
     reducers: {
         adminLogin: (state: IAuthState, action: PayloadAction<ILoginResponseModel>) => {
+            console.log("🚀 ~ action.payload:", action.payload)
             state.id = action.payload.id ?? "";
             state.email = action.payload.email ?? "";
             state.phone_number = action.payload.phone_number ?? "";
@@ -26,6 +36,15 @@ const authSlice = createSlice({
             state.token = action.payload.token;
             state.first_name = action.payload.first_name;
             state.last_name = action.payload.last_name;
+            state.address_line1 = action.payload.address_line1;
+            state.address_line2 = action.payload.address_line2;
+            state.country = action.payload.country;
+            state.province = action.payload.province;
+            state.city = action.payload.city;
+            state.countryId = action.payload.countryId;
+            state.provinceId = action.payload.provinceId;
+            state.cityId = action.payload.cityId;
+            state.zip = action.payload.zip;
         },
         adminLogout: () => initialState,
     },

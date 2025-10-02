@@ -51,6 +51,18 @@ const OrderDetailPage: React.FC<OrderDetailPageProps> = ({ order }) => {
                                 <label className="text-md font-medium text-gray-600">{t('total_cartons_price')}</label>
                                 <p className="text-gray-900">${ord.total_boxes_price || 'N/A'}</p>
                             </div>
+                             {/* <div className="space-y-1">
+                                <label className="text-md font-medium text-gray-600">{t('subtotal')}</label>
+                                <p className="text-gray-900">${Number(order?.sub_total)?.toFixed(2) || 'N/A'}</p>
+                            </div>
+                             <div className="space-y-1">
+                                <label className="text-md font-medium text-gray-600">{t('discount')}</label>
+                                <p className="text-gray-900">-${Number(order?.discount) || 'N/A'}</p>
+                            </div>
+                             <div className="space-y-1">
+                                <label className="text-md font-medium text-gray-600">{t('final_total')}</label>
+                                <p className="text-gray-900">${Number(order?.total) || 'N/A'}</p>
+                            </div> */}
                         </div>
                     </CardBody>
                 </Card>

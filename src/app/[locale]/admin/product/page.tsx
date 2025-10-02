@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import { useParams } from 'next/navigation';
 import productService from '@/services/product-service';
-import { HttpStatusCode } from '@/utils/enums';
+import { Digits, HttpStatusCode } from '@/utils/enums';
 import { Field, Form, Formik } from 'formik';
 import CustomTable from '@/components/CustomTable';
 import { IColumn, Pagination } from '@/models/base-type';
@@ -14,6 +14,7 @@ import { DateTimeToDate_String } from '@/utils/dateFormat';
 import { IProductModel } from '@/models/product';
 import { Button } from '@heroui/react';
 import AddUpdateProduct from '@/app/[locale]/admin/product/AddUpdateProduct';
+import DialogForm from '@/components/CustomDialogue';
 import ConfirmBox from '@/components/ConfirmBox';
 import toast from 'react-hot-toast';
 
@@ -46,7 +47,9 @@ export interface ProductModel {
 
 const Product = () => {
 
+  const totalCountRef = React.useRef(Digits.One);
   const pageRef = React.useRef<Pagination>(PAGINATION);
+  const productRef = React.useRef<any>(null);
   const formRef = React.useRef<any>(null);
 
   const params = useParams();
@@ -56,6 +59,9 @@ const Product = () => {
   const [selectedProduct, setSelectedProduct] = useState([]);
   const [selectedId, setSelectedId] = useState<number>();
   const [products, setProducts] = useState<Array<ProductModel>>([])
+
+  const handleDialogOpen = () => setOpen(true);
+  const handleDialogClose = () => setOpen(false);
 
   React.useEffect(() => {
     (async function fetchAllResellerOrders() {
@@ -68,10 +74,15 @@ const Product = () => {
 
   const fetchAllProducts = async (filter: IFilter) => {
     await productService
-      .getAllProducts()
-      .then((response) => {
+      .getAllProducts(
+        filter?.search ? filter?.search : '',
+        pageRef.current,
+      )
+      .then((response: any) => {
         if (response?.data?.statusCode === HttpStatusCode.Success) {
-          const mapResponseToColumns = (res: IProductModel, index: number) => {
+          totalCountRef.current = response?.data?.data?.total;
+          const responseData = response?.data?.data?.rows;
+          const mapResponseToColumns = (res: any, index: number) => {
             return {
               id: Number(res.id),
               index: index + 1,
@@ -84,14 +95,15 @@ const Product = () => {
             };
           };
 
-          const customResponse = response?.data?.data.map(mapResponseToColumns);
+          const customResponse = responseData.map(mapResponseToColumns);
           setProducts(customResponse);
         }
       });
   };
 
   const handleAddClick = () => {
-    setOpen(true)
+    productRef.current = null
+    handleDialogOpen();
   }
 
   const initialState: IFilter = {
@@ -140,8 +152,8 @@ const Product = () => {
 
   const handleEditClick = (prod: any) => {
     console.log("🚀 ~ handleEditClick ~ prod:", prod)
-    setSelectedProduct(prod)
-    setOpen(true)
+    productRef.current = prod;
+    handleDialogOpen();
   }
 
   const handleDeleteClick = (id: number) => {
@@ -151,7 +163,7 @@ const Product = () => {
   }
 
   const handleDeleteConfirm = async () => {
-    if(!selectedId) return;
+    if (!selectedId) return;
     const response: any = await productService.deleteProduct(selectedId);
     if (response?.data.statusCode === HttpStatusCode.Success) {
       toast.success("Product Deleted successfully");
@@ -159,6 +171,16 @@ const Product = () => {
       await fetchAllProducts({} as IFilter)
       setDeleteOpen(false)
     }
+  }
+
+  const handleSetPageDetails = async (filter: IFilter, pageDetail: Pagination) => {
+    pageRef.current = pageDetail;
+    await fetchAllProducts(filter || initialState);
+  };
+
+  const handleSubmit = () => {
+    fetchAllProducts({} as IFilter)
+    handleDialogClose();
   }
 
   return (
@@ -172,12 +194,67 @@ const Product = () => {
         </div>
       </div>
       <div className="bg-white rounded-xl p-4">
-        
+
+        <Formik
+          initialValues={initialState}
+          onSubmit={(data) => {
+            formRef.current = { values: data };
+            fetchAllProducts(data);
+          }}
+          enableReinitialize
+          onReset={() => {
+            formRef.current = { values: null };
+            fetchAllProducts(initialState);
+          }}
+        >
+          {(props) => {
+            const { values, setFieldValue, handleSubmit, resetForm } = props;
+            return (
+              <Form onSubmit={handleSubmit} noValidate className='flex items-end mb-5 gap-4 w-full max-[1300px]:flex-wrap'>
+                <Field
+                  label="Search"
+                  placeholder="Search"
+                  type="text"
+                  name="search"
+                  value={values?.search}
+                  component={CustomInput}
+                  onChange={(value: string) => {
+                    setFieldValue('search', value)
+                    const values = formRef.current?.values
+                      ? formRef.current.values
+                      : initialState;
+                    formRef.current = {
+                      values: { ...values, search: value },
+                    };
+                    debouncedResults(formRef.current?.values);
+                  }}
+                  className="form-input w-[300px]"
+                />
+
+
+                <Button
+                  className='text-black'
+                  variant="solid"
+                  color='primary'
+                  type="reset"
+                  onClick={() => {
+                    resetForm();
+                  }}
+                >
+                  Clear
+                </Button>
+              </Form>
+            );
+          }}
+        </Formik>
+
         <CustomTable
           columns={columns}
           data={products}
+          onSetPageDetailsReceived={handleSetPageDetails}
           pageRef={pageRef}
           formRef={formRef}
+          totalCountRef={totalCountRef}
           Edit
           Delete
           onEditClickReceived={handleEditClick}
@@ -185,7 +262,19 @@ const Product = () => {
 
         />
 
-        <AddUpdateProduct
+        <DialogForm
+          size='2xl'
+          title={productRef.current?.id ? 'Update Product' : 'Add Product'}
+          openDialog={open}
+          handleDialogClose={handleDialogClose}
+          bodyContent={<AddUpdateProduct
+            product={productRef.current}
+            onSubmit={handleSubmit}
+            handleDialogClose={handleDialogClose}
+          />}
+        />
+
+        {/* <AddUpdateProduct
           product={selectedProduct ? selectedProduct : null}
           open={open}
           onOpenChange={setOpen}
@@ -193,7 +282,7 @@ const Product = () => {
             console.log("Product added!");
           }}
           refetch={() => fetchAllProducts({} as IFilter)}
-        />
+        /> */}
 
         <ConfirmBox
           title={'Confirm Delete '}

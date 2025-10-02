@@ -16,7 +16,7 @@ const store = configureStore({
     preloadedState: persistentState,
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware().concat(
-            createStateSyncMiddleware() as Middleware // 👈 fix
+            createStateSyncMiddleware() as Middleware 
         ),
     devTools: true,
 });

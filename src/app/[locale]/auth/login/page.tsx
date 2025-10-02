@@ -32,6 +32,7 @@ export default function LoginPage() {
             .then((response) => {
                 if (response?.data?.statusCode === HttpStatusCode.Success) {
                     toast.success(response?.data?.message)
+                    console.log("🚀 ~ handleSignIn ~ response?.data?.data:", response?.data?.data)
                     dispatch(adminLogin(response?.data?.data));
                     router.push(`/${locale}/admin/dashboard`);
                 }

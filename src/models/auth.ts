@@ -12,6 +12,15 @@ export interface ILoginResponseModel {
     token: string;
     first_name: string;
     last_name: string;
+    address_line1: string;
+    address_line2: string;
+    country: string;
+    province: string;
+    city: string;
+    countryId: number | null;
+    provinceId: number | null;
+    cityId: number | null;
+    zip: string;
 }
 
 export interface IForgotPasswordEmailModel {

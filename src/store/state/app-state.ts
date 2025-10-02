@@ -4,14 +4,23 @@ export interface IApplicationState {
 }
 
 export interface IAuthState {
+    token: string;
     id: string;
     email: string;
     phone_number: string;
     country_code: string;
     role: string;
-    token: string;
     first_name: string;
     last_name: string;
+    address_line1: string;
+    address_line2: string;
+    country: string;
+    province: string;
+    city: string;
+    countryId: number | null;
+    provinceId: number | null;
+    cityId: number | null;
+    zip: string;
 }
 
 

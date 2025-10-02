@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslations } from 'next-intl';
 import CustomDialogue from './CustomDialogue';
 import ChangePassword from './ChangePassword';
+import UpdateProfileForm from './UpdateProfileForm';
 
 export default function ResellerHeaderUser() {
   const avatar = 'https://i.pravatar.cc/150?u=a042581f4e29026024d';
@@ -21,6 +22,7 @@ export default function ResellerHeaderUser() {
   const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
 
   const userData = useSelector((state: any) => state?.UserData);
+  console.log("🚀 ~ ResellerHeaderUser ~ userData:", userData)
   const [openChangePasswordDialog, setOpenChangePasswordDialog] = React.useState(false);
   const [openUpdateProfileDialog, setOpenUpdateProfileDialog] = React.useState(false);
 
@@ -52,6 +54,10 @@ export default function ResellerHeaderUser() {
     }
   };
 
+  const handleUpdateProfile = () => {
+    handleUpdateProfileDialogClose();
+  }
+
   return (
     <div>
       <Dropdown placement="bottom-start">
@@ -78,7 +84,11 @@ export default function ResellerHeaderUser() {
         title={'Update Profile'}
         openDialog={openUpdateProfileDialog}
         handleDialogClose={handleUpdateProfileDialogClose}
-        bodyContent={"Update Profile F"}
+        bodyContent={<UpdateProfileForm
+          user={userData}
+          handleDialogClose={handleUpdateProfileDialogClose}
+          onSubmit={handleUpdateProfile}
+        />}
       />
       <CustomDialogue
         size='md'

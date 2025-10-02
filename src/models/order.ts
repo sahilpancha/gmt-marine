@@ -25,4 +25,9 @@ export interface IOrderItemModel extends IBaseCreateRequest, IBaseUpdateRequest 
     price_per_piece: number;
 }
 
+export interface IOrderUpdateModel extends IBaseCreateRequest, IBaseUpdateRequest {
+    status?: string;
+    payment_status?: string;
+    grace_period?: string;
+}
 

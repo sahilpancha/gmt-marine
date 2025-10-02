@@ -77,7 +77,6 @@ export default function SignupPage() {
     };
 
     const handleSignUp = async (values: any) => {
-        debugger;
         const payload = {
             ...values,
             phone_number: ExcludeCountryCode(values?.phone_number, values?.country_code)

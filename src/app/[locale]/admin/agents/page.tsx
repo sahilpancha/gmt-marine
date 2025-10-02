@@ -24,7 +24,7 @@ interface IFilter {
 }
 
 const AgentPage = () => {
-
+  const totalCountRef = React.useRef(Digits.One);
   const agentRef = useRef<any>(null);
   const pageRef = React.useRef<Pagination>(PAGINATION);
   const formRef = React.useRef<any>(null);
@@ -60,6 +60,9 @@ const AgentPage = () => {
       .then((response) => {
 
         if (response?.data?.statusCode === HttpStatusCode.Success) {
+          totalCountRef.current = response?.data?.data?.total;
+          const responseData = response?.data?.data?.rows;
+          console.log("🚀 ~ fetchAllAgents ~ response?.data?.data:", response?.data?.data)
           const mapResponseToColumns = (res: Reseller, index: number) => {
 
             return {
@@ -85,7 +88,7 @@ const AgentPage = () => {
             };
           };
 
-          const customResponse = response?.data?.data.map(mapResponseToColumns);
+          const customResponse = responseData.map(mapResponseToColumns);
           console.log("🚀 ~ fetchAllAgents ~ customResponse:", customResponse)
           setReseller(customResponse);
         }
@@ -285,6 +288,7 @@ const AgentPage = () => {
           pageRef={pageRef}
           onSetPageDetailsReceived={handleSetPageDetails}
           formRef={formRef}
+          totalCountRef={totalCountRef}
           Edit
           statusDropdown
           Delete

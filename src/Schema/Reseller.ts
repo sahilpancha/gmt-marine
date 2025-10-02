@@ -10,7 +10,7 @@ export const ResellerSchema = Yup.object().shape({
     province: Yup.string(),
     city: Yup.string(),
     zip: Yup.string(),
-    status: Yup.array().of(Yup.string().trim().required('Status is required!')).min(1, 'At least one Status is required'),
+    // status: Yup.array().of(Yup.string().trim().required('Status is required!')).min(1, 'At least one Status is required'),
     // mobile: Yup.string(),
 });
 

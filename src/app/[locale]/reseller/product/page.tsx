@@ -14,24 +14,34 @@ import productService from '@/services/product-service';
 import { HttpStatusCode } from '@/utils/enums';
 import { IProductModel } from '@/models/product';
 import { useTranslations } from 'next-intl';
+import { Pagination } from '@/models/base-type';
+import { PAGINATION } from '@/utils/constant';
+
+interface IFilter {
+  search: string;
+}
 
 const Product = () => {
   const params = useParams();
+  const pageRef = React.useRef<Pagination>(PAGINATION);
+  const formRef = React.useRef<any>(null);
   const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
   const t = useTranslations();
-
   const [products, setProducts] = useState<Array<IProductModel>>([])
 
   useEffect(() => {
-    fetchAllProducts()
+    fetchAllProducts(formRef.current?.values || '')
   }, []);
 
-  const fetchAllProducts = async () => {
+  const fetchAllProducts = async (filter: IFilter) => {
     await productService
-      .getAllProducts()
-      .then((response) => {
+      .getAllProducts(
+        filter?.search ? filter?.search : '',
+        pageRef.current,
+      )
+      .then((response: any) => {
         if (response?.data?.statusCode === HttpStatusCode.Success) {
-          setProducts(response?.data?.data);
+          setProducts(response?.data?.data.rows);
         } else {
           setProducts([]);
         }

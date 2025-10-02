@@ -3,13 +3,15 @@ import { AxiosResponse } from 'axios';
 import httpService from './http-service';
 import { ApiResponseModel } from './api';
 import { IProductModel } from '@/models/product';
+import { Pagination } from '@/models/base-type';
 
 const endPointBaseURL = `product`;
 
-const getAllProducts = async (): Promise<AxiosResponse<ApiResponseModel<Array<IProductModel>>>> =>
-    httpService.get<ApiResponseModel<Array<IProductModel>>>(`${endPointBaseURL}/getAll`);
+const getAllProducts = async (search: string, 
+    pagination: Pagination): Promise<AxiosResponse<ApiResponseModel<Array<any>>>> =>
+    httpService.get<ApiResponseModel<Array<IProductModel>>>(`${endPointBaseURL}/getAll?limit=${pagination?.limit ?? 10}&page=${pagination?.page ?? 1}${search ? `&search=${search}` : ""}${status ? `&status=${status}` : ""}`);
 
-const getProductById = async (id: number): Promise<AxiosResponse<ApiResponseModel<IProductModel>>> =>
+const getProductById = async (id: number): Promise<AxiosResponse<ApiResponseModel<any>>> =>
     httpService.get<ApiResponseModel<IProductModel>>(`${endPointBaseURL}/${id}`);
 
 const addProduct = async (requestBody: FormData): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>

@@ -77,6 +77,8 @@ const Resellers = () => {
 
         if (response?.data?.statusCode === HttpStatusCode.Success) {
           totalCountRef.current = response?.data?.data?.total;
+          const responseData = response?.data?.data?.rows;
+          
 
           const mapResponseToColumns = (res: Reseller, index: number) => {
             return {
@@ -99,7 +101,7 @@ const Resellers = () => {
             };
           };
 
-          const customResponse = response?.data?.data.map(mapResponseToColumns);
+          const customResponse = responseData.map(mapResponseToColumns);
           setReseller(customResponse);
         }
       });

@@ -60,6 +60,7 @@ const AddProduct = () => {
       .getAllSizes(payload)
       .then((response) => {
         if (response?.data?.statusCode === HttpStatusCode.Success) {
+          
           setSizes(response?.data?.data);
         } else {
           setSizes([]);

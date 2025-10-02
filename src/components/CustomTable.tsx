@@ -22,7 +22,7 @@ import { IColumn } from "@/models/base-type";
 import { AiOutlineDelete, AiOutlineEdit, AiOutlineEye } from 'react-icons/ai';
 import { PiChatCircleTextFill, PiInfoBold } from 'react-icons/pi';
 import TableFooter from "./TableFooter";
-import { PageActions } from "@/utils/enums";
+import { OrderType, PageActions } from "@/utils/enums";
 import { handlePageDetailChange, truncatedText } from "@/utils/common-function";
 import './custom-table.css'
 import { CgRadioChecked } from 'react-icons/cg'
@@ -71,11 +71,39 @@ export enum ProviderStatusColor {
     // blocked = "#6f7983",
 }
 
+export enum PaymentStatus {
+    paid = "paid",
+    unpaid = "unpaid",
+    // Declined = "declined",
+    // Blocked = "blocked",
+}
+
+export enum PaymentStatusColor {
+    paid = "#d27b3a",
+    unpaid = "#209563",
+    // declined = "#c34a41",
+    // blocked = "#6f7983",
+}
+
 export enum ProviderStatus {
     active = "active",
     inactive = "inactive",
     // Declined = "declined",
     // Blocked = "blocked",
+}
+
+export enum ProviderOrderStatus {
+    Pending = 'pending',
+    Shipped = 'shipped',
+    Delivered = 'delivered',
+    Cancelled = 'cancelled',
+}
+
+export enum ProviderOrderStatusColor {
+    pending = "#d27b3a",
+    shipped = "#209563",
+    delivered = "#c34a41",
+    cancelled = "#6f7983",
 }
 
 export function capitalize(str: string) {
@@ -116,6 +144,14 @@ const CustomTable = (props: any) => {
 
     const handleStatusChangeClick = (userId: string, newStatus: string) => {
         props.onStatusChangeClickReceived(userId, newStatus)
+    };
+
+    const handleOrderStatusChangeClick = (userId: string, newStatus: string) => {
+        props.onOrderStatusChangeClickReceived(userId, newStatus)
+    };
+
+    const handlePaymentStatusChangeClick = (userId: string, newStatus: string) => {
+        props.onPaymentStatusChangeClickReceived(userId, newStatus)
     };
 
     const renderCell = React.useCallback((user: any, columnKey: any) => {
@@ -186,7 +222,7 @@ const CustomTable = (props: any) => {
                             >
                                 <CgRadioChecked color={ProviderStatusColor[user?.status as keyof typeof ProviderStatusColor]} />
                                 {t(user?.status)}
-                                <img src='/back.svg' alt='Back'/>
+                                <img src='/back.svg' alt='Back' />
                             </Button>
                         </DropdownTrigger>
                         <DropdownMenu
@@ -214,6 +250,93 @@ const CustomTable = (props: any) => {
                         </DropdownMenu>
                     </Dropdown>
                 );
+
+            case "orderStatusDropdown":
+                return (
+                    <Dropdown>
+                        <DropdownTrigger>
+                            <Button
+                                variant="bordered"
+                                className="drop-down-btn min-w-[110px]"
+                            >
+                                <CgRadioChecked
+                                    color={
+                                        ProviderOrderStatusColor[
+                                        user?.status.charAt(0).toUpperCase() + user?.status.slice(1) as keyof typeof ProviderOrderStatusColor
+                                        ]
+                                    }
+                                />
+                                {t(user?.status)}
+                                <img src="/back.svg" alt="Back" />
+                            </Button>
+                        </DropdownTrigger>
+                        <DropdownMenu
+                            aria-label="selection"
+                            variant="flat"
+                            disallowEmptySelection
+                            selectionMode="single"
+                            selectedKeys={user?.status}
+                            onSelectionChange={(e: any) =>
+                                handleOrderStatusChangeClick(user?.id, e?.currentKey)
+                            }
+                        >
+                            {Object.values(ProviderOrderStatus).map((order) => {
+                                const key = order.charAt(0).toUpperCase() + order.slice(1) as keyof typeof ProviderOrderStatusColor;
+                                return (
+                                    <DropdownItem
+                                        textValue={order}
+                                        key={order}
+                                        className="drop-down-btn-li"
+                                    >
+                                        <CgRadioChecked color={ProviderOrderStatusColor[key]} />
+                                        {t(order)}
+                                    </DropdownItem>
+                                );
+                            })}
+                        </DropdownMenu>
+                    </Dropdown>
+                );
+                
+
+            case "paymentStatusDropdown":
+                return (
+                    <Dropdown>
+                        <DropdownTrigger>
+                            <Button
+                                variant="bordered"
+                                className="drop-down-btn min-w-[110px]"
+                            >
+                                <CgRadioChecked color={PaymentStatusColor[user?.payment_status as keyof typeof PaymentStatusColor]} />
+                                {t(user?.payment_status)}
+                                <img src='/back.svg' alt='Back' />
+                            </Button>
+                        </DropdownTrigger>
+                        <DropdownMenu
+                            aria-label="selection"
+                            variant="flat"
+                            disallowEmptySelection
+                            selectionMode="single"
+                            selectedKeys={user?.payment_status}
+                            onSelectionChange={(e: any) =>
+                                handlePaymentStatusChangeClick(user?.id, e?.currentKey)
+                            }
+                        >
+                            {Object.values(PaymentStatus).map((status) => (
+                                <DropdownItem
+                                    textValue={status}
+                                    key={status}
+                                    className="drop-down-btn-li"
+                                >
+                                    <CgRadioChecked
+                                        color={PaymentStatusColor[status as keyof typeof PaymentStatusColor]}
+                                    />
+                                    {t(status)}
+                                </DropdownItem>
+                            ))}
+                        </DropdownMenu>
+                    </Dropdown>
+                );
+
 
             case "actions":
                 return (

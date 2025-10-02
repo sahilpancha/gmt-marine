@@ -199,5 +199,9 @@
   "last_name": "Last Name",
   "email" : "Email",
   "createdAt" : "Date",
-  "statusDropdown" : "Status"
+  "statusDropdown" : "Status",
+
+  "orderStatusDropdown" : "Status",
+  "paymentStatusDropdown" : "Payment Status"
+  
 }
