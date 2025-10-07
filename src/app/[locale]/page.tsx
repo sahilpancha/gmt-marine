@@ -14,15 +14,19 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     return (
         <>
             {/* Hero */}
-            <section id="home">
-                <div className="container grid grid-cols-[1.05fr_0.95fr] gap-9 [@media(max-width:980px)]:grid-cols-1 [@media(min-width:981px)]:grid-cols-[1.05fr_0.95fr]">
+            <section id="home" className="w-full h-[565px] bg-cover bg-center  flex items-center"
+  style={{ backgroundImage: "url('/hander.jpg')" }}
+>
+                <div className="container grid ">
                     <div>
                         <span className="inline-flex items-center gap-2 py-2 px-3 rounded-full bg-white text-primary border border-[#cfe9d8] font-bold">
                             <span className='bg-primary inline-block'></span>
                             <span>{t('hero_badge')}</span>
                         </span>
                         <h1 className="font-bold text-[2.6em] mb-[15px] leading-[1.20] uppercase my-4">
-                             {t('hero_title')}           </h1>
+                        The First<br /> Sustainable  Decorative<br /> Hardware Brand
+                         </h1>
+
 
                         <p className="text-text-secondary">{t('hero_sub')}</p>
                         {/* <div className='flex gap-2 mt-3 flex-wrap'>
@@ -45,13 +49,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                             </ClientButton>
                         </div> */}
                         <div className='flex gap-2 mt-4 flex-wrap'>
-                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-[10px] py-1 text-[12px] bg-[#8dc84b] text-white">{t('hero_badge1')}</span>
-                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-[10px] py-1 text-[12px] bg-[#8dc84b] text-white">{t('hero_badge2')}</span>
-                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-[10px] py-1 text-[12px] bg-[#8dc84b] text-white ">{t('hero_badge3')}</span>
-                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-[10px] py-1 text-[12px] bg-[#8dc84b] text-white ">{t('hero_badge4')}</span>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#8dc84b] text-white">{t('hero_badge1')}</span>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#8dc84b] text-white">{t('hero_badge2')}</span>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#8dc84b] text-white ">{t('hero_badge3')}</span>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#8dc84b] text-white ">{t('hero_badge4')}</span>
                         </div>
                     </div>
-                    <div className="border border-[#e5eee9] bg-white h-[400px] rounded-[20px]">
+                    {/* <div className="border border-[#e5eee9] bg-white h-[400px] rounded-[20px]">
                         <Image
                             src="/8.jpg"
                             alt="Dima Handle Eco"
@@ -59,7 +63,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                             width={800}
                             className='w-full h-full object-cover rounded-[20px]'
                         />
-                    </div>
+                    </div> */}
                 </div>
             </section>
 
