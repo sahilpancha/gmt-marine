@@ -117,8 +117,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             <section id="warranty">
                 <div className="container">
                     <h2>{t('w_header')}</h2>
-                    <p className='text-[18px] my-2 mb-[35px] text-text-secondary' >We create hardware that’s not only stylish but also kind to the planet. Each piece is thoughtfully designed to combine elegance with eco-conscious craftsmanship, helping you elevate your space responsibly.</p>
-                    {/* <h3 className='mt-5'>{t('w_blockTitle')}</h3> */}
+                    <p className='text-[18px] my-2 mb-[35px] text-text-secondary' >{t('w_sub_header')}</p>
+                    <h3 className='mt-5'>{t('w_blockTitle')}</h3>
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mt-3">
                         <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4">
                             <h4 className='font-bold' >{t('w_structTitle')}</h4>
