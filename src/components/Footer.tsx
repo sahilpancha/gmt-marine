@@ -122,15 +122,15 @@ export default async function Footer({ locale }: { locale: string }) {
         <h4 className=" text-black text-[18px] font-bold capitalize mb-[35px] relative after:content-[''] after:absolute after:left-0 after:bottom-[-10px] after:bg-pink-600 after:h-[2px] after:w-[50px]">
           Follow Us
         </h4>
-        <div className="text-[15px] text-black">
-                        partners@dimahandle.eco<br />
+        <div className="text-[15px] text-black pb-2 ">
+        partners@dimahandle.eco<br/>
                         <span>{t('foot_whatsapp')}</span><br />
                         EN / FR / TR
                     </div>
         <div className="flex flex-wrap"> 
                     
           <a href="#" target="_blank" className="inline-block h-10 w-10 bg-white/20 text-white rounded-full text-center leading-10 mr-2.5 mb-2.5 hover:bg-white hover:text-[#24262b] transition-all">
-          <img src="./instagram-svgrepo-com.svg" />
+          <img src="./facebook-svgrepo-com.svg" />
           </a>
           <a href="#" target="_blank" className="inline-block h-10 w-10 bg-white/20 text-white rounded-full text-center leading-10 mr-2.5 mb-2.5 hover:bg-white hover:text-[#24262b] transition-all">
            <img src="./instagram-svgrepo-com.svg" />
