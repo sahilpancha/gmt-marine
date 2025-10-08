@@ -14,21 +14,20 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     return (
         <>
             {/* Hero */}
-            <section id="home" className="w-full h-[565px] bg-cover bg-center  flex items-center"
-  style={{ backgroundImage: "url('/hander.jpg')" }}
->
+            <section id="home" className="relative w-full h-[565px] bg-cover bg-center  flex items-center"
+                style={{ backgroundImage: "url('/product-jpeg.jpg')" }}>
+                <div className="absolute inset-0" style={{ background: "rgb(0 0 0 / 29%)", zIndex: 1 }}></div>
                 <div className="container grid ">
-                    <div>
+                    <div className="relative z-10 px-6">
                         <span className="inline-flex items-center gap-2 py-2 px-3 rounded-full bg-white text-primary border border-[#cfe9d8] font-bold">
                             <span className='bg-primary inline-block'></span>
                             <span>{t('hero_badge')}</span>
                         </span>
-                        <h1 className="font-bold text-[2.6em] mb-[15px] leading-[1.20] uppercase my-4">
-                        The First<br /> Sustainable  Decorative<br /> Hardware Brand
-                         </h1>
+                        <h1 className="text-white font-bold text-[2.6em] mb-[15px] leading-[1.20] uppercase my-4">
+                            The First<br /> Sustainable  Decorative<br /> Hardware Brand
+                        </h1> 
+                        <p className="text-white">{t('hero_sub')}</p>
 
-
-                        <p className="text-text-secondary">{t('hero_sub')}</p>
                         {/* <div className='flex gap-2 mt-3 flex-wrap'>
                             <ClientButton
                                 as={Link}
@@ -71,7 +70,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             <section id="about" className='bg-white'>
                 <div className="container">
                     <h2 className="uppercase text-[40px] font-bold">
-                {t('why_title')}</h2>
+                        {t('why_title')}</h2>
 
                     <p className="text-text-secondary pb-[30px]">{t('why_sub')}</p>
                     <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
