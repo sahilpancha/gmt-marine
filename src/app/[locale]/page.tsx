@@ -14,15 +14,20 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     return (
         <>
             {/* Hero */}
-            <section id="home">
-                <div className="container grid grid-cols-[1.05fr_0.95fr] gap-9 [@media(max-width:980px)]:grid-cols-1 [@media(min-width:981px)]:grid-cols-[1.05fr_0.95fr]">
-                    <div>
+            <section id="home" className="relative w-full h-[565px] bg-cover bg-center  flex items-center"
+                style={{ backgroundImage: "url('/product-jpeg.jpg')" }}>
+                <div className="absolute inset-0" style={{ background: "rgb(0 0 0 / 29%)", zIndex: 1 }}></div>
+                <div className="container grid ">
+                    <div className="relative z-10 px-6">
                         <span className="inline-flex items-center gap-2 py-2 px-3 rounded-full bg-white text-primary border border-[#cfe9d8] font-bold">
-                            <span className='w-[8px] h-[8px] rounded-full bg-primary inline-block'></span>
+                            <span className='bg-primary inline-block'></span>
                             <span>{t('hero_badge')}</span>
                         </span>
-                        <h1 className='my-4'>{t('hero_title')}</h1>
-                        <p className="text-text-secondary">{t('hero_sub')}</p>
+                        <h1 className="text-white font-bold text-[2.6em] mb-[15px] leading-[1.20] uppercase my-4">
+                            The First<br /> Sustainable  Decorative<br /> Hardware Brand
+                        </h1> 
+                        <p className="text-white">{t('hero_sub')}</p>
+
                         {/* <div className='flex gap-2 mt-3 flex-wrap'>
                             <ClientButton
                                 as={Link}
@@ -43,13 +48,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                             </ClientButton>
                         </div> */}
                         <div className='flex gap-2 mt-4 flex-wrap'>
-                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-[10px] py-1 text-[12px] bg-primary-50">{t('hero_badge1')}</span>
-                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-[10px] py-1 text-[12px] bg-primary-50">{t('hero_badge2')}</span>
-                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-[10px] py-1 text-[12px] bg-primary-50">{t('hero_badge3')}</span>
-                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-[10px] py-1 text-[12px] bg-primary-50">{t('hero_badge4')}</span>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#8dc84b] text-white">{t('hero_badge1')}</span>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#8dc84b] text-white">{t('hero_badge2')}</span>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#8dc84b] text-white ">{t('hero_badge3')}</span>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#8dc84b] text-white ">{t('hero_badge4')}</span>
                         </div>
                     </div>
-                    <div className="border border-[#e5eee9] bg-white h-[400px] rounded-[20px]">
+                    {/* <div className="border border-[#e5eee9] bg-white h-[400px] rounded-[20px]">
                         <Image
                             src="/8.jpg"
                             alt="Dima Handle Eco"
@@ -57,22 +62,24 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                             width={800}
                             className='w-full h-full object-cover rounded-[20px]'
                         />
-                    </div>
+                    </div> */}
                 </div>
             </section>
 
             {/* Why */}
-            <section id="about">
+            <section id="about" className='bg-white'>
                 <div className="container">
-                    <h2>{t('why_title')}</h2>
-                    <p className="text-text-secondary my-4">{t('why_sub')}</p>
+                    <h2 className="uppercase text-[40px] font-bold">
+                        {t('why_title')}</h2>
+
+                    <p className="text-text-secondary pb-[30px]">{t('why_sub')}</p>
                     <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                         {[1, 2, 3, 4].map(i => (
-                            <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4" key={i}>
+                            <div className=" bg-[#f7f3ee] rounded-[30px] border border-[#e5eee9] p-4" key={i}>
                                 <div className='flex gap-2 items-start justify-between'>
                                     <div className='min-w-[14px] min-h-[14px] w-[14px] h-[14px] rounded-full bg-primary mt-1'></div>
                                     <div>
-                                        <b>{t(`why_feature${i}_title`)}</b>
+                                        <h3>{t(`why_feature${i}_title`)}</h3>
                                         <p className="text-text-secondary mt-2">{t(`why_feature${i}_desc`)}</p>
                                     </div>
                                 </div>
@@ -85,11 +92,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             {/* Partner + MOQ */}
             <section id="partner">
                 <div className="container">
-                    <h2>{t('partner_title')}</h2>
+                    <h2 className='uppercase text-[40px] font-bold' >  {t('partner_title')}</h2>
                     <p className="text-text-secondary my-4">{t('partner_sub')}</p>
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
                         {[1, 2, 3].map(i => (
-                            <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4" key={i}>
+                            <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4" key={i}>
                                 <b>{t(`partner_card${i}_title`)}</b>
                                 <p className="text-text-secondary mt-2">{t(`partner_card${i}_desc`)}</p>
                             </div>
@@ -109,69 +116,70 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             <section id="warranty">
                 <div className="container">
                     <h2>{t('w_header')}</h2>
+                    <p className='text-[18px] my-2 mb-[35px] text-text-secondary' >{t('w_sub_header')}</p>
                     <h3 className='mt-5'>{t('w_blockTitle')}</h3>
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mt-3">
-                        <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4">
-                            <h4>{t('w_structTitle')}</h4>
+                        <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4">
+                            <h4 className='font-bold' >{t('w_structTitle')}</h4>
                             <ul className='ml-6 mt-2 '>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_struct1')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_struct2')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_struct3')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_struct4')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_struct1')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_struct2')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_struct3')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_struct4')}</li>
                             </ul>
                         </div>
-                        <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4">
-                            <h4>{t('w_finishTitle')}</h4>
+                        <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4">
+                            <h4 className='font-bold' >{t('w_finishTitle')}</h4>
                             <ul className='ml-6 mt-2'>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_finish1')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_finish2')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_finish3')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_finish4')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_finish1')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_finish2')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_finish3')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_finish4')}</li>
                             </ul>
                         </div>
                     </div>
                     <h3 className='mt-6'>{t('w_certsTitle')}</h3>
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mt-3">
-                        <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4">
-                            <h4>{t('w_isoTitle')}</h4>
-                            <p className="text-text-secondary ml-7">{t('w_isoLead')}</p>
+                        <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4">
+                            <h4 className='font-bold' >{t('w_isoTitle')}</h4>
+                            {/* <p className="text-text-secondary ml-7">{t('w_isoLead')}</p> */}
                             <ul className='ml-6 mt-2'>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_iso1')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_iso2')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_iso3')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_iso4')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_iso1')}</li>
+                                <li className="flex items-center gap-x-2 pb-2 "><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_iso2')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_iso3')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_iso4')}</li>
                             </ul>
                         </div>
-                        <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4">
-                            <h4>{t('w_acetTitle')}</h4>
-                            <p className="text-text-secondary ml-7">{t('w_acetLead')}</p>
+                        <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4">
+                            <h4 className='font-bold' >{t('w_acetTitle')}</h4>
+                            {/* <p className="text-text-secondary ml-7">{t('w_acetLead')}</p> */}
                             <ul className='ml-6 mt-2'>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_acet1')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_acet2')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_acet3')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_acet4')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_acet1')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_acet2')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_acet3')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_acet4')}</li>
                             </ul>
                         </div>
                     </div>
                     <h3 className='mt-6'>{t('w_ecoTitle')}</h3>
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mt-3">
-                        <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4">
-                            <h4>{t('w_screwTitle')}</h4>
-                            <p className="text-text-secondary ml-7">{t('w_screwLead')}</p>
+                        <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4">
+                            <h4 className='font-bold' >{t('w_screwTitle')}</h4>
+                            {/* <p className="text-text-secondary ml-7">{t('w_screwLead')}</p> */}
                             <ul className='ml-6 mt-2'>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_screw1')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_screw2')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_screw3')}</li>
-                                <li className="flex items-center gap-x-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_screw4')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_screw1')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_screw2')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_screw3')}</li>
+                                <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_screw4')}</li>
                             </ul>
                         </div>
-                        <div className="border border-[#e5eee9] bg-white rounded-[16px] p-4">
-                            <h4>{t('w_pvdTitle')}</h4>
+                        <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4">
+                            <h4 className='font-bold' >{t('w_pvdTitle')}</h4>
                             <ul className='ml-6 mt-2'>
-                                <li className='flex items-center gap-x-2'><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_pvd1')}</li>
-                                <li className='flex items-center gap-x-2'><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_pvd2')}</li>
-                                <li className='flex items-center gap-x-2'><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_pvd3')}</li>
-                                <li className='flex items-center gap-x-2'><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_pvd4')}</li>
+                                <li className='flex items-center gap-x-2 pb-2'><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_pvd1')}</li>
+                                <li className='flex items-center gap-x-2 pb-2'><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_pvd2')}</li>
+                                <li className='flex items-center gap-x-2 pb-2'><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_pvd3')}</li>
+                                <li className='flex items-center gap-x-2 pb-2'><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_pvd4')}</li>
                             </ul>
                         </div>
                     </div>
