@@ -185,24 +185,26 @@ const AddProduct = () => {
   return (
     <div className='grid grid-cols-6 md:grid-cols-12 gap-6 md:gap-4 justify-center p-4'>
       <div className="col-span-6 md:col-span-6">
-        <div className="relative w-[80%]">
+        <div className="relative">
           <Image
             alt="Product image"
-            className="object-cover"
-            height={450}
-            shadow="md"
-            src={product?.secondary_image ? (process.env.NEXT_IMAGE_URL + product?.secondary_image) : undefined}
+            className="object-contain rounded-[20px]"
+            height="100%"
+            src={product?.secondary_image ? (process.env.NEXT_IMAGE_URL + product?.secondary_image) : ''}
             width="100%"
           />
-          <div className="absolute z-10 top-1/2 -right-1/2 -translate-x-1/2 -translate-y-1/2 w-[50%] h-[50%]">
-            <Image
-              alt="Product image"
-              className="object-cover"
-              height={275}
-              shadow="md"
-              src={product?.primary_image ? (process.env.NEXT_IMAGE_URL + product?.primary_image) : undefined}
-              width="100%"
-            />
+          <div className="absolute z-10 -bottom-[70px] left-[100px] w-[50%] h-[40%]">
+            <div className='h-[300px] w-[400px]'>
+              <Image
+                alt="Product image"
+                className="object-contain"
+                height="100%"
+                src={(selectedSize && selectedSize.image)
+                  ? (process.env.NEXT_IMAGE_URL + selectedSize.image)
+                  : (product?.primary_image ? (process.env.NEXT_IMAGE_URL + product?.primary_image) : '')}
+                width="100%"
+              />
+            </div>
           </div>
         </div>
       </div>
