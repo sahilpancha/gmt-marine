@@ -41,11 +41,16 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
         _.get(errors as FormikErrors<any>, fields?.name)
     );
 
+    const parsedValue =
+        typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)
+            ? parseDate(value)
+            : null;
+
     return (
         <div>
             <DatePicker
                 label={label}
-                value={value ? parseDate(value) : null}
+                value={parsedValue}
                 variant={variant || "bordered"}
                 labelPlacement={labelPlacement || "outside"}
                 className={className}

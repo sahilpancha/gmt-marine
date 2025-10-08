@@ -36,7 +36,7 @@ const Product = () => {
   const fetchAllProducts = async (filter: IFilter) => {
     await productService
       .getAllProducts(
-        filter?.search ? filter?.search : '',
+        '',
         pageRef.current,
       )
       .then((response: any) => {
