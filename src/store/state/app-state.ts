@@ -21,6 +21,8 @@ export interface IAuthState {
     provinceId: number | null;
     cityId: number | null;
     zip: string;
+    currency: string;
+    currencySymbol: string;
 }
 
 

@@ -42,6 +42,8 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
         city: "",
         cityId: "",
         zip: "",
+        currency: "",
+        currencySymbol: "",
         status: [],
         country_code: '',
         mobile: '',
@@ -68,6 +70,8 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
             city: values.city,
             cityId: Number(values.cityId),
             zip: values.zip,
+            currency: values.currency,
+            currencySymbol: values.currencySymbol,
             status: values.status[0] ?? values.status,
             phone_number: ExcludeCountryCode(values?.phone_number, values?.country_code),
 
@@ -208,6 +212,8 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                                         console.log(e)
                                         setFieldValue('countryId', e.id);
                                         setFieldValue('country', e.name);
+                                        setFieldValue('currency', e.currency);
+                                        setFieldValue('currencySymbl', e.currency_symbol);
                                     }}
                                     placeHolder="Select Country"
                                 />

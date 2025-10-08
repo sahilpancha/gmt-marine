@@ -76,3 +76,31 @@ export const truncatedText = (text: string, maxLength: number) => {
 
     return truncatedText;
 };
+
+// utils/currencyConverter.ts
+export async function convertCurrency(amount: number, from: string, to: string) {
+    try {
+        const response = await fetch(
+            `${process.env.NEXT_BASE_URL}/currency/convert-unirate?amount=${amount}&from=${from}&to=${to}`
+        );
+        console.log("🚀 ~ convertCurrency ~ response:", response)
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        if (data.success) {
+            return {
+                convertedAmount: data.convertedAmount,
+                rate: data.convertedAmount / amount,
+                targetCurrency: data.targetCurrency,
+            };
+        } else {
+            throw new Error("Currency conversion failed");
+        }
+    } catch (error) {
+        console.error("Error converting currency:", error);
+        return null;
+    }
+}
