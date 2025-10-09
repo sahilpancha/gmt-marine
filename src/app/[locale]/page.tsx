@@ -124,7 +124,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     <h3 className='mt-5'>{t('w_blockTitle')}</h3>
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mt-3">
                         <div className=" rounded-[20px] p-[30px] bg-[#fff]   border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300">
+
+                            <div className='flex items-center '> <img className='w-[35px] pb-[15px] pr-2.5 ' src="./structure-svgrepo-com.svg"></img> 
                             <h4 className='text-[22px] border-b border-[#eee] pb-[15px] font-bold' >{t('w_structTitle')}</h4>
+                            </div> 
                             <ul className='ml-6 mt-2 '>
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_struct1')}</li>
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_struct2')}</li>
@@ -133,7 +136,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                             </ul>
                         </div>
                         <div className="rounded-[20px] p-[30px]  bg-[#fff]  border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300">
+
+                            <div className='flex items-center'> <img className='w-[35px] pb-[15px] pr-2.5 ' src="./finish-flag.svg"></img>  
                             <h4 className='text-[22px] border-b border-[#eee] pb-[15px] font-bold' >{t('w_finishTitle')}</h4>
+                            </div>
                             <ul className='ml-6 mt-2'>
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_finish1')}</li>
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_finish2')}</li>
@@ -145,7 +151,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     <h3 className='mt-6'>{t('w_certsTitle')}</h3>
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mt-3">
                         <div className="  bg-[#fff]   rounded-[20px] p-[30px] border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300">
+                         
+                         <div className='flex items-center'> <img className='w-[35px] pb-[15px] pr-2.5 ' src="./iso-stack.svg"></img>  
                             <h4 className='text-[22px] border-b border-[#eee] pb-[15px] font-bold' >{t('w_isoTitle')}</h4>
+                            </div>
                             {/* <p className="text-text-secondary ml-7">{t('w_isoLead')}</p> */}
                             <ul className='ml-6 mt-2'>
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_iso1')}</li>
@@ -155,7 +164,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                             </ul>
                         </div>
                         <div className="  bg-[#fff]  rounded-[20px] p-[30px] border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300">
+
+                            <div className='flex items-center'> <img className='w-[35px] pb-[15px] pr-2.5 ' src="./chemical-lab.svg"></img>
                             <h4 className='text-[22px] border-b border-[#eee] pb-[15px] font-bold' >{t('w_acetTitle')}</h4>
+                            </div>
                             {/* <p className="text-text-secondary ml-7">{t('w_acetLead')}</p> */}
                             <ul className='ml-6 mt-2'>
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_acet1')}</li>
@@ -168,7 +180,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     <h3 className='mt-6'>{t('w_ecoTitle')}</h3>
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mt-3">
                         <div className="  bg-[#fff]   rounded-[20px] p-[30px] border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300">
+
+                            <div className='flex items-center'> <img className='w-[35px] pb-[15px] pr-2.5 ' src="./wheel-alloy-wheel-svgrepo-com.svg"></img> 
                             <h4 className='text-[22px] border-b border-[#eee] pb-[15px] font-bold' >{t('w_screwTitle')}</h4>
+                            </div>
                             {/* <p className="text-text-secondary ml-7">{t('w_screwLead')}</p> */}
                             <ul className='ml-6 mt-2'>
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_screw1')}</li>
@@ -178,7 +193,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                             </ul>
                         </div>
                         <div className="bg-[#fff] rounded-[20px] p-[30px] border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300">
+
+                            <div className='flex items-center'> <img className='w-[35px] pb-[15px] pr-2.5 ' src="./ecological-person-svgrepo-com.svg"></img> 
+
                             <h4 className='text-[22px] border-b border-[#eee] pb-[15px] font-bold' >{t('w_pvdTitle')}</h4>
+                            </div>
                             <ul className='ml-6 mt-2'>
                                 <li className='flex items-center gap-x-2 pb-2'><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_pvd1')}</li>
                                 <li className='flex items-center gap-x-2 pb-2'><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_pvd2')}</li>

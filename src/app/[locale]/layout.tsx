@@ -10,6 +10,9 @@ import Header from '@/components/Header';
 import RouteAware from '@/components/RouteAware';
 import Footer from '@/components/Footer';
 import { Quando } from 'next/font/google';
+import "@fortawesome/fontawesome-svg-core/styles.css";
+import { config } from "@fortawesome/fontawesome-svg-core";
+config.autoAddCss = false;
 
 
 const quando = Quando({ weight: '400', subsets: ['latin'], display: 'swap' });
