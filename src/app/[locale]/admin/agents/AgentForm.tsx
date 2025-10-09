@@ -213,7 +213,7 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                                         setFieldValue('countryId', e.id);
                                         setFieldValue('country', e.name);
                                         setFieldValue('currency', e.currency);
-                                        setFieldValue('currencySymbl', e.currency_symbol);
+                                        setFieldValue('currencySymbol', e.currency_symbol);
                                     }}
                                     placeHolder="Select Country"
                                 />

@@ -127,6 +127,9 @@ export default async function Footer({ locale }: { locale: string }) {
         <h6 className="text-center text-gray-700 text-[15px] font-light">
           © {year} dima handle — B2B only • dimahandle.eco
         </h6>
+        {/* <h6 className="text-center text-gray-700 text-[15px] font-light">
+          © {year} dima handle — B2B only • dimahandle.eco
+        </h6> */}
       </div>
     </footer>
 
