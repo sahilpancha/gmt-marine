@@ -12,7 +12,7 @@ export default async function Footer({ locale }: { locale: string }) {
     <footer className="bg-[#fff] pt-10 text-white">
       <div className="container mx-auto px-6 md:px-12 border-b border-gray-300 pb-3.5">
         {/* Main footer */}
-        <div className="flex flex-wrap -mx-4">
+        <div className="flex flex-wrap -mx-4 pb-10">
 
           {/* Footer Column 1 */}
           <div className="w-[160px] sm:w-1/2 md:w-1/4 px-4 mb-8 md:mb-0">
@@ -88,8 +88,13 @@ export default async function Footer({ locale }: { locale: string }) {
               EN / FR / TR
             </div>
             <div className="flex flex-wrap">
-
-              <a href="#" target="_blank" className="inline-block h-10 w-10 bg-white/20 text-white rounded-full text-center leading-10 mr-2.5 mb-2.5 hover:bg-white hover:text-[#24262b] transition-all">
+                 <form className="flex items-center bg-gray-100 rounded-full overflow-hidden mb-2">
+              <input type="email" placeholder="enter your email" className=" text-black flex-grow px-4 py-2 bg-transparent text-sm focus:outline-none"/>
+              <button type="submit" className="bg-sky-500 text-white px-4 py-2 rounded-full hover:bg-sky-600 transition">
+                →
+              </button>
+            </form>
+             <a href="#" target="_blank" className="inline-block h-10 w-10 bg-white/20 text-white rounded-full text-center leading-10 mr-2.5 mb-2.5 hover:bg-white hover:text-[#24262b] transition-all">
                 <img src="./facebook-svgrepo-com.svg" />
               </a>
               <a href="#" target="_blank" className="inline-block h-10 w-10 bg-white/20 text-white rounded-full text-center leading-10 mr-2.5 mb-2.5 hover:bg-white hover:text-[#24262b] transition-all">
@@ -97,16 +102,33 @@ export default async function Footer({ locale }: { locale: string }) {
               </a>
             </div>
           </div>
-
+            
         </div>
       </div>
 
       {/* Copy-right */}
-      <div className="bg-white mt-4 py-2.5">
+      <div className="bg-white py-2.5">
         <h6 className="text-center text-gray-700 text-[15px] font-light">
           © {year} dima handle — B2B only • dimahandle.eco
         </h6>
       </div>
     </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   )
 }

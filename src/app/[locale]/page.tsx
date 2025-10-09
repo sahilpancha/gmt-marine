@@ -15,18 +15,18 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <>
             {/* Hero */}
             <section id="home" className="relative w-full h-[565px] bg-cover bg-center  flex items-center"
-                style={{ backgroundImage: "url('/product-jpeg.jpg')" }}>
+                style={{ backgroundImage: "url('/handal-banner.webp')" }}>
                 <div className="absolute inset-0" style={{ background: "rgb(0 0 0 / 29%)", zIndex: 1 }}></div>
-                <div className="container grid ">
+                <div className="container grid justify-center ">
                     <div className="relative z-10 px-6">
-                        <span className="inline-flex items-center gap-2 py-2 px-3 rounded-full bg-white text-primary border border-[#cfe9d8] font-bold">
+                        {/* <span className="inline-flex items-center justify-center gap-2 py-2 px-3 rounded-full  text-primary border border-[#cfe9d8] font-bold">
                             <span className='bg-primary inline-block'></span>
                             <span>{t('hero_badge')}</span>
-                        </span>
-                        <h1 className="text-white font-bold text-[2.6em] mb-[15px] leading-[1.20] uppercase my-4">
-                            The First<br /> Sustainable  Decorative<br /> Hardware Brand
+                        </span> */}
+                        <h1 className=" text-white font-bold text-[2.6em] mb-[15px] leading-[1.20] uppercase my-4 text-center">
+                            The First Sustainable  Decorative<br /> Hardware Brand
                         </h1> 
-                        <p className="text-white">{t('hero_sub')}</p>
+                        <p className="text-white text-center ">{t('hero_sub')}</p>
 
                         {/* <div className='flex gap-2 mt-3 flex-wrap'>
                             <ClientButton
@@ -47,11 +47,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                                 {t('cta_pro')}
                             </ClientButton>
                         </div> */}
-                        <div className='flex gap-2 mt-4 flex-wrap'>
-                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#8dc84b] text-white">{t('hero_badge1')}</span>
-                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#8dc84b] text-white">{t('hero_badge2')}</span>
-                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#8dc84b] text-white ">{t('hero_badge3')}</span>
-                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#8dc84b] text-white ">{t('hero_badge4')}</span>
+                        <div className='flex gap-2 mt-4 flex-wrap justify-center'>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#fff] text-black">{t('hero_badge1')}</span>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#fff] text-black">{t('hero_badge2')}</span>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#fff] text-black ">{t('hero_badge3')}</span>
+                            <span className="inline-flex items-center border border-[#e5eee9] rounded-full px-4 py-2 text-[15px] bg-[#fff] text-black ">{t('hero_badge4')}</span>
                         </div>
                     </div>
                     {/* <div className="border border-[#e5eee9] bg-white h-[400px] rounded-[20px]">
@@ -67,17 +67,17 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </section>
 
             {/* Why */}
-            <section id="about" className='bg-white'>
+            <section id="about" className='bg-[#f8f9fa]'>
                 <div className="container">
-                    <h2 className="uppercase text-[40px] font-bold">
+                    <h2 className="text-center text-[40px] font-bold">
                         {t('why_title')}</h2>
 
-                    <p className="text-text-secondary pb-[30px]">{t('why_sub')}</p>
+                    <p className="text-text-secondary pb-[30px] text-center ">{t('why_sub')}</p>
                     <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                         {[1, 2, 3, 4].map(i => (
-                            <div className=" bg-[#f7f3ee] rounded-[30px] border border-[#e5eee9] p-4" key={i}>
-                                <div className='flex gap-2 items-start justify-between'>
-                                    <div className='min-w-[14px] min-h-[14px] w-[14px] h-[14px] rounded-full bg-primary mt-1'></div>
+                            <div className=" bg-[#fff] pt-12 pb-12  p-4 border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300" key={i}>
+                                <div className=''>
+                                    <div className='w-[50px] pb-5 '> <img src="./design-keyboard-svgrepo-com.svg"></img> </div>
                                     <div>
                                         <h3>{t(`why_feature${i}_title`)}</h3>
                                         <p className="text-text-secondary mt-2">{t(`why_feature${i}_desc`)}</p>
@@ -90,37 +90,41 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </section>
 
             {/* Partner + MOQ */}
-            <section id="partner">
-                <div className="container">
-                    <h2 className='uppercase text-[40px] font-bold' >  {t('partner_title')}</h2>
-                    <p className="text-text-secondary my-4">{t('partner_sub')}</p>
-                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <section id="partner" className='bg-[#202020]'>
+                <div className="container flex gap-10">
+                    <div className=''>
+                    <h2 className='text-[40px] font-bold text-white ' >  {t('partner_title')}</h2>
+                    <p className="text-white my-4">{t('partner_sub')}</p>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                         {[1, 2, 3].map(i => (
-                            <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4" key={i}>
-                                <b>{t(`partner_card${i}_title`)}</b>
-                                <p className="text-text-secondary mt-2">{t(`partner_card${i}_desc`)}</p>
+                            <div className="px-5 rounded-[10px] shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9]   p-14 " key={i}>
+                                <h3 className='text-white'>{t(`partner_card${i}_title`)}</h3>
+                                <p className="text-white mt-2">{t(`partner_card${i}_desc`)}</p>
                             </div>
                         ))}
-                    </div>
-                    <div className="bg-primary-50 border border-white rounded-xl p-4 flex gap-3 items-start mt-4">
-                        <div className='text-3xl'>📦</div>
+                        <div className="px-5 rounded-[10px] shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] p-14">
+                        {/* <div className='text-3xl'>📦</div> */}
                         <div>
                             <b className='text-primary'>{t('moq_title')}</b>
-                            <p className="text-text-secondary text-base">{t('moq_note')}</p>
+                            <p className="text-white text-base">{t('moq_note')}</p>
                         </div>
                     </div>
+                    </div>
+                    
                 </div>
             </section>
 
             {/* Warranty / Certifications */}
             <section id="warranty">
                 <div className="container">
-                    <h2>{t('w_header')}</h2>
-                    <p className='text-[18px] my-2 mb-[35px] text-text-secondary' >{t('w_sub_header')}</p>
+                    <h2 className="text-[40px] font-bold text-center text-black">  {t('w_header')}</h2>
+                    <p className='text-center text-[18px] my-2 mb-[35px] text-text-secondary' >{t('w_sub_header')}</p>
                     <h3 className='mt-5'>{t('w_blockTitle')}</h3>
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mt-3">
-                        <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4">
-                            <h4 className='font-bold' >{t('w_structTitle')}</h4>
+                        <div className=" rounded-[20px] p-[30px] bg-[#fff]   border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300">
+                            <h4 className='text-[22px] border-b border-[#eee] pb-[15px] font-bold' >{t('w_structTitle')}</h4>
                             <ul className='ml-6 mt-2 '>
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_struct1')}</li>
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_struct2')}</li>
@@ -128,8 +132,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_struct4')}</li>
                             </ul>
                         </div>
-                        <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4">
-                            <h4 className='font-bold' >{t('w_finishTitle')}</h4>
+                        <div className="rounded-[20px] p-[30px]  bg-[#fff]  border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300">
+                            <h4 className='text-[22px] border-b border-[#eee] pb-[15px] font-bold' >{t('w_finishTitle')}</h4>
                             <ul className='ml-6 mt-2'>
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_finish1')}</li>
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_finish2')}</li>
@@ -140,8 +144,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     </div>
                     <h3 className='mt-6'>{t('w_certsTitle')}</h3>
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mt-3">
-                        <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4">
-                            <h4 className='font-bold' >{t('w_isoTitle')}</h4>
+                        <div className="  bg-[#fff]   rounded-[20px] p-[30px] border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300">
+                            <h4 className='text-[22px] border-b border-[#eee] pb-[15px] font-bold' >{t('w_isoTitle')}</h4>
                             {/* <p className="text-text-secondary ml-7">{t('w_isoLead')}</p> */}
                             <ul className='ml-6 mt-2'>
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_iso1')}</li>
@@ -150,8 +154,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_iso4')}</li>
                             </ul>
                         </div>
-                        <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4">
-                            <h4 className='font-bold' >{t('w_acetTitle')}</h4>
+                        <div className="  bg-[#fff]  rounded-[20px] p-[30px] border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300">
+                            <h4 className='text-[22px] border-b border-[#eee] pb-[15px] font-bold' >{t('w_acetTitle')}</h4>
                             {/* <p className="text-text-secondary ml-7">{t('w_acetLead')}</p> */}
                             <ul className='ml-6 mt-2'>
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_acet1')}</li>
@@ -163,8 +167,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     </div>
                     <h3 className='mt-6'>{t('w_ecoTitle')}</h3>
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mt-3">
-                        <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4">
-                            <h4 className='font-bold' >{t('w_screwTitle')}</h4>
+                        <div className="  bg-[#fff]   rounded-[20px] p-[30px] border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300">
+                            <h4 className='text-[22px] border-b border-[#eee] pb-[15px] font-bold' >{t('w_screwTitle')}</h4>
                             {/* <p className="text-text-secondary ml-7">{t('w_screwLead')}</p> */}
                             <ul className='ml-6 mt-2'>
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_screw1')}</li>
@@ -173,8 +177,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                                 <li className="flex items-center gap-x-2 pb-2"><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_screw4')}</li>
                             </ul>
                         </div>
-                        <div className=" shadow-[0_4px_15px_rgba(0,0,0,0.1)] border border-[#e5eee9] bg-white rounded-[16px] p-4">
-                            <h4 className='font-bold' >{t('w_pvdTitle')}</h4>
+                        <div className="bg-[#fff] rounded-[20px] p-[30px] border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300">
+                            <h4 className='text-[22px] border-b border-[#eee] pb-[15px] font-bold' >{t('w_pvdTitle')}</h4>
                             <ul className='ml-6 mt-2'>
                                 <li className='flex items-center gap-x-2 pb-2'><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_pvd1')}</li>
                                 <li className='flex items-center gap-x-2 pb-2'><div className='w-[8px] h-[8px] rounded-full bg-primary'></div>{t('w_pvd2')}</li>
@@ -186,8 +190,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 </div>
             </section>
 
+
+           
             {/* Contact */}
-            <section id="contact">
+            {/* <section id="contact">
                 <div className="container">
                     <h2>{t('contact_title')}</h2>
                     <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 mt-3">
@@ -196,7 +202,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                         <Link className="border border-[#e5eee9] rounded-[20px] p-4 bg-white" href="mailto:partners@dimahandle.eco">{t('contact_cta3')}</Link>
                     </div>
                 </div>
-            </section>
+            </section> */}
         </>
     );
 }
