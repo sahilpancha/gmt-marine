@@ -6,4 +6,5 @@ export interface ISizeModel extends IBaseCreateRequest, IBaseUpdateRequest {
     length: number;
     width: number;
     height: number;
+    image: string;
 }
