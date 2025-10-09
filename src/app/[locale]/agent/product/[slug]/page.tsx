@@ -1,0 +1,386 @@
+'use client';
+
+import CounterInput from '@/FormikFields/CounterInput';
+import { IFinishModel } from '@/models/finish';
+import { IProductModel } from '@/models/product';
+import { ISizeModel } from '@/models/size';
+import finishService from '@/services/finish-service';
+import orderService from '@/services/order-service';
+import productService from '@/services/product-service';
+import sizeService from '@/services/size-service';
+import { convertCurrency, convertlbhValue } from '@/utils/common-function';
+import { HttpStatusCode } from '@/utils/enums';
+import {
+  Button,
+  Card,
+  CardBody,
+  Image,
+  Select,
+  SelectItem,
+} from '@heroui/react';
+import { useTranslations } from 'next-intl';
+import { useParams } from 'next/navigation';
+import { useRouter } from 'next13-progressbar';
+import { useEffect, useState } from 'react';
+import toast from 'react-hot-toast';
+import { IoMdClose } from 'react-icons/io';
+import { useSelector } from 'react-redux';
+
+const AddProduct = () => {
+  const router = useRouter();
+  const params = useParams();
+  const t = useTranslations();
+  const slug = (params && (params as any).slug) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[3] : '1');
+  const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
+  const userData = useSelector((state: any) => state?.UserData);
+  const [product, setProduct] = useState<IProductModel | null>(null);
+  const [sizes, setSizes] = useState<ISizeModel[] | []>([]);
+  const [finishes, setFinishes] = useState<IFinishModel[] | []>([]);
+
+  useEffect(() => {
+    if (slug) {
+      fetchProductById(+slug)
+      fetchSizes(+slug)
+      fetchFinishes()
+    }
+  }, []);
+
+  const fetchProductById = async (id: number) => {
+    await productService
+      .getProductById(id)
+      .then((response) => {
+        if (response?.data?.statusCode === HttpStatusCode.Success) {
+          setProduct(response?.data?.data);
+        } else {
+          setProduct(null);
+        }
+      });
+  };
+
+  const fetchSizes = async (id: number) => {
+    const payload = {
+      product_id: id
+    }
+    await sizeService
+      .getAllSizes(payload)
+      .then((response) => {
+        if (response?.data?.statusCode === HttpStatusCode.Success) {
+          setSizes(response?.data?.data);
+        } else {
+          setSizes([]);
+        }
+      });
+  };
+
+  const fetchFinishes = async () => {
+    await finishService
+      .getAllFinishes()
+      .then((response) => {
+        if (response?.data?.statusCode === HttpStatusCode.Success) {
+          setFinishes(response?.data?.data);
+        } else {
+          setFinishes([]);
+        }
+      });
+  };
+
+  const [selectedSize, setSelectedSize] = useState<ISizeModel | null>(null);
+  const [selectedColor, setSelectedColor] = useState<string>('');
+
+  const piecesPerBox = (product as any)?.pieces_per_box ?? (product as any)?.piecesPerBox ?? 240;
+  const unitPrice = product?.price ?? 0.2;
+  const pricePerBox = +(unitPrice * piecesPerBox).toFixed(2);
+
+  const [preQuantity, setPreQuantity] = useState<number>(1);
+  const [inCurrencyTotal, setInCurrencyTotal] = useState<number | null>(null);
+  const [boxes, setBoxes] = useState<Array<{ id: string; size_id: number; size_label: string; color_id: number; color_name: string; quantity: number, total_pieces: number, price_per_piece: number }>>([]);
+
+  const createCarton = () => {
+    if (!selectedSize || !selectedColor) return;
+
+    const objColor = finishes?.find(f => f.id == selectedColor);
+
+    if (!objColor) return;
+
+    if (preQuantity <= 0) return;
+
+    const newBox = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+      size_id: Number(selectedSize.id),
+      size_label: convertlbhValue(selectedSize.length, selectedSize.width, selectedSize.height),
+      color_id: Number(objColor.id),
+      color_name: objColor.name || '',
+      quantity: preQuantity || 1,
+      total_pieces: preQuantity * piecesPerBox,
+      price_per_piece: Number(effectiveUnitPrice.toFixed(2))
+    };
+    setBoxes(prev => [...prev, newBox]);
+    setSelectedSize(null);
+    setSelectedColor('0');
+    setPreQuantity(1);
+  };
+
+  const removeBox = (id: string) => setBoxes(prev => prev.filter(b => b.id !== id));
+
+  const subtotal = boxes.reduce((sum, b) => sum + b.quantity * pricePerBox, 0);
+  const totalBoxesCount = boxes.reduce((sum, b) => sum + b.quantity, 0);
+  const discountPercent = totalBoxesCount >= 4 ? 0.10 : (totalBoxesCount >= 2 ? 0.05 : 0);
+  const discountAmount = subtotal * discountPercent;
+  const finalTotal = subtotal - discountAmount;
+  const effectiveUnitPrice = +(unitPrice * (1 - discountPercent)).toFixed(2);
+  const effectivePricePerBox = +(pricePerBox * (1 - discountPercent)).toFixed(2);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const buildOrderPayload = () => {
+    const order_items = boxes.map(b => ({
+      product_id: Number(product?.id),
+      size_id: b.size_id,
+      finish_id: b.color_id,
+      quantity: b.quantity,
+      unit_price: effectivePricePerBox,
+      total_price: +(b.quantity * effectivePricePerBox).toFixed(2),
+      pieces_per_box: piecesPerBox,
+      price_per_piece: effectiveUnitPrice,
+    }));
+
+    return {
+      order_items,
+      sub_total: +subtotal.toFixed(2),
+      discount: +discountAmount.toFixed(2),
+      total: +finalTotal.toFixed(2),
+    };
+  };
+
+  const handleBuyNow = async () => {
+    if (boxes.length === 0) return;
+
+    setIsSubmitting(true);
+    const payload = buildOrderPayload();
+
+    await orderService
+      .createOrder(payload)
+      .then((response) => {
+        if (response?.data?.statusCode === HttpStatusCode.Success) {
+          toast.success(response?.data?.message);
+          router.push(`/${locale}/reseller/orders/order-confirmed`);
+        }
+      });
+
+    setIsSubmitting(false);
+  };
+
+  useEffect(() => {
+    const fetchConversion = async () => {
+      const userCurrency = userData.currency;
+      const converted = await convertCurrency(finalTotal, 'USD', userCurrency);
+      console.log("🚀 ~ fetchConversion ~ converted:", converted)
+      if (!converted?.convertedAmount) return;
+      setInCurrencyTotal(Number(converted?.convertedAmount));
+      // console.log("✅ Converted Amount (INR):", converted);
+    };
+
+    if (finalTotal > 0) fetchConversion();
+  }, [finalTotal]);
+
+  return (
+    <div className='grid grid-cols-6 md:grid-cols-12 gap-6 md:gap-4 justify-center p-4'>
+      <div className="col-span-6 md:col-span-6">
+        <div className="relative w-[80%]">
+          <Image
+            alt="Product image"
+            className="object-cover"
+            height={450}
+            shadow="md"
+            src={product?.secondary_image ? (process.env.NEXT_IMAGE_URL + product?.secondary_image) : undefined}
+            width="100%"
+          />
+          <div className="absolute z-10 top-1/2 -right-1/2 -translate-x-1/2 -translate-y-1/2 w-[50%] h-[50%]">
+            <Image
+              alt="Product image"
+              className="object-cover"
+              height={275}
+              shadow="md"
+              src={product?.primary_image ? (process.env.NEXT_IMAGE_URL + product?.primary_image) : undefined}
+              width="100%"
+            />
+          </div>
+        </div>
+      </div>
+      <div className='col-span-6 md:col-span-6'>
+        <Card
+          isBlurred
+          className="border-none bg-white/80 dark:bg-default-100/50 max-full"
+          shadow="md"
+        >
+          <CardBody className="relative">
+            <h2>{product?.name ?? 'Pulls'}</h2>
+            <p className="text-small text-text-secondary border-b-1 border-b-[#e5eee9] py-3">{product?.description ?? 'The T-Bar aluminium handle shown above features a sleek, modern cylindrical design, offering durability and a comfortable grip. Available in multiple sizes, it’s perfect for cabinets, drawers, and doors, enhancing both style and functionality.'}</p>
+            <div className="py-4">
+              <p className="mb-2 text-small">{t('select_size')}</p>
+              <div className="flex flex-wrap gap-2">
+                {sizes.map(sz => (
+                  <button
+                    key={sz?.id}
+                    onClick={() => setSelectedSize(sz)}
+                    className={`px-3 py-1 rounded-md border w-[170px] ${selectedSize?.id === sz?.id ? 'border-primary bg-primary/20' : 'border-gray-300 bg-white/50'}`}
+                  >
+                    {convertlbhValue(sz?.length, sz?.width, sz?.height)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="flex flex-wrap gap-2 items-center">
+                <Select
+                  className="max-w-xs"
+                  label={t('select_finish')}
+                  placeholder={t('select_finish')}
+                  labelPlacement='outside'
+                  selectedKeys={selectedColor}
+                  variant="bordered"
+                  onChange={(e) => setSelectedColor && setSelectedColor(e.target.value)}
+                >
+                  {finishes.map((finish) => (
+                    <SelectItem key={finish.id}>{finish.name}</SelectItem>
+                  ))}
+                </Select>
+              </div>
+            </div>
+
+            <div className="flex justify-between items-end py-4">
+              <div>
+                <div className="text-small text-text-secondary">{t('unit_price')}</div>
+                <div className="font-medium">${unitPrice.toFixed(2)}</div>
+                <div className="text-small text-text-secondary">{t('pieces_per_carton')}</div>
+                <div className="font-medium">{piecesPerBox}</div>
+              </div>
+              <div className='flex items-center gap-2'>
+                <CounterInput
+                  value={preQuantity}
+                  onChange={(v) => setPreQuantity(Math.max(1, v))}
+                  min={1}
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-2 items-center">
+              <div className="flex items-center gap-3">
+                <Button color="primary" variant="shadow" onClick={createCarton} isDisabled={!selectedSize || !selectedColor}>
+                  {t('create_carton')}
+                </Button>
+              </div>
+              <div>
+                <div className="text-small text-text-secondary">
+                  {selectedSize ? `${t('selected_size')}: ${convertlbhValue(selectedSize.length, selectedSize.width, selectedSize.height)}` : t('no_size')}
+                </div>
+                <div className="text-small text-text-secondary">
+                  {(selectedColor && selectedColor != '0') ? `${t('selected_finish')}: ${finishes?.find(f => f.id == selectedColor)?.name}` : t('no_finish')}
+                </div>
+              </div>
+            </div>
+          </CardBody>
+        </Card>
+
+      </div>
+      <div className='col-span-12'>
+        {boxes.length > 0 && (
+          <div className='grid grid-cols-6 md:grid-cols-12 gap-6 md:gap-4 justify-center'>
+            <div className="col-span-6 md:col-span-8">
+              <Card
+                isBlurred
+                className="border-none bg-white/80 dark:bg-default-100/50 w-full mt-4"
+                shadow="md"
+              >
+                <CardBody>
+                  <div className='pb-4'>
+                    <h4 className="mb-2">{t('created_cartons')}</h4>
+                    <div className="grid grid-cols-1 gap-3">
+                      {boxes.map(b => (
+                        <div key={b.id} className="flex items-center justify-between gap-3 p-3 border-b-1 border-[#e5eee9] last:border-b-0 bg-white/60 relative">
+                          <div className="flex justify-center items-center gap-2">
+                            <div className="flex flex-col items-start justify-center gap-2">
+                              <div className="text-small text-text-secondary">{t('size')}:</div>
+                              <div className="text-small text-text-secondary">{t('finish')}:</div>
+                            </div>
+                            <div className="flex flex-col items-start justify-center gap-1">
+                              <div className="font-medium text-black">{b.size_label}</div>
+                              <div className="font-medium text-black">{b.color_name}</div>
+                            </div>
+                          </div>
+                          <div className="flex justify-center items-center gap-2">
+                            <div className="flex flex-col items-start justify-center gap-2">
+                              <div className="text-small text-text-secondary">{t('total_pieces')}:</div>
+                              <div className="text-small text-text-secondary">{t('price_per_piece')}:</div>
+                            </div>
+                            <div className="flex flex-col items-start justify-center gap-1">
+                              <div className="font-medium text-black">{b.quantity * piecesPerBox}</div>
+                              <div className="font-medium text-black">${effectiveUnitPrice.toFixed(2)}</div>
+                            </div>
+                          </div>
+                          <div className="flex flex-col items-end gap-2">
+                            <IoMdClose className='text-xl text-danger cursor-pointer' onClick={() => removeBox(b.id)} />
+                            <div className="flex items-center gap-2">
+                              <CounterInput
+                                value={b.quantity}
+                                onChange={(v) => {
+                                  const newQty = Math.max(1, v);
+                                  setBoxes(prev => prev.map(pb => pb.id === b.id ? { ...pb, quantity: newQty, total_pieces: newQty * piecesPerBox } : pb));
+                                }}
+                                min={1}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </CardBody>
+              </Card>
+            </div>
+            <div className="col-span-6 md:col-span-4">
+              <Card
+                isBlurred
+                className="border-none bg-white/80 dark:bg-default-100/50 w-full mt-4"
+                shadow="md"
+              >
+                <CardBody>
+                  <div>
+                    <h4 className="mb-2">{t('price_details')}</h4>
+                    <div className="space-y-2 mb-3">
+                      <div className="flex justify-between items-center">
+                        <div>
+                          <div className="text-small text-text-secondary">{t('subtotal')}</div>
+                          <div className="text-small text-text-secondary">{t('based_on_pieces_carton', { piecesPerBox: piecesPerBox })}</div>
+                        </div>
+                        <div className="font-medium">${subtotal.toFixed(2)}</div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <div className="text-small text-text-secondary">{t('discount')} {discountPercent > 0 ? `(${(discountPercent * 100).toFixed(0)}%)` : ''}</div>
+                        <div className="font-medium text-danger">-${discountAmount.toFixed(2)}</div>
+                      </div>
+                      {/* don't show effective per-box price here; per-piece discounted price is shown per box */}
+                      <div className="flex justify-between items-center border-t-1 border-t-[#e5eee9] pt-2">
+                        <div className="font-medium">{t('final_total')}</div>
+                        <div className="font-medium">${finalTotal.toFixed(2)}</div>
+                      </div>
+                      <div className="flex justify-between items-center border-t-1 border-t-[#e5eee9] pt-2">
+                        <div className="font-medium">{'Total In Your Cuurency'}</div>
+                        <div className="font-medium">{userData?.currencySymbol} {inCurrencyTotal?.toFixed(2)}</div>
+                      </div>
+                    </div>
+                    <Button color="primary" variant="shadow" className="w-full" onClick={handleBuyNow} isDisabled={boxes.length === 0 || isSubmitting}>
+                      {isSubmitting ? t('processing') : t('buy_now_btn')}
+                    </Button>
+                  </div>
+                </CardBody>
+              </Card>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export default AddProduct
