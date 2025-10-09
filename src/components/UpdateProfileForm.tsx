@@ -10,6 +10,8 @@ import React from 'react';
 import toast from 'react-hot-toast';
 import "react-country-state-city/dist/react-country-state-city.css";
 import authService from '@/services/auth-service';
+import { useDispatch } from 'react-redux';
+import { adminLogin } from '@/store/slices/authSlice';
 
 interface UpdateProfileFormProps {
     user: any;
@@ -18,6 +20,7 @@ interface UpdateProfileFormProps {
 }
 
 const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, handleDialogClose }) => {
+    const dispatch = useDispatch();
 
     const initialState = {
         first_name: "",
@@ -59,6 +62,7 @@ const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, h
             .then(response => {
                 if (response?.data?.statusCode === HttpStatusCode.Success) {
                     toast.success("Profile updated successfully");
+                    dispatch(adminLogin(response?.data?.data));
                     onSubmit();
                 }
             })

@@ -46,6 +46,8 @@ export default function SignupPage() {
         city: '',
         cityId: 0,
         zip: '',
+        currency: '',
+        currencySymbol: '',
     };
 
     const step1Schema = Yup.object({
@@ -63,7 +65,7 @@ export default function SignupPage() {
         country: Yup.string().required(t('validation_required')),
         province: Yup.string().required(t('validation_required')),
         city: Yup.string().required(t('validation_required')),
-        zip: Yup.string().required(t('validation_required')),
+        zip: Yup.string().required(t('validation_required'))
     });
 
     const yupToFormErrors = (err: any) => {
@@ -286,9 +288,11 @@ export default function SignupPage() {
                                             <CountrySelect
                                                 inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
                                                 onChange={(e: any) => {
-                                                    console.log(e)
+                                                    console.log("🚀 ~ e:", e.currency_symbol);
                                                     setFieldValue('countryId', e.id);
                                                     setFieldValue('country', e.name);
+                                                    setFieldValue('currency', e.currency);
+                                                    setFieldValue('currencySymbol', e.currency_symbol);
                                                 }}
                                                 placeHolder="Select Country"
                                             />

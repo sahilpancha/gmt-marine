@@ -21,6 +21,8 @@ export interface ILoginResponseModel {
     provinceId: number | null;
     cityId: number | null;
     zip: string;
+    currency: string;
+    currencySymbol: string;
 }
 
 export interface IForgotPasswordEmailModel {

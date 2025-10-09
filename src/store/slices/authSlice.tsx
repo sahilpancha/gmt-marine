@@ -20,6 +20,8 @@ const initialState: IAuthState = {
     provinceId: null,
     cityId: null,
     zip: '',
+    currency: '',
+    currencySymbol: '',
 };
 
 const authSlice = createSlice({
@@ -45,6 +47,8 @@ const authSlice = createSlice({
             state.provinceId = action.payload.provinceId;
             state.cityId = action.payload.cityId;
             state.zip = action.payload.zip;
+            state.currency = action.payload.currency;
+            state.currencySymbol = action.payload.currencySymbol;
         },
         adminLogout: () => initialState,
     },

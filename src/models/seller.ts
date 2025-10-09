@@ -16,6 +16,8 @@ export interface ISellerSignupModel extends IBaseCreateRequest, IBaseUpdateReque
   city: string;
   cityId: number;
   zip: string;
+  currency: string;
+  currencySymbol: string;
   mobile?: string;
   confirm_password?: string;
 }

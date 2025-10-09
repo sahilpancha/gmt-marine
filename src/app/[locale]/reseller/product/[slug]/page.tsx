@@ -8,7 +8,7 @@ import finishService from '@/services/finish-service';
 import orderService from '@/services/order-service';
 import productService from '@/services/product-service';
 import sizeService from '@/services/size-service';
-import { convertlbhValue } from '@/utils/common-function';
+import { convertCurrency, convertlbhValue } from '@/utils/common-function';
 import { HttpStatusCode } from '@/utils/enums';
 import {
   Button,
@@ -24,6 +24,7 @@ import { useRouter } from 'next13-progressbar';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { IoMdClose } from 'react-icons/io';
+import { useSelector } from 'react-redux';
 
 const AddProduct = () => {
   const router = useRouter();
@@ -31,7 +32,7 @@ const AddProduct = () => {
   const t = useTranslations();
   const slug = (params && (params as any).slug) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[3] : '1');
   const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
-
+  const userData = useSelector((state: any) => state?.UserData);
   const [product, setProduct] = useState<IProductModel | null>(null);
   const [sizes, setSizes] = useState<ISizeModel[] | []>([]);
   const [finishes, setFinishes] = useState<IFinishModel[] | []>([]);
@@ -91,7 +92,7 @@ const AddProduct = () => {
   const pricePerBox = +(unitPrice * piecesPerBox).toFixed(2);
 
   const [preQuantity, setPreQuantity] = useState<number>(1);
-
+  const [inCurrencyTotal, setInCurrencyTotal] = useState<number | null>(null);
   const [boxes, setBoxes] = useState<Array<{ id: string; size_id: number; size_label: string; color_id: number; color_name: string; quantity: number, total_pieces: number, price_per_piece: number }>>([]);
 
   const createCarton = () => {
@@ -168,27 +169,42 @@ const AddProduct = () => {
     setIsSubmitting(false);
   };
 
+  useEffect(() => {
+    const fetchConversion = async () => {
+      const userCurrency = userData.currency;
+      const converted = await convertCurrency(finalTotal, 'USD', userCurrency);
+      console.log("🚀 ~ fetchConversion ~ converted:", converted)
+      if (!converted?.convertedAmount) return;
+      setInCurrencyTotal(Number(converted?.convertedAmount));
+      // console.log("✅ Converted Amount (INR):", converted);
+    };
+
+    if (finalTotal > 0) fetchConversion();
+  }, [finalTotal]);
+
   return (
     <div className='grid grid-cols-6 md:grid-cols-12 gap-6 md:gap-4 justify-center p-4'>
       <div className="col-span-6 md:col-span-6">
-        <div className="relative w-[80%]">
+        <div className="relative">
           <Image
             alt="Product image"
-            className="object-cover"
-            height={450}
-            shadow="md"
+            className="object-contain rounded-[20px]"
+            height="100%"
             src={product?.secondary_image ? (process.env.NEXT_IMAGE_URL + product?.secondary_image) : ''}
             width="100%"
           />
-          <div className="absolute z-10 top-1/2 -right-1/2 -translate-x-1/2 -translate-y-1/2 w-[50%] h-[50%]">
-            <Image
-              alt="Product image"
-              className="object-cover"
-              height={275}
-              shadow="md"
-              src={product?.primary_image ? (process.env.NEXT_IMAGE_URL + product?.primary_image) : ''}
-              width="100%"
-            />
+          <div className="absolute z-10 -bottom-[70px] left-[100px] w-[50%] h-[40%]">
+            <div className='h-[300px] w-[400px]'>
+              <Image
+                alt="Product image"
+                className="object-contain"
+                height="100%"
+                src={(selectedSize && selectedSize.image)
+                  ? (process.env.NEXT_IMAGE_URL + selectedSize.image)
+                  : (product?.primary_image ? (process.env.NEXT_IMAGE_URL + product?.primary_image) : '')}
+                width="100%"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -337,7 +353,7 @@ const AddProduct = () => {
                       <div className="flex justify-between items-center">
                         <div>
                           <div className="text-small text-text-secondary">{t('subtotal')}</div>
-                          <div className="text-small text-text-secondary">{t('based_on_pieces_carton', {piecesPerBox: piecesPerBox})}</div>
+                          <div className="text-small text-text-secondary">{t('based_on_pieces_carton', { piecesPerBox: piecesPerBox })}</div>
                         </div>
                         <div className="font-medium">${subtotal.toFixed(2)}</div>
                       </div>
@@ -349,6 +365,10 @@ const AddProduct = () => {
                       <div className="flex justify-between items-center border-t-1 border-t-[#e5eee9] pt-2">
                         <div className="font-medium">{t('final_total')}</div>
                         <div className="font-medium">${finalTotal.toFixed(2)}</div>
+                      </div>
+                      <div className="flex justify-between items-center border-t-1 border-t-[#e5eee9] pt-2">
+                        <div className="font-medium">{'Total In Your Cuurency'}</div>
+                        <div className="font-medium">{userData?.currencySymbol} {inCurrencyTotal?.toFixed(2)}</div>
                       </div>
                     </div>
                     <Button color="primary" variant="shadow" className="w-full" onClick={handleBuyNow} isDisabled={boxes.length === 0 || isSubmitting}>

@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     experimental: {},
     env: {
         NEXT_BASE_URL: "http://localhost:8001/api",
+        NEXT_UPLOAD_URL: "http://localhost:8001/upload/",
         NEXT_IMAGE_URL: "http://localhost:8001",
         NEXT_CIPHER: "di/\/\@#@/\/d!3",
     },

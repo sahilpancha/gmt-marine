@@ -15,6 +15,11 @@ const addAgent = async (requestBody: ISellerSignupModel): Promise<AxiosResponse<
 const updateAgent = async (id: number, requestBody: ISellerSignupModel): Promise<AxiosResponse<ApiResponseModel<any>>> =>
     httpService.put<ApiResponseModel<any>>(`${endPointBaseURL}/${id}`, requestBody);
 
+
+const getAllDashboardTiles = async (start_date: string, end_date: string,): Promise<AxiosResponse<ApiResponseModel<any>>> =>
+    httpService.get<ApiResponseModel<any>>(`${endPointBaseURL}/?${start_date ? `start_date=${start_date}` : ""}${end_date ? `&end_date=${end_date}` : ''
+        }`);
+
 const getAllAgent = async (
     search: string,
     status: string,
@@ -34,8 +39,9 @@ const getCountryAgent = async (): Promise<AxiosResponse<ApiResponseModel<any>>> 
 export default {
     addAgent,
     updateAgent,
-    getAllAgent,
+    getAllDashboardTiles,
     updateAgentStatus,
     deleteAgent,
-    getCountryAgent
+    getCountryAgent,
+    getAllAgent
 };
