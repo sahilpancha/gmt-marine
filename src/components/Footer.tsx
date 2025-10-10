@@ -20,7 +20,7 @@ export default async function Footer({ locale }: { locale: string }) {
           {/* Footer Column 1 */}
           <div className="w-[160px] sm:w-1/2 md:w-1/4 px-4 mb-8 md:mb-0">
             <a href="#">
-              <img src="./logo-removebg-preview-white.png" alt="logo" className="mb-4 w-[160px] " />
+              <img src="/logo-removebg-preview-white.png" alt="logo" className="mb-4 w-[160px] " />
             </a>
             <p className="text-[16px] mb-5 text-white ">
               {t('foot_desc')}

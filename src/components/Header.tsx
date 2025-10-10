@@ -32,7 +32,7 @@ export default function Header({ locale }: { locale: string }) {
                         {/* Logo */}
                         <div className="flex items-center font-extrabold">
                             <Link href={`/${locale}`}>
-                                <img src="./logo-removebg-preview.png" alt="dima handle" className="h-16" />
+                                <img src="/logo-removebg-preview.png" alt="dima handle" className="h-16" />
                             </Link>
                         </div>
 
