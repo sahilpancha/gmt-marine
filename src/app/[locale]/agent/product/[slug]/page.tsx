@@ -17,6 +17,8 @@ import {
   Image,
   Select,
   SelectItem,
+  Tab,
+  Tabs,
 } from '@heroui/react';
 import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
@@ -25,6 +27,17 @@ import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { IoMdClose } from 'react-icons/io';
 import { useSelector } from 'react-redux';
+
+const qtyType = [
+  {
+    title: 'Cartoons',
+    value: 'cartoons'
+  },
+  {
+    title: 'Pieces',
+    value: 'pieces'
+  }
+]
 
 const AddProduct = () => {
   const router = useRouter();
@@ -86,6 +99,7 @@ const AddProduct = () => {
 
   const [selectedSize, setSelectedSize] = useState<ISizeModel | null>(null);
   const [selectedColor, setSelectedColor] = useState<string>('');
+  const [selectedType, setSelectedType] = useState<string>('cartoons');
 
   const piecesPerBox = (product as any)?.pieces_per_box ?? (product as any)?.piecesPerBox ?? 240;
   const unitPrice = product?.price ?? 0.2;
@@ -111,18 +125,21 @@ const AddProduct = () => {
       color_id: Number(objColor.id),
       color_name: objColor.name || '',
       quantity: preQuantity || 1,
-      total_pieces: preQuantity * piecesPerBox,
+      total_pieces: (selectedType && selectedType === 'pieces') ? preQuantity : preQuantity * piecesPerBox,
       price_per_piece: Number(effectiveUnitPrice.toFixed(2))
     };
+    console.log("🚀 ~ createCarton ~ newBox:", newBox.total_pieces)
+    const initialQty = (selectedType && selectedType === 'pieces') ? 240 : 1
     setBoxes(prev => [...prev, newBox]);
     setSelectedSize(null);
     setSelectedColor('0');
-    setPreQuantity(1);
+    setPreQuantity(initialQty);
+
   };
 
   const removeBox = (id: string) => setBoxes(prev => prev.filter(b => b.id !== id));
 
-  const subtotal = boxes.reduce((sum, b) => sum + b.quantity * pricePerBox, 0);
+  const subtotal = boxes.reduce((sum, b) => sum + b.total_pieces * unitPrice, 0);
   const totalBoxesCount = boxes.reduce((sum, b) => sum + b.quantity, 0);
   const discountPercent = totalBoxesCount >= 4 ? 0.10 : (totalBoxesCount >= 2 ? 0.05 : 0);
   const discountAmount = subtotal * discountPercent;
@@ -162,7 +179,7 @@ const AddProduct = () => {
       .then((response) => {
         if (response?.data?.statusCode === HttpStatusCode.Success) {
           toast.success(response?.data?.message);
-          router.push(`/${locale}/reseller/orders/order-confirmed`);
+          router.push(`/${locale}/agent/orders/order-confirmed`);
         }
       });
 
@@ -206,7 +223,7 @@ const AddProduct = () => {
           </div>
         </div>
       </div>
-      <div className='col-span-6 md:col-span-6'>
+      {/* <div className='col-span-6 md:col-span-6'>
         <Card
           isBlurred
           className="border-none bg-white/80 dark:bg-default-100/50 max-full"
@@ -255,13 +272,47 @@ const AddProduct = () => {
                 <div className="text-small text-text-secondary">{t('pieces_per_carton')}</div>
                 <div className="font-medium">{piecesPerBox}</div>
               </div>
-              <div className='flex items-center gap-2'>
-                <CounterInput
-                  value={preQuantity}
-                  onChange={(v) => setPreQuantity(Math.max(1, v))}
-                  min={1}
-                />
+
+              <div className="flex flex-col gap-3">
+                <Tabs
+                  aria-label="Select Qty Type"
+                  selectedKey={selectedType}
+                  onSelectionChange={(key) => {
+                    const value = key.toString();
+                    console.log("🚀 ~ preQuantity:", preQuantity);
+
+                    if (value === 'pieces' && preQuantity) {
+                      const finalPiece = preQuantity * 240;
+                      setPreQuantity(finalPiece);
+                    } else if (value === 'cartoons' && preQuantity) {
+                      const finalPiece = preQuantity / 240;
+                      setPreQuantity(finalPiece);
+                    }
+
+                    setSelectedType(value);
+                    console.log("🚀 ~ selectedType:", value);
+                  }}
+                  variant="bordered"
+                  color="primary"
+                >
+                  {qtyType.map((type) => (
+                    <Tab key={type.value} title={type.title} />
+                  ))}
+                </Tabs>
+
+                <div className="flex justify-between items-center gap-2">
+                  <CounterInput
+                    value={preQuantity}
+                    onChange={(v) => {
+                      console.log("🚀 ~ v:", v)
+                      setPreQuantity(Math.max(1, v))
+                    }}
+                    min={(selectedType && selectedType === 'pieces') ? 240 : 1}
+                  />
+                </div>
               </div>
+
+
             </div>
 
             <div className="flex gap-2 items-center">
@@ -282,7 +333,133 @@ const AddProduct = () => {
           </CardBody>
         </Card>
 
+      </div> */}
+      <div className="col-span-6 md:col-span-6">
+        <Card
+          isBlurred
+          className="border-none bg-white/80 dark:bg-default-100/50 max-full"
+          shadow="md"
+        >
+          <CardBody className="relative space-y-6">
+            {/* Product Name + Description */}
+            <div>
+              <h2 className="text-lg font-semibold">{product?.name ?? 'Pulls'}</h2>
+              <p className="text-small text-text-secondary border-b border-[#e5eee9] py-3">
+                {product?.description ?? 'The T-Bar aluminium handle shown above features a sleek, modern cylindrical design, offering durability and a comfortable grip. Available in multiple sizes, it’s perfect for cabinets, drawers, and doors, enhancing both style and functionality.'}
+              </p>
+            </div>
+
+            {/* Select Size */}
+            <div>
+              <p className="mb-2 text-small font-medium">{t('select_size')}</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {sizes.map(sz => (
+                  <button
+                    key={sz?.id}
+                    onClick={() => setSelectedSize(sz)}
+                    className={`px-3 py-1 rounded-md border text-sm transition-all duration-200 ${selectedSize?.id === sz?.id
+                      ? 'border-primary bg-primary/20 text-primary font-medium'
+                      : 'border-gray-300 bg-white hover:bg-gray-100'
+                      }`}
+                  >
+                    {convertlbhValue(sz?.length, sz?.width, sz?.height)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Select Finish */}
+            <div>
+              <p className="mb-2 text-small font-medium">{t('select_finish')}</p>
+              <Select
+                className="max-w-xs"
+                placeholder={t('select_finish')}
+                selectedKeys={selectedColor}
+                variant="bordered"
+                onChange={(e) => setSelectedColor && setSelectedColor(e.target.value)}
+              >
+                {finishes.map((finish) => (
+                  <SelectItem key={finish.id}>{finish.name}</SelectItem>
+                ))}
+              </Select>
+            </div>
+
+            {/* Price + Quantity Section */}
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 border-t border-gray-200 pt-4">
+              {/* Left: Price details */}
+              <div className="space-y-1">
+                <div className="text-small text-text-secondary">{t('unit_price')}</div>
+                <div className="font-semibold text-lg text-black">${unitPrice.toFixed(2)}</div>
+
+                <div className="text-small text-text-secondary">{t('pieces_per_carton')}</div>
+                <div className="font-medium text-black">{piecesPerBox}</div>
+              </div>
+
+              {/* Right: Quantity + Type */}
+              <div className="flex flex-col items-end gap-3">
+                <Tabs
+                  aria-label="Select Qty Type"
+                  selectedKey={selectedType}
+                  onSelectionChange={(key) => {
+                    const value = key.toString();
+                    console.log("🚀 ~ preQuantity:", preQuantity);
+
+                    if (value === 'pieces' && preQuantity) {
+                      const finalPiece = preQuantity * 240;
+                      setPreQuantity(finalPiece);
+                    } else if (value === 'cartoons' && preQuantity) {
+                      const finalPiece = preQuantity / 240;
+                      setPreQuantity(finalPiece);
+                    }
+
+                    setSelectedType(value);
+                    console.log("🚀 ~ selectedType:", value);
+                  }}
+                  variant="bordered"
+                  color="primary"
+                >
+                  {qtyType.map((type) => (
+                    <Tab key={type.value} title={type.title} />
+                  ))}
+                </Tabs>
+
+                <CounterInput
+                  value={preQuantity}
+                  onChange={(v) => setPreQuantity(Math.max(1, v))}
+                  min={(selectedType && selectedType === 'pieces') ? 240 : 1}
+                />
+              </div>
+            </div>
+
+            {/* CTA Section */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-4 border-t border-gray-200">
+              <Button
+                color="primary"
+                variant="shadow"
+                onClick={createCarton}
+                isDisabled={!selectedSize || !selectedColor}
+                className="w-full sm:w-auto"
+              >
+                {t('create_carton')}
+              </Button>
+
+              <div className="text-small text-text-secondary space-y-1">
+                <div>
+                  {selectedSize
+                    ? `${t('selected_size')}: ${convertlbhValue(selectedSize.length, selectedSize.width, selectedSize.height)}`
+                    : t('no_size')}
+                </div>
+                <div>
+                  {(selectedColor && selectedColor !== '0')
+                    ? `${t('selected_finish')}: ${finishes?.find(f => f.id == selectedColor)?.name}`
+                    : t('no_finish')}
+                </div>
+              </div>
+            </div>
+          </CardBody>
+        </Card>
       </div>
+
       <div className='col-span-12'>
         {boxes.length > 0 && (
           <div className='grid grid-cols-6 md:grid-cols-12 gap-6 md:gap-4 justify-center'>
@@ -296,8 +473,10 @@ const AddProduct = () => {
                   <div className='pb-4'>
                     <h4 className="mb-2">{t('created_cartons')}</h4>
                     <div className="grid grid-cols-1 gap-3">
-                      {boxes.map(b => (
-                        <div key={b.id} className="flex items-center justify-between gap-3 p-3 border-b-1 border-[#e5eee9] last:border-b-0 bg-white/60 relative">
+                      {boxes.map(b => {
+                        console.log("🚀 ~ b:", b)
+
+                        return (<div key={b.id} className="flex items-center justify-between gap-3 p-3 border-b-1 border-[#e5eee9] last:border-b-0 bg-white/60 relative">
                           <div className="flex justify-center items-center gap-2">
                             <div className="flex flex-col items-start justify-center gap-2">
                               <div className="text-small text-text-secondary">{t('size')}:</div>
@@ -314,25 +493,36 @@ const AddProduct = () => {
                               <div className="text-small text-text-secondary">{t('price_per_piece')}:</div>
                             </div>
                             <div className="flex flex-col items-start justify-center gap-1">
-                              <div className="font-medium text-black">{b.quantity * piecesPerBox}</div>
-                              <div className="font-medium text-black">${effectiveUnitPrice.toFixed(2)}</div>
+                              <div className="font-medium text-black">{b.total_pieces}</div>
+                              <div className="flex items-center gap-2">
+                                {/* Original price (crossed out) */}
+                                {(unitPrice > effectiveUnitPrice) &&  <span className="text-gray-500 line-through text-sm">
+                                  ${unitPrice.toFixed(2)}
+                                </span>}
+
+                                {/* Discounted / Effective price */}
+                                <span className="text-black text-sm">
+                                  ${effectiveUnitPrice.toFixed(2)}
+                                </span>
+                              </div>
                             </div>
                           </div>
                           <div className="flex flex-col items-end gap-2">
-                            <IoMdClose className='text-xl text-danger cursor-pointer' onClick={() => removeBox(b.id)} />
+                            <IoMdClose className='text-xl text-danger cursor-pointer' onClick={() => {
+                              setSelectedType('cartoons')
+                              removeBox(b.id)
+                            }} />
                             <div className="flex items-center gap-2">
-                              <CounterInput
-                                value={b.quantity}
-                                onChange={(v) => {
-                                  const newQty = Math.max(1, v);
-                                  setBoxes(prev => prev.map(pb => pb.id === b.id ? { ...pb, quantity: newQty, total_pieces: newQty * piecesPerBox } : pb));
-                                }}
-                                min={1}
-                              />
+                              <CounterInput value={b.quantity} onChange={(v) => {
+                                const newQty = Math.max(1, v);
+                                setBoxes(prev => prev.map(pb => pb.id === b.id ? { ...pb, quantity: newQty, total_pieces: newQty * piecesPerBox } : pb));
+                              }} min={1} />
+
                             </div>
+                            <p>{(selectedType && selectedType === 'pieces') ? 'Pieces' : 'Cartoons'}</p>
                           </div>
-                        </div>
-                      ))}
+                        </div>);
+                      })}
                     </div>
                   </div>
                 </CardBody>

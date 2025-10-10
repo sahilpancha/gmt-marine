@@ -132,6 +132,7 @@
   "buy_now_btn": "Hemen Satın Al",
   "select_size": "Boyut Seçin",
   "select_finish": "Kaplama Seçin",
+  "select_qty_type": "Miktar türünü seçin",
   "unit_price": "Birim fiyat (adet başına)",
   "pieces_per_carton": "Karton başına parça",
   "create_carton": "Karton Oluştur",

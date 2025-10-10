@@ -106,16 +106,16 @@ const Orders = () => {
 
   React.useEffect(() => {
     (async function fetchAllResellerOrders() {
-      getAllResellerOrders(formRef.current?.values || initialState);
+      getAllAgentOrders(formRef.current?.values || initialState);
     })();
     return () => {
       setResellerOrders([]);
     };
   }, []);
 
-  const getAllResellerOrders = async (filter: IFilter) => {
+  const getAllAgentOrders = async (filter: IFilter) => {
     await orderService
-      .getAllResellerOrders(
+      .getAllAgentOrders(
         filter?.search ? filter?.search : '',
         filter?.date ? DateToLocalDateString(filter?.date) : '',
         filter?.status ? filter?.status : '',
@@ -171,11 +171,11 @@ const Orders = () => {
 
   const handleSetPageDetails = async (filter: IFilter, pageDetail: Pagination) => {
     pageRef.current = pageDetail;
-    await getAllResellerOrders(filter || initialState);
+    await getAllAgentOrders(filter || initialState);
   };
 
   const debouncedResults = React.useMemo(() => {
-    return debounce(getAllResellerOrders, 300);
+    return debounce(getAllAgentOrders, 300);
   }, []);
 
   React.useEffect(() => {
@@ -196,13 +196,13 @@ const Orders = () => {
           onSubmit={(data) => {
             formRef.current = { values: data };
             pageRef.current = { ...pageRef.current, page: Digits.One };
-            getAllResellerOrders(data);
+            getAllAgentOrders(data);
           }}
           enableReinitialize
           onReset={() => {
             formRef.current = { values: null };
             pageRef.current = { ...pageRef.current, page: Digits.One };
-            getAllResellerOrders(initialState);
+            getAllAgentOrders(initialState);
           }}
         >
           {(props) => {

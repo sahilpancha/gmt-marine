@@ -117,7 +117,7 @@ const Product = () => {
                     <div className="flex w-full items-center justify-between">
                       <Button
                         as={Link}
-                        href={`/${locale}/reseller/product/${product.id}`}
+                        href={`/${locale}/agent/product/${product.id}`}
                         color="primary"
                         variant="shadow"
                         className="w-full"

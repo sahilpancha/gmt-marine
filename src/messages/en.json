@@ -157,6 +157,7 @@
   "buy_now_btn": "Buy Now",
   "select_size": "Select Size",
   "select_finish": "Select Finish",
+  "select_qty_type": "Select Qty Type",
   "unit_price": "Unit price (per piece)",
   "pieces_per_carton": "Pieces per carton",
   "create_carton": "Create Carton",
