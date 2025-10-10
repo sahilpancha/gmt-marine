@@ -94,7 +94,7 @@ export default function Header({ locale }: { locale: string }) {
                                 {t('nav_about')}
                             </Link>
                             <Link
-                                href={`/${locale}/perfect-design`}
+                                href={`/${locale}/one-perfect-design`}
                                 className="text-[#000000] hover:text-primary hover:bg-[#8dc84b]/10 p-3 rounded-lg transition-all"
                                 onClick={closeMobileMenu}
                             >
@@ -108,7 +108,7 @@ export default function Header({ locale }: { locale: string }) {
                                 {t('nav_finishes')}
                             </Link>
                             <Link
-                                href={`/${locale}/warranty`}
+                                href={`/${locale}/warranty-certification`}
                                 className="text-[#000000] hover:text-primary hover:bg-[#8dc84b]/10 p-3 rounded-lg transition-all"
                                 onClick={closeMobileMenu}
                             >
