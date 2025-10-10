@@ -14,7 +14,7 @@ export default function Header({ locale }: { locale: string }) {
     const positionClass = pathname?.includes('/became-a-partner') ? 'flex' : 'sticky';
 
     return (
-        <header className={`${positionClass} w-full top-0 z-30 p-3 bg-white backdrop-blur-sm border-b border-[#e5eee9]`}>
+        <header className={`${positionClass} w-full top-0 z-30 p-3 bg-[#E2F9CB] backdrop-blur-sm border-b border-[#e5eee9]`}>
             <div className="container">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center font-extrabold">
@@ -34,7 +34,7 @@ export default function Header({ locale }: { locale: string }) {
                             as={Link}
                             href={`/${locale}/became-a-partner/login`}
                             variant="solid"
-                            className="bg-gradient-primary font-medium rounded-full text-[14px] p-5 text-white"
+                            className="bg-gradient-primary font-medium rounded-1 text-[14px] p-5 text-white"
                         >
                             {t('cta_partner')}
                         </ClientButton>
