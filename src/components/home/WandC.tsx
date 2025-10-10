@@ -88,9 +88,9 @@ const WandC = () => {
                 <div className="container">
                     {/* Header Section */}
                     <div className="text-center mb-16">
-                        <div className="inline-flex items-center px-4 py-2 bg-[#8dc84b]/10 text-[#8dc84b] rounded-full text-sm font-semibold mb-4">
+                        {/* <div className="inline-flex items-center px-4 py-2 bg-[#8dc84b]/10 text-[#8dc84b] rounded-full text-sm font-semibold mb-4">
                             🛡️ QUALITY GUARANTEE
-                        </div>
+                        </div> */}
                         <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
                             {t('w_header')}
                         </h2>
@@ -104,7 +104,7 @@ const WandC = () => {
                         {[
                             {
                                 icon: "./structure-svgrepo-com.svg",
-                                title: t('w_structTitle'),
+                                title: t('w_blockTitle'),
                                 description: "",
                                 items: [
                                     t('w_struct1'),
@@ -113,7 +113,7 @@ const WandC = () => {
                                     t('w_struct4'),
                                     
                                 ],
-                                badge: "EXCEPTIONAL WARRANTIES",
+                                badge: t('w_and_d_1'),
                                gradient: "from-green-500/10 to-green-600/5",
                                 hoverColor: "green"
                             },
@@ -127,7 +127,7 @@ const WandC = () => {
                                     t('w_finish3'),
                                     t('w_finish4')
                                 ],
-                                badge: "EXCEPTIONAL WARRANTIES ",
+                                badge: t('w_and_d_1'),
                                 gradient: "from-green-500/10 to-green-600/5",
                                 hoverColor: "green"
                             },
@@ -142,7 +142,7 @@ const WandC = () => {
                                     t('w_iso4'),
                                     
                                 ],
-                                badge: "TECHNICAL CERTIFICATIONS",
+                                badge: t('w_and_d_2'),
                                 gradient: "from-green-500/10 to-green-600/5",
                                 hoverColor: "green"
                             },
@@ -157,7 +157,7 @@ const WandC = () => {
                                     t('w_acet4'),
                                    
                                 ],
-                                badge: "TECHNICAL CERTIFICATIONS",
+                                badge: t('w_and_d_2'),
                                 gradient: "from-green-500/10 to-green-600/5",
                                 hoverColor: "green"
                             },
@@ -172,7 +172,7 @@ const WandC = () => {
                                     t('w_screw4'),
                                     
                                 ],
-                                badge: "ECO INNOVATION",
+                                badge: t('w_and_d_3'),
                                 gradient: "from-green-500/10 to-green-600/5",
                                 hoverColor: "green"
                             },
@@ -187,7 +187,7 @@ const WandC = () => {
                                     t('w_pvd4'),
                                     
                                 ],
-                                badge: "ECO INNOVATION",
+                                badge: t('w_and_d_3'),
                                 gradient: "from-green-500/10 to-green-600/5",
                                 hoverColor: "green"
                             }
