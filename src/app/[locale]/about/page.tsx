@@ -347,22 +347,35 @@ export default function AboutPage() {
                         </p>
                     </motion.div>
 
-                    <div className="grid md:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <motion.div {...sectionFade(0.14)} className="bg-white rounded-2xl shadow-sm p-6">
-                            <h4 className="font-semibold text-emerald-800 mb-2">100% recyclable</h4>
-                            <p className="text-gray-700 leading-relaxed text-sm">All components are recyclable and designed for circularity.</p>
+                            <h4 className="font-semibold text-emerald-800 mb-2">
+                                {trans("slow_benefit_1_title", "100% recyclable")}
+                            </h4>
+                            <p className="text-gray-700 leading-relaxed text-sm">
+                                {trans("slow_benefit_1_text", "All components are recyclable and designed for circularity.")}
+                            </p>
                         </motion.div>
 
                         <motion.div {...sectionFade(0.18)} className="bg-white rounded-2xl shadow-sm p-6">
-                            <h4 className="font-semibold text-emerald-800 mb-2">Very low carbon emissions</h4>
-                            <p className="text-gray-700 leading-relaxed text-sm">No heavy mining, no melting, no giant molds — a low-energy production chain.</p>
+                            <h4 className="font-semibold text-emerald-800 mb-2">
+                                {trans("slow_benefit_2_title", "Very low carbon emissions")}
+                            </h4>
+                            <p className="text-gray-700 leading-relaxed text-sm">
+                                {trans("slow_benefit_2_text", "No heavy mining, no melting, no giant molds — a low-energy production chain.")}
+                            </p>
                         </motion.div>
 
                         <motion.div {...sectionFade(0.22)} className="bg-white rounded-2xl shadow-sm p-6">
-                            <h4 className="font-semibold text-emerald-800 mb-2">No toxic coatings</h4>
-                            <p className="text-gray-700 leading-relaxed text-sm">PVDuv replaces electrolytic plating — no nickel, no carcinogenic chromium.</p>
+                            <h4 className="font-semibold text-emerald-800 mb-2">
+                                {trans("slow_benefit_3_title", "No toxic coatings")}
+                            </h4>
+                            <p className="text-gray-700 leading-relaxed text-sm">
+                                {trans("slow_benefit_3_text", "PVDuv replaces electrolytic plating — no nickel, no carcinogenic chromium.")}
+                            </p>
                         </motion.div>
                     </div>
+
                 </div>
             </section>
 
@@ -475,22 +488,35 @@ export default function AboutPage() {
                         </p>
                     </motion.div>
 
-                    <div className="grid md:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <motion.div {...sectionFade(0.12)} className="bg-white rounded-2xl shadow-sm p-6 text-center">
-                            <h4 className="font-semibold text-emerald-800 mb-2">ISO 9227 96h+</h4>
-                            <p className="text-gray-600 text-sm">Salt spray resistance certified for durability.</p>
+                            <h4 className="font-semibold text-emerald-800 mb-2">
+                                {trans("auth_iso_title", "ISO 9227 96h+")}
+                            </h4>
+                            <p className="text-gray-600 text-sm">
+                                {trans("auth_iso_text", "Salt spray resistance certified for durability.")}
+                            </p>
                         </motion.div>
 
                         <motion.div {...sectionFade(0.16)} className="bg-white rounded-2xl shadow-sm p-6 text-center">
-                            <h4 className="font-semibold text-emerald-800 mb-2">15+ year warranty</h4>
-                            <p className="text-gray-600 text-sm">Structural warranty proving long-term reliability.</p>
+                            <h4 className="font-semibold text-emerald-800 mb-2">
+                                {trans("auth_warranty_title", "15+ year warranty")}
+                            </h4>
+                            <p className="text-gray-600 text-sm">
+                                {trans("auth_warranty_text", "Structural warranty proving long-term reliability.")}
+                            </p>
                         </motion.div>
 
                         <motion.div {...sectionFade(0.2)} className="bg-white rounded-2xl shadow-sm p-6 text-center">
-                            <h4 className="font-semibold text-emerald-800 mb-2">Full transparency</h4>
-                            <p className="text-gray-600 text-sm">Documented processes and measurable performance.</p>
+                            <h4 className="font-semibold text-emerald-800 mb-2">
+                                {trans("auth_transparency_title", "Full transparency")}
+                            </h4>
+                            <p className="text-gray-600 text-sm">
+                                {trans("auth_transparency_text", "Documented processes and measurable performance.")}
+                            </p>
                         </motion.div>
                     </div>
+
                 </div>
             </section>
 

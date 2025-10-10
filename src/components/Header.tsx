@@ -14,6 +14,8 @@ export default function Header({ locale }: { locale: string }) {
     const pathname = usePathname();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+    const isActive = (href: string) => pathname === `/${locale}${href}`;
+
     const positionClass = pathname?.includes('/became-a-partner') ? 'flex' : 'sticky';
 
     const toggleMobileMenu = () => {
@@ -38,11 +40,43 @@ export default function Header({ locale }: { locale: string }) {
 
                         {/* Desktop Navigation */}
                         <nav className='hidden lg:flex flex-wrap gap-3 lg:gap-6 !py-3'>
-                            <Link href={`/${locale}/about`} className="text-[#000000] hover:text-primary transition-colors">{t('nav_about')} </Link>
-                            <Link href={`/${locale}/perfect-design`} className="text-[#000000] hover:text-primary transition-colors">{t('nav_design')}</Link>
-                            <Link href={`/${locale}/finishes`} className="text-[#000000] hover:text-primary transition-colors">{t('nav_finishes')}</Link>
-                            <Link href={`/${locale}/warranty`} className="text-[#000000] hover:text-primary transition-colors">{t('nav_warranty')}</Link>
-                            <Link href={`/${locale}/contact`} className="text-[#000000] hover:text-primary transition-colors">{t('nav_contact')}</Link>
+                            <Link
+                                href={`/${locale}/about`}
+                                className={`text-[#000000] hover:text-primary transition-colors ${isActive('/about') ? 'font-bold text-primary' : ''
+                                    }`}
+
+                            >
+                                {t('nav_about')}
+                            </Link>
+                            <Link
+                                href={`/${locale}/one-perfect-design`}
+                                className={`text-[#000000] hover:text-primary transition-colors ${isActive('/one-perfect-design') ? 'font-bold text-primary' : ''
+                                    }`}
+
+                            >
+                                {t('nav_design')}
+                            </Link>
+                            <Link
+                                href={`/${locale}/finishes`}
+                                className={`text-[#000000] hover:text-primary transition-colors ${isActive('/finishes') ? 'font-bold text-primary' : ''
+                                    }`}
+                            >
+                                {t('nav_finishes')}
+                            </Link>
+                            <Link
+                                href={`/${locale}/warranty-certification`}
+                                className={`text-[#000000] hover:text-primary transition-colors ${isActive('/warranty-certification') ? 'font-bold text-primary' : ''
+                                    }`}
+                            >
+                                {t('nav_warranty')}
+                            </Link>
+                            <Link
+                                href={`/${locale}/contact`}
+                                className={`text-[#000000] hover:text-primary transition-colors ${isActive('/contact') ? 'font-bold text-primary' : ''
+                                    }`}
+                            >
+                                {t('nav_contact')}
+                            </Link>
                         </nav>
 
                         {/* Desktop Actions */}
@@ -80,9 +114,8 @@ export default function Header({ locale }: { locale: string }) {
 
                 {/* Mobile Menu with Smooth Animation - Absolute Positioned */}
                 <div
-                    className={`lg:hidden absolute left-0 right-0 bg-[#E2F9CB] border-b border-[#e5eee9] shadow-lg overflow-hidden transition-all duration-500 ease-in-out ${
-                        isMobileMenuOpen ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
-                    }`}
+                    className={`lg:hidden absolute left-0 right-0 bg-[#E2F9CB] border-b border-[#e5eee9] shadow-lg overflow-hidden transition-all duration-500 ease-in-out ${isMobileMenuOpen ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
+                        }`}
                 >
                     <div className="container pt-4 pb-4 border-t border-[#8dc84b]/20">
                         <nav className='flex flex-col gap-4'>

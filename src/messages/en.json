@@ -100,9 +100,9 @@
   "w_pvd3": "Fewer replacements = less waste",
   "w_pvd4": "Environmental compliance",
 
-  "w_and_d_1":"EXCEPTIONAL WARRANTIES",
-  "w_and_d_2":"TECHNICAL CERTIFICATIONS",
-  "w_and_d_3":"ECO INNOVATION",
+  "w_and_d_1": "EXCEPTIONAL WARRANTIES",
+  "w_and_d_2": "TECHNICAL CERTIFICATIONS",
+  "w_and_d_3": "ECO INNOVATION",
 
   "contact_title": "Talk to us",
   "contact_cta1": "Become a Partner",
@@ -342,6 +342,13 @@
   "slow_philosophy_title": "THE SLOW ACCESSORY PHILOSOPHY",
   "slow_philosophy_text": "Inspired by Slow Fashion, Dima Handle pioneers 'Slow Accessory': produce fewer but better, long-lasting and eco-friendly products. Quality over churn; durability over planned obsolescence.",
 
+  "slow_benefit_1_title": "100% recyclable",
+  "slow_benefit_1_text": "All components are recyclable and designed for circularity.",
+  "slow_benefit_2_title": "Very low carbon emissions",
+  "slow_benefit_2_text": "No heavy mining, no melting, no giant molds — a low-energy production chain.",
+  "slow_benefit_3_title": "No toxic coatings",
+  "slow_benefit_3_text": "PVDuv replaces electrolytic plating — no nickel, no carcinogenic chromium.",
+
   "pvd_title": "The PVDuv Revolution – When Innovation Meets Ecology",
   "pvd_text": "PVDuv (Magnetron Sputtering + UV Varnish Protection) uses vacuum-based magnetron sputtering to deposit ultra-thin noble metal films on stainless steel, then protects them with a UV varnish. The result: uniform, non-toxic, repeatable finishes with excellent durability.",
   "pvd_benefit_1": "Eco-friendly vacuum coating — no chemical baths.",
@@ -354,6 +361,13 @@
   "screw_b2": "Aerospace-grade strength",
   "screw_b3": "100% recyclable",
   "screw_b4": "Health-safe — no toxic oxidation",
+
+  "auth_iso_title": "ISO 9227 96h+",
+  "auth_iso_text": "Salt spray resistance certified for durability.",
+  "auth_warranty_title": "15+ year warranty",
+  "auth_warranty_text": "Structural warranty proving long-term reliability.",
+  "auth_transparency_title": "Full transparency",
+  "auth_transparency_text": "Documented processes and measurable performance.",
 
   "authenticity_title": "The New Standard: Measurable Authenticity",
   "authenticity_text": "Our claims are measurable: ISO 9227 96h+, 100 rubs acetone tests, 15+ year structural warranty, full transparency and documented processes from raw material to finished product.",
