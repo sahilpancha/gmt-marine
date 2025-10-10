@@ -297,5 +297,69 @@
   "contact_name": "Your Name",
   "contact_email": "Your Email",
   "contact_message": "Your Message",
-  "contact_send_button": "Send Message"
+  "contact_send_button": "Send Message",
+
+  "about_page_title": "DIMA HANDLE",
+  "about_quote": "IT IS IMPOSSIBLE TO PRODUCE A SUSTAINABLE PRODUCT WITHOUT AN ECO-FRIENDLY COATING",
+  "about_intro_story": "In a world where the furniture accessory industry has been stuck for decades in the mire of model replication and planned obsolescence, a silent revolution has begun. This revolution has a face, a name, and an expertise: Mr. Driss Massanou, founder and expert in surface coating engineering.",
+  "explore_products": "Explore Our Products",
+  "contact_us": "Contact Us",
+
+  "madness_title": "THE MADNESS OF A THOUSAND AND ONE MODELS",
+  "madness_text": "Walk into any furniture accessory store today, and you are greeted by a dizzying crowd of models. Thousands of products are displayed on constantly renewed panels: from round, square, oval, flat, or curved handles to knobs made of brass, zamak, aluminum, and even the most environmentally problematic materials like iron and plastic.",
+  "madness_text_2": "Behind this apparent 'wealth of models and materials' lies a much more disturbing truth: the industry often values cost over quality and ignores the environmental impact. This abundance is not true innovation — it is a method to mask systemic dysfunction.",
+  "madness_bullet_1": "Material choices driven by cost, not quality.",
+  "madness_bullet_2": "Planned obsolescence disguised as variety.",
+  "madness_bullet_3": "Hidden environmental and health costs.",
+
+  "chaos_title": "THE CHAOS OF FRAGMENTED PRODUCTION",
+  "chaos_text": "Most manufacturers offer hundreds of models that require incompatible production steps. Molds, casting, cutting, polishing and coating are often handled by different subcontractors. The coating stage especially is high-risk, highly regulated, and costly.",
+  "chaos_problem_1": "Loss of standard quality: Each subcontractor follows their own standards.",
+  "chaos_problem_2": "Frequent delivery delays because of multiple parties involved.",
+  "chaos_problem_3": "Impossible automation for small series and many models.",
+  "chaos_problem_4": "Very high production costs and inefficiency.",
+
+  "toxic_title": "THE TOXIC REALITIES OF THE CURRENT PRODUCTION CHAIN",
+  "toxic_text": "At the heart of this failing industry is traditional electrolytic plating: a chemical-intensive process that uses nickel and chromium — hazardous materials with severe health and environmental consequences.",
+  "toxic_step_1": "Mandatory acid use for etching/cleaning.",
+  "toxic_step_2": "Pre-coating (Cu/cyanide or alkaline) for many materials.",
+  "toxic_step_3": "Nickel plating as an intermediate layer.",
+  "toxic_step_4": "Chrome plating as final layer.",
+  "toxic_consequence": "These operations release highly contaminated waste and toxic vapors, expose workers to carcinogenic substances and leave an unsustainable legacy for future generations.",
+
+  "hidden_danger_title": "THE HIDDEN DANGER IN OUR HOMES",
+  "hidden_danger_text": "Many products still use iron screws that rust and release oxide particles. Over time these particles contaminate clothes, toys and surfaces. Children and pets are particularly vulnerable — research shows oxidized particles can cause dermatitis or oxidative stress.",
+
+  "vision_title": "THE BIRTH OF A REVOLUTIONARY VISION",
+  "vision_text": "Instead of multiplying models, we focus on perfecting a single timeless model: the stainless steel T-bar pull. Simple, practical, and durable — it adapts to any environment and never goes out of style.",
+  "vision_text_2": "'Dima' — means always in Moroccan Darija. It reflects permanence, excellence and continuity. Combined with 'Handle', it gives this simple model a soul.",
+
+  "slow_philosophy_title": "THE SLOW ACCESSORY PHILOSOPHY",
+  "slow_philosophy_text": "Inspired by Slow Fashion, Dima Handle pioneers 'Slow Accessory': produce fewer but better, long-lasting and eco-friendly products. Quality over churn; durability over planned obsolescence.",
+
+  "pvd_title": "The PVDuv Revolution – When Innovation Meets Ecology",
+  "pvd_text": "PVDuv (Magnetron Sputtering + UV Varnish Protection) uses vacuum-based magnetron sputtering to deposit ultra-thin noble metal films on stainless steel, then protects them with a UV varnish. The result: uniform, non-toxic, repeatable finishes with excellent durability.",
+  "pvd_benefit_1": "Eco-friendly vacuum coating — no chemical baths.",
+  "pvd_benefit_2": "Nickel & chrome-free finish.",
+  "pvd_benefit_3": "Fully automated production for consistent quality.",
+
+  "screw_title": "The Aluminum Screw Innovation – A Revolution Down to the Smallest Detail",
+  "screw_text": "Dima Handle replaces rust-prone iron screws with aerospace-grade recyclable aluminum screws. They are corrosion resistant, mechanically robust, and fully recyclable — removing a major source of in-home contamination.",
+  "screw_b1": "Stainless & corrosion-resistant",
+  "screw_b2": "Aerospace-grade strength",
+  "screw_b3": "100% recyclable",
+  "screw_b4": "Health-safe — no toxic oxidation",
+
+  "authenticity_title": "The New Standard: Measurable Authenticity",
+  "authenticity_text": "Our claims are measurable: ISO 9227 96h+, 100 rubs acetone tests, 15+ year structural warranty, full transparency and documented processes from raw material to finished product.",
+
+  "economic_title": "Sustainability as an Economic Revolution",
+  "economic_text": "Quality products with long lifetimes produce long-term savings and reduce environmental impact. Dima Handle turns sustainability into an economic advantage: Quality × 15+ years durability = long-term savings + minimal environmental footprint.",
+
+  "cta_title": "Join the Revolution That is Transforming the Industry",
+  "cta_text": "Our mission is just beginning. Every Dima Handle pull carries the promise of technical excellence, environmental respect, and profitable longevity. Join us and sell the future of the industry.",
+  "cta_button": "Join the Revolution",
+  "become_partner": "Become a Partner",
+
+  "rights": "All rights reserved."
 }

@@ -264,5 +264,69 @@
   "contact_name": "Votre nom",
   "contact_email": "Votre e-mail",
   "contact_message": "Votre message",
-  "contact_send_button": "Envoyer le message"
+  "contact_send_button": "Envoyer le message",
+
+  "about_page_title": "DIMA POIGNÉE",
+  "about_quote": "IL EST IMPOSSIBLE DE PRODUIRE UN PRODUIT DURABLE SANS UN REVÊTEMENT ÉCO-RESPONSABLE",
+  "about_intro_story": "Dans un monde où l'industrie des accessoires de mobilier est restée pendant des décennies dans l'impasse de la copie de modèles et de l'obsolescence programmée, une révolution silencieuse a commencé. Cette révolution a un visage, un nom et une expertise : M. Driss Massanou, fondateur et expert en ingénierie des revêtements de surface.",
+  "explore_products": "Découvrez nos produits",
+  "contact_us": "Contactez-nous",
+
+  "madness_title": "LA FOLIE DE MILLE ET UN MODÈLES",
+  "madness_text": "Aujourd'hui, dans n'importe quel magasin d'accessoires de mobilier, vous êtes accueilli par une foule de modèles étourdissante. Des milliers de produits sont exposés sur des panneaux constamment renouvelés : poignées rondes, carrées, ovales, plates ou incurvées, boutons en laiton, zamak, aluminium et même les matériaux les plus problématiques pour l'environnement comme le fer et le plastique.",
+  "madness_text_2": "Derrière cette apparente 'abondance de modèles et de matériaux' se cache une vérité beaucoup plus inquiétante : l'industrie privilégie souvent le coût à la qualité et ignore l'impact environnemental. Cette abondance n'est pas une véritable innovation — c'est une méthode pour masquer un dysfonctionnement systémique.",
+  "madness_bullet_1": "Choix des matériaux dictés par le coût, non par la qualité.",
+  "madness_bullet_2": "Obsolescence programmée déguisée en variété.",
+  "madness_bullet_3": "Coûts environnementaux et sanitaires cachés.",
+
+  "chaos_title": "LE CHAOS DE LA PRODUCTION FRAGMENTÉE",
+  "chaos_text": "La plupart des fabricants proposent des centaines de modèles nécessitant des étapes de production incompatibles. Moules, coulée, découpe, polissage et revêtement sont souvent gérés par différents sous-traitants. La phase de revêtement est particulièrement à haut risque, fortement réglementée et coûteuse.",
+  "chaos_problem_1": "Perte de qualité standard : chaque sous-traitant suit ses propres normes.",
+  "chaos_problem_2": "Retards fréquents en raison de la multiplicité des parties impliquées.",
+  "chaos_problem_3": "Automatisation impossible pour les petites séries et de nombreux modèles.",
+  "chaos_problem_4": "Coûts de production très élevés et inefficacité.",
+
+  "toxic_title": "LES RÉALITÉS TOXIQUES DE LA CHAÎNE DE PRODUCTION ACTUELLE",
+  "toxic_text": "Au cœur de cette industrie défaillante se trouve le placage électrolytique traditionnel : un processus chimique intensif utilisant le nickel et le chrome — des matériaux dangereux avec de graves conséquences sanitaires et environnementales.",
+  "toxic_step_1": "Utilisation obligatoire d'acide pour le décapage/nettoyage.",
+  "toxic_step_2": "Pré-revêtement (Cu/cyanure ou alcalin) pour de nombreux matériaux.",
+  "toxic_step_3": "Placage nickel comme couche intermédiaire.",
+  "toxic_step_4": "Placage chrome comme couche finale.",
+  "toxic_consequence": "Ces opérations libèrent des déchets hautement contaminés et des vapeurs toxiques, exposent les travailleurs à des substances cancérigènes et laissent un héritage non durable pour les générations futures.",
+
+  "hidden_danger_title": "LE DANGER CACHÉ DANS NOS MAISONS",
+  "hidden_danger_text": "De nombreux produits utilisent encore des vis en fer qui rouillent et libèrent des particules d'oxyde. Avec le temps, ces particules contaminent vêtements, jouets et surfaces. Les enfants et les animaux domestiques sont particulièrement vulnérables — la recherche montre que les particules oxydées peuvent provoquer des dermatites ou un stress oxydatif.",
+
+  "vision_title": "LA NAISSANCE D'UNE VISION RÉVOLUTIONNAIRE",
+  "vision_text": "Au lieu de multiplier les modèles, nous nous concentrons sur la perfection d'un seul modèle intemporel : la poignée T-bar en acier inoxydable. Simple, pratique et durable — elle s'adapte à tous les environnements et ne se démode jamais.",
+  "vision_text_2": "'Dima' — signifie toujours en darija marocaine. Cela reflète la permanence, l'excellence et la continuité. Combiné avec 'Handle', cela donne une âme à ce modèle simple.",
+
+  "slow_philosophy_title": "LA PHILOSOPHIE DE L'ACCESSOIRE LENT",
+  "slow_philosophy_text": "Inspiré par le Slow Fashion, Dima Handle est pionnier du 'Slow Accessory' : produire moins mais mieux, des produits durables et écologiques. La qualité avant la quantité ; la durabilité avant l'obsolescence programmée.",
+
+  "pvd_title": "La Révolution PVDuv – Quand l'Innovation Rencontre l'Écologie",
+  "pvd_text": "Le PVDuv (Magnetron Sputtering + Protection Vernis UV) utilise le dépôt sous vide pour appliquer des films métalliques nobles ultra-fins sur l'acier inoxydable, puis les protège avec un vernis UV. Résultat : des finitions uniformes, non toxiques, répétables et d'une excellente durabilité.",
+  "pvd_benefit_1": "Revêtement sous vide écologique — pas de bains chimiques.",
+  "pvd_benefit_2": "Finition sans nickel ni chrome.",
+  "pvd_benefit_3": "Production entièrement automatisée pour une qualité constante.",
+
+  "screw_title": "L'Innovation de la Vis en Aluminium – Une Révolution jusque dans les Moindres Détails",
+  "screw_text": "Dima Handle remplace les vis en fer sujettes à la rouille par des vis en aluminium recyclable de qualité aéronautique. Elles sont résistantes à la corrosion, mécaniquement solides et entièrement recyclables — supprimant une source majeure de contamination domestique.",
+  "screw_b1": "Inoxydable et résistant à la corrosion",
+  "screw_b2": "Résistance de qualité aéronautique",
+  "screw_b3": "100% recyclable",
+  "screw_b4": "Sans danger pour la santé — pas d’oxydation toxique",
+
+  "authenticity_title": "Le Nouveau Standard : Authenticité Mesurable",
+  "authenticity_text": "Nos revendications sont mesurables : ISO 9227 96h+, test de 100 frottements à l’acétone, garantie structurelle de 15+ ans, transparence totale et processus documentés du matériau brut au produit fini.",
+
+  "economic_title": "La Durabilité comme Révolution Économique",
+  "economic_text": "Des produits de qualité avec une longue durée de vie génèrent des économies à long terme et réduisent l'impact environnemental. Dima Handle transforme la durabilité en avantage économique : Qualité × 15+ ans de durabilité = économies à long terme + empreinte environnementale minimale.",
+
+  "cta_title": "Rejoignez la Révolution qui Transforme l’Industrie",
+  "cta_text": "Notre mission ne fait que commencer. Chaque poignée Dima Handle porte la promesse d'excellence technique, de respect de l'environnement et de longévité rentable. Rejoignez-nous et vendez l'avenir de l'industrie.",
+  "cta_button": "Rejoignez la Révolution",
+  "become_partner": "Devenir Partenaire",
+
+  "rights": "Tous droits réservés."
 }
