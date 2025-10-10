@@ -1,36 +1,53 @@
 "use client";
-
+import { Card, CardFooter, Image } from "@heroui/react";
 import { useTranslations } from "next-intl";
 
 const Partner = () => {
     const t = useTranslations()
+
+    const cards = [
+        {
+            title: t('partner_card1_title'),
+            description: t('partner_card1_desc')
+        },
+        {
+            title: t('partner_card2_title'),
+            description: t('partner_card2_desc')
+        },
+        {
+            title: t('partner_card3_title'),
+            description: t('partner_card3_desc')
+        }
+    ]
+
     return (
         <>
             <section id="partner" className='bg-[#202020] py-16'>
                 <div className="container flex flex-col lg:flex-row gap-10 lg:gap-16">
                     {/* Left Content */}
                     <div className='lg:flex-1'>
-                        <h2 className='text-[40px] font-bold text-white'>{t('partner_title')}</h2>
-                        <p className="text-white my-4 text-lg opacity-90">{t('partner_sub')}</p>
+                        {/* <div className="h-30 mb-10 sm:mb-4 md:mb-2 flex flex-col justify-center">
+                            <h2 className='text-[40px] font-bold text-white'>{t('partner_title')}</h2>
+                            <p className="text-white text-lg opacity-90">{t('partner_sub')}</p>
+                        </div> */}
+                        <Card className="w-full h-[600px] col-span-12 sm:col-span-7 group overflow-hidden">
+                            <Image
+                                removeWrapper
+                                alt="Relaxing app background"
+                                className="z-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                                src="/dima_handle_2.jpg"
+                            />
+                            <CardFooter className="absolute z-10 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-gradient-to-t from-black/80 via-black/60 to-transparent backdrop-blur-sm flex-col items-start w-full p-4">
+                                <p className="text-tiny text-white/80 uppercase font-bold">{t('partner_title')}</p>
+                                <h4 className="text-white font-medium text-2xl">{t('partner_sub')}</h4>
+                            </CardFooter>
+                        </Card>
                     </div>
 
                     {/* Right Content - Cards Grid */}
                     <div className="lg:flex-1 grid grid-cols-1 md:grid-cols-2 gap-6">
                         {/* Partner Cards */}
-                        {[
-                            {
-                                title: t('partner_card1_title'),
-                                description: t('partner_card1_desc')
-                            },
-                            {
-                                title: t('partner_card2_title'),
-                                description: t('partner_card2_desc')
-                            },
-                            {
-                                title: t('partner_card3_title'),
-                                description: t('partner_card3_desc')
-                            }
-                        ].map((partner, i) => (
+                        {cards.map((partner, i) => (
                             <div
                                 className="partner-card px-6 py-8 rounded-[10px] shadow-[0_4px_15px_rgba(0,0,0,0.3)] border border-[#333] bg-[#2a2a2a] hover:bg-[#333] transition-all duration-500 cursor-pointer group relative overflow-hidden"
                                 key={i}

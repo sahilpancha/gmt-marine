@@ -3,7 +3,7 @@ import Link from 'next/link';
 import React from 'react'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faPhone, faGlobe } from "@fortawesome/free-solid-svg-icons";
-import { faFacebookF, faInstagram } from "@fortawesome/free-brands-svg-icons";
+import { faFacebookF, faInstagram, faXTwitter } from "@fortawesome/free-brands-svg-icons";
 
 export default async function Footer({ locale }: { locale: string }) {
   const t = await getTranslations({ locale });
@@ -103,19 +103,30 @@ export default async function Footer({ locale }: { locale: string }) {
             </div>
 
             <div className="flex flex-wrap">
-              <form className="flex items-center bg-gray-100 rounded-full overflow-hidden mb-2">
-                <input type="email" placeholder="enter your email" className=" text-black flex-grow px-4 py-2 bg-transparent text-sm focus:outline-none" />
-                <button type="submit" className="bg-[black] text-white px-4 py-2 rounded-full text-2xl hover:bg-sky-600 transition">
-                  →
-                </button>
-              </form>
-              <a href="#" target="_blank" className="inline-block h-10 w-10 bg-white/20 text-white rounded-full text-center leading-10 mr-2.5 mb-2.5 hover:bg-white hover:text-[#24262b] transition-all items-center justify-center">
-                <FontAwesomeIcon icon={faFacebookF} className="text-[18px]" />
+              <a
+                href="#"
+                target="_blank"
+                className="flex h-8 w-8 sm:h-9 sm:w-9 md:h-7 md:w-7 items-center justify-center bg-white text-[#709547] rounded-full mr-2.5 mb-2.5"
+              >
+                <FontAwesomeIcon icon={faFacebookF} className="text-[14px] sm:text-[15px] md:text-[12px]" />
               </a>
 
-              <a href="#" target="_blank" className="inline-block h-10 w-10 bg-white/20 text-white rounded-full text-center leading-10 mr-2.5 mb-2.5 hover:bg-white hover:text-[#24262b] transition-all items-center justify-center">
-                <FontAwesomeIcon icon={faInstagram} className="text-[18px]" />
+              <a
+                href="#"
+                target="_blank"
+                className="flex h-8 w-8 sm:h-9 sm:w-9 md:h-7 md:w-7 items-center justify-center bg-white text-[#709547] rounded-full mr-2.5 mb-2.5"
+              >
+                <FontAwesomeIcon icon={faInstagram} className="text-[14px] sm:text-[15px] md:text-[12px]" />
               </a>
+
+              <a
+                href="#"
+                target="_blank"
+                className="flex h-8 w-8 sm:h-9 sm:w-9 md:h-7 md:w-7 items-center justify-center bg-white text-[#709547] rounded-full mr-2.5 mb-2.5"
+              >
+                <FontAwesomeIcon icon={faXTwitter} className="text-[14px] sm:text-[15px] md:text-[12px]" />
+              </a>
+
             </div>
           </div>
 
@@ -132,22 +143,5 @@ export default async function Footer({ locale }: { locale: string }) {
         </h6> */}
       </div>
     </footer>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   )
 }

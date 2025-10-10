@@ -1,9 +1,9 @@
 import CardExamples from '@/components/CardExamples';
 import ClientButton from '@/components/ClientButton';
-import Patner from '@/components/home/Partner';
+import Partner from '@/components/home/Partner';
 import WandC from '@/components/home/WandC';
 import InspirationSection from '@/components/InspirationSection';
-import InteractiveFeatures from '@/components/InteractiveFeatures';
+import Whychooseus from '@/components/Whychooseus';
 import { getTranslations } from 'next-intl/server';
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
@@ -148,7 +148,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
 
             {/* New one why */}
-            <InteractiveFeatures />
+            <Whychooseus />
 
 
             
@@ -179,10 +179,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </section> */}
 
             {/* Partner */}
-            <Patner />
+            <Partner />
 
             {/* Warranty / Certifications */}
-            <section id="warranty">
+            {/* <section id="warranty">
                 <div className="container">
                     <h2 className="text-[40px] font-bold text-center text-black">  {t('w_header')}</h2>
                     <p className='text-center text-[18px] my-2 mb-[35px] text-text-secondary' >{t('w_sub_header')}</p>
@@ -269,7 +269,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                         </div>
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             {/* Warranty / Certifications */}
             <WandC />
