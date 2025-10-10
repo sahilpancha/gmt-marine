@@ -1,92 +1,228 @@
 'use client';
 
-import React from 'react'
+import React, { useRef, useState } from 'react'
+import { useParams } from 'next/navigation';
+import { Digits, HttpStatusCode, UserStatus } from '@/utils/enums';
 import { Field, Form, Formik } from 'formik';
-import { useTranslations } from 'next-intl';
-import { CustomSelect } from '@/FormikFields';
-import sizeService from '@/services/size-service';
-import { HttpStatusCode } from '@/utils/enums';
-import finishService from '@/services/finish-service';
-import { ISizeModel } from '@/models/size';
-import { IFinishModel } from '@/models/finish';
-import { Button, Card, CardBody } from '@heroui/react';
-import { convertlbhValue } from '@/utils/common-function';
+import CustomTable from '@/components/CustomTable';
+import { IColumn, Pagination } from '@/models/base-type';
+import { PAGINATION } from '@/utils/constant';
+import { CustomInput, CustomSelect } from '@/FormikFields';
+import { debounce } from 'lodash';
+import { DateTimeToDate_String } from '@/utils/dateFormat';
+import { Button } from '@heroui/react';
+import ConfirmBox from '@/components/ConfirmBox';
+import toast from 'react-hot-toast';
 import resellerService from '@/services/reseller-service';
+import { Reseller } from '@/models/seller';
+import CustomDialogue from '@/components/CustomDialogue';
+import ResellerForm from '../../admin/resellers/ResellerForm';
+import ResellerDetailPage from '../../admin/resellers/ResellerDetailPage';
+import agentService from '@/services/agent-service';
 
 interface IFilter {
-  size_id: string[];
-  finish_id: string[];
+  search: string;
+  status: string;
 }
 
+
+export interface ProductModel {
+  id?: number;
+  index?: number;
+  name: string;
+  description: string;
+  price: number;
+  createdAt: string;
+}
+
+
 const Resellers = () => {
-  const t = useTranslations();
+  const totalCountRef = React.useRef(Digits.One);
+  const pageRef = React.useRef<Pagination>(PAGINATION);
+  const formRef = React.useRef<any>(null);
+  const resellerRef = useRef<any>(null)
 
-  const [sizes, setSizes] = React.useState<ISizeModel[] | []>([]);
-  const [finishes, setFinishes] = React.useState<IFinishModel[] | []>([]);
-  const [resellers, setResellers] = React.useState<any>([]);
-  console.log("🚀 ~ Resellers ~ resellers:", resellers)
+  const params = useParams();
+  const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
+  // const [open, setOpen] = useState(false);
+  const [openDialog, setOpenDialog] = React.useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [openDetailDialog, setOpenDetailDialog] = useState(false);
+  const [selectedData, setSelectedData] = useState([]);
+  const [selectedId, setSelectedId] = useState<number>();
+  const [reseller, setReseller] = useState<Array<Reseller>>([])
 
-  const initialState: IFilter = {
-    size_id: [],
-    finish_id: []
-  };
+  const handleDialogOpen = () => setOpenDialog(true);
+  const handleDialogClose = () => setOpenDialog(false);
+  const handleDetailDialogOpen = () => setOpenDetailDialog(true);
+  const handleDetailDialogClose = () => setOpenDetailDialog(false);
+
 
   React.useEffect(() => {
-    fetchSizes()
-    fetchFinishes()
+    (async function fetchAllResellerOrders() {
+      fetchAllReseller(formRef.current?.values || initialState);
+    })();
+    return () => {
+      setReseller([]);
+    };
   }, []);
 
-  const fetchSizes = async () => {
-    await sizeService
-      .getAllSizes(null)
-      .then((response) => {
-        if (response?.data?.statusCode === HttpStatusCode.Success) {
-          setSizes(response?.data?.data);
-        } else {
-          setSizes([]);
-        }
-      });
-  };
-
-  const fetchFinishes = async () => {
-    await finishService
-      .getAllFinishes()
-      .then((response) => {
-        if (response?.data?.statusCode === HttpStatusCode.Success) {
-          setFinishes(response?.data?.data);
-        } else {
-          setFinishes([]);
-        }
-      });
-  };
-
-  const getFilteredReseller = async (filter: IFilter) => {
-    await resellerService
-      .getSearchedResellers(
-        filter?.size_id ? Number(filter?.size_id.join('')) : 0,
-        filter?.finish_id ? Number(filter?.finish_id.join('')) : 0,
+  const fetchAllReseller = async (filter: IFilter) => {
+    await agentService
+      .getAllReseller(
+        filter?.search ? filter?.search : '',
+        filter?.status ? filter?.status : '',
+        pageRef.current,
       )
-      .then(response => {
-        if (response?.data?.statusCode === HttpStatusCode.Success) {
-          setResellers(response?.data?.data);
-        } else {
-          setResellers([]);
-        }
-      })
-  };
-  return (
-    <div>
-      <div className='flex justify-between items-center w-full mb-5'>
-        <p className='text-2xl'>{t('sidebar_resellers')}</p>
-      </div>
+      .then((response) => {
 
+        if (response?.data?.statusCode === HttpStatusCode.Success) {
+          totalCountRef.current = response?.data?.data?.total;
+          const responseData = response?.data?.data?.rows;
+          
+
+          const mapResponseToColumns = (res: Reseller, index: number) => {
+            return {
+              id: Number(res.id),
+              index: index + 1,
+              first_name: `${res.first_name}`,
+              last_name: `${res.last_name}`,
+              email: res.email ?? "",
+              country_code: `${res.country_code || ""}`,
+              phone_number: `${res.phone_number || ""}`,
+              address_line1: `${res.address_line1 || ""}`,
+              address_line2: ` ${res.address_line2 || ""}`,
+              country: `${res.country || ""}`,
+              province: `${res.province || ""}`,
+              city: `${res.city || ""}`,
+              zip: res.zip ?? "",
+              role: res.role ?? "",
+              status: res.status ?? "",
+              createdAt: res.createdAt ? DateTimeToDate_String(res.createdAt) : "",
+            };
+          };
+
+          const customResponse = responseData.map(mapResponseToColumns);
+          setReseller(customResponse);
+        }
+      });
+  };
+
+  const initialState: IFilter = {
+    search: '',
+    status: ''
+  };
+
+  const columns: Array<IColumn> = React.useMemo(
+    () => [
+      {
+        name: 'No.',
+        data: 'index',
+      },
+      {
+        name: 'First Name',
+        data: 'first_name',
+      },
+      {
+        name: 'Last Name',
+        data: 'last_name',
+      },
+      {
+        name: 'Email',
+        data: 'email'
+      },
+      {
+        name: 'Date',
+        data: 'createdAt',
+      },
+      {
+        name: 'Status',
+        data: 'statusDropdown',
+      },
+      {
+        name: 'Actions',
+        data: 'actions',
+      },
+    ],
+    [],
+  );
+
+  const debouncedResults = React.useMemo(() => {
+    return debounce(fetchAllReseller, 300);
+  }, []);
+
+  React.useEffect(() => {
+    return () => {
+      debouncedResults.cancel();
+    };
+  });
+
+  const handleEditClick = (reseller: any) => {
+    console.log("🚀 ~ handleEditClick ~ reseller:", reseller)
+    resellerRef.current = reseller;
+    handleDialogOpen();
+  }
+
+  const handleDeleteClick = (id: number) => {
+    console.log("🚀 ~ handleDeleteClick ~ id:", id)
+    setSelectedId(Number(id));
+    setDeleteOpen(true)
+  }
+
+  const handleViewClick = (row: Reseller) => {
+    resellerRef.current = row;
+    handleDetailDialogOpen();
+  }
+
+  const handleSetPageDetails = async (filter: IFilter, pageDetail: Pagination) => {
+    pageRef.current = pageDetail;
+    await fetchAllReseller(filter || initialState);
+  };
+
+  const handleDeleteConfirm = async () => {
+    if (!selectedId) return;
+    const response: any = await resellerService.deleteReseller(selectedId);
+    if (response?.data.statusCode === HttpStatusCode.Success) {
+      toast.success("Reseller Deleted successfully");
+      console.log("🚀 ~ response:", response);
+      await fetchAllReseller({} as IFilter)
+      setDeleteOpen(false)
+    }
+  }
+
+  const handleStatusChange = async (id: any, status: any) => {
+    console.log("🚀 ~ handleStatusChange ~ status:", status)
+    console.log("🚀 ~ handleStatusChange ~ id:", id)
+
+    const response: any = await resellerService.updateResellerStatus(id, { status });
+    if (response?.data.statusCode === HttpStatusCode.Success) {
+      toast.success("Status Changed successfully");
+      console.log("🚀 ~ response:", response);
+      await fetchAllReseller({} as IFilter)
+    }
+  }
+
+  const onResellerUpdate = () => {
+    handleDialogClose();
+    fetchAllReseller({} as IFilter)
+  }
+
+  return (
+    <>
+      <div className='flex justify-between items-center w-full mb-5'>
+        <p className='text-2xl'>Resellers</p>
+      </div>
       <div className="bg-white rounded-xl p-4">
         <Formik
           initialValues={initialState}
-          onSubmit={getFilteredReseller}
+          onSubmit={(data) => {
+            formRef.current = { values: data };
+            fetchAllReseller(data);
+          }}
           enableReinitialize
           onReset={() => {
-            getFilteredReseller(initialState);
+            formRef.current = { values: null };
+            fetchAllReseller(initialState);
           }}
         >
           {(props) => {
@@ -94,118 +230,116 @@ const Resellers = () => {
             return (
               <Form onSubmit={handleSubmit} noValidate className='flex items-end mb-5 gap-4 w-full max-[1300px]:flex-wrap'>
                 <Field
-                  label={t('select_size')}
-                  placeholder={t('select_size')}
-                  name="size_id"
-                  value={values?.size_id}
-                  options={sizes.map((size) => ({
-                    title: convertlbhValue(size.length, size.width, size.height),
-                    value: size.id,
-                  }))}
-                  component={CustomSelect}
-                  onChange={(value: string) => setFieldValue('size_id', value)}
-                  className="form-input w-[250px]"
+                  label="Search"
+                  placeholder="Search"
+                  type="text"
+                  name="search"
+                  value={values?.search}
+                  component={CustomInput}
+                  onChange={(value: string) => {
+                    setFieldValue('search', value)
+                    const values = formRef.current?.values
+                      ? formRef.current.values
+                      : initialState;
+                    formRef.current = {
+                      values: { ...values, search: value },
+                    };
+                    debouncedResults(formRef.current?.values);
+                  }}
+                  className="form-input w-[300px]"
                 />
+
                 <Field
-                  label={t('select_finish')}
-                  placeholder={t('select_finish')}
-                  name="finish_id"
-                  value={values?.finish_id}
-                  options={finishes.map((finish) => ({
-                    title: finish.name,
-                    value: finish.id,
+                  label="Select Status"
+                  placeholder="Select Status"
+                  name="status"
+                  value={values?.status}
+                  options={Object.entries(UserStatus).map(([type, value]) => ({
+                    title: type,
+                    value: value,
                   }))}
                   component={CustomSelect}
-                  onChange={(value: string) => setFieldValue('finish_id', value)}
+                  onChange={(value: string) => {
+                    setFieldValue('status', value);
+                    const values = formRef.current?.values
+                      ? formRef.current.values
+                      : initialState;
+                    pageRef.current = { ...pageRef.current, page: Digits.One };
+                    formRef.current = {
+                      values: { ...values, status: value },
+                    };
+                    debouncedResults(formRef.current?.values);
+                  }}
                   className="form-input w-[250px]"
                 />
+
+
                 <Button
                   className='text-black'
                   variant="solid"
-                  color='primary'
-                  type="submit"
-                >
-                  {t('search')}
-                </Button>
-                <Button
-                  className='text-black'
-                  variant="bordered"
                   color='primary'
                   type="reset"
                   onClick={() => {
                     resetForm();
                   }}
                 >
-                  {t('clear')}
+                  Clear
                 </Button>
               </Form>
             );
           }}
         </Formik>
+        <CustomTable
+          columns={columns}
+          data={reseller}
+          pageRef={pageRef}
+          totalCountRef={totalCountRef}
+          onSetPageDetailsReceived={handleSetPageDetails}
+          formRef={formRef}
+          // Edit
+          View
+          statusDropdown
+          // Delete
+          onEditClickReceived={handleEditClick}
+          onDeleteClickReceived={handleDeleteClick}
+          onViewClickReceived={handleViewClick}
+          onStatusChangeClickReceived={handleStatusChange}
+
+        />
+        <CustomDialogue
+          size='2xl'
+          title={'Update'}
+          openDialog={openDialog}
+          handleDialogClose={handleDialogClose}
+          bodyContent={
+            <ResellerForm
+              reseller={resellerRef.current}
+              onResellerUpdate={onResellerUpdate}
+              handleDialogClose={handleDialogClose}
+            />
+          }
+        />
+
+        <ConfirmBox
+          title={'Confirm Delete '}
+          message={'Are You Sure You Want To Delete this Product !'}
+          openDialog={deleteOpen}
+          handleDialogClose={() => setDeleteOpen(false)}
+          handleSuccess={handleDeleteConfirm}
+        />
+
+        <CustomDialogue
+          size='3xl'
+          title={'Reseller Details'}
+          openDialog={openDetailDialog}
+          handleDialogClose={handleDetailDialogClose}
+          bodyContent={
+            <ResellerDetailPage reseller={resellerRef.current} />
+          }
+        />
+
       </div>
-
-      <div className='grid grid-cols-12 gap-6 md:gap-4 justify-center p-4'>
-        {resellers.length > 0 && (
-          resellers?.map((reseller: any) => (
-            <div className="col-span-6 md:col-span-4">
-              <Card
-                isBlurred
-                className="border-none bg-white/80 dark:bg-default-100/50 w-full mt-4"
-                shadow="md"
-              >
-                <CardBody>
-                  <div className="">
-                    
-                    <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">First Name:</label>
-                      <p className="text-gray-900">{reseller?.first_name || 'N/A'}</p>
-                    </div>
-                    <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Last Name:</label>
-                      <p className="text-gray-900">{reseller?.last_name || 'N/A'}</p>
-                    </div>
-                    <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Email:</label>
-                      <p className="text-gray-900 break-all">{reseller?.email || 'N/A'}</p>
-                    </div>
-                    <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Phone:</label>
-                      <p className="text-gray-900 break-all">{`+${reseller?.country_code} ${reseller?.phone_number}` || 'N/A'}</p>
-                    </div>
-                    <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Address Line 1:</label>
-                      <p className="text-gray-900">{reseller?.address_line1 || 'N/A'}</p>
-                    </div>
-                    <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Address Line 2:</label>
-                      <p className="text-gray-900">{reseller?.address_line2 || 'N/A'}</p>
-                    </div>
-
-                    <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Province:</label>
-                      <p className="text-gray-900">{reseller?.province || 'N/A'}</p>
-                    </div>
-                    <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">City:</label>
-                      <p className="text-gray-900">{reseller?.city || 'N/A'}</p>
-                    </div>
-
-                    <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Country:</label>
-                      <p className="text-gray-900">{reseller?.country || 'N/A'}</p>
-                    </div>
-                    <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Zip Code:</label>
-                      <p className="text-gray-900">{reseller?.zip_code || 'N/A'}</p>
-                    </div>
-                  </div>
-                </CardBody>
-              </Card>
-            </div>
-          ))
-        )}
-      </div>
-    </div>
+    </>
   )
 }
 

@@ -26,6 +26,13 @@ const getAllAgent = async (
     pagination: Pagination
 ): Promise<AxiosResponse<ApiResponseModel<any>>> =>
     httpService.get<ApiResponseModel<any>>(`${endPointBaseURL}?limit=${pagination?.limit ?? 10}&page=${pagination?.page ?? 1}${search ? `&search=${search}` : ""}${status ? `&status=${status}` : ""}`);
+    
+const getAllReseller = async (
+    search: string,
+    status: string,
+    pagination: Pagination
+): Promise<AxiosResponse<ApiResponseModel<any>>> =>
+    httpService.get<ApiResponseModel<any>>(`${endPointBaseURL}/get-all-resellers?limit=${pagination?.limit ?? 10}&page=${pagination?.page ?? 1}${search ? `&search=${search}` : ""}${status ? `&status=${status}` : ""}`);
 
 const updateAgentStatus = async (id: number, requestBody: ResellerStatus): Promise<AxiosResponse<ApiResponseModel<any>>> =>
     httpService.put<ApiResponseModel<any>>(`${endPointBaseURL}/update-status/${id}`, requestBody);
@@ -43,5 +50,6 @@ export default {
     updateAgentStatus,
     deleteAgent,
     getCountryAgent,
-    getAllAgent
+    getAllAgent,
+    getAllReseller
 };
