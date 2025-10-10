@@ -59,13 +59,14 @@ const WandC = () => {
                             },
                             {
                                 icon: "./iso-stack.svg",
-                                title: "ISO 9227 — CORROSION RESISTANCE",
+                                title: t('w_isoTitle'),
                                 description: "",
                                 items: [
-                                    "Official TSE certification",
-                                    "2.5–5× stronger than market average",
-                                    "Internationally recognized standard",
-                                    "Scientifically validated performance"
+                                    t('w_iso1'),
+                                    t('w_iso2'),
+                                    t('w_iso3'),
+                                    t('w_iso4'),
+                                    
                                 ],
                                 badge: "TECHNICAL CERTIFICATIONS",
                                 gradient: "from-green-500/10 to-green-600/5",
@@ -73,13 +74,14 @@ const WandC = () => {
                             },
                             {
                                 icon: "./chemical-lab.svg",
-                                title: "CHEMICAL RESISTANCE — 100 ACETONE RUBS",
+                                title: t('w_acetTitle'),
                                 description: "",
                                 items: [
-                                    "100 acetone rubs without degradation",
-                                    "Industry’s toughest surface test",
-                                    "2–4× stronger than standard finishes",
-                                    "Ideal for pro kitchens, labs, hospitals"
+                                    t('w_acet1'),
+                                    t('w_acet2'),
+                                    t('w_acet3'),
+                                    t('w_acet4'),
+                                   
                                 ],
                                 badge: "TECHNICAL CERTIFICATIONS",
                                 gradient: "from-green-500/10 to-green-600/5",
@@ -87,13 +89,14 @@ const WandC = () => {
                             },
                             {
                                 icon: "./wheel-alloy-wheel-svgrepo-com.svg",
-                                title: "100% RECYCLABLE ALUMINIUM SCREWS",
+                                title: t('w_screwTitle'),
                                 description: "  ",
                                 items: [
-                                    "Competitors typically use rust-prone steel screws",
-                                    "Aluminium screws remain non-oxidizing for life",
-                                    "100% recyclable at end-of-life",
-                                    "Minimal environmental impact"
+                                    t('w_screw1'),
+                                    t('w_screw2'),
+                                    t('w_screw3'),
+                                    t('w_screw4'),
+                                    
                                 ],
                                 badge: "ECO INNOVATION",
                                 gradient: "from-green-500/10 to-green-600/5",
@@ -101,13 +104,14 @@ const WandC = () => {
                             },
                             {
                                 icon: "./ecological-person-svgrepo-com.svg",
-                                title: "ECOLOGICAL PVDuv PROCESS",
+                                title: t('w_pvdTitle'),
                                 description: "",
                                 items: [
-                                    "Solvent-free, clean technology",
-                                    "25+ years lifespan vs 5–10 years market",
-                                    "Fewer replacements = less waste",
-                                    "Environmental compliance"
+                                    t('w_pvd1'),
+                                    t('w_pvd2'),
+                                    t('w_pvd3'),
+                                    t('w_pvd4'),
+                                    
                                 ],
                                 badge: "ECO INNOVATION",
                                 gradient: "from-green-500/10 to-green-600/5",
