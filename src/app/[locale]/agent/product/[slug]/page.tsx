@@ -496,7 +496,7 @@ const AddProduct = () => {
                               <div className="font-medium text-black">{b.total_pieces}</div>
                               <div className="flex items-center gap-2">
                                 {/* Original price (crossed out) */}
-                                {(unitPrice !== effectiveUnitPrice) &&  <span className="text-gray-500 line-through text-sm">
+                                {(unitPrice > effectiveUnitPrice) &&  <span className="text-gray-500 line-through text-sm">
                                   ${unitPrice.toFixed(2)}
                                 </span>}
 
