@@ -38,11 +38,11 @@ export default function Header({ locale }: { locale: string }) {
 
                         {/* Desktop Navigation */}
                         <nav className='hidden lg:flex flex-wrap gap-3 lg:gap-6 !py-3'>
-                            <Link href="#about" className="text-[#000000] hover:text-primary transition-colors">{t('nav_about')}</Link>
-                            <Link href="#perfect-design" className="text-[#000000] hover:text-primary transition-colors">{t('nav_design')}</Link>
-                            <Link href="#finishes" className="text-[#000000] hover:text-primary transition-colors">{t('nav_finishes')}</Link>
-                            <Link href="#warranty" className="text-[#000000] hover:text-primary transition-colors">{t('nav_warranty')}</Link>
-                            <Link href="#contact" className="text-[#000000] hover:text-primary transition-colors">{t('nav_contact')}</Link>
+                            <Link href={`/${locale}/about`} className="text-[#000000] hover:text-primary transition-colors">{t('nav_about')} </Link>
+                            <Link href={`/${locale}/perfect-design`} className="text-[#000000] hover:text-primary transition-colors">{t('nav_design')}</Link>
+                            <Link href={`/${locale}/finishes`} className="text-[#000000] hover:text-primary transition-colors">{t('nav_finishes')}</Link>
+                            <Link href={`/${locale}/warranty`} className="text-[#000000] hover:text-primary transition-colors">{t('nav_warranty')}</Link>
+                            <Link href={`/${locale}/contact`} className="text-[#000000] hover:text-primary transition-colors">{t('nav_contact')}</Link>
                         </nav>
 
                         {/* Desktop Actions */}
