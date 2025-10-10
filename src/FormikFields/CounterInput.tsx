@@ -18,7 +18,7 @@ const CounterInput: React.FC<CounterInputProps> = ({
   value,
   onChange,
   min = Number.MIN_SAFE_INTEGER,
-  step = 1,
+  step = min,
   className = '',
   inputClassName = '',
 }) => {
