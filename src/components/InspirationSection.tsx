@@ -49,7 +49,7 @@ const InspirationSection = () => {
             <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
                 {/* Left Side - Mood Boards Collage */}
-                <div className="relative h-[700px] grid grid-cols-2 gap-4">
+                {/* <div className="relative h-[700px] grid grid-cols-1 sm:grid-cols-2 gap-4 p-5">
                     {moodBoards.map((board, idx) => (
                         <div
                             key={idx}
@@ -59,7 +59,7 @@ const InspirationSection = () => {
                             }}
                         >
 
-                            {/* Images Grid */}
+                            
                             <div className={`grid gap-2 mb-4 ${board.images.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
                                 {board.images.map((img, imgIdx) => (
                                     <div
@@ -79,6 +79,41 @@ const InspirationSection = () => {
                             </div>
 
                             <h5 className="text-gray-900 font-semibold text-xl md:text-2xl lg:text-2xl mt-2">{board.title}</h5>
+                        </div>
+                    ))}
+                </div> */}
+
+                <div className="relative min-h-[500px] sm:min-h-[600px] lg:h-[700px] grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 sm:p-5">
+                    {moodBoards.map((board, idx) => (
+                        <div
+                            key={idx}
+                            className={`relative bg-white rounded-lg shadow-lg p-2 sm:p-4 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 group overflow-hidden ${idx === 0 ? 'sm:row-span-1' : idx === 2 ? 'sm:row-span-1' : ''
+                                }`}
+                        >
+                            {/* Images Grid */}
+                            <div className={`grid gap-2 mb-4 ${board.images.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
+                                {board.images.map((img, imgIdx) => (
+                                    <div
+                                        key={imgIdx}
+                                        className={`relative overflow-hidden rounded-md group-hover:scale-105 transition-transform duration-500 ${board.images.length === 1
+                                                ? 'h-[200px] sm:h-[250px]'
+                                                : imgIdx === 0
+                                                    ? 'h-[100px] sm:h-[120px]'
+                                                    : 'h-[140px] sm:h-[180px]'
+                                            }`}
+                                    >
+                                        <img
+                                            src={img}
+                                            alt={`${board.title} ${imgIdx + 1}`}
+                                            className="w-full h-full object-cover"
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+
+                            <h5 className="text-gray-900 font-semibold text-base sm:text-sm md:text-xl lg:text-sm mb-2 line-clamp-2">
+                                {board.title}
+                            </h5>
                         </div>
                     ))}
                 </div>
@@ -102,26 +137,18 @@ const InspirationSection = () => {
                     </Button>
 
                 </div> */}
-                <div className="text-center lg:text-left space-y-6 opacity-0 translate-y-8 animate-[slideUp_0.8s_ease-out_0.3s_forwards] self-start">
+                <div className="text-center lg:text-left space-y-6 opacity-0 translate-y-8 animate-[slideUp_0.8s_ease-out_0.3s_forwards] self-start p-4 sm:p-0 md:p-0 lg:p-0">
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
                         {t('inspiration_title')}
                     </h1>
 
                     <p className="text-lg md:text-xl text-gray-600 max-w-xl mx-auto lg:mx-0">
-                        {t('inspiration_desc')} <br/><br/>
+                        {t('inspiration_desc')} <br /><br />
 
                         {t('inspiration_additional_desc')}
                     </p>
-
-                    <Button
-                        size="lg"
-                        className="bg-black text-white font-semibold px-8 py-6 text-base hover:bg-gray-800 transition-all duration-300 hover:scale-105"
-                        radius="sm"
-                        >
-                        {t('inspiration_button')}
-                    </Button>
                 </div>
-                    
+
             </div>
 
             <style jsx>{`

@@ -2,8 +2,32 @@
 
 import { useTranslations } from "next-intl";
 
-export default function InteractiveFeatures() {
+export default function Whychooseus() {
     const t = useTranslations()
+
+    const cards = [
+        {
+            // title: "One Perfect Design",
+            title: t("why_feature1_title"),
+            description: t("why_feature1_desc"),
+            icon: "./design-keyboard-svgrepo-com.svg"
+        },
+        {
+            title: t("why_feature2_title"),
+            description: t("why_feature2_desc"),
+            icon: "./design-keyboard-svgrepo-com.svg"
+        },
+        {
+            title: t("why_feature3_title"),
+            description: t("why_feature3_desc"),
+            icon: "./design-keyboard-svgrepo-com.svg"
+        },
+        {
+            title: t("why_feature4_title"),
+            description: t("why_feature4_desc"),
+            icon: "./design-keyboard-svgrepo-com.svg"
+        }
+    ]
 
     return (
         <section id="about" className=' bg-[#f8f9fa]'>
@@ -14,30 +38,8 @@ export default function InteractiveFeatures() {
 
                 <p className="text-text-secondary pb-[30px] text-center">{t('why_sub')}</p>
 
-                <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                    {[
-                        {
-                            // title: "One Perfect Design",
-                            title: t("why_feature1_title"),
-                            description: t("why_feature1_desc"),
-                            icon: "./design-keyboard-svgrepo-com.svg"
-                        },
-                        {
-                            title: t("why_feature2_title"),
-                            description: t("why_feature2_desc"),
-                            icon: "./design-keyboard-svgrepo-com.svg"
-                        },
-                        {
-                            title: t("why_feature3_title"),
-                            description: t("why_feature3_desc"),
-                            icon: "./design-keyboard-svgrepo-com.svg"
-                        },
-                        {
-                            title: t("why_feature4_title"),
-                            description: t("why_feature4_desc"),
-                            icon: "./design-keyboard-svgrepo-com.svg"
-                        }
-                    ].map((feature, i) => (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
+                    {cards.map((feature, i) => (
                         <div
                             // className="rounded-md bg-[#fff] pt-12 pb-12 p-4 border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300 cursor-pointer group relative overflow-hidden hover:shadow-[0_8px_25px_rgba(141,200,75,0.3)] hover:border-[#bfde9cfc]"
                             className="rounded-md bg-[#fff] pt-12 pb-12 p-4 border border-[#ccc] shadow-[0_3px_0_0_#8dc84b] hover:-translate-y-2 transition-all duration-300 cursor-pointer group relative overflow-hidden hover:shadow-[0_8px_20px_rgba(141,200,75,0.2)] hover:border-[#bfde9cfc]"
@@ -70,22 +72,15 @@ export default function InteractiveFeatures() {
                                 </div>
 
                                 {/* Learn more link that appears on hover */}
-                                <div className="mt-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                                {/* <div className="mt-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
                                     <button className="text-[#8dc84b] font-medium text-sm flex items-center gap-1 hover:gap-2 transition-all duration-300">
                                         Learn more
                                         <span className="text-xs">→</span>
                                     </button>
-                                </div>
+                                </div> */}
                             </div>
                         </div>
                     ))}
-                </div>
-
-                {/* Call to action button */}
-                <div className="text-center mt-8">
-                    <button className="bg-[#8dc84b] text-white px-6 py-3 rounded-md font-medium hover:bg-[#7bb43a] transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl">
-                        {t("why_feature_button")}
-                    </button>
                 </div>
             </div>
         </section>
