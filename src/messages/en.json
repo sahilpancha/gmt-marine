@@ -156,7 +156,7 @@
   "total_cartons_price": "Total cartons price",
 
   "sidebar_orders": "Orders",
-  "order_confirmed": "Order Confirmed",
+  "order_confirmed": "Order Initiated",
   "order_confirmed_subtitle_1": "Your order has been successfully created. You can create a new order or view the details of this one.",
   "order_confirmed_subtitle_2": "If you don't see your order yet, please refresh the orders list in a few moments.",
   "create_new_order": "Create New Order",

@@ -25,12 +25,18 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
         phone_number: "",
         address_line1: "",
         address_line2: "",
+        country: "",
+        countryId: 0,
         province: "",
+        provinceId: 0,
         city: "",
+        cityId: 0,
         zip: "",
         status: [],
         country_code: '',
-        mobile: ''
+        mobile: '',
+        currency: '',
+        currencySymbol: '',
     };
 
     const getData = () => (reseller ? { ...reseller, status: [reseller.status], phone_number: reseller.country_code + reseller.phone_number } : initialState);
@@ -49,7 +55,9 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
             city: values.city,
             zip: values.zip,
             status: values.status[0] ?? values.status,
-            phone_number: ExcludeCountryCode(values?.phone_number, values?.country_code)
+            phone_number: ExcludeCountryCode(values?.phone_number, values?.country_code),
+            currency: String(values.currency),
+            currencySymbol: String(values.currencySymbol),
         };
 
         await resellerService
@@ -171,6 +179,8 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
                                         console.log(e)
                                         setFieldValue('provinceId', e.id);
                                         setFieldValue('province', e.name);
+                                        setFieldValue('currency', e.currency);
+                                        setFieldValue('currencySymbol', e.currency_symbol);
                                     }}
                                     placeHolder="Select State"
                                 />

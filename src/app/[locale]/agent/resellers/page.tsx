@@ -116,31 +116,31 @@ const Resellers = () => {
   const columns: Array<IColumn> = React.useMemo(
     () => [
       {
-        name: 'No.',
+        name: 'index',
         data: 'index',
       },
       {
-        name: 'First Name',
+        name: 'first_name',
         data: 'first_name',
       },
       {
-        name: 'Last Name',
+        name: 'last_name',
         data: 'last_name',
       },
       {
-        name: 'Email',
+        name: 'email',
         data: 'email'
       },
       {
-        name: 'Date',
+        name: 'createdAt',
         data: 'createdAt',
       },
       {
-        name: 'Status',
+        name: 'statusDropdown',
         data: 'statusDropdown',
       },
       {
-        name: 'Actions',
+        name: 'actions',
         data: 'actions',
       },
     ],
@@ -296,7 +296,7 @@ const Resellers = () => {
           totalCountRef={totalCountRef}
           onSetPageDetailsReceived={handleSetPageDetails}
           formRef={formRef}
-          // Edit
+          Edit
           View
           statusDropdown
           // Delete
