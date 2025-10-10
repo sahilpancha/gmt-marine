@@ -19,7 +19,7 @@ export default function Header({ locale }: { locale: string }) {
                 <div className="flex items-center justify-between">
                     <div className="flex items-center font-extrabold">
                         <Link href={`/${locale}`}>
-                            <img src="./logo-removebg-preview.png" alt="dima handle" className="h-16" />
+                            <img src="/logo-removebg-preview.png" alt="dima handle" className="h-16" />
                         </Link>
                     </div>
                     <nav className='flex flex-wrap gap-3 lg:gap-6 !py-3'>

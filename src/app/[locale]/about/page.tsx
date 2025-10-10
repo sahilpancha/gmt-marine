@@ -60,13 +60,40 @@ export default function AboutPage() {
                             </p>
 
                             <div className="flex flex-col sm:flex-row sm:justify-center md:justify-start gap-4">
-                                <Button as="a" href="/products" className="px-6 py-3 w-full sm:w-auto">
+                                <Button
+                                    as="a"
+                                    href="/products"
+                                    className="
+      w-full sm:w-auto px-6 py-3
+      bg-[#E2F9CB] text-[#1F3A13] font-semibold
+      rounded-xl shadow-2xs
+      transition-transform transform hover:scale-105
+      hover:shadow-lg
+      focus:outline-none focus:ring-2 focus:ring-[#9ED265]
+      focus:ring-offset-2
+    "
+                                >
                                     {trans("explore_products", "Explore Our Products")}
                                 </Button>
-                                <Button as="a" href="/contact" variant="ghost" className="px-6 py-3 w-full sm:w-auto">
+
+                                <Button
+                                    as="a"
+                                    href="/contact"
+                                    className="
+      w-full sm:w-auto px-6 py-3
+      bg-transparent border-2 border-[#9ED265] text-[#1F3A13] font-semibold
+      rounded-xl
+      transition-transform transform hover:scale-105
+      hover:bg-[#9ED265] hover:text-white
+      hover:shadow-md
+      focus:outline-none focus:ring-2 focus:ring-[#9ED265]
+      focus:ring-offset-2
+    "
+                                >
                                     {trans("contact_us", "Contact Us")}
                                 </Button>
                             </div>
+
                         </motion.div>
 
                         {/* Image Section */}
@@ -92,11 +119,20 @@ export default function AboutPage() {
             {/* THE MADNESS OF MODELS */}
             <section className="py-20">
                 <div className="max-w-6xl mx-auto px-6 md:px-8">
-                    <div className="grid md:grid-cols-2 gap-12 items-center">
-                        <motion.div {...sectionFade(0.05)}>
-                            <h2 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-4">
-                                {trans("madness_title", "THE MADNESS OF A THOUSAND AND ONE MODELS")}
-                            </h2>
+
+                    {/* Heading */}
+                    <motion.h2
+                        {...sectionFade(0.05)}
+                        className="text-3xl sm:text-4xl md:text-5xl font-bold text-emerald-800 mb-10 text-left"
+                    >
+                        {trans("madness_title", "THE MADNESS OF A THOUSAND AND ONE MODELS")}
+                    </motion.h2>
+
+                    {/* Grid Section */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+
+                        {/* Left Column: Text */}
+                        <motion.div {...sectionFade(0.05)} className="space-y-6">
                             <p className="text-gray-700 leading-relaxed">
                                 {trans(
                                     "madness_text",
@@ -104,7 +140,7 @@ export default function AboutPage() {
                                 )}
                             </p>
 
-                            <p className="mt-4 text-gray-700 leading-relaxed">
+                            <p className="text-gray-700 leading-relaxed">
                                 {trans(
                                     "madness_text_2",
                                     "Behind this apparent 'wealth of models and materials' lies a much more disturbing truth: the industry often values cost over quality and ignores the environmental impact. This abundance is not true innovation — it is a method to mask systemic dysfunction."
@@ -112,13 +148,14 @@ export default function AboutPage() {
                             </p>
                         </motion.div>
 
+                        {/* Right Column: Card */}
                         <motion.div {...sectionFade(0.15)}>
-                            <Card className="rounded-2xl shadow-md">
+                            <Card className="rounded-2xl shadow-md bg-white">
                                 <CardHeader>
                                     <h3 className="text-xl font-semibold text-emerald-800">Quick problems</h3>
                                 </CardHeader>
                                 <CardBody>
-                                    <ul className="list-inside list-disc text-gray-700 space-y-3">
+                                    <ul className="list-inside list-disc space-y-3 text-gray-700">
                                         <li>{trans("madness_bullet_1", "Material choices driven by cost, not quality.")}</li>
                                         <li>{trans("madness_bullet_2", "Planned obsolescence disguised as variety.")}</li>
                                         <li>{trans("madness_bullet_3", "Hidden environmental and health costs.")}</li>
@@ -126,26 +163,31 @@ export default function AboutPage() {
                                 </CardBody>
                             </Card>
                         </motion.div>
+
                     </div>
                 </div>
             </section>
 
+
             {/* FRAGMENTED PRODUCTION */}
-            <section className="py-24 bg-emerald-50">
+            <section className="py-24" style={{ backgroundColor: "#E2F9CB" }}>
                 <div className="max-w-6xl mx-auto px-6 md:px-8">
-                    <div className="grid md:grid-cols-2 gap-12 items-start">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+
+                        {/* Image */}
                         <motion.div {...sectionFade(0.05)}>
                             <Image
                                 src="/production_fragmented.png"
                                 alt="Fragmented production"
                                 width={700}
                                 height={480}
-                                className="rounded-2xl shadow-lg object-cover"
+                                className="rounded-2xl shadow-lg object-cover w-full h-auto"
                             />
                         </motion.div>
 
+                        {/* Text & List */}
                         <motion.div {...sectionFade(0.12)}>
-                            <h2 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-4">
+                            <h2 className="text-3xl sm:text-4xl font-bold text-emerald-800 mb-4">
                                 {trans("chaos_title", "THE CHAOS OF FRAGMENTED PRODUCTION")}
                             </h2>
 
@@ -156,28 +198,30 @@ export default function AboutPage() {
                                 )}
                             </p>
 
-                            <ul className="mt-6 space-y-3 text-gray-700">
-                                <li className="flex items-start gap-2">
-                                    <MdCancel className="w-6 h-6 text-red-600 mt-1" />
-                                    {trans("chaos_problem_1", "Loss of standard quality: Each subcontractor follows their own standards.")}
-                                </li>
-                                <li className="flex items-start gap-2">
-                                    <MdCancel className="w-6 h-6 text-red-600 mt-1" />
-                                    {trans("chaos_problem_2", "Frequent delivery delays because of multiple parties involved.")}
-                                </li>
-                                <li className="flex items-start gap-2">
-                                    <MdCancel className="w-6 h-6 text-red-600 mt-1" />
-                                    {trans("chaos_problem_3", "Impossible automation for small series and many models.")}
-                                </li>
-                                <li className="flex items-start gap-2">
-                                    <MdCancel className="w-6 h-6 text-red-600 mt-1" />
-                                    {trans("chaos_problem_4", "Very high production costs and inefficiency.")}
-                                </li>
+                            <ul className="mt-6 space-y-4 text-gray-700">
+                                {[
+                                    "chaos_problem_1",
+                                    "chaos_problem_2",
+                                    "chaos_problem_3",
+                                    "chaos_problem_4",
+                                ].map((key) => (
+                                    <li key={key} className="flex items-start gap-2">
+                                        <MdCancel className="text-red-600 mt-1 w-4 h-4 sm:w-6 sm:h-6 flex-shrink-0" />
+                                        <span className="text-sm sm:text-base">
+                                            {trans(
+                                                key,
+                                                "Default text for " + key
+                                            )}
+                                        </span>
+                                    </li>
+                                ))}
                             </ul>
                         </motion.div>
+
                     </div>
                 </div>
             </section>
+
 
             {/* TOXIC REALITIES */}
             <section className="py-24">
@@ -230,7 +274,7 @@ export default function AboutPage() {
             </section>
 
             {/* HIDDEN DANGER IN HOMES */}
-            <section className="py-20 bg-emerald-50">
+            <section className="py-20" style={{ backgroundColor: "#E2F9CB" }}>
                 <div className="max-w-5xl mx-auto px-6 md:px-8 text-center">
                     <motion.h3 {...sectionFade(0.08)} className="text-2xl md:text-3xl font-semibold text-emerald-800 mb-4">
                         {trans("hidden_danger_title", "THE HIDDEN DANGER IN OUR HOMES")}
@@ -289,7 +333,7 @@ export default function AboutPage() {
             </section>
 
             {/* SLOW ACCESSORY PHILOSOPHY */}
-            <section className="py-24 bg-emerald-50">
+            <section className="py-24 " style={{ backgroundColor: "#E2F9CB" }}>
                 <div className="max-w-6xl mx-auto px-6 md:px-8">
                     <motion.div {...sectionFade(0.08)} className="text-center mb-10">
                         <h3 className="text-3xl md:text-4xl font-bold text-emerald-800">
@@ -368,12 +412,12 @@ export default function AboutPage() {
             </section>
 
             {/* ALUMINUM SCREW INNOVATION */}
-            <section className="py-24 bg-emerald-50">
+            <section className="py-24 " style={{ backgroundColor: "#E2F9CB" }}>
                 <div className="max-w-6xl mx-auto px-6 md:px-8">
                     <div className="grid md:grid-cols-2 gap-12 items-center">
                         <motion.div {...sectionFade(0.08)}>
                             <Image
-                                src="/screw.jpg"
+                                src="/screw_2.jpg"
                                 alt="Aluminum screws"
                                 width={640}
                                 height={420}
@@ -451,7 +495,7 @@ export default function AboutPage() {
             </section>
 
             {/* SUSTAINABILITY ECONOMIC PARAGRAPH */}
-            <section className="py-20 bg-emerald-50">
+            <section className="py-20 " style={{ backgroundColor: "#E2F9CB" }}>
                 <div className="max-w-5xl mx-auto px-6 md:px-8 text-center">
                     <motion.h3 {...sectionFade(0.08)} className="text-2xl md:text-3xl font-semibold text-emerald-800 mb-4">
                         {trans("economic_title", "Sustainability as an Economic Revolution")}
