@@ -31,6 +31,10 @@ export default function LoginPage() {
             .login(values)
             .then((response) => {
                 if (response?.data?.statusCode === HttpStatusCode.Success) {
+                    if (response?.data?.data?.role !== 'reseller') {
+                        toast.error(t('error_not_authorized', { defaultValue: 'You are not authorized to access this page.' }));
+                        return;
+                    }
                     toast.success(response?.data?.message)
                     dispatch(adminLogin(response?.data?.data));
                     router.push(`/${locale}/reseller/dashboard`);

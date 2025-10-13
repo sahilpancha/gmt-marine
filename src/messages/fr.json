@@ -117,7 +117,7 @@
   "foot_pro": "Pro",
   "foot_contact": "Contact",
   "foot_about": "À propos de nous",
-  "foot_design": "Un design parfait",
+    "foot_design": "Un design parfait",
   "foot_finishes": "Finitions",
   "foot_warranty": "Garantie & Certifications",
   "foot_get_help": "Obtenir de l'aide",
@@ -126,6 +126,7 @@
   "foot_reviews": "Avis",
   "foot_follow_us": "Suivez-nous",
   "foot_whatsapp": "WhatsApp Business",
+  "foot_as_agent": "Devenir agent",
   "copyright_sentance": "© 2025 dima handle — B2B uniquement • dimahandle.eco",
 
   "validation_invalid_email": "Veuillez saisir une adresse e-mail valide.",
@@ -386,5 +387,6 @@
   "cta_button": "Rejoignez la Révolution",
   "become_partner": "Devenir Partenaire",
 
-  "rights": "Tous droits réservés."
+  "rights": "Tous droits réservés.",
+  "error_not_authorized": "Vous n'êtes pas autorisé à accéder à cette page."
 }

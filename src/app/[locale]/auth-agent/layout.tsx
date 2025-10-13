@@ -17,9 +17,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
                 {/* right content area (children = page form) */}
                 <div className={`flex flex-col max-w-full w-[450px] h-auto items-center justify-center p-6 relative`}>
-                    <div className='font-poppins mb-5'>
-                        <h2>dima handle</h2>
-                        <p className='text-text-secondary text-[8px]'>THE ART OF STAINLESS & PVD FINISHES</p>
+                    <div className='font-poppins text-center mb-5'>
+                        <h2 className='leading-normal'>dima handle</h2>
+                        <p className='text-text-secondary text-[10px]'>THE ART OF STAINLESS & PVD FINISHES</p>
                     </div>
                     {children}
                 </div>

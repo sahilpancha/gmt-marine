@@ -126,6 +126,7 @@
   "foot_reviews": "Yorumlar",
   "foot_follow_us": "Bizi Takip Edin",
   "foot_whatsapp": "WhatsApp Business",
+  "foot_as_agent": "Ajan Olun",
   "copyright_sentance": "© 2025 dima handle — Yalnızca B2B • dimahandle.eco",
 
   "validation_invalid_email": "Lütfen geçerli bir e-posta adresi girin.",
@@ -386,5 +387,6 @@
   "cta_button": "Devrime Katıl",
   "become_partner": "Ortak Olun",
 
-  "rights": "Tüm hakları saklıdır."
+  "rights": "Tüm hakları saklıdır.",
+  "error_not_authorized": "Bu sayfaya erişim izniniz yok."
 }

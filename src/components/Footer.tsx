@@ -25,7 +25,7 @@ export default async function Footer({ locale }: { locale: string }) {
             </p>
             <ClientButton
               as={Link}
-              href={`/${locale}/became-a-partner/login`}
+              href={`/${locale}/auth-agent/login`}
               variant="solid"
               className="bg-white text-[#709547] "
               // className="bg-gradient-primary font-medium rounded-1 text-[14px] p-5 text-white"

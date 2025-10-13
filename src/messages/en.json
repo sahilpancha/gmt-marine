@@ -406,5 +406,6 @@
   "cta_button": "Join the Revolution",
   "become_partner": "Become a Partner",
 
-  "rights": "All rights reserved."
+  "rights": "All rights reserved.",
+  "error_not_authorized": "You are not authorized to access this page."
 }
