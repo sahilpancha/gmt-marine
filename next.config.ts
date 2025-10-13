@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
         NEXT_IMAGE_URL: "http://localhost:8001",
         NEXT_CIPHER: "di/\/\@#@/\/d!3",
     },
+    output: "standalone", // ✅ add this line for static export
+    distDir: "out",   // optional: where exported files go
 };
 
 const withNextIntl = createNextIntlPlugin();
