@@ -1,7 +1,7 @@
-import React from 'react'
-import Link from 'next/link'
-import ResellerNav from '@/components/ResellerNav'
 import ResellerHeaderUser from '@/components/ResellerHeaderUser'
+import ResellerNav from '@/components/ResellerNav'
+import Link from 'next/link'
+import React from 'react'
 
 export default async function Layout({ children, params }: {
     children: React.ReactNode

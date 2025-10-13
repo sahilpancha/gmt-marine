@@ -1,6 +1,5 @@
-import React from 'react'
-import Link from 'next/link'
 import { getTranslations } from 'next-intl/server';
+import Link from 'next/link';
 
 type Props = {
   params: { locale: string }

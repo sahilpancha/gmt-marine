@@ -9,7 +9,6 @@ import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { useRouter } from 'next13-progressbar';
 import toast from 'react-hot-toast';
-import { useDispatch } from 'react-redux';
 import * as Yup from 'yup';
 
 export default function LoginPage() {

@@ -32,7 +32,7 @@ export default function ForgotPasswordPage() {
                 if (response?.data?.statusCode === HttpStatusCode.Success) {
                     toast.success(response?.data?.message)
                     dispatch(adminLogin(response?.data?.data));
-                    router.push(`/${locale}/became-a-partner/verify-otp`);
+                    router.push(`/${locale}/auth/verify-otp`);
                 }
             });
     };

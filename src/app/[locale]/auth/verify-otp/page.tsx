@@ -1,6 +1,6 @@
 'use client';
 
-import { CustomInput, CustomOtpInput } from '@/FormikFields';
+import { CustomOtpInput } from '@/FormikFields';
 import authService from '@/services/auth-service';
 import { adminLogin } from '@/store/slices/authSlice';
 import { HttpStatusCode } from '@/utils/enums';
@@ -43,7 +43,7 @@ export default function LoginPage() {
                 if (response?.data?.statusCode === HttpStatusCode.Success) {
                     toast.success(response?.data?.message)
                     dispatch(adminLogin(response?.data?.data));
-                    router.push(`/${locale}/became-a-partner/reset-password`);
+                    router.push(`/${locale}/auth/reset-password`);
                 }
             });
     };

@@ -1,5 +1,4 @@
 import CardExamples from '@/components/CardExamples';
-import ClientButton from '@/components/ClientButton';
 import Partner from '@/components/home/Partner';
 import WandC from '@/components/home/WandC';
 import InspirationSection from '@/components/InspirationSection';
@@ -10,7 +9,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     const { locale } = await params;
     const t = await getTranslations({ locale });
 
-    console.log("🚀 ~ Page ~ locale:", locale)
 
     // WhatsApp number and URL
     const WA_NUMBER = '905XXXXXXXXX';
