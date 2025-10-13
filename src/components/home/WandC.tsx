@@ -200,10 +200,10 @@ const WandC = () => {
                     <div className="mt-20 bg-white rounded-3xl p-8 border border-gray-200 shadow-lg">
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
                             {[
-                                { number: t('w_and_d_4'), label: t('w_and_d_5'), icon: "🛡️" },
-                                { number: t('w_and_d_6'), label: t('w_and_d_7'), icon: "🌍" },
-                                { number: t('w_and_d_8'), label: t('w_and_d_9'), icon: "⚡" },
-                                { number: t('w_and_d_10'), label: t('w_and_d_11'), icon: "⭐" }
+                                { number: "10+", label: t('years_warranty'), icon: "🛡️" },
+                                { number: "50+", label: t('countries_served'), icon: "🌍" },
+                                { number: "100K+", label: t('products_installed'), icon: "⚡" },
+                                { number: "99.8%", label: t('customer_satisfaction'), icon: "⭐" }
                             ].map((stat, index) => (
                                 <div key={index} className="text-center group">
                                     <div className="text-2xl mb-2 opacity-70 group-hover:scale-110 transition-transform duration-300">

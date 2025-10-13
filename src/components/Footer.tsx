@@ -9,9 +9,6 @@ import ClientButton from './ClientButton';
 export default async function Footer({ locale }: { locale: string }) {
   const t = await getTranslations({ locale });
 
-  // Current year
-  const year = new Date().getFullYear();
-
   return (
     <footer className="bg-[#709547] pt-10 text-white">
       <div className="container mx-auto px-6 md:px-12 border-b border-gray-300 pb-3.5">
@@ -20,9 +17,9 @@ export default async function Footer({ locale }: { locale: string }) {
 
           {/* Footer Column 1 */}
           <div className="w-[160px] sm:w-1/2 md:w-1/4 px-4 mb-8 md:mb-0">
-            <a href="#">
+            <Link href={`/${locale}`}>
               <img src="/logo-removebg-preview-white.png" alt="logo" className="mb-4 w-[160px] " />
-            </a>
+            </Link>
             <p className="text-[16px] mb-5 text-white ">
               {t('foot_desc')}
             </p>
@@ -46,24 +43,19 @@ export default async function Footer({ locale }: { locale: string }) {
             </h4>
             <ul className="list-none">
               <li className="mb-2.5">
-                <a href="#demos" className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
-                  {t('nav_about')}
-                </a>
+                <Link href={`/${locale}/about`} className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
+                  {t('foot_about')}
+                </Link>
               </li>
               <li className="mb-2.5">
-                <a href="#features" className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
-                  {t('nav_design')}
-                </a>
+                <Link href={`/${locale}/one-perfect-design`} className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
+                  {t('foot_design')}
+                </Link>
               </li>
               <li className="mb-2.5">
-                <a href="#elements" className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
-                  {t('nav_finishes')}
-                </a>
-              </li>
-              <li className="mb-2.5">
-                <a href="#elements" className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
-                  {t('nav_warranty')}
-                </a>
+                <Link href={`/${locale}/finishes`} className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
+                  {t('foot_finishes')}
+                </Link>
               </li>
             </ul>
           </div>
@@ -71,23 +63,23 @@ export default async function Footer({ locale }: { locale: string }) {
           {/* Footer Column 3 */}
           <div className="w-full sm:w-1/2 md:w-1/4 px-4 mb-8 md:mb-0">
             <h4 className=" text-white  text-[18px] font-bold capitalize mb-[35px] relative after:content-[''] after:absolute after:left-0 after:bottom-[-10px] after:bg-white after:h-[2px] after:w-[50px]">
-              Get Help
+              {t('foot_get_help')}
             </h4>
             <ul className="list-none">
               <li className="mb-2.5">
-                <a href="#" className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
-                  FAQ
-                </a>
+                <Link href={`/${locale}/warranty-certification`} className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
+                  {t('foot_warranty')}
+                </Link>
               </li>
               <li className="mb-2.5">
-                <a href="#support" className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
-                  Support
-                </a>
+                <Link href={`/${locale}/contact`} className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
+                  {t('foot_contact')}
+                </Link>
               </li>
               <li className="mb-2.5">
-                <a href="#reviews" className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
-                  Reviews
-                </a>
+                <Link href={`/${locale}/became-a-partner/login`} className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
+                  {t('contact_cta1')}
+                </Link>
               </li>
             </ul>
           </div>
@@ -95,7 +87,7 @@ export default async function Footer({ locale }: { locale: string }) {
           {/* Footer Column 4 */}
           <div className="w-full sm:w-1/2 md:w-1/4 px-4 mb-8 md:mb-0">
             <h4 className=" text-white text-[18px] font-bold capitalize mb-[35px] relative after:content-[''] after:absolute after:left-0 after:bottom-[-10px] after:bg-white after:h-[2px] after:w-[50px]">
-              Follow Us
+              {t('foot_follow_us')}
             </h4>
             <div className="text-[15px] text-white pb-2 space-y-2">
               <h4 className="flex items-center gap-2">
@@ -115,29 +107,29 @@ export default async function Footer({ locale }: { locale: string }) {
             </div>
 
             <div className="flex flex-wrap">
-              <a
+              <Link
                 href="#"
                 target="_blank"
                 className="flex h-8 w-8 sm:h-9 sm:w-9 md:h-7 md:w-7 items-center justify-center bg-white text-[#709547] rounded-full mr-2.5 mb-2.5"
               >
                 <FontAwesomeIcon icon={faFacebookF} className="text-[14px] sm:text-[15px] md:text-[12px]" />
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="#"
                 target="_blank"
                 className="flex h-8 w-8 sm:h-9 sm:w-9 md:h-7 md:w-7 items-center justify-center bg-white c rounded-full mr-2.5 mb-2.5"
               >
-                <FontAwesomeIcon icon={faInstagram} className="text-[14px] sm:text-[15px] md:text-[12px] text-[#709547]" />
-              </a>
+                <FontAwesomeIcon icon={faInstagram} className="text-[14px] sm:text-[15px] md:text-[12px]" />
+              </Link>
 
-              <a
+              <Link
                 href="#"
                 target="_blank"
                 className="flex h-8 w-8 sm:h-9 sm:w-9 md:h-7 md:w-7 items-center justify-center bg-white text-[#709547] rounded-full mr-2.5 mb-2.5"
               >
                 <FontAwesomeIcon icon={faXTwitter} className="text-[14px] sm:text-[15px] md:text-[12px]" />
-              </a>
+              </Link>
 
             </div>
           </div>
@@ -148,7 +140,7 @@ export default async function Footer({ locale }: { locale: string }) {
       {/* Copy-right */}
       <div className="bg-white py-2.5">
         <h6 className="text-center text-gray-700 text-[15px] font-light">
-          © {year} dima handle — B2B only • dimahandle.eco
+          {t('copyright_sentance')}
         </h6>
         {/* <h6 className="text-center text-gray-700 text-[15px] font-light">
           © {year} dima handle — B2B only • dimahandle.eco
