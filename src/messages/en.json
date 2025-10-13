@@ -104,6 +104,15 @@
   "w_and_d_2":"TECHNICAL CERTIFICATIONS",
   "w_and_d_3":"ECO INNOVATION",
 
+  "w_and_d_4":"10+",
+  "w_and_d_5":"Years Warranty",
+  "w_and_d_6":"50+",
+  "w_and_d_7":"Countries Served",
+  "w_and_d_8":"100k+",
+  "w_and_d_9":"Products Installed",
+  "w_and_d_10":"99.8%",
+  "w_and_d_11":"Customer Satisfaction",
+
   "contact_title": "Talk to us",
   "contact_cta1": "Become a Partner",
   "contact_cta2": "WhatsApp Business",
@@ -113,6 +122,7 @@
   "foot_pro": "Pro",
   "foot_contact": "Contact",
   "foot_whatsapp": "WhatsApp Business",
+  "foot_as_agent": "Login as a agent",
 
   "validation_invalid_email": "Please enter a valid email.",
   "validation_required": "This field is required.",

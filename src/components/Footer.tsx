@@ -4,6 +4,7 @@ import React from 'react'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faPhone, faGlobe } from "@fortawesome/free-solid-svg-icons";
 import { faFacebookF, faInstagram, faXTwitter } from "@fortawesome/free-brands-svg-icons";
+import ClientButton from './ClientButton';
 
 export default async function Footer({ locale }: { locale: string }) {
   const t = await getTranslations({ locale });
@@ -25,6 +26,17 @@ export default async function Footer({ locale }: { locale: string }) {
             <p className="text-[16px] mb-5 text-white ">
               {t('foot_desc')}
             </p>
+            <ClientButton
+              as={Link}
+              href={`/${locale}/became-a-partner/login`}
+              variant="solid"
+              className="bg-white text-[#709547] "
+              // className="bg-gradient-primary font-medium rounded-1 text-[14px] p-5 text-white"
+            >
+              {t('foot_as_agent')}
+            </ClientButton>
+
+            {/* <Link className="text-[16px] mb-5 text-white " href={'/en/auth-agent/login'}>{t('foot_as_agent')}</Link> */}
           </div>
 
           {/* Footer Column 2 */}
@@ -114,9 +126,9 @@ export default async function Footer({ locale }: { locale: string }) {
               <a
                 href="#"
                 target="_blank"
-                className="flex h-8 w-8 sm:h-9 sm:w-9 md:h-7 md:w-7 items-center justify-center bg-white text-[#709547] rounded-full mr-2.5 mb-2.5"
+                className="flex h-8 w-8 sm:h-9 sm:w-9 md:h-7 md:w-7 items-center justify-center bg-white c rounded-full mr-2.5 mb-2.5"
               >
-                <FontAwesomeIcon icon={faInstagram} className="text-[14px] sm:text-[15px] md:text-[12px]" />
+                <FontAwesomeIcon icon={faInstagram} className="text-[14px] sm:text-[15px] md:text-[12px] text-[#709547]" />
               </a>
 
               <a
