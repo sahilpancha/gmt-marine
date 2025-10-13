@@ -1,17 +1,17 @@
 'use client';
 
-import React from 'react'
+import { CustomSelect } from '@/FormikFields';
+import { IFinishModel } from '@/models/finish';
+import { ISizeModel } from '@/models/size';
+import finishService from '@/services/finish-service';
+import resellerService from '@/services/reseller-service';
+import sizeService from '@/services/size-service';
+import { convertlbhValue } from '@/utils/common-function';
+import { HttpStatusCode } from '@/utils/enums';
+import { Button, Card, CardBody } from '@heroui/react';
 import { Field, Form, Formik } from 'formik';
 import { useTranslations } from 'next-intl';
-import { CustomSelect } from '@/FormikFields';
-import sizeService from '@/services/size-service';
-import { HttpStatusCode } from '@/utils/enums';
-import finishService from '@/services/finish-service';
-import { ISizeModel } from '@/models/size';
-import { IFinishModel } from '@/models/finish';
-import { Button, Card, CardBody } from '@heroui/react';
-import { convertlbhValue } from '@/utils/common-function';
-import resellerService from '@/services/reseller-service';
+import React from 'react';
 
 interface IFilter {
   size_id: string[];
@@ -24,7 +24,6 @@ const Resellers = () => {
   const [sizes, setSizes] = React.useState<ISizeModel[] | []>([]);
   const [finishes, setFinishes] = React.useState<IFinishModel[] | []>([]);
   const [resellers, setResellers] = React.useState<any>([]);
-  console.log("🚀 ~ Resellers ~ resellers:", resellers)
 
   const initialState: IFilter = {
     size_id: [],
@@ -157,45 +156,45 @@ const Resellers = () => {
                   <div className="">
                     
                     <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">First Name:</label>
+                      <label className="text-md font-medium text-gray-600">{t('first_name')}</label>
                       <p className="text-gray-900">{reseller?.first_name || 'N/A'}</p>
                     </div>
                     <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Last Name:</label>
+                      <label className="text-md font-medium text-gray-600">{t('last_name')}</label>
                       <p className="text-gray-900">{reseller?.last_name || 'N/A'}</p>
                     </div>
                     <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Email:</label>
+                      <label className="text-md font-medium text-gray-600">{t('email')}</label>
                       <p className="text-gray-900 break-all">{reseller?.email || 'N/A'}</p>
                     </div>
                     <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Phone:</label>
+                      <label className="text-md font-medium text-gray-600">{t('phone')}</label>
                       <p className="text-gray-900 break-all">{`+${reseller?.country_code} ${reseller?.phone_number}` || 'N/A'}</p>
                     </div>
                     <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Address Line 1:</label>
+                      <label className="text-md font-medium text-gray-600">{t('form_address1_label')}</label>
                       <p className="text-gray-900">{reseller?.address_line1 || 'N/A'}</p>
                     </div>
                     <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Address Line 2:</label>
+                      <label className="text-md font-medium text-gray-600">{t('form_address2_label')}</label>
                       <p className="text-gray-900">{reseller?.address_line2 || 'N/A'}</p>
                     </div>
 
                     <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Province:</label>
+                      <label className="text-md font-medium text-gray-600">{t('form_province_label')}</label>
                       <p className="text-gray-900">{reseller?.province || 'N/A'}</p>
                     </div>
                     <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">City:</label>
+                      <label className="text-md font-medium text-gray-600">{t('form_city_label')}</label>
                       <p className="text-gray-900">{reseller?.city || 'N/A'}</p>
                     </div>
 
                     <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Country:</label>
+                      <label className="text-md font-medium text-gray-600">{t('form_country_label')}</label>
                       <p className="text-gray-900">{reseller?.country || 'N/A'}</p>
                     </div>
                     <div className="flex gap-3">
-                      <label className="text-md font-medium text-gray-600">Zip Code:</label>
+                      <label className="text-md font-medium text-gray-600">{t('form_zip_label')}</label>
                       <p className="text-gray-900">{reseller?.zip_code || 'N/A'}</p>
                     </div>
                   </div>

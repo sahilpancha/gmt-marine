@@ -3,20 +3,22 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
 type NavItem = { href: string; label: string };
 
 export default function AgentNav({ locale }: { locale: string }) {
     const pathname = usePathname() || '/';
+    const t = useTranslations();
     const segs = pathname.split('/').filter(Boolean);
-    // compute path after locale if present
     const pathAfterLocale = segs.length > 1 && segs[0].length === 2 ? `/${segs.slice(1).join('/')}` : `/${segs.join('/')}`;
 
+
     const items: NavItem[] = [
-        { href: `/${locale}/agent/dashboard`, label: 'Dashboard' },
-        { href: `/${locale}/agent/product`, label: 'Product' },
-        { href: `/${locale}/agent/orders`, label: 'Orders' },
-        { href: `/${locale}/agent/resellers`, label: 'Resellers' }
+        { href: `/${locale}/agent/dashboard`, label: 'sidebar_dashboard' },
+        { href: `/${locale}/agent/product`, label: 'sidebar_product' },
+        { href: `/${locale}/agent/orders`, label: 'sidebar_orders' },
+        { href: `/${locale}/agent/resellers`, label: 'sidebar_resellers' },
     ];
 
     return (
@@ -30,10 +32,7 @@ export default function AgentNav({ locale }: { locale: string }) {
                         className={`flex items-center gap-3 px-3 py-2 rounded ${isActive ? 'bg-primary/10 text-primary font-semibold' : 'hover:bg-gray-50 text-gray-700'}`}
                         aria-current={isActive ? 'page' : undefined}
                     >
-                        {/* <span className={`inline-block px-3 py-1 rounded-full text-sm ${isActive ? 'bg-primary text-white' : 'bg-gray-100 text-gray-700'}`}>
-                            {item.label.charAt(0)}
-                        </span> */}
-                        <span className="ml-2">{item.label}</span>
+                        <span className="ml-2">{t(item.label)}</span>
                     </Link>
                 );
             })}

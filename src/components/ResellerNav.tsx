@@ -18,7 +18,7 @@ export default function ResellerNav({ locale }: { locale: string }) {
         { href: `/${locale}/reseller/product`, label: 'sidebar_product' },
         { href: `/${locale}/reseller/orders`, label: 'sidebar_orders' },
         { href: `/${locale}/reseller/resellers`, label: 'sidebar_resellers' },
-        { href: `/${locale}/reseller/agent`, label: 'sidebar_agent' },
+        { href: `/${locale}/reseller/agent`, label: 'agent' },
     ];
 
     return (

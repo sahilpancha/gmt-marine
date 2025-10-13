@@ -132,7 +132,9 @@
   "validation_invalid_email": "Veuillez saisir une adresse e-mail valide.",
   "validation_required": "Ce champ est obligatoire.",
   "validation_min": "Doit contenir au moins {min} caractères.",
+  "validation_positive": "Doit être un nombre positif.",
   "validation_passwords_match": "Les mots de passe doivent correspondre.",
+
   "form_email_label": "E-mail",
   "form_email_placeholder": "you@example.com",
   "form_password_label": "Mot de passe",
@@ -159,8 +161,11 @@
   "form_address2_label": "Adresse ligne 2",
   "form_address2_placeholder": "Appartement, suite, etc. (facultatif)",
   "form_country_label": "Pays",
+  "form_country_placeholder": "Sélectionner le pays",
   "form_province_label": "Province/État",
+  "form_province_placeholder": "Sélectionner la province/état",
   "form_city_label": "Ville",
+  "form_city_placeholder": "Sélectionner la ville",
   "form_zip_label": "Code postal",
   "form_next_button": "Suivant",
   "form_signup_button": "S'inscrire",
@@ -205,18 +210,28 @@
   "order_confirmed_subtitle_2": "Si vous ne voyez pas encore votre commande, veuillez actualiser la liste des commandes dans quelques instants.",
   "create_new_order": "Créer une nouvelle commande",
   "view_order": "Voir la commande",
+  
+  "sidebar_resellers": "Revendeurs",
+  "reseller": "Revendeur",
+
+  "sidebar_agents": "Agents",
+  "agent": "Agent",
+  "agent_not_available_msg": "Désolé, l'agent n'est pas disponible dans votre pays. Veuillez contacter le support pour obtenir de l'aide.",
+  
   "search": "Rechercher",
   "date": "Date",
   "select_status": "Sélectionner le statut",
   "select_payment_status": "Sélectionner le statut de paiement",
+  "add": "Ajouter",
+  "update": "Mettre à jour",
+  "confirm": "Confirmer",
+  "close": "Fermer",
   "clear": "Effacer",
-
-  "sidebar_resellers": "Revendeurs",
-
-  "sidebar_agent": "Agent",
-  "agent_not_available_msg": "Désolé, l'agent n'est pas disponible dans votre pays. Veuillez contacter le support pour obtenir de l'aide.",
-
   "index": "Non.",
+  "name": "Nom",
+  "description": "Description",
+  "price": "Prix",
+  "order": "Commande",
   "order_number": "Numéro de commande",
   "sub_total": "Sous-total",
   "total": "Total",
@@ -224,6 +239,20 @@
   "payment_status": "Statut de paiement",
   "grace_period": "Période de grâce",
   "actions": "Actions",
+  "select_a_file": "Sélectionner un fichier",
+  "first_name": "Prénom",
+  "last_name": "Nom de famille",
+  "email": "E-mail",
+  "phone": "Téléphone",
+  "createdAt": "Date",
+  "statusDropdown": "Statut",
+  "orderStatusDropdown": "Statut",
+  "paymentStatusDropdown": "Statut de paiement",
+  "primary_image": "Image principale",
+  "secondary_image": "Image secondaire",
+
+  "confirm_delete": "Confirmer la suppression",
+  "are_you_sure_delete": "Êtes-vous sûr de vouloir supprimer cet {item} ?",
 
   "info": "Info",
   "edit": "Modifier",
@@ -388,5 +417,6 @@
   "become_partner": "Devenir Partenaire",
 
   "rights": "Tous droits réservés.",
-  "error_not_authorized": "Vous n'êtes pas autorisé à accéder à cette page."
+  "error_not_authorized": "Vous n'êtes pas autorisé à accéder à cette page.",
+  "no_data_found": "Aucune donnée trouvée"
 }

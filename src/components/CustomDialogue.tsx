@@ -17,9 +17,10 @@ const CustomDialogue: React.FC<IDialogProps> = ({
 }) => {
     return (
         <Modal
-            className='overflow-y-visible !mt-[100px] !py-0'
+            className='!py-0'
             backdrop="blur"
             size={size} 
+            placement='top'
             isOpen={openDialog}
             onClose={handleDialogClose}
             motionProps={{

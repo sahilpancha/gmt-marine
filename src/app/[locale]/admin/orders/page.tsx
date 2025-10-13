@@ -1,21 +1,21 @@
 'use client';
 
 import CustomDialogue from '@/components/CustomDialogue';
-import CustomTable from '@/components/CustomTable'
-import { CustomInput, CustomSelect, CustomDatePicker } from '@/FormikFields';
+import CustomTable from '@/components/CustomTable';
+import { CustomDatePicker, CustomInput, CustomSelect } from '@/FormikFields';
 import { IColumn, Pagination } from '@/models/base-type';
 import { IOrderModel } from '@/models/order';
 import orderService from '@/services/order-service';
 import { PAGINATION } from '@/utils/constant';
 import { DateTimeToDate_String, DateToLocalDateString } from '@/utils/dateFormat';
-import { Digits, HttpStatusCode, OrderType, OrderPaymentType } from '@/utils/enums';
+import { Digits, HttpStatusCode, OrderPaymentType, OrderType } from '@/utils/enums';
 import { Button } from '@heroui/react';
 import { Field, Form, Formik } from 'formik';
 import { debounce } from 'lodash';
 import { useTranslations } from 'next-intl';
-import React from 'react'
-import OrderDetailPage from '../../reseller/orders/OrderDetailPage';
+import React from 'react';
 import toast from 'react-hot-toast';
+import OrderDetailPage from '../../reseller/orders/OrderDetailPage';
 import OrderEditPage from './OrderEditPage';
 
 
@@ -133,10 +133,8 @@ const AdminOrders = () => {
         if (response?.data?.statusCode === HttpStatusCode.Success) {
           totalCountRef.current = response?.data?.data?.total;
           const responseData = response?.data?.data?.rows;
-          console.log("🚀 ~ getAllAdminOrders ~ responseData:", responseData)
 
           const mapResponseToInnerMap = (res: any) => {
-            console.log("🚀 ~ mapResponseToInnerMap ~ res:", res)
             return {
               finish: res?.finish.name ?? '',
               pieces_per_box: res?.pieces_per_box ?? '',
@@ -151,7 +149,6 @@ const AdminOrders = () => {
           };
 
           const mapResponseToColumns = (res: IOrderModel, index: number) => {
-            console.log("🚀 ~ mapResponseToColumns ~ res:", res)
             return {
               id: res.id,
               index: index + 1,
@@ -168,7 +165,6 @@ const AdminOrders = () => {
           };
 
           const customResponse = responseData.map(mapResponseToColumns);
-          console.log("🚀 ~ getAllAdminOrders ~ customResponse:", customResponse)
           setResellerOrders(customResponse);
         }
       })
@@ -196,26 +192,19 @@ const AdminOrders = () => {
   });
 
   const handleOrderStatusChange = async (id: any, status: any) => {
-    console.log("🚀 ~ handleOrderStatusChange ~ id:", id)
-    console.log("🚀 ~ handleOrderStatusChange ~ status:", status)
     const response: any = await orderService.updateOrder(id, { status });
     if (response?.data.statusCode === HttpStatusCode.Success) {
-      toast.success("Order Status Changed successfully");
-      console.log("🚀 ~ response:", response);
+      toast.success(response?.data?.message);
       await getAllAdminOrders({} as IFilter)
     }
   }
 
   const handlePaymentStatusChange = async (id: any, status: any) => {
-    console.log("🚀 ~ handlePaymentStatusChange ~ status:", status)
-    console.log("🚀 ~ handlePaymentStatusChange ~ id:", id)
     const response: any = await orderService.updateOrder(id, { payment_status: status });
     if (response?.data.statusCode === HttpStatusCode.Success) {
-      toast.success("Payment Status Changed successfully");
-      console.log("🚀 ~ response:", response);
+      toast.success(response?.data?.message);
       await getAllAdminOrders({} as IFilter)
     }
-
   }
 
   const handleEditClick = async (row: any) => {
@@ -297,7 +286,7 @@ const AdminOrders = () => {
                   name="status"
                   value={values?.status}
                   options={Object.entries(OrderType).map(([type, value]) => ({
-                    title: type,
+                    title: t(`${value}`),
                     value: value,
                   }))}
                   component={CustomSelect}
@@ -320,7 +309,7 @@ const AdminOrders = () => {
                   name="payment_status"
                   value={values?.payment_status}
                   options={Object.entries(OrderPaymentType).map(([type, value]) => ({
-                    title: type,
+                    title: t(`${value}`),
                     value: value,
                   }))}
                   component={CustomSelect}
@@ -368,27 +357,27 @@ const AdminOrders = () => {
           formRef={formRef}
           onSetPageDetailsReceived={handleSetPageDetails}
         />
-
-        <CustomDialogue
-          size='3xl'
-          title={`Order Details ${orderRef.current ? '- ' + orderRef.current.order_number : ''}`}
-          openDialog={openDialog}
-          handleDialogClose={handleDialogClose}
-          bodyContent={<OrderDetailPage order={orderRef.current} />}
-        />
-
-        <CustomDialogue
-          size='3xl'
-          title={`Order Edit ${orderRef.current ? '- ' + orderRef.current.order_number : ''}`}
-          openDialog={openEdit}
-          handleDialogClose={handleEditClose}
-          bodyContent={<OrderEditPage 
-            order={orderRef.current} 
-            handleDialogClose={handleEditClose}
-            refectch={refectch}
-            />}
-        />
       </div>
+
+      <CustomDialogue
+        size='3xl'
+        title={`${t('order')} ${t('details')} ${orderRef.current ? '- ' + orderRef.current.order_number : ''}`}
+        openDialog={openDialog}
+        handleDialogClose={handleDialogClose}
+        bodyContent={<OrderDetailPage order={orderRef.current} />}
+      />
+
+      <CustomDialogue
+        size='3xl'
+        title={`${t('order')} ${t('edit')} ${orderRef.current ? '- ' + orderRef.current.order_number : ''}`}
+        openDialog={openEdit}
+        handleDialogClose={handleEditClose}
+        bodyContent={<OrderEditPage
+          order={orderRef.current}
+          handleDialogClose={handleEditClose}
+          refectch={refectch}
+        />}
+      />
     </div>
   )
 }

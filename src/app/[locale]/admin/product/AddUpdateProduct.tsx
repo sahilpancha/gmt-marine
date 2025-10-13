@@ -1,15 +1,14 @@
-import React from 'react';
-import { Button, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter } from '@heroui/react';
-import { Field, Form, Formik } from 'formik';
-import toast from 'react-hot-toast';
 import { CustomInput, CustomTextArea } from '@/FormikFields';
-import CustomFileInput from '@/FormikFields/CustomFIleInput';
-import { ProductSchema } from '@/Schema/product';
-import axios from 'axios';
+import CustomDropzoneInput from '@/FormikFields/CustomDropzoneInput';
+import productService from '@/services/product-service';
 import uploadService from '@/services/upload-service';
 import { HttpStatusCode } from '@/utils/enums';
-import productService from '@/services/product-service';
-import CustomDropzoneInput from '@/FormikFields/CustomDropzoneInput';
+import { Button, ModalBody, ModalFooter } from '@heroui/react';
+import { Field, Form, Formik } from 'formik';
+import { useTranslations } from 'next-intl';
+import React from 'react';
+import toast from 'react-hot-toast';
+import * as Yup from "yup";
 
 interface ProductFormProps {
     product: any;
@@ -19,7 +18,8 @@ interface ProductFormProps {
 }
 
 const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, handleDialogClose, onSubmit }) => {
-    console.log("🚀 ~ AddUpdateProduct ~ product:", product)
+    const t = useTranslations();
+
     const initialState: any = {
         name: "",
         description: "",
@@ -40,27 +40,35 @@ const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, handleDialogClo
             secondary_image: value?.secondary_image,
         }
 
-        console.log("dataToSave", dataToSave);
         if (product && product.id) {
             const response: any = await productService.updateProduct(Number(product.id), dataToSave);
             if (response?.data.statusCode === HttpStatusCode.Success) {
-                toast.success("Product Updated successfully");
-                console.log("🚀 ~ response:", response);
+                toast.success(response?.data?.message);
                 onSubmit?.();
-                // onOpenChange(false);
             }
         } else {
-
             const response: any = await productService.addProduct(dataToSave);
             if (response?.data.statusCode === HttpStatusCode.Success) {
-                toast.success("Product Added successfully");
-                console.log("🚀 ~ response:", response);
+                toast.success(response?.data?.message);
                 onSubmit?.();
-                // onOpenChange(false);
             }
         }
 
     };
+
+    const ProductSchema = Yup.object().shape({
+        name: Yup.string().required(t('validation_required')).min(3, t('validation_min', { min: 3 })),
+        description: Yup.string()
+            .required(t('validation_required'))
+            .min(10, t('validation_min', { min: 10 })),
+        price: Yup.number()
+            .required(t('validation_required'))
+            .positive(t('validation_positive')),
+        primary_image: Yup.string()
+            .required(t('validation_required')),
+        secondary_image: Yup.string()
+            .required(t('validation_required')),
+    });
 
     return (
 
@@ -76,10 +84,8 @@ const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, handleDialogClo
                 return (
                     <Form onSubmit={handleSubmit}>
                         <ModalBody className="flex flex-col gap-4 max-h-[70vh] overflow-y-auto">
-
-                            {/* Product Name */}
                             <Field
-                                label="Product Name"
+                                label={`${t('sidebar_product')} ${t('name')}`}
                                 type="text"
                                 name="name"
                                 value={values?.name}
@@ -87,18 +93,16 @@ const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, handleDialogClo
                                 component={CustomInput}
                             />
 
-                            {/* Description */}
                             <Field
-                                label="Description"
+                                label={`${t('description')}`}
                                 name="description"
                                 value={values?.description}
                                 onChange={(value: string) => setFieldValue("description", value)}
                                 component={CustomTextArea}
                             />
 
-                            {/* Price */}
                             <Field
-                                label="Price"
+                                label={`${t('price')}`}
                                 type="number"
                                 name="price"
                                 value={values?.price}
@@ -107,10 +111,9 @@ const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, handleDialogClo
                             />
 
                             <div className="flex mx-2 gap-6 justify-start">
-                                {/* Primary Image */}
                                 <div className="flex flex-col items-start">
                                     <Field
-                                        label="Primary Image"
+                                        label={`${t('primary_image')}`}
                                         name="primary_image"
                                         value={values?.primary_image}
                                         accept="image/*"
@@ -136,10 +139,9 @@ const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, handleDialogClo
                                     />
                                 </div>
 
-                                {/* Secondary Image */}
                                 <div className="flex flex-col items-start">
                                     <Field
-                                        label="Secondary Image"
+                                        label={`${t('secondary_image')}`}
                                         name="secondary_image"
                                         value={values?.secondary_image}
                                         accept="image/*"
@@ -166,16 +168,16 @@ const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, handleDialogClo
                                 </div>
                             </div>
 
-
-                            <div className="flex mx-2 gap-2 justify-end">
-                                <Button color="danger" variant="solid" onPress={handleDialogClose}>
-                                    Close
-                                </Button>
-                                <Button color="primary" variant="solid" type="submit">
-                                    {product?.id ? "Update" : "Add"}
-                                </Button>
-                            </div>
                         </ModalBody>
+                        <ModalFooter>
+                            <Button color="danger" variant="solid" onPress={handleDialogClose}>
+                                {t('close')}
+                            </Button>
+                            <Button color="primary" variant="solid" type="submit">
+                                {product?.id ? t('update') : t('add')}
+                            </Button>
+                        </ModalFooter>
+
                     </Form>
                 );
             }}

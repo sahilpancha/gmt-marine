@@ -3,21 +3,21 @@
 import { CustomInput, CustomPhoneNumberInput } from '@/FormikFields';
 import { ISellerSignupModel } from '@/models/seller';
 import resellerService from '@/services/reseller-service';
-import { convertPhoneNumberValue, ExcludeCountryCode } from '@/utils/common-function';
+import { ExcludeCountryCode } from '@/utils/common-function';
 import { HttpStatusCode } from '@/utils/enums';
 import { Button, Link } from '@heroui/react';
 import { Field, Form, Formik } from 'formik';
 import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { useRouter } from 'next13-progressbar';
-import React, { useState } from 'react';
-import toast from 'react-hot-toast';
+import React from 'react';
 import {
     CitySelect,
     CountrySelect,
     StateSelect,
 } from "react-country-state-city";
 import "react-country-state-city/dist/react-country-state-city.css";
+import toast from 'react-hot-toast';
 
 import * as Yup from 'yup';
 
@@ -179,7 +179,7 @@ export default function SignupPage() {
                                                 }}
                                                 countryCodeEditable={false}
                                                 value={values?.phone_number}
-                                                onChange={(value: string, country: any, e: any, formattedValue: any) => {
+                                                onChange={(value: string, country: any) => {
                                                     setFieldValue('country_code', country?.dialCode || '');
                                                     setFieldValue('phone_number', value);
                                                 }}
@@ -253,67 +253,35 @@ export default function SignupPage() {
                                             />
                                         </div>
 
-                                        {/* <div>
-                                            <Field
-                                                name="country"
-                                                label={t('form_country_label', { defaultValue: 'Country' })}
-                                                placeholder={t('form_country_label', { defaultValue: 'Country' })}
-                                                value={values.country}
-                                                onChange={(value: string) => setFieldValue('country', value)}
-                                                component={CustomInput}
-                                            />
-                                        </div>
                                         <div>
-                                            <Field
-                                                name="province"
-                                                label={t('form_province_label', { defaultValue: 'Province/State' })}
-                                                placeholder={t('form_province_label', { defaultValue: 'Province/State' })}
-                                                value={values.province}
-                                                onChange={(value: string) => setFieldValue('province', value)}
-                                                component={CustomInput}
-                                            />
-                                        </div>
-                                        <div>
-                                            <Field
-                                                name="city"
-                                                label={t('form_city_label', { defaultValue: 'City' })}
-                                                placeholder={t('form_city_label', { defaultValue: 'City' })}
-                                                value={values.city}
-                                                onChange={(value: string) => setFieldValue('city', value)}
-                                                component={CustomInput}
-                                            />
-                                        </div> */}
-                                        <div>
-                                            <h6>Country</h6>
+                                            <h6>{t('form_country_label')}</h6>
                                             <CountrySelect
                                                 inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
                                                 onChange={(e: any) => {
-                                                    console.log("🚀 ~ e:", e.currency_symbol);
                                                     setFieldValue('countryId', e.id);
                                                     setFieldValue('country', e.name);
                                                     setFieldValue('currency', e.currency);
                                                     setFieldValue('currencySymbol', e.currency_symbol);
                                                 }}
-                                                placeHolder="Select Country"
+                                                placeHolder={t('form_country_placeholder')}
                                             />
                                         </div>
 
                                         <div>
-                                            <h6>State</h6>
+                                            <h6>{t('form_province_label')}</h6>
                                             <StateSelect
                                                 inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
                                                 countryid={values.countryId}
                                                 onChange={(e: any) => {
-                                                    console.log(e)
                                                     setFieldValue('provinceId', e.id);
                                                     setFieldValue('province', e.name);
                                                 }}
-                                                placeHolder="Select State"
+                                                    placeHolder={t('form_province_placeholder')}
                                             />
                                         </div>
 
                                         <div>
-                                            <h6>City</h6>
+                                            <h6>{t('form_city_label')}</h6>
                                             <CitySelect
                                                 inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
                                                 countryid={values.countryId}
@@ -322,7 +290,7 @@ export default function SignupPage() {
                                                     setFieldValue('cityId', e.id);
                                                     setFieldValue('city', e.name);
                                                 }}
-                                                placeHolder="Select City"
+                                                placeHolder={t('form_city_placeholder')}
                                             />
                                         </div>
                                         <div>

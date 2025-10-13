@@ -1,37 +1,34 @@
-import { Button, Card, CardBody, ModalBody } from '@heroui/react'
-import React from 'react'
-import { IOrderTableRow } from './page';
-import { useTranslations } from 'next-intl';
-import { Field, Form, Formik } from 'formik';
+'use client';
+
 import { PaymentStatus, ProviderOrderStatus } from '@/components/CustomTable';
 import { CustomInput, CustomSelect } from '@/FormikFields';
 import orderService from '@/services/order-service';
-
-import toast from 'react-hot-toast';
+import { Button, Card, CardBody, ModalBody, ModalFooter } from '@heroui/react';
+import { Field, Form, Formik } from 'formik';
+import { useTranslations } from 'next-intl';
+import React from 'react';
+import { IOrderTableRow } from './page';
 import { HttpStatusCode } from '@/utils/enums';
+import toast from 'react-hot-toast';
 
 interface OrderDetailPageProps {
     order: IOrderTableRow | null;
     handleDialogClose: () => void;
     refectch: () => void;
-
 }
 
 const OrderEditPage: React.FC<OrderDetailPageProps> = ({ order, handleDialogClose, refectch }) => {
-    console.log("🚀 ~ OrderEditPage ~ order:", order)
     const t = useTranslations();
-    const handleSubmit = async (values: any) => {
-        console.log("🚀 ~ handleSubmit ~ values:", values)
 
+    const handleSubmit = async (values: any) => {
         const payload = {
-            status: values?.status[0] ,
+            status: values?.status[0],
             payment_status: values?.payment_status[0],
             grace_period: values?.grace_period,
         }
         const response: any = await orderService.updateOrder(Number(order?.id), payload);
         if (response?.data.statusCode === HttpStatusCode.Success) {
-            toast.success(" Order Updated successfully");
-            console.log("🚀 ~ response:", response);
+            toast.success(response?.data?.message);
             refectch?.()
         }
     }
@@ -103,7 +100,6 @@ const OrderEditPage: React.FC<OrderDetailPageProps> = ({ order, handleDialogClos
             <Formik
                 initialValues={initialValues}
                 onSubmit={handleSubmit}
-                // validationSchema={ProductSchema}
                 enableReinitialize
             >
                 {(props) => {
@@ -116,11 +112,11 @@ const OrderEditPage: React.FC<OrderDetailPageProps> = ({ order, handleDialogClos
                                     <div>
                                         <Field
                                             name="status"
-                                            label="Status"
-                                            placeholder='Select Status'
+                                            label={t('status')}
+                                            placeholder={t('select_status')}
                                             value={values?.status}
                                             options={Object.entries(ProviderOrderStatus).map(([type, value]) => ({
-                                                title: type,
+                                                title: t(`${value}`),
                                                 value: value,
                                             }))}
                                             onChange={(value: string) => {
@@ -133,11 +129,11 @@ const OrderEditPage: React.FC<OrderDetailPageProps> = ({ order, handleDialogClos
                                     <div>
                                         <Field
                                             name="payment_status"
-                                            label="Payment Status"
-                                            placeholder='Select Payment Status'
+                                            label={t('payment_status')}
+                                            placeholder={t('select_payment_status')}
                                             value={values?.payment_status}
                                             options={Object.entries(PaymentStatus).map(([type, value]) => ({
-                                                title: type,
+                                                title: t(`${value}`),
                                                 value: value,
                                             }))}
                                             onChange={(value: string) => {
@@ -149,29 +145,26 @@ const OrderEditPage: React.FC<OrderDetailPageProps> = ({ order, handleDialogClos
                                     <div>
                                         <Field
                                             name="grace_period"
-                                            label="Grace Period"
+                                            label={t('grace_period')}
                                             value={values?.grace_period}
                                             onChange={(value: string) => setFieldValue("grace_period", value)}
                                             component={CustomInput}
                                         />
                                     </div>
                                 </div>
-                                <div className="flex mx-2 gap-2 justify-end">
-                                    <Button color="danger" variant="solid" onPress={handleDialogClose}>
-                                        Close
-                                    </Button>
-                                    <Button color="primary" variant="solid" type="submit">
-                                        {"Update"}
-                                    </Button>
-                                </div>
                             </ModalBody>
+                            <ModalFooter>
+                                <Button color="danger" variant="solid" onPress={handleDialogClose}>
+                                    {t('close')}
+                                </Button>
+                                <Button color="primary" variant="solid" type="submit">
+                                    {t('update')}
+                                </Button>
+                            </ModalFooter>
                         </Form>
                     );
                 }}
             </Formik>
-            {/* <div className="mt-2 flex justify-between">
-
-            </div> */}
         </ModalBody>
     )
 }

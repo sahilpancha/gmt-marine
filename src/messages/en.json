@@ -142,7 +142,9 @@
   "validation_invalid_email": "Please enter a valid email.",
   "validation_required": "This field is required.",
   "validation_min": "Must be at least {min} characters.",
+  "validation_positive": "Must be a positive number.",
   "validation_passwords_match": "Passwords must match.",
+
   "form_email_label": "Email",
   "form_email_placeholder": "you@example.com",
   "form_password_label": "Password",
@@ -169,8 +171,11 @@
   "form_address2_label": "Address Line 2",
   "form_address2_placeholder": "Apartment, suite, etc. (optional)",
   "form_country_label": "Country",
+  "form_country_placeholder": "Select Country",
   "form_province_label": "Province/State",
+  "form_province_placeholder": "Select Province/State",
   "form_city_label": "City",
+  "form_city_placeholder": "Select City",
   "form_zip_label": "ZIP/Postal",
   "form_next_button": "Next",
   "form_signup_button": "Sign up",
@@ -215,18 +220,28 @@
   "order_confirmed_subtitle_2": "If you don't see your order yet, please refresh the orders list in a few moments.",
   "create_new_order": "Create New Order",
   "view_order": "View Order",
+  
+  "sidebar_resellers": "Resellers",
+  "reseller": "Reseller",
+  
+  "sidebar_agents": "Agents",
+  "agent": "Agent",
+  "agent_not_available_msg": "Sorry, the agent is not available in your country. Please contact support for assistance.",
+  
   "search": "Search",
   "date": "Date",
   "select_status": "Select Status",
   "select_payment_status": "Select Payment Status",
+  "add": "Add",
+  "update": "Update",
+  "confirm": "Confirm",
+  "close": "Close",
   "clear": "Clear",
-
-  "sidebar_resellers": "Resellers",
-
-  "sidebar_agent": "Agent",
-  "agent_not_available_msg": "Sorry, the agent is not available in your country. Please contact support for assistance.",
-
   "index": "No.",
+  "name": "Name",
+  "description": "Description",
+  "price": "Price",
+  "order": "Order",
   "order_number": "Order Number",
   "sub_total": "Sub Total",
   "total": "Total",
@@ -234,6 +249,20 @@
   "payment_status": "Payment Status",
   "grace_period": "Grace Period",
   "actions": "Actions",
+  "select_a_file": "Select a file",
+  "first_name": "First Name",
+  "last_name": "Last Name",
+  "email": "Email",
+  "phone": "Phone",
+  "createdAt": "Date",
+  "statusDropdown": "Status",
+  "orderStatusDropdown": "Status",
+  "paymentStatusDropdown": "Payment Status",
+  "primary_image": "Primary Image",
+  "secondary_image": "Secondary Image",
+
+  "confirm_delete": "Confirm Delete",
+  "are_you_sure_delete": "Are you sure you want to delete this {item}?",
 
   "info": "Info",
   "edit": "Edit",
@@ -250,15 +279,6 @@
 
   "rows_per_page": "Rows per page",
   "out_of": "out of",
-
-  "first_name": "First Name",
-  "last_name": "Last Name",
-  "email": "Email",
-  "createdAt": "Date",
-  "statusDropdown": "Status",
-
-  "orderStatusDropdown": "Status",
-  "paymentStatusDropdown": "Payment Status",
 
   "about_title": "About Dima Handle",
   "about_intro": "At Dima Handle, we craft eco-friendly and stylish handles built to last.",
@@ -407,5 +427,6 @@
   "become_partner": "Become a Partner",
 
   "rights": "All rights reserved.",
-  "error_not_authorized": "You are not authorized to access this page."
+  "error_not_authorized": "You are not authorized to access this page.",
+  "no_data_found": "No data found"
 }

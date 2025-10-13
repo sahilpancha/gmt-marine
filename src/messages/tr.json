@@ -132,7 +132,9 @@
   "validation_invalid_email": "Lütfen geçerli bir e-posta adresi girin.",
   "validation_required": "Bu alan zorunludur.",
   "validation_min": "En az {min} karakter olmalıdır.",
+  "validation_positive": "Pozitif bir sayı olmalıdır.",
   "validation_passwords_match": "Parolalar eşleşmelidir.",
+
   "form_email_label": "E-posta",
   "form_email_placeholder": "you@example.com",
   "form_password_label": "Parola",
@@ -159,8 +161,11 @@
   "form_address2_label": "Adres Satırı 2",
   "form_address2_placeholder": "Apartman, daire, vb. (isteğe bağlı)",
   "form_country_label": "Ülke",
-  "form_province_label": "İl/Eyalet",
+  "form_country_placeholder": "Ülke Seçin",
+  "form_province_label": "Eyalet/İl",
+  "form_province_placeholder": "Eyalet/İl Seçin",
   "form_city_label": "Şehir",
+  "form_city_placeholder": "Şehir Seçin",
   "form_zip_label": "Posta Kodu",
   "form_next_button": "Sonraki",
   "form_signup_button": "Kayıt Ol",
@@ -205,18 +210,28 @@
   "order_confirmed_subtitle_2": "Siparişinizi henüz görmüyorsanız, lütfen birkaç dakika içinde siparişler listesini yenileyin.",
   "create_new_order": "Yeni Sipariş Oluştur",
   "view_order": "Siparişi Görüntüle",
+  
+  "sidebar_resellers": "Bayiler",
+  "reseller": "Bayi",
+  
+  "sidebar_agents": "Ajanlar",
+  "agent": "Ajan",
+  "agent_not_available_msg": "Üzgünüz, ajan ülkenizde mevcut değil. Yardım için lütfen destek ile iletişime geçin.",
+  
   "search": "Ara",
   "date": "Tarih",
   "select_status": "Durum Seçin",
   "select_payment_status": "Ödeme Durumu Seçin",
+  "add": "Ekle",
+  "update": "Güncelle",
+  "confirm": "Onayla",
+  "close": "Kapat",
   "clear": "Temizle",
-
-  "sidebar_resellers": "Bayiler",
-
-  "sidebar_agent": "Ajan",
-  "agent_not_available_msg": "Üzgünüz, ajan ülkenizde mevcut değil. Yardım için lütfen destek ile iletişime geçin.",
-
   "index": "HAYIR.",
+  "name": "İsim",
+  "description": "Açıklama",
+  "price": "Fiyat",
+  "order": "Sipariş",
   "order_number": "Sipariş Numarası",
   "sub_total": "Ara Toplam",
   "total": "Toplam",
@@ -224,6 +239,20 @@
   "payment_status": "Ödeme Durumu",
   "grace_period": "Muafiyet Süresi",
   "actions": "Eylemler",
+  "select_a_file": "Bir dosya seçin",
+  "first_name": "İlk adı",
+  "last_name": "Soy isim",
+  "email": "E-posta",
+  "phone": "Telefon",
+  "createdAt": "Tarih",
+  "statusDropdown": "Durum",
+  "orderStatusDropdown": "Durumu",
+  "paymentStatusDropdown": "Ödeme Durumu",
+  "primary_image": "Birincil Görüntü",
+  "secondary_image": "İkincil Görüntü",
+
+  "confirm_delete": "Silme Onayı",
+  "are_you_sure_delete": "Bu {item} öğesini silmek istediğinizden emin misiniz?",
 
   "info": "Bilgi",
   "edit": "Düzenle",
@@ -388,5 +417,6 @@
   "become_partner": "Ortak Olun",
 
   "rights": "Tüm hakları saklıdır.",
-  "error_not_authorized": "Bu sayfaya erişim izniniz yok."
+  "error_not_authorized": "Bu sayfaya erişim izniniz yok.",
+  "no_data_found": "Veri bulunamadı"
 }

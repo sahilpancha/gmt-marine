@@ -1,21 +1,20 @@
 'use client';
 
-import React, { useState } from 'react'
-import { useParams } from 'next/navigation';
-import productService from '@/services/product-service';
-import { Digits, HttpStatusCode } from '@/utils/enums';
-import { Field, Form, Formik } from 'formik';
-import CustomTable from '@/components/CustomTable';
-import { IColumn, Pagination } from '@/models/base-type';
-import { PAGINATION } from '@/utils/constant';
-import { CustomInput } from '@/FormikFields';
-import { debounce } from 'lodash';
-import { DateTimeToDate_String } from '@/utils/dateFormat';
-import { IProductModel } from '@/models/product';
-import { Button } from '@heroui/react';
 import AddUpdateProduct from '@/app/[locale]/admin/product/AddUpdateProduct';
-import DialogForm from '@/components/CustomDialogue';
 import ConfirmBox from '@/components/ConfirmBox';
+import DialogForm from '@/components/CustomDialogue';
+import CustomTable from '@/components/CustomTable';
+import { CustomInput } from '@/FormikFields';
+import { IColumn, Pagination } from '@/models/base-type';
+import productService from '@/services/product-service';
+import { PAGINATION } from '@/utils/constant';
+import { DateTimeToDate_String } from '@/utils/dateFormat';
+import { Digits, HttpStatusCode } from '@/utils/enums';
+import { Button } from '@heroui/react';
+import { Field, Form, Formik } from 'formik';
+import { debounce } from 'lodash';
+import { useTranslations } from 'next-intl';
+import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 
 interface IFilter {
@@ -46,17 +45,14 @@ export interface ProductModel {
 
 
 const Product = () => {
-
+  const t = useTranslations();
   const totalCountRef = React.useRef(Digits.One);
   const pageRef = React.useRef<Pagination>(PAGINATION);
   const productRef = React.useRef<any>(null);
   const formRef = React.useRef<any>(null);
 
-  const params = useParams();
-  const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
   const [open, setOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState([]);
   const [selectedId, setSelectedId] = useState<number>();
   const [products, setProducts] = useState<Array<ProductModel>>([])
 
@@ -113,27 +109,27 @@ const Product = () => {
   const columns: Array<IColumn> = React.useMemo(
     () => [
       {
-        name: 'No.',
+        name: 'index',
         data: 'index',
       },
       {
-        name: 'Name',
+        name: 'name',
         data: 'name',
       },
       {
-        name: 'Description',
+        name: 'description',
         data: 'description'
       },
       {
-        name: 'Price',
+        name: 'price',
         data: 'price',
       },
       {
-        name: 'Date',
+        name: 'date',
         data: 'createdAt',
       },
       {
-        name: 'Actions',
+        name: 'actions',
         data: 'actions',
       },
     ],
@@ -151,13 +147,11 @@ const Product = () => {
   });
 
   const handleEditClick = (prod: any) => {
-    console.log("🚀 ~ handleEditClick ~ prod:", prod)
     productRef.current = prod;
     handleDialogOpen();
   }
 
   const handleDeleteClick = (id: number) => {
-    console.log("🚀 ~ handleDeleteClick ~ id:", id)
     setSelectedId(Number(id));
     setDeleteOpen(true)
   }
@@ -166,8 +160,7 @@ const Product = () => {
     if (!selectedId) return;
     const response: any = await productService.deleteProduct(selectedId);
     if (response?.data.statusCode === HttpStatusCode.Success) {
-      toast.success("Product Deleted successfully");
-      console.log("🚀 ~ response:", response);
+      toast.success(response?.data?.message);
       await fetchAllProducts({} as IFilter)
       setDeleteOpen(false)
     }
@@ -186,10 +179,10 @@ const Product = () => {
   return (
     <>
       <div className='flex justify-between items-center w-full mb-5'>
-        <p className='text-2xl'>Products</p>
+        <p className='text-2xl'>{t('sidebar_product')}</p>
         <div className='flex justify-between items-center gap-4'>
           <Button variant="solid" color='primary' className='text-black' onClick={handleAddClick}>
-            Add
+            {t('add')}
           </Button>
         </div>
       </div>
@@ -212,8 +205,8 @@ const Product = () => {
             return (
               <Form onSubmit={handleSubmit} noValidate className='flex items-end mb-5 gap-4 w-full max-[1300px]:flex-wrap'>
                 <Field
-                  label="Search"
-                  placeholder="Search"
+                  label={t('search')}
+                  placeholder={t('search')}
                   type="text"
                   name="search"
                   value={values?.search}
@@ -241,7 +234,7 @@ const Product = () => {
                     resetForm();
                   }}
                 >
-                  Clear
+                  {t('clear')}
                 </Button>
               </Form>
             );
@@ -261,39 +254,27 @@ const Product = () => {
           onDeleteClickReceived={handleDeleteClick}
 
         />
-
-        <DialogForm
-          size='2xl'
-          title={productRef.current?.id ? 'Update Product' : 'Add Product'}
-          openDialog={open}
-          handleDialogClose={handleDialogClose}
-          bodyContent={<AddUpdateProduct
-            product={productRef.current}
-            onSubmit={handleSubmit}
-            handleDialogClose={handleDialogClose}
-          />}
-        />
-
-        {/* <AddUpdateProduct
-          product={selectedProduct ? selectedProduct : null}
-          open={open}
-          onOpenChange={setOpen}
-          onProductAdd={() => {
-            console.log("Product added!");
-          }}
-          refetch={() => fetchAllProducts({} as IFilter)}
-        /> */}
-
-        <ConfirmBox
-          title={'Confirm Delete '}
-          message={'Are You Sure You Want To Delete this Product !'}
-          openDialog={deleteOpen}
-          handleDialogClose={() => setDeleteOpen(false)}
-          handleSuccess={handleDeleteConfirm}
-        />
-
-
       </div>
+
+      <DialogForm
+        size='2xl'
+        title={productRef.current?.id ? `${t('update')} ${t('sidebar_product')}` : `${t('add')} ${t('sidebar_product')}`}
+        openDialog={open}
+        handleDialogClose={handleDialogClose}
+        bodyContent={<AddUpdateProduct
+          product={productRef.current}
+          onSubmit={handleSubmit}
+          handleDialogClose={handleDialogClose}
+        />}
+      />
+
+      <ConfirmBox
+        title={t('confirm_delete')}
+        message={t('are_you_sure_delete', { item: t('sidebar_product') })}
+        openDialog={deleteOpen}
+        handleDialogClose={() => setDeleteOpen(false)}
+        handleSuccess={handleDeleteConfirm}
+      />
     </>
   )
 }

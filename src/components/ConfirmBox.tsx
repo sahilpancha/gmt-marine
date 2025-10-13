@@ -1,4 +1,7 @@
+"use client";
+
 import { Button, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader } from "@heroui/react";
+import { useTranslations } from 'next-intl';
 
 interface ConfirmBoxProps {
     title: string;
@@ -6,12 +9,13 @@ interface ConfirmBoxProps {
     openDialog?: boolean;
     handleSuccess?: () => void;
     handleDialogClose?: () => void;
-    // getAllArea?: () => void;
 }
 
 const ConfirmBox: React.FC<ConfirmBoxProps> = ({ title, message, openDialog, handleSuccess, handleDialogClose }) => {
+    const t = useTranslations();
     return (
         <Modal
+            className='overflow-y-visible !mt-[100px] !py-0'
             backdrop="blur"
             isOpen={openDialog}
             onClose={handleDialogClose}
@@ -37,18 +41,18 @@ const ConfirmBox: React.FC<ConfirmBoxProps> = ({ title, message, openDialog, han
             }}
         >
             <ModalContent>
-                <ModalHeader className="flex flex-col">{title}</ModalHeader>
+                <ModalHeader className="flex flex-col gap-1">{title}</ModalHeader>
                 <ModalBody>
                     <p>{message}</p>
-                    <div className="flex mx-2 gap-2 justify-end mt-5">
-                        <Button color="primary" variant='solid' onClick={handleSuccess} className='text-black'>
-                            Confirm
-                        </Button>
-                        <Button color="danger" variant="solid" onClick={handleDialogClose}>
-                            Close
-                        </Button>
-                    </div>
                 </ModalBody>
+                <ModalFooter>
+                    <Button color="primary" variant='solid' onClick={handleSuccess} className='text-black'>
+                        {t('confirm')}
+                    </Button>
+                    <Button color="danger" variant="solid" onClick={handleDialogClose}>
+                        {t('close')}
+                    </Button>
+                </ModalFooter>
             </ModalContent>
         </Modal>
     )

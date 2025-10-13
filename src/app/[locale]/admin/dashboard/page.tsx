@@ -7,6 +7,7 @@ import dashboardService from '@/services/dashboard-service';
 import { CustomDatePicker } from '@/FormikFields';
 import { Button } from '@heroui/react';
 import PieChart from '@/components/PieChart';
+import { useTranslations } from 'next-intl';
 
 interface IDashboardFilter {
   start_date: string | Date;
@@ -58,6 +59,7 @@ const staticDashboardData: IDashboardTiles = {
 };
 
 const AdminDashboard: React.FC = () => {
+  const t = useTranslations();
   const formRef = React.useRef<FormikProps<IDashboardFilter> | null>(null);
   const [dashboardTiles, setDashboardTiles] = React.useState<IDashboardTiles | null>(null);
 
@@ -119,7 +121,7 @@ const AdminDashboard: React.FC = () => {
   return (
     <section>
       <div className="flex justify-between items-center mb-2">
-        <p className="text-2xl font-semibold">Dashboard</p>
+        <p className="text-2xl font-semibold">{t('sidebar_dashboard')}</p>
 
         {/* <Formik
           initialValues={initialState}

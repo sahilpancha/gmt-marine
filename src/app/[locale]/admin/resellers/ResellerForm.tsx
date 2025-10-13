@@ -1,15 +1,15 @@
 import { CustomInput, CustomPhoneNumberInput, CustomSelect } from '@/FormikFields';
-import { ResellerSchema } from '@/Schema/Reseller';
 import resellerService from '@/services/reseller-service'; // create or point to your service
 import { ExcludeCountryCode } from '@/utils/common-function';
 import { HttpStatusCode, UserStatus } from '@/utils/enums';
 import { Button, ModalBody, ModalFooter } from '@heroui/react';
 import { Field, Form, Formik } from 'formik';
-import { CitySelect, CountrySelect, StateSelect } from 'react-country-state-city';
+import { useTranslations } from 'next-intl';
 import React from 'react';
-import toast from 'react-hot-toast';
+import { CitySelect, CountrySelect, StateSelect } from 'react-country-state-city';
 import "react-country-state-city/dist/react-country-state-city.css";
-
+import toast from 'react-hot-toast';
+import * as Yup from 'yup';
 interface ResellerFormProps {
     reseller: any;
     onResellerUpdate: () => void;
@@ -17,6 +17,7 @@ interface ResellerFormProps {
 }
 
 const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate, handleDialogClose }) => {
+    const t = useTranslations();
 
     const initialState = {
         first_name: "",
@@ -43,17 +44,7 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
 
     const handleSubmit = async (values: any) => {
         const payload = {
-            first_name: values.first_name,
-            last_name: values.last_name,
-            email: values.email,
-            country_code: values.country_code,
-            password: values.password,
-            address_line1: values.address_line1,
-            address_line2: values.address_line2,
-            country: values.country,
-            province: values.province,
-            city: values.city,
-            zip: values.zip,
+            ...values,
             status: values.status[0] ?? values.status,
             phone_number: ExcludeCountryCode(values?.phone_number, values?.country_code),
             currency: String(values.currency),
@@ -64,11 +55,24 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
             .updateReseller(reseller.id, payload as any)
             .then(response => {
                 if (response?.data?.statusCode === HttpStatusCode.Success) {
-                    toast.success("Reseller updated successfully");
+                    toast.success(response?.data?.message);
                     onResellerUpdate();
                 }
             })
     };
+
+    const ResellerSchema = Yup.object().shape({
+        first_name: Yup.string().required(t('validation_required')),
+        last_name: Yup.string().required(t('validation_required')),
+        email: Yup.string().email(t('validation_invalid_email')).required(t('validation_required')),
+        phone_number: Yup.string().required(t('validation_required')),
+        address_line1: Yup.string().required(t('validation_required')),
+        address_line2: Yup.string().required(t('validation_required')),
+        country: Yup.string().required(t('validation_required')),
+        province: Yup.string().required(t('validation_required')),
+        city: Yup.string().required(t('validation_required')),
+        zip: Yup.string().required(t('validation_required'))
+    });
 
     return (
         <Formik
@@ -84,7 +88,7 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
                             <div>
                                 <Field
                                     name="first_name"
-                                    label="First Name"
+                                    label={t('first_name')}
                                     value={values?.first_name}
                                     onChange={(value: string) => setFieldValue("first_name", value)}
                                     component={CustomInput}
@@ -93,7 +97,7 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
                             <div>
                                 <Field
                                     name="last_name"
-                                    label="Last Name"
+                                    label={t('last_name')}
                                     value={values?.last_name}
                                     onChange={(value: string) => setFieldValue("last_name", value)}
                                     component={CustomInput}
@@ -102,7 +106,7 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
                             <div>
                                 <Field
                                     name="email"
-                                    label="Email"
+                                    label={t('email')}
                                     disabled
                                     value={values?.email}
                                     onChange={(value: string) => setFieldValue("email", value)}
@@ -114,8 +118,8 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
                                     country={'in'}
                                     type="tel"
                                     name='phone_number'
-                                    label='Phone'
-                                    placeholder='Phone'
+                                    label={t('phone')}
+                                    placeholder={t('phone')}
                                     inputProps={{
                                         name: 'phone_number',
                                         required: true,
@@ -123,9 +127,8 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
                                     }}
                                     countryCodeEditable={false}
                                     value={values?.phone_number}
-                                    onChange={(value: string, country: any, e: any, formattedValue: any) => {
+                                    onChange={(value: string, country: any) => {
                                         setFieldValue('country_code', country?.dialCode || '');
-                                        setFieldValue('mobile', formattedValue);
                                         setFieldValue('phone_number', value);
                                     }}
                                     component={CustomPhoneNumberInput}
@@ -134,7 +137,7 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
                             <div>
                                 <Field
                                     name="address_line1"
-                                    label="Address Line 1"
+                                    label={t('form_address1_label')}
                                     value={values?.address_line1}
                                     onChange={(value: string) => setFieldValue("address_line1", value)}
                                     component={CustomInput}
@@ -143,14 +146,14 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
                             <div>
                                 <Field
                                     name="address_line2"
-                                    label="Address Line 2"
+                                    label={t('form_address2_label')}
                                     value={values?.address_line2}
                                     onChange={(value: string) => setFieldValue("address_line2", value)}
                                     component={CustomInput}
                                 />
                             </div>
                             <div>
-                                <h6>Country</h6>
+                                <h6>{t('form_country_label')}</h6>
                                 <CountrySelect
                                     inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
                                     defaultValue={{
@@ -158,16 +161,15 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
                                         name: values.country
                                     } as any}
                                     onChange={(e: any) => {
-                                        console.log(e)
                                         setFieldValue('countryId', e.id);
                                         setFieldValue('country', e.name);
                                     }}
-                                    placeHolder="Select Country"
+                                    placeHolder={t('form_country_placeholder')}
                                 />
                             </div>
 
                             <div>
-                                <h6>State</h6>
+                                <h6>{t('form_province_label')}</h6>
                                 <StateSelect
                                     inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
                                     countryid={values.countryId}
@@ -176,18 +178,17 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
                                         name: values.province
                                     } as any}
                                     onChange={(e: any) => {
-                                        console.log(e)
                                         setFieldValue('provinceId', e.id);
                                         setFieldValue('province', e.name);
                                         setFieldValue('currency', e.currency);
                                         setFieldValue('currencySymbol', e.currency_symbol);
                                     }}
-                                    placeHolder="Select State"
+                                    placeHolder={t('form_province_placeholder')}
                                 />
                             </div>
 
                             <div>
-                                <h6>City</h6>
+                                <h6>{t('form_city_label')}</h6>
                                 <CitySelect
                                     inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
                                     countryid={values.countryId}
@@ -200,13 +201,13 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
                                         setFieldValue('cityId', e.id);
                                         setFieldValue('city', e.name);
                                     }}
-                                    placeHolder="Select City"
+                                    placeHolder={t('form_city_placeholder')}
                                 />
                             </div>
                             <div>
                                 <Field
                                     name="zip"
-                                    label="ZIP Code"
+                                    label={t('form_zip_label')}
                                     value={values?.zip}
                                     onChange={(value: string) => setFieldValue("zip", value)}
                                     component={CustomInput}
@@ -215,16 +216,14 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
                             <div>
                                 <Field
                                     name="status"
-                                    label="Status"
-                                    placeholder='Status'
+                                    label={t('status')}
+                                    placeholder={t('select_status')}
                                     value={values?.status}
                                     options={Object.entries(UserStatus).map(([type, value]) => ({
-                                        title: type,
+                                        title: t(value),
                                         value: value,
                                     }))}
-                                    onChange={(value: string) => {
-                                        return setFieldValue("status", value);
-                                    }}
+                                    onChange={(value: string) => setFieldValue("status", value)}
                                     component={CustomSelect}
                                 />
                             </div>
@@ -233,10 +232,10 @@ const ResellerForm: React.FC<ResellerFormProps> = ({ reseller, onResellerUpdate,
 
                     <ModalFooter className='!py-4 !px-6'>
                         <Button color="danger" variant="solid" onClick={handleDialogClose}>
-                            Close
+                            {t('close')}
                         </Button>
                         <Button color="primary" variant="solid" type="submit">
-                            {reseller?.id ? "Update" : "Add"}
+                            {reseller?.id ? t('update') : t('add')}
                         </Button>
                     </ModalFooter>
                 </Form>

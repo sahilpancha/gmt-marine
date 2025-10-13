@@ -1,21 +1,22 @@
 'use client';
 
-import React, { useRef, useState } from 'react'
-import { useParams } from 'next/navigation';
-import { Digits, HttpStatusCode, UserStatus } from '@/utils/enums';
-import { Field, Form, Formik } from 'formik';
-import CustomTable from '@/components/CustomTable';
-import { IColumn, Pagination } from '@/models/base-type';
-import { PAGINATION } from '@/utils/constant';
-import { CustomInput, CustomSelect } from '@/FormikFields';
-import { debounce } from 'lodash';
-import { DateTimeToDate_String } from '@/utils/dateFormat';
-import { Button } from '@heroui/react';
 import ConfirmBox from '@/components/ConfirmBox';
-import toast from 'react-hot-toast';
-import resellerService from '@/services/reseller-service';
-import { Reseller } from '@/models/seller';
 import CustomDialogue from '@/components/CustomDialogue';
+import CustomTable from '@/components/CustomTable';
+import { CustomInput, CustomSelect } from '@/FormikFields';
+import { IColumn, Pagination } from '@/models/base-type';
+import { Reseller } from '@/models/seller';
+import resellerService from '@/services/reseller-service';
+import { PAGINATION } from '@/utils/constant';
+import { DateTimeToDate_String } from '@/utils/dateFormat';
+import { Digits, HttpStatusCode, UserStatus } from '@/utils/enums';
+import { Button } from '@heroui/react';
+import { Field, Form, Formik } from 'formik';
+import { debounce } from 'lodash';
+import { useTranslations } from 'next-intl';
+import { useParams } from 'next/navigation';
+import React, { useRef, useState } from 'react';
+import toast from 'react-hot-toast';
 import ResellerDetailPage from './ResellerDetailPage';
 import ResellerForm from './ResellerForm';
 
@@ -36,18 +37,16 @@ export interface ProductModel {
 
 
 const Resellers = () => {
+  const t = useTranslations();
   const totalCountRef = React.useRef(Digits.One);
   const pageRef = React.useRef<Pagination>(PAGINATION);
   const formRef = React.useRef<any>(null);
   const resellerRef = useRef<any>(null)
 
   const params = useParams();
-  const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
-  // const [open, setOpen] = useState(false);
   const [openDialog, setOpenDialog] = React.useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [openDetailDialog, setOpenDetailDialog] = useState(false);
-  const [selectedData, setSelectedData] = useState([]);
   const [selectedId, setSelectedId] = useState<number>();
   const [reseller, setReseller] = useState<Array<Reseller>>([])
 
@@ -74,11 +73,9 @@ const Resellers = () => {
         pageRef.current,
       )
       .then((response) => {
-
         if (response?.data?.statusCode === HttpStatusCode.Success) {
           totalCountRef.current = response?.data?.data?.total;
           const responseData = response?.data?.data?.rows;
-          
 
           const mapResponseToColumns = (res: Reseller, index: number) => {
             return {
@@ -115,31 +112,31 @@ const Resellers = () => {
   const columns: Array<IColumn> = React.useMemo(
     () => [
       {
-        name: 'No.',
+        name: 'index',
         data: 'index',
       },
       {
-        name: 'First Name',
+        name: 'first_name',
         data: 'first_name',
       },
       {
-        name: 'Last Name',
+        name: 'last_name',
         data: 'last_name',
       },
       {
-        name: 'Email',
+        name: 'email',
         data: 'email'
       },
       {
-        name: 'Date',
+        name: 'date',
         data: 'createdAt',
       },
       {
-        name: 'Status',
+        name: 'statusDropdown',
         data: 'statusDropdown',
       },
       {
-        name: 'Actions',
+        name: 'actions',
         data: 'actions',
       },
     ],
@@ -157,13 +154,11 @@ const Resellers = () => {
   });
 
   const handleEditClick = (reseller: any) => {
-    console.log("🚀 ~ handleEditClick ~ reseller:", reseller)
     resellerRef.current = reseller;
     handleDialogOpen();
   }
 
   const handleDeleteClick = (id: number) => {
-    console.log("🚀 ~ handleDeleteClick ~ id:", id)
     setSelectedId(Number(id));
     setDeleteOpen(true)
   }
@@ -182,21 +177,16 @@ const Resellers = () => {
     if (!selectedId) return;
     const response: any = await resellerService.deleteReseller(selectedId);
     if (response?.data.statusCode === HttpStatusCode.Success) {
-      toast.success("Reseller Deleted successfully");
-      console.log("🚀 ~ response:", response);
+      toast.success(response?.data?.message);
       await fetchAllReseller({} as IFilter)
       setDeleteOpen(false)
     }
   }
 
   const handleStatusChange = async (id: any, status: any) => {
-    console.log("🚀 ~ handleStatusChange ~ status:", status)
-    console.log("🚀 ~ handleStatusChange ~ id:", id)
-
     const response: any = await resellerService.updateResellerStatus(id, { status });
     if (response?.data.statusCode === HttpStatusCode.Success) {
-      toast.success("Status Changed successfully");
-      console.log("🚀 ~ response:", response);
+      toast.success(response?.data?.message);
       await fetchAllReseller({} as IFilter)
     }
   }
@@ -209,7 +199,7 @@ const Resellers = () => {
   return (
     <>
       <div className='flex justify-between items-center w-full mb-5'>
-        <p className='text-2xl'>Resellers</p>
+        <p className='text-2xl'>{t('sidebar_resellers')}</p>
       </div>
       <div className="bg-white rounded-xl p-4">
         <Formik
@@ -229,8 +219,8 @@ const Resellers = () => {
             return (
               <Form onSubmit={handleSubmit} noValidate className='flex items-end mb-5 gap-4 w-full max-[1300px]:flex-wrap'>
                 <Field
-                  label="Search"
-                  placeholder="Search"
+                  label={t('search')}
+                  placeholder={t('search')}
                   type="text"
                   name="search"
                   value={values?.search}
@@ -247,10 +237,9 @@ const Resellers = () => {
                   }}
                   className="form-input w-[300px]"
                 />
-
                 <Field
-                  label="Select Status"
-                  placeholder="Select Status"
+                  label={t('select_status')}
+                  placeholder={t('select_status')}
                   name="status"
                   value={values?.status}
                   options={Object.entries(UserStatus).map(([type, value]) => ({
@@ -271,8 +260,6 @@ const Resellers = () => {
                   }}
                   className="form-input w-[250px]"
                 />
-
-
                 <Button
                   className='text-black'
                   variant="solid"
@@ -282,12 +269,13 @@ const Resellers = () => {
                     resetForm();
                   }}
                 >
-                  Clear
+                  {t('clear')}
                 </Button>
               </Form>
             );
           }}
         </Formik>
+
         <CustomTable
           columns={columns}
           data={reseller}
@@ -303,41 +291,40 @@ const Resellers = () => {
           onDeleteClickReceived={handleDeleteClick}
           onViewClickReceived={handleViewClick}
           onStatusChangeClickReceived={handleStatusChange}
-
         />
-        <CustomDialogue
-          size='2xl'
-          title={'Update'}
-          openDialog={openDialog}
-          handleDialogClose={handleDialogClose}
-          bodyContent={
-            <ResellerForm
-              reseller={resellerRef.current}
-              onResellerUpdate={onResellerUpdate}
-              handleDialogClose={handleDialogClose}
-            />
-          }
-        />
-
-        <ConfirmBox
-          title={'Confirm Delete '}
-          message={'Are You Sure You Want To Delete this Product !'}
-          openDialog={deleteOpen}
-          handleDialogClose={() => setDeleteOpen(false)}
-          handleSuccess={handleDeleteConfirm}
-        />
-
-        <CustomDialogue
-          size='3xl'
-          title={'Reseller Details'}
-          openDialog={openDetailDialog}
-          handleDialogClose={handleDetailDialogClose}
-          bodyContent={
-            <ResellerDetailPage reseller={resellerRef.current} />
-          }
-        />
-
       </div>
+
+      <CustomDialogue
+        size='2xl'
+        title={`${t('update')} ${t('reseller')}`}
+        openDialog={openDialog}
+        handleDialogClose={handleDialogClose}
+        bodyContent={
+          <ResellerForm
+            reseller={resellerRef.current}
+            onResellerUpdate={onResellerUpdate}
+            handleDialogClose={handleDialogClose}
+          />
+        }
+      />
+
+      <ConfirmBox
+        title={t('confirm_delete')}
+        message={t('are_you_sure_delete', {item: t('reseller')})}
+        openDialog={deleteOpen}
+        handleDialogClose={() => setDeleteOpen(false)}
+        handleSuccess={handleDeleteConfirm}
+      />
+
+      <CustomDialogue
+        size='3xl'
+        title={`${t('reseller')} ${t('details')}`}
+        openDialog={openDetailDialog}
+        handleDialogClose={handleDetailDialogClose}
+        bodyContent={
+          <ResellerDetailPage reseller={resellerRef.current} />
+        }
+      />
     </>
   )
 }

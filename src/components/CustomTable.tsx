@@ -1,34 +1,32 @@
-import React from "react";
+import { IColumn } from "@/models/base-type";
+import { handlePageDetailChange, truncatedText } from "@/utils/common-function";
+import { PageActions } from "@/utils/enums";
 import {
-    Table,
-    TableHeader,
-    TableColumn,
-    TableBody,
-    TableRow,
-    TableCell,
+    Button,
     Chip,
-    SortDescriptor,
-    Switch,
-    Tooltip,
     cn,
     Dropdown,
-    DropdownTrigger,
-    DropdownMenu,
     DropdownItem,
-    Button,
+    DropdownMenu,
+    DropdownTrigger,
+    SortDescriptor,
+    Switch,
+    Table,
+    TableBody,
+    TableCell,
+    TableColumn,
+    TableHeader,
+    TableRow,
+    Tooltip,
     User
 } from "@heroui/react";
-import { IColumn } from "@/models/base-type";
-import { AiOutlineDelete, AiOutlineEdit, AiOutlineEye } from 'react-icons/ai';
-import { PiChatCircleTextFill, PiInfoBold } from 'react-icons/pi';
-import TableFooter from "./TableFooter";
-import { OrderType, PageActions } from "@/utils/enums";
-import { handlePageDetailChange, truncatedText } from "@/utils/common-function";
-import './custom-table.css'
-import { CgRadioChecked } from 'react-icons/cg'
-import { IoIosVideocam } from "react-icons/io";
-import { IoCall } from "react-icons/io5";
 import { useTranslations } from "next-intl";
+import React from "react";
+import { AiOutlineDelete, AiOutlineEdit, AiOutlineEye } from 'react-icons/ai';
+import { CgRadioChecked } from 'react-icons/cg';
+import { PiInfoBold } from 'react-icons/pi';
+import './custom-table.css';
+import TableFooter from "./TableFooter";
 
 const CustomUserComponent = (props: any) => {
     const { className, description, name, src } = props;
@@ -65,31 +63,23 @@ const statusColorMap: Record<string, "success" | "warning" | "danger" | "default
 };
 
 export enum ProviderStatusColor {
-    active = "#d27b3a",
-    inactive = "#209563",
-    // declined = "#c34a41",
-    // blocked = "#6f7983",
+    active = "#209563",
+    inactive = "#d27b3a",
 }
 
 export enum PaymentStatus {
-    paid = "paid",
-    unpaid = "unpaid",
-    // Declined = "declined",
-    // Blocked = "blocked",
+    Paid = "paid",
+    Unpaid = "unpaid",
 }
 
 export enum PaymentStatusColor {
-    paid = "#d27b3a",
-    unpaid = "#209563",
-    // declined = "#c34a41",
-    // blocked = "#6f7983",
+    paid = "#209563",
+    unpaid = "#c34a41",
 }
 
 export enum ProviderStatus {
     active = "active",
     inactive = "inactive",
-    // Declined = "declined",
-    // Blocked = "blocked",
 }
 
 export enum ProviderOrderStatus {
@@ -101,9 +91,9 @@ export enum ProviderOrderStatus {
 
 export enum ProviderOrderStatusColor {
     pending = "#d27b3a",
-    shipped = "#209563",
-    delivered = "#c34a41",
-    cancelled = "#6f7983",
+    shipped = "#6f7983",
+    delivered = "#209563",
+    cancelled = "#c34a41",
 }
 
 export function capitalize(str: string) {
@@ -250,7 +240,6 @@ const CustomTable = (props: any) => {
                         </DropdownMenu>
                     </Dropdown>
                 );
-
             case "orderStatusDropdown":
                 return (
                     <Dropdown>
@@ -260,11 +249,7 @@ const CustomTable = (props: any) => {
                                 className="drop-down-btn min-w-[110px]"
                             >
                                 <CgRadioChecked
-                                    color={
-                                        ProviderOrderStatusColor[
-                                        user?.status.charAt(0).toUpperCase() + user?.status.slice(1) as keyof typeof ProviderOrderStatusColor
-                                        ]
-                                    }
+                                    color={ProviderOrderStatusColor[user?.status as keyof typeof ProviderOrderStatusColor]}
                                 />
                                 {t(user?.status)}
                                 <img src="/back.svg" alt="Back" />
@@ -281,14 +266,13 @@ const CustomTable = (props: any) => {
                             }
                         >
                             {Object.values(ProviderOrderStatus).map((order) => {
-                                const key = order.charAt(0).toUpperCase() + order.slice(1) as keyof typeof ProviderOrderStatusColor;
                                 return (
                                     <DropdownItem
                                         textValue={order}
                                         key={order}
                                         className="drop-down-btn-li"
                                     >
-                                        <CgRadioChecked color={ProviderOrderStatusColor[key]} />
+                                        <CgRadioChecked color={ProviderOrderStatusColor[order as keyof typeof ProviderOrderStatusColor]} />
                                         {t(order)}
                                     </DropdownItem>
                                 );
@@ -296,8 +280,6 @@ const CustomTable = (props: any) => {
                         </DropdownMenu>
                     </Dropdown>
                 );
-                
-
             case "paymentStatusDropdown":
                 return (
                     <Dropdown>
@@ -336,8 +318,6 @@ const CustomTable = (props: any) => {
                         </DropdownMenu>
                     </Dropdown>
                 );
-
-
             case "actions":
                 return (
                     <div className="relative flex items-center gap-2 justify-center">
@@ -441,7 +421,7 @@ const CustomTable = (props: any) => {
                         </TableColumn>
                     )}
                 </TableHeader>
-                <TableBody emptyContent={"No users found"} items={data}>
+                <TableBody emptyContent={t('no_data_found')} items={data}>
                     {(item: any) => (
                         <TableRow key={item?.id}>
                             {columns?.map((columnKey: any) => {

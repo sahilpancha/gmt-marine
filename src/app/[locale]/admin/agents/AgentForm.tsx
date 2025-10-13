@@ -3,30 +3,22 @@ import { Button, ModalBody, ModalFooter } from '@heroui/react';
 import { Field, Form, Formik } from 'formik';
 import toast from 'react-hot-toast';
 import { CustomInput, CustomPhoneNumberInput, CustomSelect, CustomTextArea } from '@/FormikFields';
-import { HttpStatusCode } from '@/utils/enums';
+import { HttpStatusCode, UserStatus } from '@/utils/enums';
 import { AgentSchema, AgentUpdateSchema, ResellerSchema } from '@/Schema/Reseller';
-import {ExcludeCountryCode } from '@/utils/common-function';
+import { ExcludeCountryCode } from '@/utils/common-function';
 import { CitySelect, CountrySelect, StateSelect } from 'react-country-state-city';
 import agentService from '@/services/agent-service';
 import "react-country-state-city/dist/react-country-state-city.css";
+import { useTranslations } from 'next-intl';
+
 interface AgentFormProps {
     agent: any;
     onSubmit: () => void;
     handleDialogClose: () => void;
 }
 
-export const statusOptions = [
-    {
-        title: 'Active',
-        value: 'active'
-    },
-    {
-        title: 'Inactive',
-        value: 'inactive'
-    },
-]
-
 const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClose }) => {
+    const t = useTranslations();
 
     const initialState = {
         first_name: "",
@@ -54,29 +46,15 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
     const getData = () => (agent ? { ...agent, status: [agent.status], phone_number: agent.country_code + agent.phone_number } : initialState);
 
     const handleSubmit = async (values: any) => {
-
         const payload = {
-            first_name: values.first_name,
-            last_name: values.last_name,
-            email: values.email,
-            country_code: values.country_code,
-            password: values.password,
-            address_line1: values.address_line1,
-            address_line2: values.address_line2,
-            country: values.country,
+            ...values,
             countryId: Number(values.countryId),
-            province: values.province,
             provinceId: Number(values.provinceId),
-            city: values.city,
             cityId: Number(values.cityId),
-            zip: values.zip,
-            currency: values.currency,
-            currencySymbol: values.currencySymbol,
             status: values.status[0] ?? values.status,
             phone_number: ExcludeCountryCode(values?.phone_number, values?.country_code),
-
         };
-        
+
         if (agent && agent.id) {
             delete payload.password;
             delete payload.email;
@@ -85,13 +63,13 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
         if (agent && agent.id) {
             const response = await agentService.updateAgent(agent.id, payload);
             if (response?.data?.statusCode === HttpStatusCode.Success) {
-                toast.success("Agent updated successfully");
+                toast.success(response?.data?.message);
                 onSubmit();
             }
         } else {
             const response = await agentService.addAgent(payload);
             if (response?.data?.statusCode === HttpStatusCode.Success) {
-                toast.success("Agent Created successfully");
+                toast.success(response?.data?.message);
                 onSubmit();
             }
         }
@@ -104,7 +82,7 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
             validationSchema={(agent && agent.id) ? AgentUpdateSchema : AgentSchema}
             enableReinitialize
         >
-            {({ values, setFieldValue, handleSubmit, errors }) => (
+            {({ values, setFieldValue, handleSubmit }) => (
                 <Form onSubmit={handleSubmit}>
                     <ModalBody>
 
@@ -112,7 +90,8 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                             <div>
                                 <Field
                                     name="first_name"
-                                    label="First Name"
+                                    label={t('first_name')}
+                                    placeholder={t('first_name')}
                                     value={values?.first_name}
                                     onChange={(value: string) => setFieldValue("first_name", value)}
                                     component={CustomInput}
@@ -121,7 +100,8 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                             <div>
                                 <Field
                                     name="last_name"
-                                    label="Last Name"
+                                    label={t('last_name')}
+                                    placeholder={t('last_name')}
                                     value={values?.last_name}
                                     onChange={(value: string) => setFieldValue("last_name", value)}
                                     component={CustomInput}
@@ -131,10 +111,12 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                                 <Field
                                     name="email"
                                     disabled={agent && agent.id}
-                                    label="Email"
+                                    label={t('email')}
+                                    placeholder={t('email')}
                                     value={values?.email}
                                     onChange={(value: string) => setFieldValue("email", value)}
-                                    type="email" component={CustomInput}
+                                    type="email"
+                                    component={CustomInput}
                                 />
                             </div>
                             <div>
@@ -142,8 +124,8 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                                     country={'in'}
                                     type="tel"
                                     name='phone_number'
-                                    label='Phone'
-                                    placeholder='Phone'
+                                    label={t('phone')}
+                                    placeholder={t('phone')}
                                     inputProps={{
                                         name: 'phone_number',
                                         required: true,
@@ -151,9 +133,8 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                                     }}
                                     countryCodeEditable={false}
                                     value={values?.phone_number}
-                                    onChange={(value: string, country: any, e: any, formattedValue: any) => {
+                                    onChange={(value: string, country: any) => {
                                         setFieldValue('country_code', country?.dialCode || '');
-                                        setFieldValue('mobile', formattedValue);
                                         setFieldValue('phone_number', value);
                                     }}
                                     component={CustomPhoneNumberInput}
@@ -165,8 +146,8 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                                         <Field
                                             name="password"
                                             type="password"
-                                            label={"Password"}
-                                            placeholder={"Password"}
+                                            label={t('form_password_label')}
+                                            placeholder={t('form_password_placeholder')}
                                             value={values.password}
                                             onChange={(v: any) => setFieldValue('password', v)}
                                             component={CustomInput}
@@ -176,8 +157,8 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                                         <Field
                                             name="confirm_password"
                                             type="password"
-                                            label={'Confirm Password'}
-                                            placeholder={'Confirm Password'}
+                                            label={t('form_confirm_password_label')}
+                                            placeholder={t('form_confirm_password_placeholder')}
                                             value={values.confirm_password}
                                             onChange={(v: any) => setFieldValue('confirm_password', v)}
                                             component={CustomInput}
@@ -187,7 +168,8 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                             <div>
                                 <Field
                                     name="address_line1"
-                                    label="Address Line 1"
+                                    label={t('form_address1_label')}
+                                    placeholder={t('form_address1_placeholder')}
                                     value={values?.address_line1}
                                     onChange={(value: string) => setFieldValue("address_line1", value)}
                                     component={CustomInput}
@@ -195,13 +177,14 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                             </div>
                             <Field
                                 name="address_line2"
-                                label="Address Line 2"
+                                label={t('form_address2_label')}
+                                placeholder={t('form_address2_placeholder')}
                                 value={values?.address_line2}
                                 onChange={(value: string) => setFieldValue("address_line2", value)}
                                 component={CustomInput}
                             />
                             <div>
-                                <h6>Country</h6>
+                                <h6>{t('form_country_label')}</h6>
                                 <CountrySelect
                                     inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
                                     defaultValue={{
@@ -209,18 +192,17 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                                         name: values.country
                                     } as any}
                                     onChange={(e: any) => {
-                                        console.log(e)
                                         setFieldValue('countryId', e.id);
                                         setFieldValue('country', e.name);
                                         setFieldValue('currency', e.currency);
                                         setFieldValue('currencySymbol', e.currency_symbol);
                                     }}
-                                    placeHolder="Select Country"
+                                    placeHolder={t('form_country_placeholder')}
                                 />
                             </div>
 
                             <div>
-                                <h6>State</h6>
+                                <h6>{t('form_province_label')}</h6>
                                 <StateSelect
                                     inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
                                     countryid={values.countryId}
@@ -229,16 +211,15 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                                         name: values.province
                                     } as any}
                                     onChange={(e: any) => {
-                                        console.log(e)
                                         setFieldValue('provinceId', e.id);
                                         setFieldValue('province', e.name);
                                     }}
-                                    placeHolder="Select State"
+                                    placeHolder={t('form_province_placeholder')}
                                 />
                             </div>
 
                             <div>
-                                <h6>City</h6>
+                                <h6>{t('form_city_label')}</h6>
                                 <CitySelect
                                     inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
                                     countryid={values.countryId}
@@ -251,13 +232,14 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                                         setFieldValue('cityId', e.id);
                                         setFieldValue('city', e.name);
                                     }}
-                                    placeHolder="Select City"
+                                    placeHolder={t('form_city_placeholder')}
                                 />
                             </div>
                             <div>
                                 <Field
                                     name="zip"
-                                    label="ZIP Code"
+                                    label={t('form_zip_label')}
+                                    placeholder={t('form_zip_label')}
                                     value={values?.zip}
                                     onChange={(value: string) => setFieldValue("zip", value)}
                                     component={CustomInput}
@@ -266,16 +248,14 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
                             <div>
                                 <Field
                                     name="status"
-                                    label="Status"
-                                    placeholder='Status'
+                                    label={t('status')}
+                                    placeholder={t('select_status')}
                                     value={values?.status}
-                                    options={statusOptions?.map((status: any) => ({
-                                        title: status?.title,
-                                        value: status?.value,
+                                    options={Object.entries(UserStatus).map(([type, value]) => ({
+                                        title: t(value),
+                                        value: value,
                                     }))}
-                                    onChange={(value: string) => {
-                                        return setFieldValue("status", value);
-                                    }}
+                                    onChange={(value: string) => setFieldValue("status", value)}
                                     component={CustomSelect}
                                 />
                             </div>
@@ -284,10 +264,10 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
 
                     <ModalFooter className='!py-4 !px-6'>
                         <Button color="danger" variant="solid" onClick={handleDialogClose}>
-                            Close
+                            {t('close')}
                         </Button>
                         <Button color="primary" variant="solid" type="submit">
-                            {agent?.id ? "Update" : "Add"}
+                            {agent?.id ? t('update') : t('add')}
                         </Button>
                     </ModalFooter>
                 </Form>

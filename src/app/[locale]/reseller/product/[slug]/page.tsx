@@ -192,7 +192,6 @@ const AddProduct = () => {
     const fetchConversion = async () => {
       const userCurrency = userData.currency;
       const converted = await convertCurrency(finalTotal, 'USD', userCurrency);
-      console.log("🚀 ~ fetchConversion ~ converted:", converted)
       if (!converted?.convertedAmount) return;
       setInCurrencyTotal(Number(converted?.convertedAmount));
     };
@@ -423,7 +422,6 @@ const AddProduct = () => {
                   selectedKey={selectedType}
                   onSelectionChange={(key) => {
                     const value = key.toString();
-                    console.log("🚀 ~ preQuantity:", preQuantity);
 
                     if (value === 'pieces' && preQuantity) {
                       const finalPiece = preQuantity * 240;

@@ -26,7 +26,7 @@ const CustomTextArea: React.FC<CustomTextAreaProps> = ({
     const error = Boolean(_.get(touched, fields?.name) && _.get(errors, fields?.name));
 
     return (
-        <>
+        <div>
             <Textarea
                 label={label}
                 value={value}
@@ -41,8 +41,8 @@ const CustomTextArea: React.FC<CustomTextAreaProps> = ({
                     label: "!text-black"
                 }}
             />
-            {error && <span className="text-sm text-danger ms-2">{errors[fields?.name] as string}</span>}
-        </>
+            {error && <span className="text-[12px] text-danger ms-2">{errors[fields?.name] as string}</span>}
+        </div>
     )
 }
 

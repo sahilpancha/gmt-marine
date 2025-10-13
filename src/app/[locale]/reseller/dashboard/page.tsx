@@ -1,12 +1,9 @@
 'use client'
-import React from 'react';
-import { Field, Form, Formik, FormikProps } from 'formik';
-import { debounce } from 'lodash';
-import { DateToLocalDateString } from '@/utils/dateFormat';
-import dashboardService from '@/services/dashboard-service';
-import { CustomDatePicker } from '@/FormikFields';
-import { Button } from '@heroui/react';
 import PieChart from '@/components/PieChart';
+import { FormikProps } from 'formik';
+import { debounce } from 'lodash';
+import { useTranslations } from 'next-intl';
+import React from 'react';
 
 interface IDashboardFilter {
   start_date: string | Date;
@@ -58,6 +55,7 @@ const staticDashboardData: IDashboardTiles = {
 };
 
 const ResellerDashboard: React.FC = () => {
+  const t = useTranslations();
   const formRef = React.useRef<FormikProps<IDashboardFilter> | null>(null);
   const [dashboardTiles, setDashboardTiles] = React.useState<IDashboardTiles | null>(null);
 
@@ -80,7 +78,7 @@ const ResellerDashboard: React.FC = () => {
       // );
 
       // if (response?.data?.status) {
-        setDashboardTiles(staticDashboardData);
+      setDashboardTiles(staticDashboardData);
       // }
     } catch (error: any) {
       console.error('Dashboard Fetch Error:', error?.message);
@@ -119,7 +117,7 @@ const ResellerDashboard: React.FC = () => {
   return (
     <section>
       <div className="flex justify-between items-center mb-2">
-        <p className="text-2xl font-semibold">Dashboard</p>
+        <p className="text-2xl font-semibold">{t('sidebar_dashboard')}</p>
 
         {/* <Formik
           initialValues={initialState}

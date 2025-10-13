@@ -35,7 +35,7 @@ const CustomInput: React.FC<CustomInputProps> = ({
     const toggleVisibility = () => setIsVisible(!isVisible);
 
     return (
-        <>
+        <div>
             <Input
                 type={type === 'password' ? isVisible ? "text" : "password" : type}
                 label={label}
@@ -61,7 +61,7 @@ const CustomInput: React.FC<CustomInputProps> = ({
                 }}
             />
             {error && <span className="text-[12px] text-danger ms-2">{errors[fields?.name] as string}</span>}
-        </>
+        </div>
     )
 }
 
