@@ -182,10 +182,19 @@
   "form_login_switch": "Already have an account",
 
   "my_profile": "My Profile",
+  "update_profile": "Update Profile",
   "change_password": "Change Password",
   "logout": "Log Out",
 
   "sidebar_dashboard": "Dashboard",
+  "total_orders": "Total Orders",
+  "shipped_orders": "Shipped Orders",
+  "completed_orders": "Completed Orders",
+  "pending_orders": "Pending Orders",
+  "total_completed_orders": "Total Completed Payment",
+  "payments": "Payments",
+  "users": "Users",
+  "deleted": "Deleted",
 
   "sidebar_product": "Product",
   "buy_now_btn": "Buy Now",

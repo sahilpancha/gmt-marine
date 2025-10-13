@@ -38,9 +38,8 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
         currencySymbol: "",
         status: [],
         country_code: '',
-        mobile: '',
         password: '',
-        confirm_password: ''
+        confirm_password: '',
     };
 
     const getData = () => (agent ? { ...agent, status: [agent.status], phone_number: agent.country_code + agent.phone_number } : initialState);
@@ -54,6 +53,8 @@ const AgentForm: React.FC<AgentFormProps> = ({ agent, onSubmit, handleDialogClos
             status: values.status[0] ?? values.status,
             phone_number: ExcludeCountryCode(values?.phone_number, values?.country_code),
         };
+
+        delete payload.confirm_password;
 
         if (agent && agent.id) {
             delete payload.password;

@@ -1,12 +1,10 @@
 'use client'
-import React from 'react';
-import { Field, Form, Formik, FormikProps } from 'formik';
-import { debounce } from 'lodash';
-import { DateToLocalDateString } from '@/utils/dateFormat';
-import dashboardService from '@/services/dashboard-service';
-import { CustomDatePicker } from '@/FormikFields';
-import { Button } from '@heroui/react';
+
 import PieChart from '@/components/PieChart';
+import { FormikProps } from 'formik';
+import { debounce } from 'lodash';
+import { useTranslations } from 'next-intl';
+import React from 'react';
 
 interface IDashboardFilter {
   start_date: string | Date;
@@ -14,50 +12,37 @@ interface IDashboardFilter {
 }
 
 interface IDashboardTiles {
-  total_astrologers?: number;
-  total_customers?: number;
-  total_astrologers_earning?: number;
-  total_call_earning?: number;
-  total_chat_earning?: number;
-  total_call_duration?: number;
-  total_chat_duration?: number;
-  total_consultations?: number;
+  total_orders?: number;
+  completed_orders?: number;
+  total_pending_orders?: number;
+  total_completed_orders?: number;
   graph_data?: {
-    earnings_by_type?: Record<string, number>;
-    consultation_count_by_type?: Record<string, number>;
-    consultation_duration_by_type?: Record<string, number>;
+    orders?: Record<string, number>;
+    payments?: Record<string, number>;
+    users?: Record<string, number>;
   };
 }
 
 const staticDashboardData: IDashboardTiles = {
-  total_astrologers: 25,
-  total_customers: 180,
-  total_astrologers_earning: 152000,
-  total_call_earning: 78000,
-  // total_chat_earning: 74000,
-  // total_call_duration: 4250,
-  // total_chat_duration: 3900,
-  // total_consultations: 1100,
+  total_orders: 25,
+  completed_orders: 180,
+  total_pending_orders: 152000,
+  total_completed_orders: 78000,
   graph_data: {
-    earnings_by_type: {
-      "Voice Sessions": 78000,
-      "Chat Sessions": 74000,
-      "Other": 5000,
+    orders: {
+      "pending_orders": 78000,
+      "completed_orders": 74000,
+      "shipped_orders": 5000,
     },
-    consultation_count_by_type: {
-      "Voice": 620,
-      "Chat": 450,
-      "Other": 30,
-    },
-    consultation_duration_by_type: {
-      "Voice (min)": 4250,
-      "Chat (min)": 3900,
-      "Other (min)": 450,
+    payments: {
+      "unpaid": 620,
+      "paid": 450,
     },
   },
 };
 
-const ResellerDashboard: React.FC = () => {
+const AdminDashboard: React.FC = () => {
+  const t = useTranslations();
   const formRef = React.useRef<FormikProps<IDashboardFilter> | null>(null);
   const [dashboardTiles, setDashboardTiles] = React.useState<IDashboardTiles | null>(null);
 
@@ -95,31 +80,24 @@ const ResellerDashboard: React.FC = () => {
     };
   }, [debouncedResults]);
 
-  const earnings_by_type_piedata =
-    dashboardTiles?.graph_data?.earnings_by_type &&
-    Object.entries(dashboardTiles.graph_data.earnings_by_type).map(([key, value]) => ({
-      name: key,
+  const orders_piedata =
+    dashboardTiles?.graph_data?.orders &&
+    Object.entries(dashboardTiles.graph_data.orders).map(([key, value]) => ({
+      name: t(key),
       value,
     }));
 
-  const consultation_count_by_type_piedata =
-    dashboardTiles?.graph_data?.consultation_count_by_type &&
-    Object.entries(dashboardTiles.graph_data.consultation_count_by_type).map(([key, value]) => ({
-      name: key,
+  const payments_piedata =
+    dashboardTiles?.graph_data?.payments &&
+    Object.entries(dashboardTiles.graph_data.payments).map(([key, value]) => ({
+      name: t(key),
       value,
     }));
-
-  const consultation_duration_by_type_piedata =
-    dashboardTiles?.graph_data?.consultation_duration_by_type &&
-    Object.entries(dashboardTiles.graph_data.consultation_duration_by_type).map(([key, value]) => ({
-      name: key,
-      value,
-    }));
-
+  
   return (
     <section>
       <div className="flex justify-between items-center mb-2">
-        <p className="text-2xl font-semibold">Dashboard</p>
+        <p className="text-2xl font-semibold">{t('sidebar_dashboard')}</p>
 
         {/* <Formik
           initialValues={initialState}
@@ -176,14 +154,10 @@ const ResellerDashboard: React.FC = () => {
       {/* Dashboard Summary Tiles */}
       <div className="grid grid-cols-4 gap-6 mb-5">
         {[
-          { label: 'Total Orders', value: dashboardTiles?.total_astrologers },
-          { label: 'Completed Orders', value: dashboardTiles?.total_customers },
-          { label: 'Pending Orders', value: dashboardTiles?.total_astrologers_earning },
-          { label: 'Total Completed Payment', value: dashboardTiles?.total_call_earning },
-          // { label: 'Total Chat Earning', value: dashboardTiles?.total_chat_earning },
-          // { label: 'Total Voice Session Duration (min)', value: dashboardTiles?.total_call_duration },
-          // { label: 'Total Chat Session Duration (min)', value: dashboardTiles?.total_chat_duration },
-          // { label: 'Total Completed Consultations', value: dashboardTiles?.total_consultations },
+          { label: t('total_orders'), value: dashboardTiles?.total_orders },
+          { label: t('completed_orders'), value: dashboardTiles?.completed_orders },
+          { label: t('pending_orders'), value: dashboardTiles?.total_pending_orders },
+          { label: t('total_completed_orders'), value: dashboardTiles?.total_completed_orders },
         ].map((item, idx) => (
           <div key={idx} className="border p-6 bg-white rounded-2xl">
             <div className="border-s-4 border-primary ps-4">
@@ -197,17 +171,14 @@ const ResellerDashboard: React.FC = () => {
       {/* Charts */}
       <div className="flex w-full gap-6 my-6">
         <div className="w-1/3 border p-5 bg-white rounded-2xl">
-          <PieChart data={earnings_by_type_piedata || []} subtext="" text="Earnings" />
+          <PieChart data={orders_piedata || []} subtext="" text={t('sidebar_orders')} />
         </div>
         <div className="w-1/3 border p-5 bg-white rounded-2xl">
-          <PieChart data={consultation_count_by_type_piedata || []} subtext="" text="Consultation Count" />
+          <PieChart data={payments_piedata || []} subtext="" text={t('payments')} />
         </div>
-        <div className="w-1/3 border p-5 bg-white rounded-2xl">
-          <PieChart data={consultation_duration_by_type_piedata || []} subtext="" text="Consultation Duration" />
-        </div>
-      </div>
+    </div>
     </section>
   );
 };
 
-export default ResellerDashboard;
+export default AdminDashboard;

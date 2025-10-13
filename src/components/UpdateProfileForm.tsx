@@ -1,17 +1,17 @@
-import { CustomInput, CustomPhoneNumberInput, CustomSelect } from '@/FormikFields';
+import { CustomInput, CustomPhoneNumberInput } from '@/FormikFields';
 import { ResellerSchema } from '@/Schema/Reseller';
-import resellerService from '@/services/reseller-service'; // create or point to your service
+import authService from '@/services/auth-service';
+import { adminLogin } from '@/store/slices/authSlice';
 import { ExcludeCountryCode } from '@/utils/common-function';
-import { HttpStatusCode, UserStatus } from '@/utils/enums';
+import { HttpStatusCode } from '@/utils/enums';
 import { Button, ModalBody, ModalFooter } from '@heroui/react';
 import { Field, Form, Formik } from 'formik';
-import { CitySelect, CountrySelect, StateSelect } from 'react-country-state-city';
+import { useTranslations } from 'next-intl';
 import React from 'react';
-import toast from 'react-hot-toast';
+import { CitySelect, CountrySelect, StateSelect } from 'react-country-state-city';
 import "react-country-state-city/dist/react-country-state-city.css";
-import authService from '@/services/auth-service';
+import toast from 'react-hot-toast';
 import { useDispatch } from 'react-redux';
-import { adminLogin } from '@/store/slices/authSlice';
 
 interface UpdateProfileFormProps {
     user: any;
@@ -20,20 +20,24 @@ interface UpdateProfileFormProps {
 }
 
 const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, handleDialogClose }) => {
+    const t = useTranslations();
     const dispatch = useDispatch();
 
     const initialState = {
         first_name: "",
         last_name: "",
         email: "",
+        country_code: '',
         phone_number: "",
         address_line1: "",
         address_line2: "",
+        countryId: "",
+        country: "",
+        provinceId: "",
         province: "",
+        cityId: "",
         city: "",
         zip: "",
-        country_code: '',
-        mobile: ''
     };
 
     const getData = () => (user ? { ...user, status: [user.status], phone_number: user.country_code + user.phone_number } : initialState);
@@ -61,7 +65,7 @@ const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, h
             .updateProfile(user.id, payload as any)
             .then(response => {
                 if (response?.data?.statusCode === HttpStatusCode.Success) {
-                    toast.success("Profile updated successfully");
+                    toast.success(response?.data?.message);
                     dispatch(adminLogin(response?.data?.data));
                     onSubmit();
                 }
@@ -82,7 +86,7 @@ const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, h
                             <div>
                                 <Field
                                     name="first_name"
-                                    label="First Name"
+                                    label={t('first_name')}
                                     value={values?.first_name}
                                     onChange={(value: string) => setFieldValue("first_name", value)}
                                     component={CustomInput}
@@ -91,7 +95,7 @@ const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, h
                             <div>
                                 <Field
                                     name="last_name"
-                                    label="Last Name"
+                                    label={t('last_name')}
                                     value={values?.last_name}
                                     onChange={(value: string) => setFieldValue("last_name", value)}
                                     component={CustomInput}
@@ -100,7 +104,7 @@ const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, h
                             <div>
                                 <Field
                                     name="email"
-                                    label="Email"
+                                    label={t('email')}
                                     disabled
                                     value={values?.email}
                                     onChange={(value: string) => setFieldValue("email", value)}
@@ -112,8 +116,8 @@ const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, h
                                     country={'in'}
                                     type="tel"
                                     name='phone_number'
-                                    label='Phone'
-                                    placeholder='Phone'
+                                    label={t('phone')}
+                                    placeholder={t('phone')}
                                     inputProps={{
                                         name: 'phone_number',
                                         required: true,
@@ -121,9 +125,8 @@ const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, h
                                     }}
                                     countryCodeEditable={false}
                                     value={values?.phone_number}
-                                    onChange={(value: string, country: any, e: any, formattedValue: any) => {
+                                    onChange={(value: string, country: any) => {
                                         setFieldValue('country_code', country?.dialCode || '');
-                                        setFieldValue('mobile', formattedValue);
                                         setFieldValue('phone_number', value);
                                     }}
                                     component={CustomPhoneNumberInput}
@@ -132,7 +135,7 @@ const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, h
                             <div>
                                 <Field
                                     name="address_line1"
-                                    label="Address Line 1"
+                                    label={t('form_address1_label')}
                                     value={values?.address_line1}
                                     onChange={(value: string) => setFieldValue("address_line1", value)}
                                     component={CustomInput}
@@ -141,14 +144,14 @@ const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, h
                             <div>
                                 <Field
                                     name="address_line2"
-                                    label="Address Line 2"
+                                    label={t('form_address2_label')}
                                     value={values?.address_line2}
                                     onChange={(value: string) => setFieldValue("address_line2", value)}
                                     component={CustomInput}
                                 />
                             </div>
                             <div>
-                                <h6>Country</h6>
+                                <h6>{t('form_country_label')}</h6>
                                 <CountrySelect
                                     inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
                                     defaultValue={{
@@ -160,12 +163,12 @@ const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, h
                                         setFieldValue('countryId', e.id);
                                         setFieldValue('country', e.name);
                                     }}
-                                    placeHolder="Select Country"
+                                    placeHolder={t('form_country_placeholder')}
                                 />
                             </div>
 
                             <div>
-                                <h6>State</h6>
+                                <h6>{t('form_province_label')}</h6>
                                 <StateSelect
                                     inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
                                     countryid={values.countryId}
@@ -178,12 +181,12 @@ const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, h
                                         setFieldValue('provinceId', e.id);
                                         setFieldValue('province', e.name);
                                     }}
-                                    placeHolder="Select State"
+                                    placeHolder={t('form_province_placeholder')}
                                 />
                             </div>
 
                             <div>
-                                <h6>City</h6>
+                                <h6>{t('form_city_label')}</h6>
                                 <CitySelect
                                     inputClassName="!border-none !outline-none !ring-0 focus:!ring-0 !pb-0 !pt-0 text-black"
                                     countryid={values.countryId}
@@ -196,13 +199,13 @@ const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, h
                                         setFieldValue('cityId', e.id);
                                         setFieldValue('city', e.name);
                                     }}
-                                    placeHolder="Select City"
+                                    placeHolder={t('form_city_placeholder')}
                                 />
                             </div>
                             <div>
                                 <Field
                                     name="zip"
-                                    label="ZIP Code"
+                                    label={t('form_zip_label')}
                                     value={values?.zip}
                                     onChange={(value: string) => setFieldValue("zip", value)}
                                     component={CustomInput}
@@ -213,10 +216,10 @@ const UpdateProfileForm: React.FC<UpdateProfileFormProps> = ({ user, onSubmit, h
 
                     <ModalFooter className='!py-4 !px-6'>
                         <Button color="danger" variant="solid" onClick={handleDialogClose}>
-                            Close
+                            {t('close')}
                         </Button>
                         <Button color="primary" variant="solid" type="submit">
-                            Update
+                            {t('update')}
                         </Button>
                     </ModalFooter>
                 </Form>

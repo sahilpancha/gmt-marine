@@ -172,10 +172,19 @@
   "form_login_switch": "Vous avez déjà un compte",
 
   "my_profile": "Mon profil",
+  "update_profile": "Mettre à jour le profil",
   "change_password": "Changer le mot de passe",
   "logout": "Se déconnecter",
 
   "sidebar_dashboard": "Tableau de bord",
+  "total_orders": "Total des commandes",
+  "shipped_orders": "Commandes expédiées",
+  "completed_orders": "Commandes terminées",
+  "pending_orders": "Commandes en attente",
+  "total_completed_orders": "Total des paiements terminés",
+  "payments": "Paiements",
+  "users": "Utilisateurs",
+  "deleted": "Supprimé",
 
   "sidebar_product": "Produit",
   "buy_now_btn": "Acheter maintenant",

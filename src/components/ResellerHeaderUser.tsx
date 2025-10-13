@@ -22,7 +22,6 @@ export default function ResellerHeaderUser() {
   const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
 
   const userData = useSelector((state: any) => state?.UserData);
-  console.log("🚀 ~ ResellerHeaderUser ~ userData:", userData)
   const [openChangePasswordDialog, setOpenChangePasswordDialog] = React.useState(false);
   const [openUpdateProfileDialog, setOpenUpdateProfileDialog] = React.useState(false);
 
@@ -81,7 +80,7 @@ export default function ResellerHeaderUser() {
       </Dropdown>
       <CustomDialogue
         size='2xl'
-        title={'Update Profile'}
+        title={safeT('update_profile', 'Update Profile')}
         openDialog={openUpdateProfileDialog}
         handleDialogClose={handleUpdateProfileDialogClose}
         bodyContent={<UpdateProfileForm
@@ -92,7 +91,7 @@ export default function ResellerHeaderUser() {
       />
       <CustomDialogue
         size='md'
-        title={'Change Password'}
+        title={safeT('change_password', 'Change Password')}
         openDialog={openChangePasswordDialog}
         handleDialogClose={handleDialogClose}
         bodyContent={<ChangePassword handleDialogClose={handleDialogClose} />}

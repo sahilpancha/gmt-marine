@@ -172,10 +172,19 @@
   "form_login_switch": "Zaten hesabınız var mı",
 
   "my_profile": "Profilim",
+  "update_profile": "Profili Güncelle",
   "change_password": "Parolayı Değiştir",
   "logout": "Çıkış Yap",
 
   "sidebar_dashboard": "Gösterge Paneli",
+  "total_orders": "Toplam Siparişler",
+  "shipped_orders": "Gönderilen Siparişler",
+  "completed_orders": "Tamamlanan Siparişler",
+  "pending_orders": "Bekleyen Siparişler",
+  "total_completed_orders": "Toplam Tamamlanan Ödeme",
+  "payments": "Ödemeler",
+  "users": "Kullanıcılar",
+  "deleted": "Silindi",
 
   "sidebar_product": "Ürün",
   "buy_now_btn": "Hemen Satın Al",
