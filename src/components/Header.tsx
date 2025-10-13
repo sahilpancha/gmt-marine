@@ -16,8 +16,6 @@ export default function Header({ locale }: { locale: string }) {
 
     const isActive = (href: string) => pathname === `/${locale}${href}`;
 
-    const positionClass = pathname?.includes('/became-a-partner') ? 'flex' : 'sticky';
-
     const toggleMobileMenu = () => {
         setIsMobileMenuOpen(!isMobileMenuOpen);
     };
@@ -27,7 +25,7 @@ export default function Header({ locale }: { locale: string }) {
     };
 
     return (
-        <header className={`${positionClass} w-full top-0 z-30 bg-[#E2F9CB] backdrop-blur-sm border-b border-[#e5eee9]`}>
+        <header className={`sticky w-full top-0 z-30 bg-[#E2F9CB] backdrop-blur-sm border-b border-[#e5eee9]`}>
             <div className="p-3">
                 <div className="container">
                     <div className="flex items-center justify-between">

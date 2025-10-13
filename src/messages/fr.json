@@ -103,6 +103,11 @@
   "w_and_d_2": "CERTIFICATIONS TECHNIQUES",
   "w_and_d_3": "INNOVATION ÉCOLOGIQUE",
 
+  "years_warranty": "Années de garantie",
+  "countries_served": "Pays desservis",
+  "products_installed": "Produits installés",
+  "customer_satisfaction": "Satisfaction client",
+
   "contact_title": "Parlez-nous",
   "contact_cta1": "Devenir partenaire",
   "contact_cta2": "WhatsApp Business",
@@ -111,7 +116,17 @@
   "foot_company": "Entreprise",
   "foot_pro": "Pro",
   "foot_contact": "Contact",
+  "foot_about": "À propos de nous",
+  "foot_design": "Un design parfait",
+  "foot_finishes": "Finitions",
+  "foot_warranty": "Garantie & Certifications",
+  "foot_get_help": "Obtenir de l'aide",
+  "foot_faq": "FAQ",
+  "foot_support": "Support",
+  "foot_reviews": "Avis",
+  "foot_follow_us": "Suivez-nous",
   "foot_whatsapp": "WhatsApp Business",
+  "copyright_sentance": "© 2025 dima handle — B2B uniquement • dimahandle.eco",
 
   "validation_invalid_email": "Veuillez saisir une adresse e-mail valide.",
   "validation_required": "Ce champ est obligatoire.",
@@ -303,6 +318,7 @@
   "madness_title": "LA FOLIE DE MILLE ET UN MODÈLES",
   "madness_text": "Aujourd'hui, dans n'importe quel magasin d'accessoires de mobilier, vous êtes accueilli par une foule de modèles étourdissante. Des milliers de produits sont exposés sur des panneaux constamment renouvelés : poignées rondes, carrées, ovales, plates ou incurvées, boutons en laiton, zamak, aluminium et même les matériaux les plus problématiques pour l'environnement comme le fer et le plastique.",
   "madness_text_2": "Derrière cette apparente 'abondance de modèles et de matériaux' se cache une vérité beaucoup plus inquiétante : l'industrie privilégie souvent le coût à la qualité et ignore l'impact environnemental. Cette abondance n'est pas une véritable innovation — c'est une méthode pour masquer un dysfonctionnement systémique.",
+  "quick_problems": "Problèmes rapides",
   "madness_bullet_1": "Choix des matériaux dictés par le coût, non par la qualité.",
   "madness_bullet_2": "Obsolescence programmée déguisée en variété.",
   "madness_bullet_3": "Coûts environnementaux et sanitaires cachés.",
@@ -331,6 +347,13 @@
 
   "slow_philosophy_title": "LA PHILOSOPHIE DE L'ACCESSOIRE LENT",
   "slow_philosophy_text": "Inspiré par le Slow Fashion, Dima Handle est pionnier du 'Slow Accessory' : produire moins mais mieux, des produits durables et écologiques. La qualité avant la quantité ; la durabilité avant l'obsolescence programmée.",
+
+  "slow_benefit_1_title": "100% recyclable",
+  "slow_benefit_1_text": "Tous les composants sont recyclables et conçus pour la circularité.",
+  "slow_benefit_2_title": "Émissions de carbone très faibles",
+  "slow_benefit_2_text": "Pas de grande exploitation minière, pas de fusion, pas de moules géants — une chaîne de production à faible consommation d'énergie.",
+  "slow_benefit_3_title": "Pas de revêtements toxiques",
+  "slow_benefit_3_text": "PVDuv remplace le placage électrolytique — pas de nickel, pas de chrome cancérigène.",
 
   "pvd_title": "La Révolution PVDuv – Quand l'Innovation Rencontre l'Écologie",
   "pvd_text": "Le PVDuv (Magnetron Sputtering + Protection Vernis UV) utilise le dépôt sous vide pour appliquer des films métalliques nobles ultra-fins sur l'acier inoxydable, puis les protège avec un vernis UV. Résultat : des finitions uniformes, non toxiques, répétables et d'une excellente durabilité.",

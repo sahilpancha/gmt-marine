@@ -10,7 +10,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     const isSignup = pathname.includes('signup');
 
     return (
-        <div className="flex items-center justify-center w-full h-[calc(100vh-65px)] bg-[linear-gradient(135deg,#8DC84B,#ffffff)]">
+        <div className="flex items-center justify-center w-full h-[calc(100vh-90px)] bg-[linear-gradient(135deg,#8DC84B,#ffffff)]">
             <div className={`flex flex-1 ${isSignup ? "max-w-6xl" : "max-w-4xl"} shadow-lg rounded-[20px] ${isSignup ? "h-[550px]" : "h-[450px]"} bg-background`}>
                 {/* left image area (fixed) */}
                 <div>
