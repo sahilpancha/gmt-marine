@@ -109,14 +109,14 @@
   "products_installed": "Products Installed",
   "customer_satisfaction": "Customer Satisfaction",
 
-  "w_and_d_4":"10+",
-  "w_and_d_5":"Years Warranty",
-  "w_and_d_6":"50+",
-  "w_and_d_7":"Countries Served",
-  "w_and_d_8":"100k+",
-  "w_and_d_9":"Products Installed",
-  "w_and_d_10":"99.8%",
-  "w_and_d_11":"Customer Satisfaction",
+  "w_and_d_4": "10+",
+  "w_and_d_5": "Years Warranty",
+  "w_and_d_6": "50+",
+  "w_and_d_7": "Countries Served",
+  "w_and_d_8": "100k+",
+  "w_and_d_9": "Products Installed",
+  "w_and_d_10": "99.8%",
+  "w_and_d_11": "Customer Satisfaction",
 
   "contact_title": "Talk to us",
   "contact_cta1": "Become a Partner",
@@ -229,14 +229,14 @@
   "order_confirmed_subtitle_2": "If you don't see your order yet, please refresh the orders list in a few moments.",
   "create_new_order": "Create New Order",
   "view_order": "View Order",
-  
+
   "sidebar_resellers": "Resellers",
   "reseller": "Reseller",
-  
+
   "sidebar_agents": "Agents",
   "agent": "Agent",
   "agent_not_available_msg": "Sorry, the agent is not available in your country. Please contact support for assistance.",
-  
+
   "search": "Search",
   "date": "Date",
   "select_status": "Select Status",
@@ -360,80 +360,219 @@
 
   "about_page_title": "DIMA HANDLE",
   "about_quote": "IT IS IMPOSSIBLE TO PRODUCE A SUSTAINABLE PRODUCT WITHOUT AN ECO-FRIENDLY COATING",
-  "about_intro_story": "In a world where the furniture accessory industry has been stuck for decades in the mire of model replication and planned obsolescence, a silent revolution has begun. This revolution has a face, a name, and an expertise: Mr. Driss Massanou, founder and expert in surface coating engineering.",
+  "about_intro_story_p1": "In a world where the furniture accessory industry has been stuck for decades in the mire of model replication and planned obsolescence, a silent revolution has begun. This revolution has a face, a name, and an expertise: Mr. Driss Massanou, founder and expert in surface coating engineering.",
+  "about_intro_story_p2": "With over 25 years of experience in the accessory and surface coating sector, the founder observed the industry's evolution and understood early on that for a viable future, we must abandon our traditional habits and the products made with outdated methods. In the future, existing products will be replaced by eco-friendly alternatives. The future belongs only to bio and eco—this is the terminology of tomorrow.",
+  "about_intro_story_p3": "After experiencing the dysfunctions of this industry from the inside for decades, Mr. Driss Massanou reached the revolutionary conclusion that gives this story its title. This awareness, the fruit of 25 years of observation and technical expertise, would become the foundation of an industrial revolution.",
+  "about_intro_story_p4": "It was this deep conviction that first pushed him to invest in a 100% ecological coating line. For him, the logic was clear: first, master eco-friendly coating technology, then develop the production. After mastering this eco-friendly coating technology, he established the complete eco-friendly production chain for his first sustainable product: Dima Handle — the one and only brand of eco-friendly furniture accessories.",
   "explore_products": "Explore Our Products",
   "contact_us": "Contact Us",
+  "about_founder_story_title": "The Founder’s Vision",
+  "about_founder_story_sub": "A journey of innovation, sustainability, and conviction.",
 
-  "madness_title": "THE MADNESS OF A THOUSAND AND ONE MODELS",
+  "madness_title": "The Madness of a Thousand and One Models",
   "madness_text": "Walk into any furniture accessory store today, and you are greeted by a dizzying crowd of models. Thousands of products are displayed on constantly renewed panels: from round, square, oval, flat, or curved handles to knobs made of brass, zamak, aluminum, and even the most environmentally problematic materials like iron and plastic.",
-  "madness_text_2": "Behind this apparent 'wealth of models and materials' lies a much more disturbing truth: the industry often values cost over quality and ignores the environmental impact. This abundance is not true innovation — it is a method to mask systemic dysfunction.",
-  "quick_problems": "Quick problems",
-  "madness_bullet_1": "Material choices driven by cost, not quality.",
-  "madness_bullet_2": "Planned obsolescence disguised as variety.",
-  "madness_bullet_3": "Hidden environmental and health costs.",
+  "madness_text_2": "In reality, these raw material choices, driven more by a concern for cost reduction than for quality, continue to be widely used, while the serious environmental impacts they create are often ignored.",
+  "madness_text_3": "But behind this apparent 'wealth of models and materials' lies a much more disturbing truth. This abundance of models is neither the natural result of continuous innovation nor the pursuit of excellence. On the contrary, it is the product of an industry that has forgotten its primary purpose and responsibility: to develop durable, high-quality products that respect the environment and human health, instead of merely creating an 'illusion of diversity' to maximize profits. This system can only be broken by a conscious technological transformation and a radical shift in production perspective.",
+  "quick_problems": "The Hidden Issues",
+  "madness_bullet_1": "Excessive variety masks a lack of true innovation.",
+  "madness_bullet_2": "Non-eco materials continue to dominate production.",
+  "madness_bullet_3": "Environmental and health concerns are often neglected.",
 
   "chaos_title": "THE CHAOS OF FRAGMENTED PRODUCTION",
-  "chaos_text": "Most manufacturers offer hundreds of models that require incompatible production steps. Molds, casting, cutting, polishing and coating are often handled by different subcontractors. The coating stage especially is high-risk, highly regulated, and costly.",
-  "chaos_problem_1": "Loss of standard quality: Each subcontractor follows their own standards.",
-  "chaos_problem_2": "Frequent delivery delays because of multiple parties involved.",
-  "chaos_problem_3": "Impossible automation for small series and many models.",
-  "chaos_problem_4": "Very high production costs and inefficiency.",
+  "chaos_intro": "In the furniture accessory sector, most manufacturers offer hundreds of models in their catalogs, made from different materials. However, each of these products requires different and often incompatible production processes.",
+  "chaos_detail_1": "It is precisely because of this diversity that no furniture accessory manufacturer can produce everything in-house. Each manufacturer specializes in only a few stages, while the remaining processes are distributed among numerous subcontractors:",
+  "chaos_point_mold": "Mold production: specialized companies that only make molds",
+  "chaos_point_casting": "Casting/injection: workshops that only do casting",
+  "chaos_point_cutting": "Cutting/bending: small workshops with metalworking machines",
+  "chaos_point_polishing": "Surface finishing and polishing: the dirtiest, most exhausting, and most exploitative part of the job, a completely manual process carried out in clandestine workshops",
+  "chaos_point_coating": "Coating: specialized facilities that only perform electrolytic plating, using intensive chemicals and subject to heavy environmental and occupational health legal obligations",
+  "chaos_detail_2": "The coating stage is the riskiest and most environmentally impactful link in the chain. It requires serious responsibilities such as chemical waste management, toxic gas control, worker health protection, and wastewater treatment. Therefore, few employers invest in this field, leading to chronic labor shortages.",
+  "chaos_detail_3": "As a result, coating has limited capacity, high costs, and requires advanced expertise. Processes are material-specific, and the chain is so fragmented that many furniture accessory companies no longer even manufacture themselves—they only perform quality control, packaging, and shipping of semi-finished parts from others.",
+  "chaos_problems_title": "This fragmentation leads to unavoidable problems:",
+  "chaos_problem_1": "Loss of standard quality: Each subcontractor works to its own standards. It is impossible to achieve the same standard in coating colors and surface quality every time. Because every subcontractor works differently; there are no standards, and since the operations are not carried out in the same factory, even the same product yields different results in each batch.",
+  "chaos_problem_2": "Frequent delivery delays: Each additional subcontractor adds time and risk.",
+  "chaos_problem_3": "Impossible automation: Too many models and small series make automation unprofitable.",
+  "chaos_problem_4": "Very high production costs: Inefficiency reduces competitiveness.",
 
   "toxic_title": "THE TOXIC REALITIES OF THE CURRENT PRODUCTION CHAIN",
-  "toxic_text": "At the heart of this failing industry is traditional electrolytic plating: a chemical-intensive process that uses nickel and chromium — hazardous materials with severe health and environmental consequences.",
-  "toxic_step_1": "Mandatory acid use for etching/cleaning.",
-  "toxic_step_2": "Pre-coating (Cu/cyanide or alkaline) for many materials.",
-  "toxic_step_3": "Nickel plating as an intermediate layer.",
-  "toxic_step_4": "Chrome plating as final layer.",
-  "toxic_consequence": "These operations release highly contaminated waste and toxic vapors, expose workers to carcinogenic substances and leave an unsustainable legacy for future generations.",
+  "toxic_intro": "The greatest tragedy lies in the devastating effects of this fragmented system on human health and the environment:",
+  "toxic_issue_1_title": "Toxic polishing processes",
+  "toxic_issue_1_text": "Impossible to automate due to hundreds of different models. Workers inhale metallic nanoparticles, it is dirty and can cause cancer. A profession to be avoided, but the industry continues.",
+  "toxic_issue_2_title": "The health tragedy of toxic electrolytic surface coating",
+  "toxic_issue_2_text": "At the heart of this failing industry lies a process that embodies all its dysfunctions: traditional electrolytic plating. Used by 99% of global manufacturers, this process imposes different technical sequences depending on the base material, but all lead to the same toxic outcome.",
+  "toxic_common_process_title": "THE COMMON TOXIC PROCESS:",
+  "toxic_step_1": "Mandatory acid use – Acid is used for all materials: either for etching or for cleaning.",
+  "toxic_step_2": "Pre-coating – For most materials (including zincate), a Cu/cyanide or alkaline pre-treatment is necessary.",
+  "toxic_step_3": "Nickel plating – A mandatory intermediate layer for almost all materials.",
+  "toxic_step_4": "Chrome plating – As a final layer on all materials.",
+  "toxic_common_tragedy_title": "THE COMMON TRAGEDY:",
+  "toxic_common_tragedy_text": "Whatever the material, the result is the same – exposure to allergenic nickel (15% of the world's population is allergic to it) and carcinogenic chromium (classified as a Class 1 carcinogen by the WHO).",
+  "toxic_consequence": "This electrolytic plating process uses chemical baths containing allergenic nickel and carcinogenic chromium. These operations produce highly contaminated industrial waste and expose workers to substances classified as a Class 1 carcinogen by the WHO. Chemical vapors and residues pollute the environment and pose a lasting threat to public health. It leaves an unsustainable legacy for future generations.",
+  "toxic_result": "The result: an inconsistent, polluting, and costly industry where true sustainability and standardization are nearly impossible.",
 
   "hidden_danger_title": "THE HIDDEN DANGER IN OUR HOMES",
-  "hidden_danger_text": "Many products still use iron screws that rust and release oxide particles. Over time these particles contaminate clothes, toys and surfaces. Children and pets are particularly vulnerable — research shows oxidized particles can cause dermatitis or oxidative stress.",
+  "hidden_danger_intro": "The real serious issue in this industry is not just the toxic nature of the production processes. The real danger is the silent impact of the products that enter our homes.",
+
+  "hidden_danger_para1": "Today, almost all brands in the furniture accessory sector still offer their products with iron screws—iron screws that rust and oxidize quickly. Moreover, the surfaces of these screws are often coated with nickel or zinc; that is, the most dangerous surface treatments containing toxic chemicals.",
+
+  "hidden_danger_para2": "This situation creates a major, unrecognized health risk for consumers. The danger is not limited to direct contact with rusty screws. The real risk is the silent spread of these rust particles inside your cabinets.",
+
+  "hidden_danger_para3": "Over time, these oxidized particles flake off and contaminate your clothes, your children's toys, and other personal belongings. End-users are unaware of this invisible pollution emanating from their cabinets. Yet, children and pets, who frequently open and close cabinet doors, are in constant contact with both the rusty screws and the items contaminated by this rust.",
+
+  "hidden_danger_para4_header": "And this is not just the beginning of a nightmare, it is a scientific fact:",
+  "hidden_danger_para4_content": "Research shows that oxide particles released from rusted iron screws can cause contact dermatitis upon skin contact and oxidative stress if inhaled (Source: Journal of Environmental Health Science, 2022).",
+
+  "hidden_danger_para5": "What is even more alarming is that children with developing immune systems and small pets are 4 times more sensitive to these particles than adults. Even a single rusty screw in the home can pave the way for years of low-dose toxic exposure, both directly and indirectly through contaminated items.",
+
+  "hidden_danger_section_trap_title": "The Economic and Environmental Trap",
+
+  "hidden_danger_para6": "Iron screws manufactured with rapidly deteriorating nickel or zinc coatings that rust in a short time. This is the product of a planned obsolescence strategy. It forces consumers to repurchase regularly, creating a continuous revenue stream for manufacturers, but it is ignored that this comes at the cost of enormous resource waste and significant environmental pollution.",
+
+  "hidden_danger_para7": "This industry has turned unsustainability into an economic model.",
+
+  "hidden_danger_para8": "The profitability of manufacturers is maximized only through the planned obsolescence of products. But what is the cost to our planet and our health?",
+
+  "hidden_danger_final_question": "But what is the cost to our planet and our health?",
 
   "vision_title": "THE BIRTH OF A REVOLUTIONARY VISION",
-  "vision_text": "Instead of multiplying models, we focus on perfecting a single timeless model: the stainless steel T-bar pull. Simple, practical, and durable — it adapts to any environment and never goes out of style.",
-  "vision_text_2": "'Dima' — means always in Moroccan Darija. It reflects permanence, excellence and continuity. Combined with 'Handle', it gives this simple model a soul.",
+  "vision_intro": "Faced with this bleak picture, an inevitable question arises:",
+
+  "vision_question": "What if, instead of multiplying models to hide process flaws, we focused on radically transforming production to perfect a single model?",
+
+  "vision_paradigm": "This is a seemingly simple but powerful question. Because its answer points to a paradigm shift that will shake the entire logic of the sector: a shift from quantity to quality, from superficial diversity to technical excellence, from rapid obsolescence to longevity.",
+
+  "vision_model_intro": "The chosen model? The stainless steel bar pull, known in the industry by the cold and technical term \"Stainless T bar pull.\" Yet, this terminology in no way reflects the timeless beauty and elegant simplicity of the model.",
+
+  "vision_technical_name": "It is at this point that the name \"dima handle\" was born to give a soul to this perfect model. Where the industry saw only a technical reference, a name carrying simplicity and human meaning.",
+
+  "vision_design_philosophy": "The bar pull, with its practicality and simplicity, adapts to any environment. Its real strength lies in its durability: a design that never goes out of style, both classic and modern at the same time. dima handle is the very symbol of this natural beauty, functionality, and permanence.",
+
+  "vision_dima_word": "Dima",
+  "vision_dima_meaning": "means always in Moroccan Darija.",
+  "vision_dima_description": "This word reflects permanence, excellence, and continuity: always beautiful, always functional, always durable, always sustainable.",
+
+  "vision_handle_word": "Handle",
+  "vision_handle_meaning": "the English word for a handle.",
+  "vision_handle_description": "A simple, plain stainless steel bar pull... but this time equipped with the revolutionary PVDuv coating and aluminum screws.",
 
   "slow_philosophy_title": "THE SLOW ACCESSORY PHILOSOPHY",
-  "slow_philosophy_text": "Inspired by Slow Fashion, Dima Handle pioneers 'Slow Accessory': produce fewer but better, long-lasting and eco-friendly products. Quality over churn; durability over planned obsolescence.",
+  "slow_philosophy_fashion_intro": "In the fashion industry, the \"Slow Fashion\" movement created a revolution. This approach, which advocates for quality, durable, and environmentally friendly products in place of fast fashion, cheap production, and constant renewal, has radically changed consumer habits.",
 
-  "slow_benefit_1_title": "100% recyclable",
-  "slow_benefit_1_text": "All components are recyclable and designed for circularity.",
-  "slow_benefit_2_title": "Very low carbon emissions",
-  "slow_benefit_2_text": "No heavy mining, no melting, no giant molds — a low-energy production chain.",
-  "slow_benefit_3_title": "No toxic coatings",
-  "slow_benefit_3_text": "PVDuv replaces electrolytic plating — no nickel, no carcinogenic chromium.",
+  "slow_philosophy_same_applies": "The same philosophy applies to the furniture accessory sector: \"Slow Accessory.\"",
 
-  "pvd_title": "The PVDuv Revolution – When Innovation Meets Ecology",
-  "pvd_text": "PVDuv (Magnetron Sputtering + UV Varnish Protection) uses vacuum-based magnetron sputtering to deposit ultra-thin noble metal films on stainless steel, then protects them with a UV varnish. The result: uniform, non-toxic, repeatable finishes with excellent durability.",
-  "pvd_benefit_1": "Eco-friendly vacuum coating — no chemical baths.",
-  "pvd_benefit_2": "Nickel & chrome-free finish.",
-  "pvd_benefit_3": "Fully automated production for consistent quality.",
+  "slow_philosophy_why_not": "If there are environmentally conscious brands in textiles today, why not in furniture accessories? It is here that dima handle answers this question as the first brand to carry the banner of the \"Slow Accessory\" movement in the furniture accessory industry. Although it stands alone as a pioneer in this field today, it aims to pave the way for other brands in the future.",
 
-  "screw_title": "The Aluminum Screw Innovation – A Revolution Down to the Smallest Detail",
-  "screw_text": "Dima Handle replaces rust-prone iron screws with aerospace-grade recyclable aluminum screws. They are corrosion resistant, mechanically robust, and fully recyclable — removing a major source of in-home contamination.",
-  "screw_b1": "Stainless & corrosion-resistant",
-  "screw_b2": "Aerospace-grade strength",
-  "screw_b3": "100% recyclable",
-  "screw_b4": "Health-safe — no toxic oxidation",
+  "slow_philosophy_sector_ready": "The furniture accessory sector, like all other sectors, is ready for new trends. A few manufacturers are already trying to offer eco-friendly products, chasing new trends. This is exactly where dima handle comes in: with its different approach, it shows that a responsible, green transformation is possible.",
 
-  "auth_iso_title": "ISO 9227 96h+",
-  "auth_iso_text": "Salt spray resistance certified for durability.",
-  "auth_warranty_title": "15+ year warranty",
-  "auth_warranty_text": "Structural warranty proving long-term reliability.",
-  "auth_transparency_title": "Full transparency",
-  "auth_transparency_text": "Documented processes and measurable performance.",
+  "slow_philosophy_approach": "This is exactly where dima handle comes in: with its different approach, it shows that a responsible, green transformation is possible.",
 
-  "authenticity_title": "The New Standard: Measurable Authenticity",
-  "authenticity_text": "Our claims are measurable: ISO 9227 96h+, 100 rubs acetone tests, 15+ year structural warranty, full transparency and documented processes from raw material to finished product.",
+  "slow_philosophy_compare_1_traditional": "Traditional Industry Philosophy",
+  "slow_philosophy_compare_1_trad_text": "Advocates for speed and multiplication.",
+  "slow_philosophy_compare_1_dima": "Dima Handle Philosophy",
+  "slow_philosophy_compare_1_dima_text": "Advocates for slowness, focus, and durability.",
+
+  "slow_philosophy_compare_2_traditional": "Traditional Industry Goal",
+  "slow_philosophy_compare_2_trad_text": "Aims to sell more.",
+  "slow_philosophy_compare_2_dima": "Dima Handle Goal",
+  "slow_philosophy_compare_2_dima_text": "Aims to sell better.",
+
+  "slow_philosophy_compare_3_traditional": "Traditional Industry View",
+  "slow_philosophy_compare_3_trad_text": "Sees obsolescence as an opportunity.",
+  "slow_philosophy_compare_3_dima": "Dima Handle View",
+  "slow_philosophy_compare_3_dima_text": "For dima handle, obsolescence is a failure.",
+
+  "slow_philosophy_production_title": "The Different Path",
+
+  "slow_philosophy_search_models": "While other brands search for new models and materials, dima handle chooses a different path: it only offers trends in coatings and colors.",
+
+  "slow_philosophy_dima_path": "Traditional production relies on heavy products, intensive mining, giant molds, and high-emission processes that require re-melting.",
+
+  "slow_philosophy_traditional_relies": "But at dima handle, there is no melting, no molds, no high emissions.",
+
+  "slow_philosophy_lightest": "It offers the lightest and most durable handle on Earth:",
+
+  "slow_philosophy_dima_no": "What Makes Dima Handle Different",
+
+  "slow_philosophy_benefits_title": "Environmental Commitments",
+  "slow_philosophy_benefit_1": "100% recyclable",
+  "slow_philosophy_benefit_2": "Very low carbon emissions",
+  "slow_philosophy_benefit_3": "No heavy mining",
+  "slow_philosophy_benefit_4": "No waste of thousands of tons of raw materials",
+  "slow_philosophy_benefit_5": "No waste of tons of energy",
+
+  "slow_philosophy_closing": "Dima handle is the name of a new philosophy in furniture accessories.",
+  "slow_philosophy_eco_domain": "Even the '.eco' domain name testifies to this deep environmental commitment, showing customers that ecology is at the heart of the company's identity.",
+
+  "values_revolution_title": "A REVOLUTION OF VALUES",
+  "values_revolution_awareness": "The awareness happening today is part of a larger revolution in consumption patterns. New generations are no longer looking for high-priced brands, but for authenticity, sustainability, and real values. They act with a sense of responsibility towards the future.",
+
+  "values_revolution_generations": "Generation Z, in particular, questions the impact of every purchase they make on both their own health and the environment. What is important to them are durable and eco-friendly products with real value. Therefore, they prefer to turn to quality products at a fair price.",
+
+  "values_revolution_gen_z": "This shift represents a fundamental change in how consumers evaluate products and brands. Rather than following trends blindly, they demand transparency, authenticity, and real impact.",
+
+  "values_revolution_expectation_intro": "dima handle meets this expectation exactly:",
+  "values_revolution_expectation_highlight": "It offers the highest quality at the fairest price, without the artificial price inflation of traditional brands.",
+
+  "values_revolution_final": "Because consumers now know that they can get much more by paying a fair price instead of paying extra for a brand name.",
+
+  "pvduv_main_title": "THE DIMA HANDLE REVOLUTION",
+  "pvduv_subtitle": "The PVDuv Revolution – When Innovation Meets Ecology",
+
+  "pvduv_intro": "The technological heart of this revolutionary transformation is called PVDuv (Magnetron Sputtering + UV Varnish Protection). The product of years of R&D, this technology provides a single solution to the chronic problems of the traditional industry.",
+
+  "pvduv_process_title": "How PVDuv Works",
+  "pvduv_process_intro": "The PVDuv process works on a completely different principle from electrolytic plating. Instead of toxic chemical baths, atoms extracted from noble metal targets using the magnetron sputtering method in a vacuum environment are deposited as an ultra-thin film layer onto the stainless steel surface.",
+  "pvduv_process_details": "Then, this precious layer is protected with a special UV varnish.",
+
+  "pvduv_technical_title": "Technical Mastery & Quality Assurance",
+  "pvduv_technical_1": "This advanced technology is a complex process that requires serious investment and deep expertise. Fully automated production systems ensure consistent quality and repeatability.",
+  "pvduv_technical_2": "The dima handle team, with its years of R&D experience, has achieved perfect mastery of this technology and guarantees the same high standard in every product.",
+
+  "pvduv_benefits_title": "Key Benefits",
+  "pvduv_benefit_1": "Eco-friendly vacuum coating — no chemical baths.",
+  "pvduv_benefit_2": "Nickel & chrome-free finish.",
+  "pvduv_benefit_3": "Fully automated production for consistent quality.",
+
+  "screw_title": "The Aluminum Screw Innovation",
+  "screw_title_2": "A Revolution Down to the Smallest Detail",
+  "screw_intro": "The dima handle revolution is not limited to coating. It extends to the smallest detail, namely the fixing screws. Because to create a truly durable and ecological product, every seemingly insignificant component must be rethought.",
+  "screw_detail_title": "Every dima handle pull and knob comes with two essential screws:",
+  "screw_detail_1_title": "Assembly screws:",
+  "screw_detail_1_text": "Fix the central tube to the pull or knob base, ensuring structural integrity.",
+  "screw_detail_2_title": "Mounting screws:",
+  "screw_detail_2_text": "Allow the product to be mounted on furniture and surfaces.",
+  "screw_innovation_text": "While competitors use rapidly rusting iron screws, dima handle has revolutionized the industry with aerospace-grade recyclable aluminum screws.",
+  "screw_advantages_title": "Advantages of aluminum screws:",
+  "screw_b1": "Stainless – superior corrosion resistance in all environments",
+  "screw_b2": "Aerospace-grade strength – exceptional durability",
+  "screw_b3": "100% recyclable – circular economy without loss of quality",
+  "screw_b4": "Long-lasting mechanical properties – no performance degradation",
+  "screw_b5": "Health safety – no risk of toxic oxidation in residential settings",
+  "screw_conclusion": "This innovation makes dima handle the first and only global brand to offer 100% recyclable hardware. At the end of its life, every component can be transformed into new products, ensuring a perfect circular economy.",
+
+  "authenticity_title": "The New Standard",
+  "authenticity_title_2": "Measurable Authenticity",
+  "authenticity_intro": "In a world full of marketing promises, authenticity can only be proven with measurable criteria.",
+  "authenticity_list_title": "The dima handle difference:",
+  "auth_b1": "Real certifications: ISO 9227 96h+, 100 rubs acetone tests, 15+ year structural warranty",
+  "auth_b2": "Full transparency: documented process from raw material to final product",
+  "auth_b3": "Measurable performance: every claim verified by standard tests",
+  "auth_b4": "Real innovation: aluminum screws, non-toxic coating, circular economy",
 
   "economic_title": "Sustainability as an Economic Revolution",
-  "economic_text": "Quality products with long lifetimes produce long-term savings and reduce environmental impact. Dima Handle turns sustainability into an economic advantage: Quality × 15+ years durability = long-term savings + minimal environmental footprint.",
+  "economic_intro": "This approach transforms not only the environment but also the consumer's economy.",
+  "economic_traditional": "Traditional equation: Cheap product × Frequent replacement = High long-term cost + Major environmental damage",
+  "economic_dima": "Dima handle equation: Quality product × 15+ years durability = Long-term savings + Minimal environmental impact",
+  "economic_conclusion": "Thus, sustainability becomes an economic advantage, not a costly constraint. The consumer wins on all fronts: superior quality, long-term savings, and environmental consciousness.",
 
   "cta_title": "Join the Revolution That is Transforming the Industry",
-  "cta_text": "Our mission is just beginning. Every Dima Handle pull carries the promise of technical excellence, environmental respect, and profitable longevity. Join us and sell the future of the industry.",
-  "cta_button": "Join the Revolution",
-  "become_partner": "Become a Partner",
+  "cta_intro": "Our mission is just beginning. Every Dima Handle pull carries a promise of excellence:",
+  "cta_b1": "Technical excellence in every product",
+  "cta_b2": "Environmental respect and sustainable practices",
+  "cta_b3": "Guaranteed profitability for our partners",
+  "cta_b4": "Industry standards rewritten with innovation",
+  "cta_b5": "Competitive advantage through revolutionary technology",
+  "cta_button": "Join the revolution. Become a Dima Handle partner.",
 
   "rights": "All rights reserved.",
   "error_not_authorized": "You are not authorized to access this page.",

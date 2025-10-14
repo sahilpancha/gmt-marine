@@ -219,14 +219,14 @@
   "order_confirmed_subtitle_2": "Siparişinizi henüz görmüyorsanız, lütfen birkaç dakika içinde siparişler listesini yenileyin.",
   "create_new_order": "Yeni Sipariş Oluştur",
   "view_order": "Siparişi Görüntüle",
-  
+
   "sidebar_resellers": "Bayiler",
   "reseller": "Bayi",
-  
+
   "sidebar_agents": "Ajanlar",
   "agent": "Ajan",
   "agent_not_available_msg": "Üzgünüz, ajan ülkenizde mevcut değil. Yardım için lütfen destek ile iletişime geçin.",
-  
+
   "search": "Ara",
   "date": "Tarih",
   "select_status": "Durum Seçin",
@@ -349,81 +349,221 @@
   "contact_send_button": "Mesaj Gönder",
 
   "about_page_title": "DIMA KOLU",
-  "about_quote": "EKO-DOSTU BİR KAPLAMA OLMADAN SÜRDÜRÜLEBİLİR BİR ÜRÜN ÜRETMEK İMKANSIZDIR",
+  "about_intro_story_p1": "Mobilya aksesuarı endüstrisinin on yıllardır model kopyalama ve planlı eskime bataklığında sıkışıp kaldığı bir dünyada, sessiz bir devrim başladı. Bu devrimin bir yüzü, bir adı ve bir uzmanlığı var: yüzey kaplama mühendisliği uzmanı ve kurucu **Driss Massanou**.",
+  "about_intro_story_p2": "Aksesuar ve yüzey kaplama sektöründe 25 yılı aşkın tecrübeyle kurucu, sektörün evrimini gözlemledi ve çok erken fark etti ki sürdürülebilir bir gelecek için geleneksel alışkanlıklarımızı ve artık yöntemlerle üretilen ürünleri terk etmeliyiz. Gelecekte mevcut ürünler çevre dostu alternatiflerle değiştirilecektir. Gelecek yalnızca biyolojik ve ekoya aittir — bu, yarının terminolojisidir.",
+  "about_intro_story_p3": "On yıllar boyunca bu endüstrinin içeriden işleyişindeki işlev bozukluklarını deneyimledikten sonra, Driss Massanou bu hikâyeye adını veren devrimci sonuca ulaştı. 25 yıllık gözlem ve teknik uzmanın ürünü bu farkındalık, bir sanayi devriminin temeli oldu.",
+  "about_intro_story_p4": "Bu derin inanç, onu ilk olarak %100 ekolojik bir kaplama hattına yatırım yapmaya itti. Ona göre mantık açıktı: önce çevre dostu kaplama teknolojisini ustalıkla yönetmek, sonra üretimi geliştirmek. Bu çevre dostu kaplama teknolojisini ustalıkla öğrendikten sonra, ilk sürdürülebilir ürünü olan **Dima Handle** için tam ekolojik üretim zincirini kurdu — mobilya aksesuarlarında çevre dostu olmanın tek ve benzersiz markası.",
+
   "about_intro_story": "Mobilya aksesuar endüstrisinin onlarca yıldır model kopyalama ve planlı eskime bataklığında sıkışıp kaldığı bir dünyada, sessiz bir devrim başladı. Bu devrimin bir yüzü, bir adı ve bir uzmanlığı var: Yüzey kaplama mühendisliği uzmanı ve kurucusu Bay Driss Massanou.",
   "explore_products": "Ürünlerimizi Keşfedin",
   "contact_us": "Bizimle İletişime Geçin",
+  "about_founder_story_title": "Kurucunun Vizyonu",
+  "about_founder_story_sub": "Yenilik, sürdürülebilirlik ve inanç dolu bir yolculuk.",
 
-  "madness_title": "BİN BİR MODELİN ÇILGINLIĞI",
-  "madness_text": "Bugün herhangi bir mobilya aksesuar mağazasına girdiğinizde, gözünüzü döndüren bir model kalabalığıyla karşılaşırsınız. Binlerce ürün sürekli yenilenen panolarda sergileniyor: yuvarlak, kare, oval, düz veya kavisli kulplardan, pirinç, zamak, alüminyum ve hatta en çevreye zararlı malzemelerden yapılmış düğmelere kadar.",
-  "madness_text_2": "Bu görünen 'model ve malzeme bolluğunun' ardında çok daha rahatsız edici bir gerçek yatıyor: Endüstri genellikle kalite yerine maliyeti önceliyor ve çevresel etkileri göz ardı ediyor. Bu bolluk gerçek bir yenilik değil — sistemik işlevsizlikleri maskelemek için bir yöntemdir.",
-  "quick_problems": "HIZLI BİR PROBLEM ÖZETİ",
-  "madness_bullet_1": "Malzeme seçimleri kalite yerine maliyete göre yapılır.",
-  "madness_bullet_2": "Planlı eskime, çeşitlilik gibi gizlenir.",
-  "madness_bullet_3": "Gizli çevresel ve sağlık maliyetleri.",
+  "madness_title": "Bin Bir Modelin Çılgınlığı",
+  "madness_text": "Bugün herhangi bir mobilya aksesuar mağazasına girdiğinizde, sizi baş döndürücü bir model kalabalığı karşılar. Yuvarlak, kare, oval, düz veya kavisli kulplardan, pirinç, zamak, alüminyum ve hatta çevre açısından en sorunlu malzemeler olan demir ve plastikten yapılmış düğmelere kadar binlerce ürün sürekli yenilenen panolarda sergilenir.",
+  "madness_text_2": "Gerçekte bu hammadde seçimleri, kaliteden çok maliyet düşürme kaygısıyla yönlendirilmekte ve yarattıkları ciddi çevresel etkiler çoğu zaman göz ardı edilmektedir.",
+  "madness_text_3": "Ancak bu görünen “model ve malzeme zenginliğinin” arkasında çok daha rahatsız edici bir gerçek yatıyor. Bu bolluk, sürekli inovasyonun veya mükemmelliğe ulaşma arayışının doğal bir sonucu değildir. Aksine, çevreye ve insan sağlığına saygılı, dayanıklı ve yüksek kaliteli ürünler geliştirmek yerine, kârı maksimize etmek için yalnızca bir “çeşitlilik yanılsaması” yaratan bir endüstrinin ürünüdür. Bu sistem ancak bilinçli bir teknolojik dönüşüm ve üretim perspektifinde radikal bir değişimle kırılabilir.",
+  "quick_problems": "Gizli Sorunlar",
+  "madness_bullet_1": "Aşırı çeşitlilik, gerçek yenilik eksikliğini gizliyor.",
+  "madness_bullet_2": "Çevre dostu olmayan malzemeler hâlâ üretimde baskın.",
+  "madness_bullet_3": "Çevre ve sağlık kaygıları çoğu zaman göz ardı ediliyor.",
 
   "chaos_title": "PARÇALANMIŞ ÜRETİMİN KAOSU",
-  "chaos_text": "Çoğu üretici, uyumsuz üretim adımları gerektiren yüzlerce model sunar. Kalıplar, döküm, kesim, parlatma ve kaplama genellikle farklı taşeronlar tarafından yapılır. Özellikle kaplama aşaması yüksek riskli, sıkı denetimli ve maliyetlidir.",
-  "chaos_problem_1": "Standart kalitenin kaybı: Her taşeron kendi standartlarını uygular.",
-  "chaos_problem_2": "Çok sayıda taraf nedeniyle sık teslimat gecikmeleri.",
-  "chaos_problem_3": "Küçük seriler ve çok sayıda model için otomasyon imkansızdır.",
-  "chaos_problem_4": "Çok yüksek üretim maliyetleri ve verimsizlik.",
+  "chaos_intro": "Mobilya aksesuarları sektöründe, çoğu üretici kataloglarında yüzlerce modeli farklı malzemelerle sunar. Ancak bu ürünlerin her biri farklı ve sıklıkla birbirleriyle uyumsuz üretim süreçleri gerektirir.",
+  "chaos_detail_1": "İşte bu çeşitlilik nedeniyle hiçbir mobilya aksesuarı üreticisi her şeyi kendi içinde üretemez. Her üretici yalnızca birkaç aşamada uzmanlaşırken, kalan süreçler çok sayıda taşeron arasında paylaştırılır:",
+  "chaos_point_mold": "Kalıp üretimi: yalnızca kalıp yapan uzman şirketler",
+  "chaos_point_casting": "Döküm / enjeksiyon: yalnızca döküm yapan atölyeler",
+  "chaos_point_cutting": "Kesme / bükme: metal işleme makinelerine sahip küçük atölyeler",
+  "chaos_point_polishing": "Yüzey kaplama ve cilalama: en kirli, en yorucu ve en sömürülebilir iş kısmı; tamamen manuel ve gizli atölyelerde yapılan bir süreç",
+  "chaos_point_coating": "Kaplama: yalnızca elektro-kaplama yapan uzman tesisler; yoğun kimyasallar kullanılır ve ağır çevresel ile işçi sağlığı yükümlülüklerine tabidir",
+  "chaos_detail_2": "Kaplama aşaması, zincirin en riskli ve çevresel açıdan en etkili halkasıdır. Kimyasal atık yönetimi, toksik gaz kontrolü, işçi sağlığı koruması ve atık su arıtımı gibi ciddi sorumluluklar gerektirir. Bu alana yatırım yapmak isteyen işveren sayısı azdır; aileler çocuklarının bu alanda çalışmasını istemez, bu da kronik bir işçi eksikliğine yol açar.",
+  "chaos_detail_3": "Sonuç olarak, kaplama sınırlı kapasiteye, yüksek maliyetlere ve ileri uzmanlık gereksinimine sahiptir. Süreçler malzemeye özeldir ve zincir o kadar parçalanmıştır ki birçok mobilya aksesuarı şirketi artık kendisi üretim yapmaz; farklı tedarikçilerden gelen yarı mamulleri yalnızca kalite kontrol, ambalaj ve sevkiyattan geçirir.",
+  "chaos_problems_title": "Bu parçalanma kaçınılmaz sorunlara yol açar:",
+  "chaos_problem_1": "Standart kalite kaybı: Her taşeron kendi standartlarına göre çalışır. Kaplama renklerinde ve yüzey kalitesinde her seferinde aynı standardı yakalamak imkânsızdır. Çünkü her taşeron farklı şekilde çalışır; ortak standartlar yoktur ve işlemler aynı fabrikada yapılmadığı için aynı ürün her partide farklı sonuçlar verir.",
+  "chaos_problem_2": "Sık teslimat gecikmeleri: Her ek aktör zaman ve risk ekler.",
+  "chaos_problem_3": "Otomasyon imkânsızlığı: Çok fazla model ve küçük seriler otomasyonu kârsız hale getirir.",
+  "chaos_problem_4": "Çok yüksek üretim maliyetleri: Verimsizlik rekabet gücünü azaltır.",
 
-  "toxic_title": "MEVCUT ÜRETİM ZİNCİRİNİN TOKSİK GERÇEKLERİ",
-  "toxic_text": "Bu başarısız endüstrinin merkezinde geleneksel elektrolitik kaplama vardır: nikeli ve kromu kullanan kimyasal yoğun bir süreç — ciddi sağlık ve çevresel sonuçları olan tehlikeli maddeler.",
-  "toxic_step_1": "Asit kullanımı zorunlu, aşındırma/temizlik için.",
-  "toxic_step_2": "Birçok malzeme için ön kaplama (Cu/siyanür veya alkali).",
-  "toxic_step_3": "Ara katman olarak nikel kaplama.",
-  "toxic_step_4": "Son katman olarak krom kaplama.",
-  "toxic_consequence": "Bu işlemler yüksek oranda kirlenmiş atık ve toksik buharlar salar, işçileri kanserojen maddelere maruz bırakır ve gelecek nesiller için sürdürülemez bir miras bırakır.",
+  "toxic_title": "MEVCUT ÜRETİM ZİNCİRİNİN ZEHİRLİ GERÇEKLERİ",
+  "toxic_intro": "En büyük trajedi, bu parçalanmış sistemin insan sağlığı ve çevre üzerindeki yıkıcı etkilerinde yatmaktadır:",
+  "toxic_issue_1_title": "Zehirli parlatma süreçleri",
+  "toxic_issue_1_text": "Yüzlerce farklı model nedeniyle otomatikleştirmek imkânsızdır. İşçiler metalik nanoparçacıkları solurlar; bu hem kirli hem de kansere neden olabilir. Kaçınılması gereken bir meslek, ancak sektör devam etmektedir.",
+  "toxic_issue_2_title": "Zehirli elektrolitik yüzey kaplamanın sağlık trajedisi",
+  "toxic_issue_2_text": "Bu çökmekte olan endüstrinin merkezinde, tüm işlev bozukluklarını yansıtan bir süreç yer alır: geleneksel elektrolitik kaplama. Küresel üreticilerin %99'u tarafından kullanılan bu süreç, temel malzemeye bağlı olarak farklı teknik aşamalar gerektirir, ancak hepsi aynı zehirli sonuca yol açar.",
+  "toxic_common_process_title": "ORTAK ZEHİRLİ SÜREÇ:",
+  "toxic_step_1": "Zorunlu asit kullanımı – Asit tüm malzemelerde kullanılır: ya aşındırma ya da temizleme amacıyla.",
+  "toxic_step_2": "Ön kaplama – Çoğu malzeme (çinko dahil) için Cu/siyanür veya alkali bir ön işlem gereklidir.",
+  "toxic_step_3": "Nikel kaplama – Neredeyse tüm malzemeler için zorunlu bir ara katmandır.",
+  "toxic_step_4": "Krom kaplama – Tüm malzemelerde son katman olarak uygulanır.",
+  "toxic_common_tragedy_title": "ORTAK TRAJEDİ:",
+  "toxic_common_tragedy_text": "Malzeme ne olursa olsun sonuç aynıdır – alerjen nikel (dünya nüfusunun %15'i buna alerjiktir) ve kanserojen krom (DSÖ tarafından Sınıf 1 kanserojen olarak sınıflandırılmıştır) maruziyeti.",
+  "toxic_consequence": "Bu elektrolitik kaplama süreci, alerjen nikel ve kanserojen krom içeren kimyasal banyolar kullanır. Bu işlemler, yüksek derecede kirlenmiş endüstriyel atık üretir ve işçileri DSÖ tarafından Sınıf 1 kanserojen olarak sınıflandırılan maddelere maruz bırakır. Kimyasal buharlar ve kalıntılar çevreyi kirletir ve halk sağlığı için kalıcı bir tehdit oluşturur. Gelecek nesiller için sürdürülemez bir miras bırakır.",
+  "toxic_result": "Sonuç: Gerçek sürdürülebilirliğin ve standardizasyonun neredeyse imkânsız olduğu tutarsız, kirletici ve maliyetli bir endüstri.",
 
-  "hidden_danger_title": "EVLERİMİZDEKİ GİZLİ TEHLİKE",
-  "hidden_danger_text": "Birçok ürün hala paslanan demir vidalar kullanıyor ve oksit parçacıkları salar. Zamanla bu parçacıklar giysileri, oyuncakları ve yüzeyleri kirletir. Çocuklar ve evcil hayvanlar özellikle hassastır — araştırmalar oksitlenmiş parçacıkların dermatite veya oksidatif strese neden olabileceğini gösteriyor.",
+  "hidden_danger_title": "EVLERIMIZDE GIZLI TEHLIKE",
+  "hidden_danger_intro": "Bu endüstrideki gerçek ciddi sorun sadece üretim süreçlerinin toksik doğası değildir. Gerçek tehlike, evlerimize giren ürünlerin sessiz etkisidir.",
 
-  "vision_title": "DEVRİMCİ BİR VİZYONUN DOĞUŞU",
-  "vision_text": "Model sayısını artırmak yerine, tek bir zamansız modeli mükemmelleştirmeye odaklanıyoruz: paslanmaz çelik T-bar kulp. Basit, pratik ve dayanıklı — her ortama uyum sağlar ve asla modası geçmez.",
-  "vision_text_2": "'Dima' — Fas Daricesinde 'her zaman' anlamına gelir. Kalıcılığı, mükemmelliği ve sürekliliği yansıtır. 'Handle' ile birleştiğinde, bu basit modele bir ruh kazandırır.",
+  "hidden_danger_para1": "Bugün, mobilya aksesuar sektöründeki neredeyse tüm markalar ürünlerini hala demir vidalarla sunmaktadır—hızla pas tutuş ve oksitlen demir vidalar. Ayrıca, bu vidaların yüzeyleri genellikle nikel veya çinko ile kaplanmıştır; yani toksik kimyasallar içeren en tehlikeli yüzey işlemleri.",
 
-  "slow_philosophy_title": "YAVAŞ AKSESUAR FELSEFESİ",
-  "slow_philosophy_text": "Slow Fashion’dan ilham alan Dima Handle, 'Yavaş Aksesuar' öncüsüdür: daha az ama daha iyi, uzun ömürlü ve çevre dostu ürünler üretir. Miktar yerine kalite; planlı eskime yerine dayanıklılık.",
+  "hidden_danger_para2": "Bu durum, tüketiciler için başı kapalı ve tanınmamış büyük bir sağlık riski oluşturmaktadır. Tehlike paslanmış vidalarla doğrudan temas ile sınırlı değildir. Gerçek risk, dolaplarınızın içinde bu pas partikülllerinin sessiz yayılımıdır.",
 
-  "slow_benefit_1_title": "%100 geri dönüştürülebilir",
-  "slow_benefit_1_text": "Tüm bileşenler geri dönüştürülebilir ve döngüsellik için tasarlanmıştır.",
-  "slow_benefit_2_title": "Çok düşük karbon emisyonları",
-  "slow_benefit_2_text": "Ağır madencilik yok, erime yok, dev kalıplar yok — düşük enerjili bir üretim zinciri.",
-  "slow_benefit_3_title": "Toksik kaplamalar yok",
-  "slow_benefit_3_text": "PVDuv, elektrolitik kaplamayı değiştirir — nikelsiz, kanserojen krom yok.",
+  "hidden_danger_para3": "Zamanla, bu oksitlenmiş partiküller dökülür ve giysileri, çocuklarınızın oyuncaklarını ve diğer kişisel eşyaları kirletir. Son kullanıcılar, dolaplarından kaynaklanan bu görünmez kirliliğin farkında değildir. Yine de, dolap kapılarını sık sık açıp kapatan çocuklar ve evcil hayvanlar, hem paslanmış vidalar hem de bu pas tarafından kontamine edilen eşyalarla sürekli temas halindedir.",
 
-  "pvd_title": "PVDuv Devrimi – Yenilik Ekolojiyle Buluşuyor",
-  "pvd_text": "PVDuv (Magnetron Sputtering + UV Vernik Koruması) vakum tabanlı magnetron sputtering kullanarak paslanmaz çelik üzerine ultra ince değerli metal filmleri kaplar, ardından UV vernik ile korur. Sonuç: eşit, toksik olmayan, tekrarlanabilir kaplamalar ve mükemmel dayanıklılık.",
-  "pvd_benefit_1": "Çevre dostu vakum kaplama — kimyasal banyolar yok.",
-  "pvd_benefit_2": "Nikel ve krom içermeyen kaplama.",
-  "pvd_benefit_3": "Tutarlı kalite için tamamen otomatik üretim.",
+  "hidden_danger_para4_header": "Ve bu sadece bir kâbusun başlangıcı değildir; bu bilimsel bir gerçektir:",
+  "hidden_danger_para4_content": "Araştırmalar, paslanmış demir vidalardan salınan oksit partiküllerinin cilt temasında kontakt dermatite neden olabileceğini ve inhalasyon durumunda oksidatif strese neden olabileceğini göstermektedir (Kaynak: Journal of Environmental Health Science, 2022).",
 
-  "screw_title": "Alüminyum Vida Yeniliği – En Küçük Detayda Devrim",
-  "screw_text": "Dima Handle, paslanmaya eğilimli demir vidaları havacılık sınıfı geri dönüştürülebilir alüminyum vidalarla değiştirir. Korozyona dayanıklı, mekanik olarak sağlam ve tamamen geri dönüştürülebilir — evdeki önemli bir kontaminasyon kaynağını ortadan kaldırır.",
-  "screw_b1": "Paslanmaz ve korozyona dayanıklı",
-  "screw_b2": "Havacılık sınıfı mukavemet",
-  "screw_b3": "%100 geri dönüştürülebilir",
-  "screw_b4": "Sağlık güvenli — toksik oksidasyon yok",
+  "hidden_danger_para5": "Daha da endişe verici olan şey, gelişmekte olan bağışıklık sistemine sahip çocuklar ve küçük evcil hayvanların bu partiküllerden yetişkinlerden 4 kat daha fazla etkilenmesidir. Evdeki tek bir paslanmış vida bile, yıllar boyunca hem doğrudan hem de kontamine edilen eşyalar aracılığıyla dolaylı olarak düşük dozlu toksik maruziyetin yolunu açabilir.",
 
-  "auth_iso_title": "ISO 9227 96h+",
-  "auth_iso_text": "Tuz spreyi dayanıklılığı sertifikalıdır.",
-  "auth_warranty_title": "15+ yıl garanti",
-  "auth_warranty_text": "Uzun vadeli güvenilirliği kanıtlayan yapısal garanti.",
-  "auth_transparency_title": "Tam şeffaflık",
-  "auth_transparency_text": "Belgelenmiş süreçler ve ölçülebilir performans.",
+  "hidden_danger_section_trap_title": "Ekonomik ve Çevresel Tuzak",
 
-  "authenticity_title": "Yeni Standart: Ölçülebilir Özgünlük",
-  "authenticity_text": "İddialarımız ölçülebilirdir: ISO 9227 96h+, 100 rub asetonda test, 15+ yıl yapısal garanti, tam şeffaflık ve hammadde’den bitmiş ürüne kadar belgelenmiş süreçler.",
+  "hidden_danger_para6": "Hızla bozulan nikel veya çinko kaplamalı ve kısa sürede pas tutuş demir vidalar. Bu, planlı eskitme stratejisinin ürünüdür. Tüketicileri düzenli olarak yeniden satın almaya zorlar, üreticiler için sürekli bir gelir akışı oluşturur, ancak bunun muazzam kaynak israfı ve önemli çevre kirliliğinin maliyetine geldiği göz ardı edilir.",
 
-  "economic_title": "Sürdürülebilirlik Ekonomik Bir Devrimdir",
-  "economic_text": "Uzun ömürlü kaliteli ürünler uzun vadeli tasarruf sağlar ve çevresel etkiyi azaltır. Dima Handle sürdürülebilirliği ekonomik avantaja çevirir: Kalite × 15+ yıl dayanıklılık = uzun vadeli tasarruf + minimum çevresel etki.",
+  "hidden_danger_para7": "Bu endüstri, sürdürülemezliği bir ekonomik modele dönüştürmüştür.",
+
+  "hidden_danger_para8": "Üreticilerin karlılığı yalnızca ürünlerin planlı eskitilmesi yoluyla en üst düzeye çıkarılır. Ama gezegenimiz ve sağlığımız için bedel nedir?",
+
+  "hidden_danger_final_question": "Ama gezegenimiz ve sağlığımız için bedel nedir?",
+
+  "vision_title": "DEVRİMCİ BİR VIZYONUN DOĞUŞU",
+  "vision_intro": "Bu kasvetli resimle karşı karşıya kalarak, kaçınılmaz bir soru ortaya çıkıyor:",
+
+  "vision_question": "Proses kusurlarını gizlemek için modelleri çoğaltmak yerine, üretimi radikal olarak dönüştürerek tek bir modeli mükemmelleştirmeye odaklansaydık ne olurdu?",
+
+  "vision_paradigm": "Bu görünüşte basit ama güçlü bir sorudur. Çünkü cevabı, sektörün tüm mantığını sarsan bir paradigma kaymasına işaret eder: miktar kaliteye, yüzeysel çeşitliliğin teknik mükemmelliğe, hızlı eski hale gelmenin uzun ömürlülüğe kayması.",
+
+  "vision_model_intro": "Seçilen model? Endüstride soğuk ve teknik terim \"Paslanmaz Çelik T çubuk çekiş\" olarak bilinen paslanmaz çelik bar çekiş. Yine de, bu terminoloji modelin zamansız güzelliğini ve zarafet sadeliğini hiçbir şekilde yansıtmaz.",
+
+  "vision_technical_name": "Bu noktada, bu mükemmel modele ruh vermek için \"dima handle\" adı doğdu. Endüstri sadece teknik bir referans gördüğü yerde, sadelik ve insan anlamı taşıyan bir ad.",
+
+  "vision_design_philosophy": "Çubuk çekiş, pratikliği ve sadeliğiyle herhangi bir ortama uyum sağlar. Gerçek gücü dayanıklılığında yatmaktadır: asla modası geçmeyen bir tasarım, aynı anda hem klasik hem de modern. dima handle, bu doğal güzelliğin, işlevselliğin ve kalıcılığın tam sembolüdür.",
+
+  "vision_dima_word": "Dima",
+  "vision_dima_meaning": "Fas Darija'sında her zaman anlamına gelir.",
+  "vision_dima_description": "Bu kelime kalıcılığı, mükemmelliği ve sürekliliği yansıtır: her zaman güzel, her zaman işlevsel, her zaman dayanıklı, her zaman sürdürülebilir.",
+
+  "vision_handle_word": "Handle",
+  "vision_handle_meaning": "bir tutamak için İngilizce kelime.",
+  "vision_handle_description": "Basit, sade bir paslanmaz çelik bar çekiş... ama bu sefer devrimci PVDuv kaplama ve alüminyum vidalarla donatılmış.",
+
+  "slow_philosophy_title": "YAVAS AKSESUAR FELSEFESİ",
+  "slow_philosophy_fashion_intro": "Moda endüstrisinde \"Yavaş Moda\" hareketi bir devrim yarattı. Hızlı modayı, ucuz üretimi ve sürekli yenilemeyi kaliteli, dayanıklı ve çevre dostu ürünlerle değiştirmeyi savunan bu yaklaşım, tüketici alışkanlıklarını köklü olarak değiştirmiştir.",
+
+  "slow_philosophy_same_applies": "Aynı felsefe mobilya aksesuar sektörüne de uygulanır: \"Yavaş Aksesuar.\"",
+
+  "slow_philosophy_why_not": "Bugün tekstilde çevre bilinçli markalar varsa, neden mobilya aksesuarlarında olmasın? İşte tam burada dima handle, mobilya aksesuar endüstrisinde \"Yavaş Aksesuar\" hareketinin bayrağını taşıyan ilk marka olarak bu soruyu cevaplandırır. Bugün bu alanda tek bir öncü olarak dursa da, gelecekte diğer markaların yolunu açmayı amaçlamaktadır.",
+
+  "slow_philosophy_sector_ready": "Mobilya aksesuar sektörü, diğer tüm sektörler gibi, yeni trendlere hazırdır. Bir kaç üretici zaten yeni trendleri takip ederek çevre dostu ürünler sunmaya çalışıyor. İşte tam burada dima handle devreye girer: farklı yaklaşımıyla sorumlu ve yeşil bir dönüşümün mümkün olduğunu gösterir.",
+
+  "slow_philosophy_approach": "İşte tam burada dima handle devreye girer: farklı yaklaşımıyla sorumlu ve yeşil bir dönüşümün mümkün olduğunu gösterir.",
+
+  "slow_philosophy_compare_1_traditional": "Geleneksel Endüstri Felsefesi",
+  "slow_philosophy_compare_1_trad_text": "Hız ve çoğalma için savunuculuk yapar.",
+  "slow_philosophy_compare_1_dima": "Dima Handle Felsefesi",
+  "slow_philosophy_compare_1_dima_text": "Yavaşlık, odaklanma ve dayanıklılık için savunuculuk yapar.",
+
+  "slow_philosophy_compare_2_traditional": "Geleneksel Endüstri Hedefi",
+  "slow_philosophy_compare_2_trad_text": "Daha fazla satmayı amaçlar.",
+  "slow_philosophy_compare_2_dima": "Dima Handle Hedefi",
+  "slow_philosophy_compare_2_dima_text": "Daha iyi satmayı amaçlar.",
+
+  "slow_philosophy_compare_3_traditional": "Geleneksel Endüstri Görüşü",
+  "slow_philosophy_compare_3_trad_text": "Eski hale gelmeyi bir fırsat olarak görür.",
+  "slow_philosophy_compare_3_dima": "Dima Handle Görüşü",
+  "slow_philosophy_compare_3_dima_text": "Dima handle için eski hale gelmek bir başarısızlıktır.",
+
+  "slow_philosophy_production_title": "Farklı Yol",
+
+  "slow_philosophy_search_models": "Diğer markalar yeni modeller ve malzemeler ararken, dima handle farklı bir yol seçer: yalnızca kaplamalarda ve renklerde trendler sunar.",
+
+  "slow_philosophy_dima_path": "Geleneksel üretim ağır ürünlere, yoğun madencilik, dev kalıplara ve yeniden eritmeyi gerektiren yüksek emisyonlu işlemlere dayanır.",
+
+  "slow_philosophy_traditional_relies": "Ancak dima handle'da eritme yok, kalıp yok, yüksek emisyon yok.",
+
+  "slow_philosophy_lightest": "Dünya'nın en hafif ve en dayanıklı tutamağını sunar:",
+
+  "slow_philosophy_dima_no": "Dima Handle'ı Farklı Yapan Nedir",
+
+  "slow_philosophy_benefits_title": "Çevresel Taahhütler",
+  "slow_philosophy_benefit_1": "%100 geri dönüştürülebilir",
+  "slow_philosophy_benefit_2": "Çok düşük karbon emisyonları",
+  "slow_philosophy_benefit_3": "Ağır madencilik yok",
+  "slow_philosophy_benefit_4": "Binlerce ton ham madde israfı yok",
+  "slow_philosophy_benefit_5": "Tonlarca enerji israfı yok",
+
+  "slow_philosophy_closing": "Dima handle, mobilya aksesuarlarında yeni bir felsefenin adıdır.",
+  "slow_philosophy_eco_domain": "Hatta '.eco' alan adı bile, bu derin çevresel taahhüdün tanıklığını gösterir ve müşterilere ekolojinin şirket kimliğinin merkezinde olduğunu gösterir.",
+
+  "values_revolution_title": "DEĞERLERIN BİR DEVRİMİ",
+  "values_revolution_awareness": "Bugün yaşanan farkındalık, tüketim kalıplarında daha geniş bir devrim parçasıdır. Yeni nesiller artık yüksek fiyatlı markalar aramıyor, bilakis özgünlük, sürdürülebilirlik ve gerçek değerler arıyor. Gelecek için bir sorumluluk duygusu ile hareket ediyorlar.",
+
+  "values_revolution_generations": "Özellikle Z kuşağı, yaptıkları her alışverişin hem kendi sağlıklarına hem de çevreye olan etkisini sorguluyor. Onlar için önemli olan, gerçek değeri olan dayanıklı ve çevre dostu ürünlerdir. Bu nedenle, adil bir fiyata kaliteli ürünleri tercih etmektedirler.",
+
+  "values_revolution_gen_z": "Bu değişim, tüketicilerin ürünleri ve markaları nasıl değerlendirdiklerinde temel bir dönüşümü temsil eder. Trendleri kör bir şekilde takip etmek yerine, şeffaflık, özgünlük ve gerçek etki talep ediyorlar.",
+
+  "values_revolution_expectation_intro": "dima handle bu beklentiyi tam olarak karşılar:",
+  "values_revolution_expectation_highlight": "En yüksek kaliteyi en adil fiyata sunarak, geleneksel markaların yapay fiyat enflasyonu olmadan.",
+
+  "values_revolution_final": "Çünkü tüketiciler artık bir marka adı için ekstra ödeme yapmak yerine adil bir fiyat ödeyerek çok daha fazlasını elde edebileceklerini biliyorlar.",
+
+  "pvduv_main_title": "DİMA HANDLE DEVRİMİ",
+  "pvduv_subtitle": "PVDuv Devrimi – Yenilik Ekoloji ile Buluştuğunda",
+
+  "pvduv_intro": "Bu devrimci dönüşümün teknolojik kalbi PVDuv (Magnetron Sputtering + UV Vernik Koruması) olarak adlandırılır. Yılların Ar-Ge ürünü olan bu teknoloji, geleneksel endüstrinin kronik sorunlarına tek bir çözüm sağlar.",
+
+  "pvduv_process_title": "PVDuv Nasıl Çalışır",
+  "pvduv_process_intro": "PVDuv süreci, elektrolitlerin galvanik kaplayıcılarından tamamen farklı bir ilke üzerinde çalışır. Toksik kimyasal banyoları yerine, magnetron püskürtme yöntemi kullanılarak vakum ortamında soylu metal hedeflerinden çıkarılan atomlar, paslanmaz çelik yüzeyine ultra ince bir film tabakası olarak yayılır.",
+  "pvduv_process_details": "Daha sonra, bu değerli katman özel bir UV vernikle korunur.",
+
+  "pvduv_technical_title": "Teknik Ustalık ve Kalite Güvencesi",
+  "pvduv_technical_1": "Bu ileri teknoloji, ciddi yatırım ve derin uzmanlık gerektiren karmaşık bir süreçtir. Tam otomatik üretim sistemleri, tutarlı kalite ve tekrarlanabilirliği sağlar.",
+  "pvduv_technical_2": "Dima handle ekibi, yılların Ar-Ge deneyimi ile bu teknolojinin mükemmel bir şekilde ustalığını elde etmiş ve her üründe aynı yüksek standardı garanti etmektedir.",
+
+  "pvduv_benefits_title": "Ana Faydalar",
+  "pvduv_benefit_1": "Çevre dostu vakum kaplaması — kimyasal banyosu yok.",
+  "pvduv_benefit_2": "Nikel ve krom içermeyen bitirme.",
+  "pvduv_benefit_3": "Tutarlı kalite için tam otomatik üretim.",
+
+  "screw_title": "Alüminyum Vida İnovasyonu – En Küçük Detayına Kadar Bir Devrim",
+  "screw_title_2": "En Küçük Detayına Kadar Bir Devrim",
+  "screw_intro": "Dima Handle devrimi yalnızca kaplamayla sınırlı değildir. En küçük detaylara, yani sabitleme vidalarına kadar uzanır. Gerçekten dayanıklı ve ekolojik bir ürün yaratmak için, önemsiz görünen her bileşen yeniden düşünülmelidir.",
+  "screw_detail_title": "Her Dima Handle kulp ve düğmesi iki temel vida ile gelir:",
+  "screw_detail_1_title": "Montaj vidaları:",
+  "screw_detail_1_text": "Merkezi tüpü kulp veya düğme tabanına sabitleyerek yapısal bütünlüğü sağlar.",
+  "screw_detail_2_title": "Tespit vidaları:",
+  "screw_detail_2_text": "Ürünün mobilya ve yüzeylere monte edilmesini sağlar.",
+  "screw_innovation_text": "Rakipler hızla paslanan demir vidalar kullanırken, Dima Handle havacılık sınıfı geri dönüştürülebilir alüminyum vidalarla sektörü devrim niteliğinde değiştirdi.",
+  "screw_advantages_title": "Alüminyum vidaların avantajları:",
+  "screw_b1": "Paslanmaz – tüm ortamlarda üstün korozyon direnci",
+  "screw_b2": "Havacılık sınıfı dayanıklılık – olağanüstü uzun ömür",
+  "screw_b3": "%100 geri dönüştürülebilir – kalite kaybı olmadan döngüsel ekonomi",
+  "screw_b4": "Uzun ömürlü mekanik özellikler – performans kaybı yok",
+  "screw_b5": "Sağlık güvenliği – konut ortamında toksik oksidasyon riski yok",
+  "screw_conclusion": "Bu inovasyon sayesinde Dima Handle, %100 geri dönüştürülebilir donanım sunan ilk ve tek global marka oldu. Ömrünün sonunda her bileşen yeni ürünlere dönüştürülebilir ve mükemmel bir döngüsel ekonomi sağlanır.",
+
+  "authenticity_title": "Yeni Standart",
+  "authenticity_title_2": " Ölçülebilir Özgünlük",
+  "authenticity_intro": "Pazarlama vaatleriyle dolu bir dünyada, özgünlük yalnızca ölçülebilir kriterlerle kanıtlanabilir.",
+  "authenticity_list_title": "Dima Handle farkı:",
+  "auth_b1": "Gerçek sertifikalar: ISO 9227 96h+, 100 asetona sürtme testi, 15+ yıl yapısal garanti",
+  "auth_b2": "Tam şeffaflık: hammadde’den nihai ürüne kadar belgelenmiş süreç",
+  "auth_b3": "Ölçülebilir performans: her iddia standart testlerle doğrulanır",
+  "auth_b4": "Gerçek inovasyon: alüminyum vidalar, toksik olmayan kaplama, döngüsel ekonomi",
+
+  "economic_title": "Sürdürülebilirlik bir Ekonomik Devrimdir",
+  "economic_intro": "Bu yaklaşım sadece çevreyi değil, aynı zamanda tüketicinin ekonomisini de dönüştürür.",
+  "economic_traditional": "Geleneksel denklem: Ucuz ürün × Sık değişim = Yüksek uzun vadeli maliyet + Büyük çevresel zarar",
+  "economic_dima": "Dima Handle denklemi: Kaliteli ürün × 15+ yıl dayanıklılık = Uzun vadeli tasarruf + Minimum çevresel etki",
+  "economic_conclusion": "Böylece sürdürülebilirlik, maliyetli bir kısıtlama değil, ekonomik bir avantaj haline gelir. Tüketici her açıdan kazanır: üstün kalite, uzun vadeli tasarruf ve çevresel farkındalık.",
 
   "cta_title": "Sektörü Dönüştüren Devrime Katılın",
-  "cta_text": "Misyonumuz daha yeni başlıyor. Her Dima Handle kulpu teknik mükemmellik, çevresel saygı ve kârlı uzun ömür vaat eder. Katılın ve endüstrinin geleceğini satın.",
-  "cta_button": "Devrime Katıl",
-  "become_partner": "Ortak Olun",
+  "cta_intro": "Misyonumuz daha yeni başlıyor. Her Dima Handle kolu, mükemmellik sözü taşır:",
+  "cta_b1": "Her üründe teknik mükemmeliyet",
+  "cta_b2": "Çevreye saygı ve sürdürülebilir uygulamalar",
+  "cta_b3": "Ortaklarımız için garantili kârlılık",
+  "cta_b4": "Yenilikle yeniden yazılan endüstri standartları",
+  "cta_b5": "Devrim niteliğinde teknoloji ile rekabet avantajı",
+  "cta_button": "Devrime katılın. Dima Handle ortağı olun.",
 
   "rights": "Tüm hakları saklıdır.",
   "error_not_authorized": "Bu sayfaya erişim izniniz yok.",
