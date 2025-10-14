@@ -35,7 +35,7 @@ const Partner = () => {
                                 removeWrapper
                                 alt="Relaxing app background"
                                 className="z-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                                src="/dima_handle_2.jpg"
+                                src="/handle_banner.jpg"
                             />
                             <CardFooter className="absolute z-10 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-gradient-to-t from-black/80 via-black/60 to-transparent backdrop-blur-sm flex-col items-start w-full p-4">
                                 <p className="text-tiny text-white/80 uppercase font-bold">{t('partner_title')}</p>
