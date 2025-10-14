@@ -65,7 +65,7 @@ const AdminDashboard: React.FC = () => {
       // );
 
       // if (response?.data?.status) {
-        setDashboardTiles(staticDashboardData);
+      setDashboardTiles(staticDashboardData);
       // }
     } catch (error: any) {
       console.error('Dashboard Fetch Error:', error?.message);
@@ -93,62 +93,63 @@ const AdminDashboard: React.FC = () => {
       name: t(key),
       value,
     }));
-  
+
   return (
-    <section>
-      <div className="flex justify-between items-center mb-2">
-        <p className="text-2xl font-semibold">{t('sidebar_dashboard')}</p>
-
-        {/* <Formik
-          initialValues={initialState}
-          onSubmit={(data) => {
-            formRef.current = { values: data } as any;
-            getDashboard(data);
-          }}
-          enableReinitialize
-          onReset={() => {
-            formRef.current = { values: initialState } as any;
-            getDashboard(initialState);
-          }}
-        >
-          {({ values, setFieldValue, handleSubmit, resetForm }) => (
-            <Form
-              onSubmit={handleSubmit}
-              noValidate
-              className="flex gap-4 relative flex-wrap"
-            >
-              <Field
-                // label="Select Date Range"
-                value={{ start: values?.start_date, end: values?.end_date }}
-                onChange={(value: any) => {
-                  setFieldValue('start_date', value?.start);
-                  setFieldValue('end_date', value?.end);
-
-                  const newValues = {
-                    ...(formRef.current?.values || initialState),
-                    start_date: value?.start,
-                    end_date: value?.end,
-                  };
-
-                  formRef.current = { values: newValues } as any;
-                  debouncedResults(newValues);
-                }}
-                component={CustomDatePicker}
-                className="w-[300px] h-[55px] white-background"
-              />
-
-              <Button
-                className="h-[50px] text-black"
-                variant="solid"
-                color="primary"
-                type="reset"
-                onClick={() => resetForm()}
+    <>
+      <div className='flex justify-between items-center w-full mb-5'>
+        <p className='text-2xl'>{t('sidebar_dashboard')}</p>
+        {/* <div className='flex justify-between items-center gap-4'>
+          <Formik
+            initialValues={initialState}
+            onSubmit={(data) => {
+              formRef.current = { values: data } as any;
+              getDashboard(data);
+            }}
+            enableReinitialize
+            onReset={() => {
+              formRef.current = { values: initialState } as any;
+              getDashboard(initialState);
+            }}
+          >
+            {({ values, setFieldValue, handleSubmit, resetForm }) => (
+              <Form
+                onSubmit={handleSubmit}
+                noValidate
+                className="flex gap-4 relative flex-wrap"
               >
-                Clear
-              </Button>
-            </Form>
-          )}
-        </Formik> */}
+                <Field
+                  // label="Select Date Range"
+                  value={{ start: values?.start_date, end: values?.end_date }}
+                  onChange={(value: any) => {
+                    setFieldValue('start_date', value?.start);
+                    setFieldValue('end_date', value?.end);
+
+                    const newValues = {
+                      ...(formRef.current?.values || initialState),
+                      start_date: value?.start,
+                      end_date: value?.end,
+                    };
+
+                    formRef.current = { values: newValues } as any;
+                    debouncedResults(newValues);
+                  }}
+                  component={CustomDatePicker}
+                  className="w-[300px] h-[55px] white-background"
+                />
+
+                <Button
+                  className="h-[50px] text-black"
+                  variant="solid"
+                  color="primary"
+                  type="reset"
+                  onClick={() => resetForm()}
+                >
+                  Clear
+                </Button>
+              </Form>
+            )}
+          </Formik>
+        </div> */}
       </div>
 
       {/* Dashboard Summary Tiles */}
@@ -171,13 +172,13 @@ const AdminDashboard: React.FC = () => {
       {/* Charts */}
       <div className="flex w-full gap-6 my-6">
         <div className="w-1/3 border p-5 bg-white rounded-2xl">
-          <PieChart data={orders_piedata || []} subtext="" text={t('sidebar_orders')} />
-        </div>
-        <div className="w-1/3 border p-5 bg-white rounded-2xl">
           <PieChart data={payments_piedata || []} subtext="" text={t('payments')} />
         </div>
-    </div>
-    </section>
+        <div className="w-1/3 border p-5 bg-white rounded-2xl">
+          <PieChart data={orders_piedata || []} subtext="" text={t('sidebar_orders')} />
+        </div>
+      </div>
+    </>
   );
 };
 
