@@ -18,7 +18,7 @@ import {
   Select,
   SelectItem,
   Tab,
-  Tabs,
+  Tabs
 } from '@heroui/react';
 import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
@@ -99,11 +99,12 @@ const AddProduct = () => {
 
   const [selectedSize, setSelectedSize] = useState<ISizeModel | null>(null);
   const [selectedColor, setSelectedColor] = useState<string>('');
-  const [selectedType, setSelectedType] = useState<string>('cartoons');
+
 
   const piecesPerBox = (product as any)?.pieces_per_box ?? (product as any)?.piecesPerBox ?? 240;
   const unitPrice = product?.price ?? 0.2;
   const pricePerBox = +(unitPrice * piecesPerBox).toFixed(2);
+
 
   const [preQuantity, setPreQuantity] = useState<number>(1);
   const [inCurrencyTotal, setInCurrencyTotal] = useState<number | null>(null);
@@ -128,13 +129,11 @@ const AddProduct = () => {
       total_pieces: (selectedType && selectedType === 'pieces') ? preQuantity : preQuantity * piecesPerBox,
       price_per_piece: Number(effectiveUnitPrice.toFixed(2))
     };
-    console.log("🚀 ~ createCarton ~ newBox:", newBox.total_pieces)
-    const initialQty = (selectedType && selectedType === 'pieces') ? 240 : 1
+    const initialQty = (selectedType && selectedType === 'pieces') ? 240 : 1;
     setBoxes(prev => [...prev, newBox]);
     setSelectedSize(null);
     setSelectedColor('0');
     setPreQuantity(initialQty);
-
   };
 
   const removeBox = (id: string) => setBoxes(prev => prev.filter(b => b.id !== id));
@@ -147,6 +146,9 @@ const AddProduct = () => {
   const effectiveUnitPrice = +(unitPrice * (1 - discountPercent)).toFixed(2);
   const effectivePricePerBox = +(pricePerBox * (1 - discountPercent)).toFixed(2);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [selectedType, setSelectedType] = useState<string>('cartoons');
+
+
 
   const buildOrderPayload = () => {
     const order_items = boxes.map(b => ({
@@ -190,10 +192,8 @@ const AddProduct = () => {
     const fetchConversion = async () => {
       const userCurrency = userData.currency;
       const converted = await convertCurrency(finalTotal, 'USD', userCurrency);
-      console.log("🚀 ~ fetchConversion ~ converted:", converted)
       if (!converted?.convertedAmount) return;
       setInCurrencyTotal(Number(converted?.convertedAmount));
-      // console.log("✅ Converted Amount (INR):", converted);
     };
 
     if (finalTotal > 0) fetchConversion();
@@ -202,6 +202,28 @@ const AddProduct = () => {
   return (
     <div className='grid grid-cols-6 md:grid-cols-12 gap-6 md:gap-4 justify-center p-4'>
       <div className="col-span-6 md:col-span-6">
+        {/* <div className="relative">
+          <Image
+            alt="Product image"
+            className="object-contain rounded-[20px]"
+            height="100%"
+            src={product?.secondary_image ? (process.env.NEXT_IMAGE_URL + product?.secondary_image) : ''}
+            width="100%"
+          />
+          <div className="absolute z-10 -bottom-[70px] left-[100px] w-[50%] h-[40%]">
+            <div className='h-[300px] w-[400px]'>
+              <Image
+                alt="Product image"
+                className="object-contain"
+                height="100%"
+                src={(selectedSize && selectedSize.image)
+                  ? (process.env.NEXT_IMAGE_URL + selectedSize.image)
+                  : (product?.primary_image ? (process.env.NEXT_IMAGE_URL + product?.primary_image) : '')}
+                width="100%"
+              />
+            </div>
+          </div>
+        </div> */}
         <div className="relative w-[80%]">
           <Image
             alt="Product image"
@@ -272,8 +294,8 @@ const AddProduct = () => {
                 <div className="text-small text-text-secondary">{t('pieces_per_carton')}</div>
                 <div className="font-medium">{piecesPerBox}</div>
               </div>
-
               <div className="flex flex-col gap-3">
+
                 <Tabs
                   aria-label="Select Qty Type"
                   selectedKey={selectedType}
@@ -311,8 +333,6 @@ const AddProduct = () => {
                   />
                 </div>
               </div>
-
-
             </div>
 
             <div className="flex gap-2 items-center">
@@ -402,7 +422,6 @@ const AddProduct = () => {
                   selectedKey={selectedType}
                   onSelectionChange={(key) => {
                     const value = key.toString();
-                    console.log("🚀 ~ preQuantity:", preQuantity);
 
                     if (value === 'pieces' && preQuantity) {
                       const finalPiece = preQuantity * 240;
@@ -473,10 +492,8 @@ const AddProduct = () => {
                   <div className='pb-4'>
                     <h4 className="mb-2">{t('created_cartons')}</h4>
                     <div className="grid grid-cols-1 gap-3">
-                      {boxes.map(b => {
-                        console.log("🚀 ~ b:", b)
-
-                        return (<div key={b.id} className="flex items-center justify-between gap-3 p-3 border-b-1 border-[#e5eee9] last:border-b-0 bg-white/60 relative">
+                      {boxes.map(b => (
+                        <div key={b.id} className="flex items-center justify-between gap-3 p-3 border-b-1 border-[#e5eee9] last:border-b-0 bg-white/60 relative">
                           <div className="flex justify-center items-center gap-2">
                             <div className="flex flex-col items-start justify-center gap-2">
                               <div className="text-small text-text-secondary">{t('size')}:</div>
@@ -496,7 +513,7 @@ const AddProduct = () => {
                               <div className="font-medium text-black">{b.total_pieces}</div>
                               <div className="flex items-center gap-2">
                                 {/* Original price (crossed out) */}
-                                {(unitPrice > effectiveUnitPrice) &&  <span className="text-gray-500 line-through text-sm">
+                                {(unitPrice > effectiveUnitPrice) && <span className="text-gray-500 line-through text-sm">
                                   ${unitPrice.toFixed(2)}
                                 </span>}
 
@@ -513,16 +530,20 @@ const AddProduct = () => {
                               removeBox(b.id)
                             }} />
                             <div className="flex items-center gap-2">
-                              <CounterInput value={b.quantity} onChange={(v) => {
-                                const newQty = Math.max(1, v);
-                                setBoxes(prev => prev.map(pb => pb.id === b.id ? { ...pb, quantity: newQty, total_pieces: newQty * piecesPerBox } : pb));
-                              }} min={1} />
-
+                              <CounterInput
+                                value={b.quantity}
+                                onChange={(v) => {
+                                  const newQty = Math.max(1, v);
+                                  setBoxes(prev => prev.map(pb => pb.id === b.id ? { ...pb, quantity: newQty, total_pieces: newQty * piecesPerBox } : pb));
+                                }}
+                                min={1}
+                              />
                             </div>
                             <p>{(selectedType && selectedType === 'pieces') ? 'Pieces' : 'Cartoons'}</p>
+
                           </div>
-                        </div>);
-                      })}
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </CardBody>

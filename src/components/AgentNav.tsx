@@ -18,7 +18,6 @@ export default function AgentNav({ locale }: { locale: string }) {
         { href: `/${locale}/agent/dashboard`, label: 'sidebar_dashboard' },
         { href: `/${locale}/agent/product`, label: 'sidebar_product' },
         { href: `/${locale}/agent/orders`, label: 'sidebar_orders' },
-        { href: `/${locale}/agent/resellers`, label: 'sidebar_resellers' },
     ];
 
     return (

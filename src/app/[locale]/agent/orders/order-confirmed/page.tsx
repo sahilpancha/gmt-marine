@@ -1,6 +1,5 @@
-import React from 'react'
-import Link from 'next/link'
 import { getTranslations } from 'next-intl/server';
+import Link from 'next/link';
 
 type Props = {
   params: { locale: string }
@@ -10,8 +9,8 @@ const OrderConfirmed = async ({ params }: Props) => {
   const locale = params?.locale || 'en'
   const t = await getTranslations({ locale });
 
-  const createNewUrl = `/${locale}/reseller/product`
-  const viewOrderUrl = `/${locale}/reseller/orders`
+  const createNewUrl = `/${locale}/agent/product`
+  const viewOrderUrl = `/${locale}/agent/orders`
 
   return (
     <div className="min-h-[60vh] flex items-center justify-center py-12 px-4">

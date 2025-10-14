@@ -13,7 +13,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         <Provider store={store}>
             <Toaster position="bottom-right" />
             <HeroUIProvider navigate={router.push}>
-                <Next13ProgressBar height="5px" color="#8DC84B" options={{ showSpinner: true }} showOnShallow />
+                <Next13ProgressBar height="5px" color="#8DC84B" options={{ showSpinner: false }} showOnShallow />
                 {children}
             </HeroUIProvider>
         </Provider>

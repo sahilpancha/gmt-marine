@@ -1,19 +1,19 @@
 'use client';
 
 import CustomDialogue from '@/components/CustomDialogue';
-import CustomTable from '@/components/CustomTable'
-import { CustomInput, CustomSelect, CustomDatePicker } from '@/FormikFields';
+import CustomTable from '@/components/CustomTable';
+import { CustomDatePicker, CustomInput, CustomSelect } from '@/FormikFields';
 import { IColumn, Pagination } from '@/models/base-type';
 import { IOrderModel } from '@/models/order';
 import orderService from '@/services/order-service';
 import { PAGINATION } from '@/utils/constant';
 import { DateTimeToDate_String, DateToLocalDateString } from '@/utils/dateFormat';
-import { Digits, HttpStatusCode, OrderType, OrderPaymentType } from '@/utils/enums';
+import { Digits, HttpStatusCode, OrderPaymentType, OrderType } from '@/utils/enums';
 import { Button } from '@heroui/react';
 import { Field, Form, Formik } from 'formik';
 import { debounce } from 'lodash';
 import { useTranslations } from 'next-intl';
-import React from 'react'
+import React from 'react';
 import OrderDetailPage from './OrderDetailPage';
 
 interface IFilter {
@@ -106,16 +106,16 @@ const Orders = () => {
 
   React.useEffect(() => {
     (async function fetchAllResellerOrders() {
-      getAllAgentOrders(formRef.current?.values || initialState);
+      getAllResellerOrders(formRef.current?.values || initialState);
     })();
     return () => {
       setResellerOrders([]);
     };
   }, []);
 
-  const getAllAgentOrders = async (filter: IFilter) => {
+  const getAllResellerOrders = async (filter: IFilter) => {
     await orderService
-      .getAllAgentOrders(
+      .getAllResellerOrders(
         filter?.search ? filter?.search : '',
         filter?.date ? DateToLocalDateString(filter?.date) : '',
         filter?.status ? filter?.status : '',
@@ -171,11 +171,11 @@ const Orders = () => {
 
   const handleSetPageDetails = async (filter: IFilter, pageDetail: Pagination) => {
     pageRef.current = pageDetail;
-    await getAllAgentOrders(filter || initialState);
+    await getAllResellerOrders(filter || initialState);
   };
 
   const debouncedResults = React.useMemo(() => {
-    return debounce(getAllAgentOrders, 300);
+    return debounce(getAllResellerOrders, 300);
   }, []);
 
   React.useEffect(() => {
@@ -196,13 +196,13 @@ const Orders = () => {
           onSubmit={(data) => {
             formRef.current = { values: data };
             pageRef.current = { ...pageRef.current, page: Digits.One };
-            getAllAgentOrders(data);
+            getAllResellerOrders(data);
           }}
           enableReinitialize
           onReset={() => {
             formRef.current = { values: null };
             pageRef.current = { ...pageRef.current, page: Digits.One };
-            getAllAgentOrders(initialState);
+            getAllResellerOrders(initialState);
           }}
         >
           {(props) => {
@@ -321,7 +321,7 @@ const Orders = () => {
 
         <CustomDialogue
           size='3xl'
-          title={`Order Details ${orderRef.current ? '- ' + orderRef.current.order_number : ''}`}
+          title={`${t('order')} ${t('details')} ${orderRef.current ? '- ' + orderRef.current.order_number : ''}`}
           openDialog={openDialog}
           handleDialogClose={handleDialogClose}
           bodyContent={<OrderDetailPage order={orderRef.current} />}

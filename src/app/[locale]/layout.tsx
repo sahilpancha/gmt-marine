@@ -46,11 +46,11 @@ export default async function LocaleLayout({ children, params }: {
                             {/* <RouteAware hideOn={['became-a-partner', 'reseller']}>
                                 <TrustBar locale={locale} />
                             </RouteAware> */}
-                            <RouteAware hideOn={['reseller', 'admin', 'after-signup', 'agent']}>
+                            <RouteAware hideOn={['reseller', 'admin', 'agent', 'after-signup']}>
                                 <Header locale={locale} />
                             </RouteAware>
                             {children}
-                            <RouteAware hideOn={['became-a-partner', 'reseller', 'admin', 'after-signup']}>
+                            <RouteAware hideOn={['became-a-partner', 'reseller', 'admin', 'agent', 'after-signup']}>
                                 <Footer locale={locale} />
                             </RouteAware>
                         </main>

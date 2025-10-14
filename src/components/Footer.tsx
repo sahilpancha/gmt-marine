@@ -118,7 +118,7 @@ export default async function Footer({ locale }: { locale: string }) {
               <Link
                 href="#"
                 target="_blank"
-                className="flex h-8 w-8 sm:h-9 sm:w-9 md:h-7 md:w-7 items-center justify-center bg-white c rounded-full mr-2.5 mb-2.5"
+                className="flex h-8 w-8 sm:h-9 sm:w-9 md:h-7 md:w-7 items-center justify-center bg-white text-[#709547] rounded-full mr-2.5 mb-2.5"
               >
                 <FontAwesomeIcon icon={faInstagram} className="text-[14px] sm:text-[15px] md:text-[12px]" />
               </Link>
