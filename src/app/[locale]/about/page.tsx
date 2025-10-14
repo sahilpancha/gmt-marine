@@ -190,12 +190,44 @@ export default function AboutPage() {
                             <div className="space-y-5 text-gray-700">
 
                                 {/* Production Stages */}
-                                <ul className="list-disc list-inside space-y-1 sm:space-y-2 ml-2 sm:ml-4">
-                                    <li ><strong>{t("chaos_point_mold")}</strong></li>
-                                    <li ><strong>{t("chaos_point_casting")}</strong></li>
-                                    <li ><strong>{t("chaos_point_cutting")}</strong></li>
-                                    <li ><strong>{t("chaos_point_polishing")}</strong></li>
-                                    <li ><strong>{t("chaos_point_coating")}</strong></li>
+                                {/* <ul className="list-disc list-inside space-y-1 sm:space-y-2 ml-2 sm:ml-4">
+                                    <li className="sm:text-lg">                                            <MdCheckCircle className="w-6 h-6 text-green-600 mt-1" />{t("chaos_point_mold")}</li>
+                                    <li className="sm:text-lg"><strong>{t("chaos_point_casting")}</strong></li>
+                                    <li className="sm:text-lg"><strong>{t("chaos_point_cutting")}</strong></li>
+                                    <li className="sm:text-lg"><strong>{t("chaos_point_polishing")}</strong></li>
+                                    <li className="sm:text-lg"><strong>{t("chaos_point_coating")}</strong></li>
+                                </ul> */}
+                                <ul className="space-y-3">
+                                    <li className="flex items-start gap-3">
+                                        <span className="text-emerald-600 font-bold text-xl">
+                                            <MdCheckCircle className="w-6 h-6 text-green-600 mt-1" />
+                                        </span>
+                                        <span className="text-gray-700 font-bold leading-relaxed sm:text-lg">{t("chaos_point_mold")}</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <span className="text-emerald-600 font-bold text-xl">
+                                            <MdCheckCircle className="w-6 h-6 text-green-600 mt-1" />
+                                        </span>
+                                        <span className="text-gray-700 font-bold leading-relaxed sm:text-lg">{t("chaos_point_casting")}</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <span className="text-emerald-600 font-bold text-xl">
+                                            <MdCheckCircle className="w-6 h-6 text-green-600 mt-1" />
+                                        </span>
+                                        <span className="text-gray-700 font-bold leading-relaxed sm:text-lg">{t("chaos_point_cutting")}</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <span className="text-emerald-600 font-bold text-xl">
+                                            <MdCheckCircle className="w-6 h-6 text-green-600 mt-1" />
+                                        </span>
+                                        <span className="text-gray-700 font-bold leading-relaxed sm:text-lg">{t("chaos_point_polishing")}</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <span className="text-emerald-600 font-bold text-xl">
+                                            <MdCheckCircle className="w-6 h-6 text-green-600 mt-1" />
+                                        </span>
+                                        <span className="text-gray-700 font-bold leading-relaxed sm:text-lg">{t("chaos_point_coating")}</span>
+                                    </li>
                                 </ul>
 
                                 <p className="sm:text-lg leading-relaxed">
@@ -210,27 +242,27 @@ export default function AboutPage() {
 
 
                     </div>
-                        <motion.div className="my-10">
-                            <div className="pt-6">
-                                    <h3 className="text-xl sm:text-lg font-semibold text-emerald-900 mb-3">
-                                        {t("chaos_problems_title")}
-                                    </h3>
+                    <motion.div className="my-10">
+                        <div className="pt-6">
+                            <h3 className="text-xl sm:text-lg font-semibold text-emerald-900 mb-3">
+                                {t("chaos_problems_title")}
+                            </h3>
 
-                                    <ul className="space-y-3">
-                                        {[
-                                            "chaos_problem_1",
-                                            "chaos_problem_2",
-                                            "chaos_problem_3",
-                                            "chaos_problem_4",
-                                        ].map((key) => (
-                                            <li key={key} className="flex items-start gap-3">
-                                                <MdCancel className="text-red-600 mt-1 w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
-                                                <span className="text-sm sm:text-lg leading-relaxed">{t(key)}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                        </motion.div>
+                            <ul className="space-y-3">
+                                {[
+                                    "chaos_problem_1",
+                                    "chaos_problem_2",
+                                    "chaos_problem_3",
+                                    "chaos_problem_4",
+                                ].map((key) => (
+                                    <li key={key} className="flex items-start gap-3">
+                                        <MdCancel className="text-red-600 mt-1 w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
+                                        <span className="text-sm sm:text-lg leading-relaxed">{t(key)}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </motion.div>
                 </div>
             </section>
 
