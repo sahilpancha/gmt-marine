@@ -84,7 +84,7 @@ export default function AboutPage() {
 
             {/* FOUNDER STORY */}
             <section className="py-16 sm:py-20" style={{ backgroundColor: "#E2F9CB" }}>
-                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                     <motion.div {...sectionFade(0.15)} className="text-center mb-10">
                         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-emerald-900">
                             {t("about_founder_story_title", { default: "The Founder’s Vision" })}
@@ -122,24 +122,24 @@ export default function AboutPage() {
 
                         {/* Paragraphs */}
                         <div className="space-y-6">
-                            <p className="text-gray-700 leading-relaxed">{t("madness_text")}</p>
-                            <p className="text-gray-700 leading-relaxed">{t("madness_text_2")}</p>
-                            <p className="text-gray-700 leading-relaxed">{t("madness_text_3")}</p>
+                            <p className="text-gray-700 leading-relaxed sm:text-lg">{t("madness_text")}</p>
+                            <p className="text-gray-700 leading-relaxed sm:text-lg">{t("madness_text_2")}</p>
+                            <p className="text-gray-700 leading-relaxed sm:text-lg">{t("madness_text_3")}</p>
                         </div>
 
                         {/* Card Section */}
                         <Card className="rounded-2xl shadow-md bg-white">
                             <CardHeader>
-                                <h3 className="text-xl font-semibold text-emerald-800">
+                                <h3 className="text-xl mt-1 font-semibold text-emerald-800">
                                     {t("quick_problems")}
                                 </h3>
                             </CardHeader>
 
                             <CardBody>
                                 <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-gray-700 list-disc list-inside">
-                                    <li>{t("madness_bullet_1")}</li>
-                                    <li>{t("madness_bullet_2")}</li>
-                                    <li>{t("madness_bullet_3")}</li>
+                                    <li className="sm:text-lg">{t("madness_bullet_1")}</li>
+                                    <li className="sm:text-lg">{t("madness_bullet_2")}</li>
+                                    <li className="sm:text-lg">{t("madness_bullet_3")}</li>
                                 </ul>
                             </CardBody>
 
@@ -153,7 +153,7 @@ export default function AboutPage() {
 
             {/* FRAGMENTED PRODUCTION */}
             <section className="py-24 bg-[#E2F9CB]">
-                <div className="max-w-7xl mx-auto px-6 md:px-10">
+                <div className="max-w-6xl mx-auto px-6 md:px-10">
                     <motion.div className="py-5 text-center">
                         <h2 className="text-3xl sm:text-4xl font-bold text-emerald-800 leading-tight">
                             {t("chaos_title")}
@@ -162,11 +162,11 @@ export default function AboutPage() {
                     </motion.div>
 
                     <motion.div className="py-4">
-                        <p className="leading-relaxed mb-5">
+                        <p className="leading-relaxed mb-5 sm:text-lg">
                             {t("chaos_intro")}
                         </p>
 
-                        <p className="leading-relaxed">
+                        <p className="leading-relaxed sm:text-lg">
                             {t("chaos_detail_1")}
                         </p>
                     </motion.div>
@@ -191,18 +191,18 @@ export default function AboutPage() {
 
                                 {/* Production Stages */}
                                 <ul className="list-disc list-inside space-y-1 sm:space-y-2 ml-2 sm:ml-4">
-                                    <li><strong>{t("chaos_point_mold")}</strong></li>
-                                    <li><strong>{t("chaos_point_casting")}</strong></li>
-                                    <li><strong>{t("chaos_point_cutting")}</strong></li>
-                                    <li><strong>{t("chaos_point_polishing")}</strong></li>
-                                    <li><strong>{t("chaos_point_coating")}</strong></li>
+                                    <li ><strong>{t("chaos_point_mold")}</strong></li>
+                                    <li ><strong>{t("chaos_point_casting")}</strong></li>
+                                    <li ><strong>{t("chaos_point_cutting")}</strong></li>
+                                    <li ><strong>{t("chaos_point_polishing")}</strong></li>
+                                    <li ><strong>{t("chaos_point_coating")}</strong></li>
                                 </ul>
 
-                                <p className="leading-relaxed">
+                                <p className="sm:text-lg leading-relaxed">
                                     {t("chaos_detail_2")}
                                 </p>
 
-                                <p className="leading-relaxed">
+                                <p className="sm:text-lg leading-relaxed">
                                     {t("chaos_detail_3")}
                                 </p>
                             </div>
@@ -212,7 +212,7 @@ export default function AboutPage() {
                     </div>
                         <motion.div className="my-10">
                             <div className="pt-6">
-                                    <h3 className="text-xl sm:text-2xl font-semibold text-emerald-900 mb-3">
+                                    <h3 className="text-xl sm:text-lg font-semibold text-emerald-900 mb-3">
                                         {t("chaos_problems_title")}
                                     </h3>
 
@@ -225,7 +225,7 @@ export default function AboutPage() {
                                         ].map((key) => (
                                             <li key={key} className="flex items-start gap-3">
                                                 <MdCancel className="text-red-600 mt-1 w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
-                                                <span className="text-sm sm:text-base leading-relaxed">{t(key)}</span>
+                                                <span className="text-sm sm:text-lg leading-relaxed">{t(key)}</span>
                                             </li>
                                         ))}
                                     </ul>
@@ -241,17 +241,17 @@ export default function AboutPage() {
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-4">
                             {t("toxic_title")}
                         </h2>
-                        <p className="text-gray-700 mb-6">{t("toxic_intro")}</p>
+                        <p className="text-gray-700 mb-6 sm:text-lg">{t("toxic_intro")}</p>
 
                         <ul className="grid md:grid-cols-2 gap-8 text-gray-700 mt-6">
                             {/* Toxic Issue 1 */}
                             <li className="flex items-start gap-3">
                                 <MdCancel className="text-red-600 mt-1 w-6 h-6 flex-shrink-0" />
                                 <div>
-                                    <strong className="block text-gray-900 mb-1">
+                                    <strong className="block text-gray-900 mb-1 sm:text-lg">
                                         {t("toxic_issue_1_title")}
                                     </strong>
-                                    <p className="leading-relaxed">{t("toxic_issue_1_text")}</p>
+                                    <p className="leading-relaxed sm:text-lg">{t("toxic_issue_1_text")}</p>
                                 </div>
                             </li>
 
@@ -259,32 +259,32 @@ export default function AboutPage() {
                             <li className="flex items-start gap-3">
                                 <MdCancel className="text-red-600 mt-1 w-6 h-6 flex-shrink-0" />
                                 <div>
-                                    <strong className="block text-gray-900 mb-1">
+                                    <strong className="block text-gray-900 mb-1 sm:text-lg">
                                         {t("toxic_issue_2_title")}
                                     </strong>
-                                    <p className="leading-relaxed">{t("toxic_issue_2_text")}</p>
+                                    <p className="sm:text-lg leading-relaxed">{t("toxic_issue_2_text")}</p>
                                 </div>
                             </li>
                         </ul>
 
 
                         <div className="mt-8 text-gray-700 leading-relaxed">
-                            <strong className="block text-gray-900 mb-2"> {t("toxic_common_process_title")}</strong>
+                            <strong className="block text-gray-900 mb-2 sm:text-lg"> {t("toxic_common_process_title")}</strong>
                             <ol className="list-decimal list-inside space-y-2">
-                                <li>{t("toxic_step_1")}</li>
-                                <li>{t("toxic_step_2")}</li>
-                                <li>{t("toxic_step_3")}</li>
-                                <li>{t("toxic_step_4")}</li>
+                                <li className="sm:text-lg">{t("toxic_step_1")}</li>
+                                <li className="sm:text-lg">{t("toxic_step_2")}</li>
+                                <li className="sm:text-lg">{t("toxic_step_3")}</li>
+                                <li className="sm:text-lg">{t("toxic_step_4")}</li>
                             </ol>
                         </div>
 
                         <div className="mt-8">
-                            <strong className="block text-gray-900 mb-2"> {t("toxic_common_tragedy_title")}</strong>
-                            <p className="text-gray-700">{t("toxic_common_tragedy_text")}</p>
+                            <strong className="block text-gray-900 mb-2 sm:text-lg"> {t("toxic_common_tragedy_title")}</strong>
+                            <p className="text-gray-700 sm:text-lg">{t("toxic_common_tragedy_text")}</p>
                         </div>
 
-                        <p className="mt-6 text-gray-700">{t("toxic_consequence")}</p>
-                        <p className="mt-4 text-gray-700 font-semibold">{t("toxic_result")}</p>
+                        <p className="sm:text-lg mt-6 text-gray-700">{t("toxic_consequence")}</p>
+                        <p className="sm:text-lg mt-4 text-gray-700 font-semibold">{t("toxic_result")}</p>
                     </motion.div>
                 </div>
             </section>
@@ -299,63 +299,63 @@ export default function AboutPage() {
                         </h2>
 
                         {/* Intro Paragraph */}
-                        <p className="text-gray-700 mb-6 leading-relaxed">
+                        <p className="text-gray-700 mb-6 leading-relaxed sm:text-lg">
                             {t("hidden_danger_intro")}
                         </p>
 
                         {/* Paragraph 1 - Iron Screws Issue */}
-                        <p className="text-gray-700 mb-6 leading-relaxed">
+                        <p className="text-gray-700 mb-6 leading-relaxed sm:text-lg">
                             {t("hidden_danger_para1")}
                         </p>
 
                         {/* Paragraph 2 - Health Risk Recognition */}
-                        <p className="text-gray-700 mb-6 leading-relaxed">
+                        <p className="text-gray-700 mb-6 leading-relaxed sm:text-lg">
                             {t("hidden_danger_para2")}
                         </p>
 
                         {/* Paragraph 3 - Rust Contamination Details */}
-                        <p className="text-gray-700 mb-6 leading-relaxed">
+                        <p className="text-gray-700 mb-6 leading-relaxed sm:text-lg">
                             {t("hidden_danger_para3")}
                         </p>
 
                         {/* Paragraph 4 - Scientific Fact Header & Details */}
                         <div className="mb-6">
-                            <p className="text-gray-700 mb-3 leading-relaxed">
+                            <p className="text-gray-700 mb-3 leading-relaxed sm:text-lg">
                                 <strong>{t("hidden_danger_para4_header")}</strong>
                             </p>
-                            <p className="text-gray-700 mb-6 leading-relaxed">
+                            <p className="text-gray-700 mb-6 leading-relaxed sm:text-lg">
                                 {t("hidden_danger_para4_content")}
                             </p>
                         </div>
 
                         {/* Paragraph 5 - Children & Pets Sensitivity */}
-                        <p className="text-gray-700 mb-6 leading-relaxed">
+                        <p className="text-gray-700 mb-6 leading-relaxed sm:text-lg">
                             {t("hidden_danger_para5")}
                         </p>
 
                         {/* SECTION DIVIDER - Economic and Environmental Trap */}
-                        <h3 className="text-2xl md:text-3xl font-bold text-emerald-800 mb-6 mt-10">
+                        <h3 className="text-2xl md:text-3xl font-bold text-emerald-800 mb-6 mt-10 sm:text-lg">
                             {t("hidden_danger_section_trap_title")}
                         </h3>
 
                         {/* Paragraph 6 - Planned Obsolescence */}
-                        <p className="text-gray-700 mb-6 leading-relaxed">
+                        <p className="text-gray-700 mb-6 leading-relaxed sm:text-lg">
                             {t("hidden_danger_para6")}
                         </p>
 
                         {/* Paragraph 7 - Industry Model Statement */}
-                        <p className="text-gray-700 mb-6 leading-relaxed font-semibold italic">
+                        <p className="text-gray-700 mb-6 leading-relaxed font-semibold italic sm:text-lg">
                             {t("hidden_danger_para7")}
                         </p>
 
                         {/* Paragraph 8 - Final Question */}
-                        <p className="text-gray-700 mb-6 leading-relaxed">
+                        <p className="text-gray-700 mb-6 leading-relaxed sm:text-lg">
                             {t("hidden_danger_para8")}
                         </p>
 
                         {/* Call to Action / Closing Box */}
                         <div className="mt-12 p-6 bg-red-50 border-2 border-red-300 rounded-lg">
-                            <p className="text-center text-red-900 font-bold text-lg">
+                            <p className="text-center text-red-900 font-bold text-lg sm:text-lg">
                                 {t("hidden_danger_final_question")}
                             </p>
                         </div>
@@ -373,27 +373,27 @@ export default function AboutPage() {
                         </h2>
 
                         {/* Intro Paragraph */}
-                        <p className="text-gray-700 leading-relaxed mb-4">
+                        <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                             {t("vision_intro")}
                         </p>
 
                         {/* Key Question */}
-                        <p className="text-gray-700 leading-relaxed mb-4 italic font-semibold text-lg">
+                        <p className="text-gray-700 leading-relaxed mb-4 italic font-semibold text-lg sm:text-lg">
                             {t("vision_question")}
                         </p>
 
                         {/* Paradigm Shift */}
-                        <p className="text-gray-700 leading-relaxed mb-4">
+                        <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                             {t("vision_paradigm")}
                         </p>
 
                         {/* Model Introduction */}
-                        <p className="text-gray-700 leading-relaxed mb-4">
+                        <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                             {t("vision_model_intro")}
                         </p>
 
                         {/* Technical Name Section */}
-                        <p className="text-gray-700 leading-relaxed mb-6">
+                        <p className="text-gray-700 leading-relaxed mb-6 sm:text-lg">
                             {t("vision_technical_name")}
                         </p>
                     </motion.div>
@@ -415,27 +415,27 @@ export default function AboutPage() {
                         <motion.div {...sectionFade(0.16)} className="space-y-5">
                             {/* Design Philosophy */}
                             <div>
-                                <p className="text-gray-700 leading-relaxed mb-4">
+                                <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                                     {t("vision_design_philosophy")}
                                 </p>
                             </div>
 
                             {/* Dima Definition */}
                             <div className="bg-emerald-100 border-l-4 border-emerald-700 p-5 rounded">
-                                <p className="text-gray-800 leading-relaxed mb-2">
+                                <p className="text-gray-800 leading-relaxed mb-2 sm:text-lg">
                                     <strong className="text-emerald-900 text-lg">{t("vision_dima_word")}</strong> — {t("vision_dima_meaning")}
                                 </p>
-                                <p className="text-gray-700 leading-relaxed text-sm">
+                                <p className="text-gray-700 leading-relaxed text-sm sm:text-lg">
                                     {t("vision_dima_description")}
                                 </p>
                             </div>
 
                             {/* Handle Definition */}
                             <div className="bg-blue-50 border-l-4 border-blue-500 p-5 rounded">
-                                <p className="text-gray-800 leading-relaxed mb-2">
+                                <p className="text-gray-800 leading-relaxed mb-2 sm:text-lg">
                                     <strong className="text-blue-900 text-lg">{t("vision_handle_word")}</strong> — {t("vision_handle_meaning")}
                                 </p>
-                                <p className="text-gray-700 leading-relaxed text-sm">
+                                <p className="text-gray-700 leading-relaxed text-sm sm:text-lg">
                                     {t("vision_handle_description")}
                                 </p>
                             </div>
@@ -455,23 +455,23 @@ export default function AboutPage() {
 
                         {/* Fashion Industry Context */}
                         <div className="max-w-6xl mb-8">
-                            <p className="text-gray-700 leading-relaxed mb-4">
+                            <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                                 {t("slow_philosophy_fashion_intro")}
                             </p>
 
-                            <p className="text-gray-700 leading-relaxed mb-4">
+                            <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                                 {t("slow_philosophy_same_applies")}
                             </p>
 
-                            <p className="text-gray-700 leading-relaxed mb-4">
+                            <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                                 {t("slow_philosophy_why_not")}
                             </p>
 
-                            <p className="text-gray-700 leading-relaxed mb-4">
+                            <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                                 {t("slow_philosophy_sector_ready")}
                             </p>
 
-                            <p className="text-gray-700 leading-relaxed mb-6">
+                            <p className="text-gray-700 leading-relaxed mb-6 sm:text-lg">
                                 {t("slow_philosophy_approach")}
                             </p>
                         </div>
@@ -482,18 +482,18 @@ export default function AboutPage() {
                         {/* Comparison 1 */}
                         <div className="bg-white rounded-2xl shadow-md p-6 border-t-4 border-emerald-600">
                             <div className="mb-4">
-                                <p className="text-gray-700 font-semibold mb-2">
+                                <p className="text-gray-700 font-semibold mb-2 sm:text-lg">
                                     {t("slow_philosophy_compare_1_traditional")}
                                 </p>
-                                <p className="text-gray-600 text-sm leading-relaxed">
+                                <p className="text-gray-600 text-sm leading-relaxed sm:text-lg">
                                     {t("slow_philosophy_compare_1_trad_text")}
                                 </p>
                             </div>
                             <div className="pt-4 border-t border-emerald-200">
-                                <p className="text-emerald-700 font-semibold mb-2">
+                                <p className="text-emerald-700 font-semibold mb-2 sm:text-lg">
                                     {t("slow_philosophy_compare_1_dima")}
                                 </p>
-                                <p className="text-emerald-600 text-sm leading-relaxed">
+                                <p className="text-emerald-600 text-sm leading-relaxed sm:text-lg">
                                     {t("slow_philosophy_compare_1_dima_text")}
                                 </p>
                             </div>
@@ -502,18 +502,18 @@ export default function AboutPage() {
                         {/* Comparison 2 */}
                         <div className="bg-white rounded-2xl shadow-md p-6 border-t-4 border-emerald-600">
                             <div className="mb-4">
-                                <p className="text-gray-700 font-semibold mb-2">
+                                <p className="text-gray-700 font-semibold mb-2 sm:text-lg">
                                     {t("slow_philosophy_compare_2_traditional")}
                                 </p>
-                                <p className="text-gray-600 text-sm leading-relaxed">
+                                <p className="text-gray-600 text-sm leading-relaxed sm:text-lg">
                                     {t("slow_philosophy_compare_2_trad_text")}
                                 </p>
                             </div>
                             <div className="pt-4 border-t border-emerald-200">
-                                <p className="text-emerald-700 font-semibold mb-2">
+                                <p className="text-emerald-700 font-semibold mb-2 sm:text-lg">
                                     {t("slow_philosophy_compare_2_dima")}
                                 </p>
-                                <p className="text-emerald-600 text-sm leading-relaxed">
+                                <p className="text-emerald-600 text-sm leading-relaxed sm:text-lg">
                                     {t("slow_philosophy_compare_2_dima_text")}
                                 </p>
                             </div>
@@ -522,18 +522,18 @@ export default function AboutPage() {
                         {/* Comparison 3 */}
                         <div className="bg-white rounded-2xl shadow-md p-6 border-t-4 border-emerald-600">
                             <div className="mb-4">
-                                <p className="text-gray-700 font-semibold mb-2">
+                                <p className="text-gray-700 font-semibold mb-2 sm:text-lg">
                                     {t("slow_philosophy_compare_3_traditional")}
                                 </p>
-                                <p className="text-gray-600 text-sm leading-relaxed">
+                                <p className="text-gray-600 text-sm leading-relaxed sm:text-lg">
                                     {t("slow_philosophy_compare_3_trad_text")}
                                 </p>
                             </div>
                             <div className="pt-4 border-t border-emerald-200">
-                                <p className="text-emerald-700 font-semibold mb-2">
+                                <p className="text-emerald-700 font-semibold mb-2 sm:text-lg">
                                     {t("slow_philosophy_compare_3_dima")}
                                 </p>
-                                <p className="text-emerald-600 text-sm leading-relaxed">
+                                <p className="text-emerald-600 text-sm leading-relaxed sm:text-lg">
                                     {t("slow_philosophy_compare_3_dima_text")}
                                 </p>
                             </div>
@@ -549,23 +549,23 @@ export default function AboutPage() {
                                     {t("slow_philosophy_production_title")}
                                 </h3>
 
-                                <p className="text-gray-700 leading-relaxed mb-4">
+                                <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                                     {t("slow_philosophy_search_models")}
                                 </p>
 
-                                <p className="text-gray-700 leading-relaxed mb-4">
+                                <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                                     {t("slow_philosophy_dima_path")}
                                 </p>
 
-                                <p className="text-gray-700 leading-relaxed mb-6">
+                                <p className="text-gray-700 leading-relaxed mb-6 sm:text-lg">
                                     {t("slow_philosophy_traditional_relies")}
                                 </p>
 
-                                <p className="text-gray-700 leading-relaxed mb-4 font-semibold text-emerald-800">
+                                <p className="text-gray-700 leading-relaxed mb-4 font-semibold text-emerald-800 sm:text-lg">
                                     {t("slow_philosophy_dima_no")}
                                 </p>
 
-                                <p className="text-gray-700 leading-relaxed">
+                                <p className="text-gray-700 leading-relaxed sm:text-lg">
                                     {t("slow_philosophy_lightest")}
                                 </p>
                             </div>
@@ -583,31 +583,31 @@ export default function AboutPage() {
                                         <span className="text-emerald-600 font-bold text-xl">
                                             <MdCheckCircle className="w-6 h-6 text-green-600 mt-1" />
                                         </span>
-                                        <span className="text-gray-700 leading-relaxed">{t("slow_philosophy_benefit_1")}</span>
+                                        <span className="text-gray-700 leading-relaxed sm:text-lg">{t("slow_philosophy_benefit_1")}</span>
                                     </li>
                                     <li className="flex items-start gap-3">
                                         <span className="text-emerald-600 font-bold text-xl">
                                             <MdCheckCircle className="w-6 h-6 text-green-600 mt-1" />
                                         </span>
-                                        <span className="text-gray-700 leading-relaxed">{t("slow_philosophy_benefit_2")}</span>
+                                        <span className="text-gray-700 leading-relaxed sm:text-lg">{t("slow_philosophy_benefit_2")}</span>
                                     </li>
                                     <li className="flex items-start gap-3">
                                         <span className="text-emerald-600 font-bold text-xl">
                                             <MdCheckCircle className="w-6 h-6 text-green-600 mt-1" />
                                         </span>
-                                        <span className="text-gray-700 leading-relaxed">{t("slow_philosophy_benefit_3")}</span>
+                                        <span className="text-gray-700 leading-relaxed sm:text-lg">{t("slow_philosophy_benefit_3")}</span>
                                     </li>
                                     <li className="flex items-start gap-3">
                                         <span className="text-emerald-600 font-bold text-xl">
                                             <MdCheckCircle className="w-6 h-6 text-green-600 mt-1" />
                                         </span>
-                                        <span className="text-gray-700 leading-relaxed">{t("slow_philosophy_benefit_4")}</span>
+                                        <span className="text-gray-700 leading-relaxed sm:text-lg">{t("slow_philosophy_benefit_4")}</span>
                                     </li>
                                     <li className="flex items-start gap-3">
                                         <span className="text-emerald-600 font-bold text-xl">
                                             <MdCheckCircle className="w-6 h-6 text-green-600 mt-1" />
                                         </span>
-                                        <span className="text-gray-700 leading-relaxed">{t("slow_philosophy_benefit_5")}</span>
+                                        <span className="text-gray-700 leading-relaxed sm:text-lg">{t("slow_philosophy_benefit_5")}</span>
                                     </li>
                                 </ul>
                             </div>
@@ -617,10 +617,10 @@ export default function AboutPage() {
                     {/* Closing Statement */}
                     <motion.div {...sectionFade(0.26)} className="max-w-4xl mx-auto">
                         <div className="bg-gradient-to-r from-emerald-100 to-green-100 rounded-2xl shadow-md p-8 border-l-4 border-emerald-700">
-                            <p className="text-center text-gray-800 leading-relaxed mb-4">
+                            <p className="text-center text-gray-800 leading-relaxed mb-4 sm:text-lg">
                                 {t("slow_philosophy_closing")}
                             </p>
-                            <p className="text-center text-emerald-700 font-semibold italic">
+                            <p className="text-center text-emerald-700 font-semibold italic sm:text-lg">
                                 {t("slow_philosophy_eco_domain")}
                             </p>
                         </div>
@@ -640,32 +640,32 @@ export default function AboutPage() {
                         {/* Main Content Area */}
                         <div className="max-w-6xl mx-auto">
                             {/* Paragraph 1 - Awareness & Revolution */}
-                            <p className="text-gray-700 leading-relaxed mb-6">
+                            <p className="text-gray-700 leading-relaxed mb-6 sm:text-lg">
                                 {t("values_revolution_awareness")}
                             </p>
 
                             {/* Paragraph 2 - New Generations */}
-                            <p className="text-gray-700 leading-relaxed mb-6">
+                            <p className="text-gray-700 leading-relaxed mb-6 sm:text-lg">
                                 {t("values_revolution_generations")}
                             </p>
 
                             {/* Paragraph 3 - Gen Z Details */}
-                            <p className="text-gray-700 leading-relaxed mb-8">
+                            <p className="text-gray-700 leading-relaxed mb-8 sm:text-lg">
                                 {t("values_revolution_gen_z")}
                             </p>
 
                             {/* Key Insight Box */}
                             <div className="bg-gradient-to-r from-blue-50 to-emerald-50 border-2 border-emerald-300 rounded-2xl p-8 mb-8">
-                                <p className="text-gray-800 leading-relaxed mb-4">
+                                <p className="text-gray-800 leading-relaxed mb-4 sm:text-lg">
                                     {t("values_revolution_expectation_intro")}
                                 </p>
-                                <p className="text-emerald-700 font-semibold text-lg">
+                                <p className="text-emerald-700 font-semibold text-lg sm:text-lg">
                                     {t("values_revolution_expectation_highlight")}
                                 </p>
                             </div>
 
                             {/* Final Insight */}
-                            <p className="text-gray-700 leading-relaxed text-center">
+                            <p className="text-gray-700 leading-relaxed text-center sm:text-lg">
                                 {t("values_revolution_final")}
                             </p>
                         </div>
@@ -686,7 +686,7 @@ export default function AboutPage() {
 
                     {/* Introduction Paragraph - Full Width */}
                     <motion.div {...sectionFade(0.12)} className="max-w-4xl mx-auto mb-12">
-                        <p className="text-gray-700 leading-relaxed mb-4">
+                        <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                             {t("pvduv_intro")}
                         </p>
                     </motion.div>
@@ -703,26 +703,26 @@ export default function AboutPage() {
                         <motion.div {...sectionFade(0.14)} className="order-2 md:order-1">
                             {/* Process Explanation */}
                             <div className="mb-8">
-                                <h4 className="text-xl font-bold text-emerald-800 mb-4">
+                                <h3 className="text-xl font-bold text-emerald-800 mb-4">
                                     {t("pvduv_process_title")}
-                                </h4>
-                                <p className="text-gray-700 leading-relaxed mb-4">
+                                </h3>
+                                <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                                     {t("pvduv_process_intro")}
                                 </p>
-                                <p className="text-gray-700 leading-relaxed">
+                                <p className="text-gray-700 leading-relaxed sm:text-lg">
                                     {t("pvduv_process_details")}
                                 </p>
                             </div>
 
                             {/* Technical Details */}
                             <div className="mb-8">
-                                <h4 className="text-xl font-bold text-emerald-800 mb-4">
+                                <h3 className="text-xl font-bold text-emerald-800 mb-4">
                                     {t("pvduv_technical_title")}
-                                </h4>
-                                <p className="text-gray-700 leading-relaxed mb-4">
+                                </h3>
+                                <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                                     {t("pvduv_technical_1")}
                                 </p>
-                                <p className="text-gray-700 leading-relaxed">
+                                <p className="text-gray-700 leading-relaxed sm:text-lg">
                                     {t("pvduv_technical_2")}
                                 </p>
                             </div>
@@ -735,15 +735,15 @@ export default function AboutPage() {
                                 <ul className="space-y-3 text-gray-700">
                                     <li className="flex items-start gap-3">
                                         <span className="text-emerald-600 font-bold text-xl">✓</span>
-                                        <span>{t("pvduv_benefit_1")}</span>
+                                        <span className="sm:text-lg">{t("pvduv_benefit_1")}</span>
                                     </li>
                                     <li className="flex items-start gap-3">
                                         <span className="text-emerald-600 font-bold text-xl">✓</span>
-                                        <span>{t("pvduv_benefit_2")}</span>
+                                        <span className="sm:text-lg">{t("pvduv_benefit_2")}</span>
                                     </li>
                                     <li className="flex items-start gap-3">
                                         <span className="text-emerald-600 font-bold text-xl">✓</span>
-                                        <span>{t("pvduv_benefit_3")}</span>
+                                        <span className="sm:text-lg">{t("pvduv_benefit_3")}</span>
                                     </li>
                                 </ul>
                             </div>
@@ -793,7 +793,7 @@ export default function AboutPage() {
                         {/* Text Content */}
                         <motion.div {...sectionFade(0.14)}>
                             {/* Intro */}
-                            <p className="text-gray-700 leading-relaxed mb-4">
+                            <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                                 {t("screw_intro")}
                             </p>
 
@@ -802,16 +802,16 @@ export default function AboutPage() {
                                 {t("screw_detail_title")}
                             </h3>
                             <ul className="list-disc list-inside text-gray-700 mb-6 space-y-2">
-                                <li>
+                                <li className="sm:text-lg">
                                     <strong>{t("screw_detail_1_title")}</strong> {t("screw_detail_1_text")}
                                 </li>
-                                <li>
+                                <li className="sm:text-lg">
                                     <strong>{t("screw_detail_2_title")}</strong> {t("screw_detail_2_text")}
                                 </li>
                             </ul>
 
                             {/* Innovation Paragraph */}
-                            <p className="text-gray-700 leading-relaxed mb-6">
+                            <p className="text-gray-700 leading-relaxed mb-6 sm:text-lg">
                                 {t("screw_innovation_text")}
                             </p>
 
@@ -820,30 +820,30 @@ export default function AboutPage() {
                                 {t("screw_advantages_title")}
                             </h3>
                             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-gray-700">
-                                <li className="flex items-start gap-2">
+                                <li className="flex items-start gap-2 sm:text-lg">
                                     <MdCheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
                                     {t("screw_b1")}
                                 </li>
-                                <li className="flex items-start gap-2">
+                                <li className="flex items-start gap-2 sm:text-lg">
                                     <MdCheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
                                     {t("screw_b2")}
                                 </li>
-                                <li className="flex items-start gap-2">
+                                <li className="flex items-start gap-2 sm:text-lg">
                                     <MdCheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
                                     {t("screw_b3")}
                                 </li>
-                                <li className="flex items-start gap-2">
+                                <li className="flex items-start gap-2 sm:text-lg">
                                     <MdCheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
                                     {t("screw_b4")}
                                 </li>
-                                <li className="flex items-start gap-2">
+                                <li className="flex items-start gap-2 sm:text-lg">
                                     <MdCheckCircle className="w-6 h-6 text-green-600 mt-1 flex-shrink-0" />
                                     {t("screw_b5")}
                                 </li>
                             </ul>
 
                             {/* Conclusion */}
-                            <p className="mt-6 text-gray-700 leading-relaxed">
+                            <p className="mt-6 text-gray-700 leading-relaxed sm:text-lg">
                                 {t("screw_conclusion")}
                             </p>
                         </motion.div>
@@ -869,7 +869,7 @@ export default function AboutPage() {
                         {/* <h2 className="text-3xl md:text-4xl font-bold text-emerald-800">
                             {t("authenticity_title")}
                         </h2> */}
-                        <p className="text-gray-700 max-w-3xl mx-auto leading-relaxed mt-4">
+                        <p className="text-gray-700 max-w-3xl mx-auto leading-relaxed mt-4 sm:text-lg">
                             {t("authenticity_intro")}
                         </p>
                     </motion.div>
@@ -888,7 +888,7 @@ export default function AboutPage() {
                                 className="bg-white rounded-2xl shadow-md p-6 text-center flex flex-col items-center"
                             >
                                 <h4 className="font-semibold text-emerald-800 text-lg mb-2">{feature.title}</h4>
-                                <p className="text-gray-600 text-sm">{feature.text}</p>
+                                <p className="text-gray-600 text-sm sm:text-lg">{feature.text}</p>
                             </motion.div>
                         ))}
                     </div>
@@ -923,7 +923,7 @@ export default function AboutPage() {
                             className="bg-white rounded-2xl shadow-md p-6 flex flex-col items-center justify-center"
                         >
                             <h4 className="text-xl font-semibold text-red-600 mb-3">Traditional Equation</h4>
-                            <p className="text-gray-700 text-center">{t("economic_traditional")}</p>
+                            <p className="text-gray-700 text-center sm:text-lg">{t("economic_traditional")}</p>
                         </motion.div>
 
                         {/* Dima Handle Equation */}
@@ -932,14 +932,14 @@ export default function AboutPage() {
                             className="bg-white rounded-2xl shadow-md p-6 flex flex-col items-center justify-center"
                         >
                             <h4 className="text-xl font-semibold text-emerald-800 mb-3">Dima Handle Equation</h4>
-                            <p className="text-gray-700 text-center">{t("economic_dima")}</p>
+                            <p className="text-gray-700 text-center sm:text-lg">{t("economic_dima")}</p>
                         </motion.div>
                     </div>
 
                     {/* Conclusion */}
                     <motion.p
                         {...sectionFade(0.24)}
-                        className="text-gray-700 text-lg leading-relaxed mt-12 max-w-3xl mx-auto"
+                        className="text-gray-700 sm:text-lg text-lg leading-relaxed mt-12 max-w-3xl mx-auto"
                     >
                         {t("economic_conclusion")}
                     </motion.p>
@@ -959,7 +959,7 @@ export default function AboutPage() {
 
                     <motion.p
                         {...sectionFade(0.12)}
-                        className="text-black text-lg max-w-3xl mx-auto leading-relaxed mb-8"
+                        className="sm:text-lg text-black text-lg max-w-3xl mx-auto leading-relaxed mb-8"
                     >
                         {t("cta_intro")}
                     </motion.p>
@@ -968,23 +968,23 @@ export default function AboutPage() {
                         {...sectionFade(0.14)}
                         className="max-w-3xl mx-auto text-left grid grid-cols-1 md:grid-cols-2 gap-4 mb-10"
                     >
-                        <li className="flex items-start gap-3">
+                        <li className="flex items-start gap-3 sm:text-lg">
                             <MdCheckCircle className="text-green-600 w-6 h-6 mt-1 flex-shrink-0" />
                             <span>{t("cta_b1")}</span>
                         </li>
-                        <li className="flex items-start gap-3">
+                        <li className="flex items-start gap-3 sm:text-lg">
                             <MdCheckCircle className="text-green-600 w-6 h-6 mt-1 flex-shrink-0" />
                             <span>{t("cta_b2")}</span>
                         </li>
-                        <li className="flex items-start gap-3">
+                        <li className="flex items-start gap-3 sm:text-lg">
                             <MdCheckCircle className="text-green-600 w-6 h-6 mt-1 flex-shrink-0" />
                             <span>{t("cta_b3")}</span>
                         </li>
-                        <li className="flex items-start gap-3">
+                        <li className="flex items-start gap-3 sm:text-lg">
                             <MdCheckCircle className="text-green-600 w-6 h-6 mt-1 flex-shrink-0" />
                             <span>{t("cta_b4")}</span>
                         </li>
-                        <li className="flex items-start gap-3">
+                        <li className="flex items-start gap-3 sm:text-lg">
                             <MdCheckCircle className="text-green-600 w-6 h-6 mt-1 flex-shrink-0" />
                             <span>{t("cta_b5")}</span>
                         </li>

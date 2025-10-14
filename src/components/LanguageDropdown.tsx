@@ -4,6 +4,7 @@ import React from "react";
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Button, Selection } from "@heroui/react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useRouter } from "next13-progressbar";
+import { FaGlobe } from "react-icons/fa6";
 
 const locales = [
     { key: "en", label: "EN" },
@@ -56,6 +57,7 @@ export default function LanguageDropdown() {
         <Dropdown>
             <DropdownTrigger className="min-w-[10px] bg-white">
                 <Button className="capitalize" variant="bordered">
+                    <FaGlobe className="text-blue-600" />
                     {value}
                 </Button>
             </DropdownTrigger>
