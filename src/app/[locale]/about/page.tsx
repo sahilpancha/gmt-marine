@@ -84,7 +84,7 @@ export default function AboutPage() {
 
             {/* FOUNDER STORY */}
             <section className="py-16 sm:py-20" style={{ backgroundColor: "#E2F9CB" }}>
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <motion.div {...sectionFade(0.15)} className="text-center mb-10">
                         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-emerald-900">
                             {t("about_founder_story_title", { default: "The Founder’s Vision" })}
@@ -107,7 +107,7 @@ export default function AboutPage() {
 
             {/* THE MADNESS OF MODELS */}
             <section className="py-20">
-                <div className="max-w-6xl mx-auto px-6 md:px-8">
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
 
                     {/* Heading */}
                     <motion.h2
@@ -153,7 +153,7 @@ export default function AboutPage() {
 
             {/* FRAGMENTED PRODUCTION */}
             <section className="py-24 bg-[#E2F9CB]">
-                <div className="max-w-6xl mx-auto px-6 md:px-10">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
                     <motion.div className="py-5 text-center">
                         <h2 className="text-3xl sm:text-4xl font-bold text-emerald-800 leading-tight">
                             {t("chaos_title")}
@@ -236,7 +236,7 @@ export default function AboutPage() {
 
             {/* TOXIC REALITIES */}
             <section className="py-24">
-                <div className="max-w-6xl mx-auto px-6 md:px-8">
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
                     <motion.div {...sectionFade(0.08)}>
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-4">
                             {t("toxic_title")}
@@ -291,7 +291,7 @@ export default function AboutPage() {
 
             {/* HIDDEN DANGER IN OUR HOMES */}
             <section className="py-24 bg-[#E2F9CB]">
-                <div className="max-w-6xl mx-auto px-6 md:px-8">
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
                     <motion.div {...sectionFade(0.08)}>
                         {/* Main Title */}
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-4">
@@ -365,7 +365,7 @@ export default function AboutPage() {
 
             {/* REVOLUTIONARY VISION */}
             <section className="py-24">
-                <div className="max-w-6xl mx-auto px-6 md:px-8">
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
                     {/* Title Section - Full Width */}
                     <motion.div {...sectionFade(0.08)} className="mb-12">
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-6">
@@ -446,7 +446,7 @@ export default function AboutPage() {
 
             {/* SLOW ACCESSORY PHILOSOPHY */}
             <section className="py-24" style={{ backgroundColor: "#E2F9CB" }}>
-                <div className="max-w-6xl mx-auto px-6 md:px-8">
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
                     {/* Title Section */}
                     <motion.div {...sectionFade(0.08)} className="mb-12">
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-6 text-center">
@@ -454,7 +454,7 @@ export default function AboutPage() {
                         </h2>
 
                         {/* Fashion Industry Context */}
-                        <div className="max-w-6xl mb-8">
+                        <div className="max-w-7xl mb-8">
                             <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                                 {t("slow_philosophy_fashion_intro")}
                             </p>
@@ -630,7 +630,7 @@ export default function AboutPage() {
 
             {/* REVOLUTION OF VALUES */}
             <section className="py-24">
-                <div className="max-w-6xl mx-auto px-6 md:px-8">
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
                     <motion.div {...sectionFade(0.08)}>
                         {/* Main Title */}
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-8 text-center">
@@ -638,7 +638,7 @@ export default function AboutPage() {
                         </h2>
 
                         {/* Main Content Area */}
-                        <div className="max-w-6xl mx-auto">
+                        <div className="max-w-7xl mx-auto">
                             {/* Paragraph 1 - Awareness & Revolution */}
                             <p className="text-gray-700 leading-relaxed mb-6 sm:text-lg">
                                 {t("values_revolution_awareness")}
@@ -694,7 +694,7 @@ export default function AboutPage() {
             </section>
             <section className="py-15">
 
-                <div className="max-w-6xl mx-auto px-6 md:px-8">
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
                     {/* Main Titles - Full Width */}
 
                     {/* Main Content - Grid Layout */}
@@ -765,7 +765,7 @@ export default function AboutPage() {
 
             {/* ALUMINUM SCREW INNOVATION */}
             <section className="py-24 bg-[#E2F9CB]">
-                <div className="max-w-6xl mx-auto px-6 md:px-8">
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
                     {/* Heading */}
 
                     <motion.div {...sectionFade(0.08)} className="mb-12 text-center">
@@ -853,7 +853,7 @@ export default function AboutPage() {
 
             {/* AUTHENTICITY & SUSTAINABILITY */}
             <section className="py-24">
-                <div className="max-w-6xl mx-auto px-6 md:px-8">
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
 
                     <motion.div {...sectionFade(0.08)} className="mb-12 text-center">
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-2">
@@ -897,7 +897,7 @@ export default function AboutPage() {
 
             {/* SUSTAINABILITY ECONOMIC PARAGRAPH */}
             <section className="py-24 bg-[#E2F9CB]">
-                <div className="max-w-6xl mx-auto px-6 md:px-8 text-center">
+                <div className="max-w-7xl mx-auto px-6 md:px-8 text-center">
 
                     {/* Section Heading */}
                     <motion.h3
