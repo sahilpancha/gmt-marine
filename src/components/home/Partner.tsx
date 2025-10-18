@@ -23,13 +23,17 @@ const Partner = () => {
     return (
         <>
             <section id="partner" className='bg-[#202020] py-16'>
+                {/* <div className="h-30 mb-10 sm:mb-4 md:mb-2 flex flex-col justify-center">
+                    <h2 className='text-[40px] font-bold text-white'>{t('partner_title')}</h2>
+                    <p className="text-white text-lg opacity-90">{t('partner_sub')}</p>
+                </div> */}
+                <div className="h-30 mb-20 sm:mb-4 md:mb-2 flex flex-col justify-center items-center text-center">
+                    <h2 className="text-[40px] font-bold text-white">{t('partner_title')}</h2>
+                    <p className="text-white text-lg opacity-90">{t('partner_sub')}</p>
+                </div>
                 <div className="container flex flex-col lg:flex-row gap-10 lg:gap-16">
                     {/* Left Content */}
                     <div className='lg:flex-1'>
-                        {/* <div className="h-30 mb-10 sm:mb-4 md:mb-2 flex flex-col justify-center">
-                            <h2 className='text-[40px] font-bold text-white'>{t('partner_title')}</h2>
-                            <p className="text-white text-lg opacity-90">{t('partner_sub')}</p>
-                        </div> */}
                         <Card className="w-full h-[600px] col-span-12 sm:col-span-7 group overflow-hidden">
                             <Image
                                 removeWrapper
@@ -37,10 +41,10 @@ const Partner = () => {
                                 className="z-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                                 src="/handle_banner.jpg"
                             />
-                            <CardFooter className="absolute z-10 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-gradient-to-t from-black/80 via-black/60 to-transparent backdrop-blur-sm flex-col items-start w-full p-4">
+                            {/* <CardFooter className="absolute z-10 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-gradient-to-t from-black/80 via-black/60 to-transparent backdrop-blur-sm flex-col items-start w-full p-4">
                                 <p className="text-tiny text-white/80 uppercase font-bold">{t('partner_title')}</p>
                                 <h4 className="text-white font-medium text-2xl">{t('partner_sub')}</h4>
-                            </CardFooter>
+                            </CardFooter> */}
                         </Card>
                     </div>
 

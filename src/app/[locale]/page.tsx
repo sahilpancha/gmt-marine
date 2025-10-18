@@ -1,4 +1,5 @@
 import CardExamples from '@/components/CardExamples';
+import { AnimatedCounter } from '@/components/home/AnimatedCounter';
 import Partner from '@/components/home/Partner';
 import WandC from '@/components/home/WandC';
 import InspirationSection from '@/components/InspirationSection';
@@ -17,28 +18,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     return (
         <>
             {/* Hero */}
-            <section id="home" className="relative w-full h-[565px] bg-cover bg-center  flex items-center"
-                style={{ backgroundImage: "url('/main_background.png')" }}>
+            {/* <section id="home" className="relative w-full h-[565px] bg-cover bg-center  flex items-center"
+                style={{ backgroundImage: "url('/main_bg_with_logo.png')" }}>
                 <div className="absolute inset-0" style={{ background: "rgb(0 0 0 / 29%)", zIndex: 1 }}></div>
                 <div className="container grid justify-center ">
                     <div className="relative z-10 px-6">
-                        {/* <span className="inline-flex items-center justify-center gap-2 py-2 px-3 rounded-full  text-primary border border-[#cfe9d8] font-bold">
-                            <span className='bg-primary inline-block'></span>
-                            <span>{t('hero_badge')}</span>
-                        </span> */}
-                        {/* <h1 className="text-white font-bold text-[2.6em] mb-[15px] leading-[1.20] uppercase my-4 text-center">
-                            The First Sustainable  Decorative<br /> Hardware Brand
-                        </h1>
-                        <p className="text-white text-center ">{t('hero_sub')}</p> */}
 
                         <div className="flex flex-col justify-center items-center text-center lg:text-center space-y-6 opacity-0 translate-y-8 animate-[slideUp_0.8s_ease-out_0.3s_forwards] mb-15">
-                            {/* <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-                                The First Sustainable  Decorative Hardware Brand 
-                            </h1> */}
-
-                            {/* <p className="text-lg text-center md:text-xl text-white max-w-xl">
-                                Discover our specially curated mood boards and let us inspire your journey of creativity
-                            </p> */}
+                            
 
                             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
                                 {t('hero_title')}
@@ -47,57 +34,53 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                             <p className="text-lg text-center md:text-xl text-white max-w-xl">
                                 {t('hero_sub')}
                             </p>
-
-
-
-                            {/* <Button
-                                size="lg"
-                                className="bg-black text-white font-semibold px-8 py-6 text-base hover:bg-gray-800 transition-all duration-300 hover:scale-105"
-                                radius="sm"
-                            >
-                                EXPLORE NOW
-                            </Button> */}
-                            {/* <div className='flex gap-3 mt-4 flex-wrap justify-center'>
-                                <span className="inline-flex items-center border border-[#e5eee9] rounded-md px-4 py-2 text-[15px] bg-[#fff] text-black">{t('hero_badge1')}</span>
-                                <span className="inline-flex items-center border border-[#e5eee9] rounded-md px-4 py-2 text-[15px] bg-[#fff] text-black">{t('hero_badge2')}</span>
-                                <span className="inline-flex items-center border border-[#e5eee9] rounded-md px-4 py-2 text-[15px] bg-[#fff] text-black ">{t('hero_badge3')}</span>
-                                <span className="inline-flex items-center border border-[#e5eee9] rounded-md px-4 py-2 text-[15px] bg-[#fff] text-black ">{t('hero_badge4')}</span>
-                            </div> */}
                         </div>
-                        {/* <div className='flex gap-2 mt-3 flex-wrap'>
-                            <ClientButton
-                                as={Link}
-                                href="#partner"
-                                variant="solid"
-                                className="bg-gradient-primary font-bold"
-                            >
-                                {t('cta_partner')}
-                            </ClientButton>
-                            <ClientButton
-                                as={Link}
-                                href="#pro"
-                                variant="bordered"
-                                color="primary"
-                                className="font-bold"
-                            >
-                                {t('cta_pro')}
-                            </ClientButton>
-                        </div> */}
                     </div>
-                    {/* <div className="border border-[#e5eee9] bg-white h-[400px] rounded-[20px]">
-                        <Image
-                            src="/8.jpg"
-                            alt="Dima Handle Eco"
-                            height={300}
-                            width={800}
-                            className='w-full h-full object-cover rounded-[20px]'
-                        />
-                    </div> */}
                 </div>
+            </section> */}
+            <section
+                id="home"
+                className="relative group w-full h-[490px] bg-contain bg-center bg-no-repeat flex items-center justify-center"
+                style={{ backgroundImage: "url('/main-bg-new.png')" }}
+            >
+                
+            </section>
+            <div
+                className="relative my-10 z-10 flex flex-col justify-center items-center text-center text-white"
+            >
+                <h2 className="text-lg text-black md:text-xl  mb-6">
+                    {t('hero_sub')}
+                </h2>
+            </div>
+
+            {/* Hero Section */}
+            {/* <section
+                id="home"
+                className="relative w-full h-screen flex items-center justify-center overflow-hidden"
+            >
+                <img
+                    src="/main_background.png"
+                    alt="Hero background"
+                    className="absolute inset-0 w-full h-full object-cover"
+                />
             </section>
 
+            <section className="relative py-20 bg-white">
+                <div className="max-w-6xl mx-auto px-6 md:px-8 text-center">
+                    <h3 className="text-gray-600">
+                        {t('hero_sub')}
+                    </h3>
+                </div>
+            </section> */}
+
+
+
+            {/* Warranty / Certifications */}
+            <WandC />
+
+
             {/* Card section */}
-            <section
+            {/* <section
                 //  className="relative bg-[#f8f9fa] w-full h-[565px] lg:h-[780px] bg-cover bg-center  flex items-center" 
                 className="relative mt-0.5 bg-[#f8f9fa] w-full min-h-screen lg:h-[780px] bg-cover bg-center flex flex-col items-center justify-center py gap-1.5 md:gap-0"
             >
@@ -110,11 +93,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     </p>
                 </div>
                 <CardExamples />
-            </section>
+            </section> */}
 
             {/* Inspiration */}
             {/* <section className=''> */}
-            <InspirationSection />
+            {/* <InspirationSection /> */}
             {/* </section> */}
 
             {/* <section> */}
@@ -149,7 +132,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             <Whychooseus />
 
 
-            
+
             {/* Partner + MOQ */}
             {/* <section id="partner" className='bg-[#202020]'>
                 <div className="container flex gap-10">
@@ -269,8 +252,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 </div>
             </section> */}
 
-            {/* Warranty / Certifications */}
-            <WandC />
+
 
 
             {/* Contact */}
@@ -284,6 +266,36 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     </div>
                 </div>
             </section> */}
+
+
+            {/* Trust Metrics with Animated Counters */}
+            <section id="warranty" className="py-20 bg-gradient-to-b from-gray-50 to-white">
+                <div className="container">
+
+                    <div className=" bg-white rounded-3xl p-8 border border-gray-200 shadow-lg">
+                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                            {[
+                                { number: "10+", label: t('years_warranty'), icon: "🛡️" },
+                                { number: "50+", label: t('countries_served'), icon: "🌍" },
+                                { number: "100K+", label: t('products_installed'), icon: "⚡" },
+                                { number: "99.8%", label: t('customer_satisfaction'), icon: "⭐" }
+                            ].map((stat, index) => (
+                                <div key={index} className="text-center group">
+                                    <div className="text-2xl mb-2 opacity-70 group-hover:scale-110 transition-transform duration-300">
+                                        {stat.icon}
+                                    </div>
+                                    <div className="text-3xl font-bold text-[#8dc84b] mb-1">
+                                        <AnimatedCounter value={stat.number} duration={2000} />
+                                    </div>
+                                    <div className="text-gray-600 text-sm font-medium">{stat.label}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
         </>
     );
 }

@@ -30,8 +30,8 @@ export function EnhancedWarrantyCard({ card, index }: { card: WarrantyCard; inde
             <div className="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-[#8dc84b]/20 transition-all duration-500"></div>
 
             {/* Badge */}
-            <div className="inline-flex items-center px-3 py-1 bg-[#8dc84b]/10 text-[#8dc84b] text-xs font-semibold rounded-full mb-6 relative z-10 group-hover:bg-[#8dc84b] group-hover:text-white transition-all duration-300">
-                {card.badge}
+            <div className="inline-flex items-center px-3 py-1  text-xl font-semibold rounded-full mb-6 relative z-10 bg-[#8dc84b] text-white transition-all duration-300">
+                {card.badge} 
             </div>
 
             {/* Header */}

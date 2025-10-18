@@ -94,11 +94,30 @@ export default function AboutPage() {
                         </p>
                     </motion.div>
 
-                    <motion.div {...sectionFade(0.25)} className="space-y-6 text-gray-700 leading-relaxed  sm:text-lg">
-                        <p>{t("about_intro_story_p2")}</p>
-                        <p>{t("about_intro_story_p3")}</p>
-                        <p>{t("about_intro_story_p4")}</p>
-                    </motion.div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        {/* Image (now on left) */}
+                        <motion.div {...sectionFade(0.05)} className="order-1">
+                            <div className="sticky top-28">
+                                <Image
+                                    src="/dima-handle-vision-story.png"
+                                    alt="dima handle vision"
+                                    width={700}
+                                    height={480}
+                                    className="rounded-2xl shadow-xl object-cover w-full h-auto"
+                                />
+                            </div>
+                        </motion.div>
+
+                        {/* Text (now on right) */}
+                        <motion.div {...sectionFade(0.25)} className="space-y-6 text-gray-700 leading-relaxed sm:text-lg order-2">
+                            <p>{t("about_intro_story_p2")}</p>
+                            <p>{t("about_intro_story_p3")}</p>
+                            <p>{t("about_intro_story_p4")}</p>
+                        </motion.div>
+
+                    </div>
+
                 </div>
             </section>
 
@@ -124,26 +143,48 @@ export default function AboutPage() {
                         <div className="space-y-6">
                             <p className="text-gray-700 leading-relaxed sm:text-lg">{t("madness_text")}</p>
                             <p className="text-gray-700 leading-relaxed sm:text-lg">{t("madness_text_2")}</p>
-                            <p className="text-gray-700 leading-relaxed sm:text-lg">{t("madness_text_3")}</p>
+                            {/* <p className="text-gray-700 leading-relaxed sm:text-lg">{t("madness_text_3")}</p> */}
                         </div>
 
-                        {/* Card Section */}
-                        <Card className="rounded-2xl shadow-md bg-white">
-                            <CardHeader>
-                                <h3 className="text-xl mt-1 font-semibold text-emerald-800">
-                                    {t("quick_problems")}
-                                </h3>
-                            </CardHeader>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
-                            <CardBody>
-                                <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-gray-700 list-disc list-inside">
-                                    <li className="sm:text-lg">{t("madness_bullet_1")}</li>
-                                    <li className="sm:text-lg">{t("madness_bullet_2")}</li>
-                                    <li className="sm:text-lg">{t("madness_bullet_3")}</li>
-                                </ul>
-                            </CardBody>
+                            {/* Image (now on left) */}
+                            <motion.div {...sectionFade(0.05)} className="order-2">
+                                <div className="sticky top-28">
+                                    <Image
+                                        src="/the-madness-of-a-thousund-model.png"
+                                        alt="dima handle vision"
+                                        width={700}
+                                        height={480}
+                                        className="rounded-2xl shadow-xl object-cover w-full h-auto"
+                                    />
+                                </div>
+                            </motion.div>
 
-                        </Card>
+                            {/* Text (now on right) */}
+                            <motion.div {...sectionFade(0.25)} className="space-y-6 text-gray-700 leading-relaxed sm:text-lg order-1">
+                                <p className="text-gray-700 leading-relaxed sm:text-lg my-2">{t("madness_text_3")}</p>
+                                <Card className="rounded-2xl shadow-md bg-white">
+                                    <CardHeader>
+                                        <h3 className="text-xl mt-1 font-semibold text-emerald-800">
+                                            {t("quick_problems")}
+                                        </h3>
+                                    </CardHeader>
+
+                                    <CardBody>
+
+                                        <ul className="grid grid-cols-1 sm:grid-cols-1 gap-4 text-gray-700 list-disc list-inside">
+                                            <li className="sm:text-lg">{t("madness_bullet_1")}</li>
+                                            <li className="sm:text-lg">{t("madness_bullet_2")}</li>
+                                            <li className="sm:text-lg">{t("madness_bullet_3")}</li>
+                                        </ul>
+                                    </CardBody>
+
+                                </Card>
+                            </motion.div>
+
+                        </div>
+
 
                     </motion.div>
                 </div>
@@ -299,16 +340,37 @@ export default function AboutPage() {
                             </li>
                         </ul>
 
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
-                        <div className="mt-8 text-gray-700 leading-relaxed">
-                            <strong className="block text-gray-900 mb-2 sm:text-lg"> {t("toxic_common_process_title")}</strong>
-                            <ol className="list-decimal list-inside space-y-2">
-                                <li className="sm:text-lg">{t("toxic_step_1")}</li>
-                                <li className="sm:text-lg">{t("toxic_step_2")}</li>
-                                <li className="sm:text-lg">{t("toxic_step_3")}</li>
-                                <li className="sm:text-lg">{t("toxic_step_4")}</li>
-                            </ol>
+                            {/* Image (now on left) */}
+                            <motion.div {...sectionFade(0.05)} className="order-2">
+                                <div className="p-20">
+                                    <Image
+                                        src="/toxic-reality.png"
+                                        alt="dima handle vision"
+                                        width={700}
+                                        height={300}
+                                        className="rounded-2xl shadow-xl object-contain w-77 h-65"
+                                    />
+                                </div>
+                            </motion.div>
+
+                            {/* Text (now on right) */}
+                            <motion.div {...sectionFade(0.25)} className="space-y-6 text-gray-700 leading-relaxed sm:text-lg order-1">
+
+                                <div className="mt-8 text-gray-700 leading-relaxed">
+                                    <strong className="block text-gray-900 mb-2 sm:text-lg"> {t("toxic_common_process_title")}</strong>
+                                    <ol className="list-decimal list-inside space-y-2">
+                                        <li className="sm:text-lg">{t("toxic_step_1")}</li>
+                                        <li className="sm:text-lg">{t("toxic_step_2")}</li>
+                                        <li className="sm:text-lg">{t("toxic_step_3")}</li>
+                                        <li className="sm:text-lg">{t("toxic_step_4")}</li>
+                                    </ol>
+                                </div>
+                            </motion.div>
+
                         </div>
+
 
                         <div className="mt-8">
                             <strong className="block text-gray-900 mb-2 sm:text-lg"> {t("toxic_common_tragedy_title")}</strong>
@@ -366,24 +428,47 @@ export default function AboutPage() {
                         </p>
 
                         {/* SECTION DIVIDER - Economic and Environmental Trap */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                            {/* Image (now on left) */}
+                            <motion.div {...sectionFade(0.05)} className="order-2">
+                                <div className="">
+                                    <Image
+                                        src="/hidden-danger.png"
+                                        alt="dima handle vision"
+                                        width={700}
+                                        height={300}
+                                        className="rounded-2xl shadow-xl object-contain w-110 h-93"
+                                    />
+                                </div>
+                            </motion.div>
+
+                            {/* Text (now on right) */}
+                            <motion.div {...sectionFade(0.25)} className="space-y-6 text-gray-700 leading-relaxed sm:text-lg order-1">
                         <h3 className="text-2xl md:text-3xl font-bold text-emerald-800 mb-6 mt-10 sm:text-lg">
                             {t("hidden_danger_section_trap_title")}
                         </h3>
 
-                        {/* Paragraph 6 - Planned Obsolescence */}
-                        <p className="text-gray-700 mb-6 leading-relaxed sm:text-lg">
-                            {t("hidden_danger_para6")}
-                        </p>
 
-                        {/* Paragraph 7 - Industry Model Statement */}
-                        <p className="text-gray-700 mb-6 leading-relaxed font-semibold italic sm:text-lg">
-                            {t("hidden_danger_para7")}
-                        </p>
+                                {/* Paragraph 6 - Planned Obsolescence */}
+                                <p className="text-gray-700 mb-6 leading-relaxed sm:text-lg">
+                                    {t("hidden_danger_para6")}
+                                </p>
 
-                        {/* Paragraph 8 - Final Question */}
-                        <p className="text-gray-700 mb-6 leading-relaxed sm:text-lg">
-                            {t("hidden_danger_para8")}
-                        </p>
+                                {/* Paragraph 7 - Industry Model Statement */}
+                                <p className="text-gray-700 mb-6 leading-relaxed font-semibold italic sm:text-lg">
+                                    {t("hidden_danger_para7")}
+                                </p>
+
+                                {/* Paragraph 8 - Final Question */}
+                                <p className="text-gray-700 mb-6 leading-relaxed sm:text-lg">
+                                    {t("hidden_danger_para8")}
+                                </p>
+                            </motion.div>
+
+                        </div>
+
+
 
                         {/* Call to Action / Closing Box */}
                         <div className="mt-12 p-6 bg-red-50 border-2 border-red-300 rounded-lg">

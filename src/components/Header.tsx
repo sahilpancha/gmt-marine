@@ -30,14 +30,14 @@ export default function Header({ locale }: { locale: string }) {
                 <div className="container">
                     <div className="flex items-center justify-between">
                         {/* Logo */}
-                        <div className="flex items-center font-extrabold">
+                        <div className="flex items-center font-extrabold mx-2">
                             <Link href={`/${locale}`}>
                                 <img src="/logo-removebg-preview.png" alt="dima handle" className="h-16" />
                             </Link>
                         </div>
 
                         {/* Desktop Navigation */}
-                        <nav className='hidden lg:flex flex-wrap gap-3 lg:gap-6 !py-3'>
+                        <nav className='hidden lg:flex flex-wrap gap-2 lg:gap-6 !py-3'>
                             <Link
                                 href={`/${locale}/about`}
                                 className={`text-[#000000] hover:text-primary transition-colors ${isActive('/about') ? 'font-bold text-primary' : ''
@@ -74,6 +74,14 @@ export default function Header({ locale }: { locale: string }) {
                                     }`}
                             >
                                 {t('nav_contact')}
+                            </Link>
+
+                            <Link
+                                href={`/${locale}/reseller-page`}
+                                className={`text-[#000000] hover:text-primary transition-colors ${isActive('/reseller-page') ? 'font-bold text-primary' : ''
+                                    }`}
+                            >
+                                {t('nav_reseller')}
                             </Link>
                         </nav>
 

@@ -10,22 +10,27 @@ export default function Whychooseus() {
             // title: "One Perfect Design",
             title: t("why_feature1_title"),
             description: t("why_feature1_desc"),
-            icon: "./design-keyboard-svgrepo-com.svg"
+            // icon: "./design-keyboard-svgrepo-com.svg"
+            icon: "./one-perfect-design-new.png"
         },
         {
             title: t("why_feature2_title"),
             description: t("why_feature2_desc"),
-            icon: "./design-keyboard-svgrepo-com.svg"
+            // icon: "./design-keyboard-svgrepo-com.svg"
+            icon: "./pdvu-removed-bg.png"
         },
         {
             title: t("why_feature3_title"),
             description: t("why_feature3_desc"),
-            icon: "./design-keyboard-svgrepo-com.svg"
+            // icon: "./design-keyboard-svgrepo-com.svg"
+            icon: "./vertical-integration-new.png"
         },
         {
             title: t("why_feature4_title"),
             description: t("why_feature4_desc"),
-            icon: "./design-keyboard-svgrepo-com.svg"
+            // icon: "./design-keyboard-svgrepo-com.svg"
+            icon: "./bg-remove-b2b.png"
+            // icon: "./b2b_exclusive-removebg.png"
         }
     ]
 
@@ -55,11 +60,12 @@ export default function Whychooseus() {
                             <div className="absolute inset-0 bg-gradient-to-br from-[#8dc84b]/0 to-[#8dc84b]/5 group-hover:from-[#8dc84b]/10 group-hover:to-[#8dc84b]/20 transition-all duration-500"></div>
 
                             <div className='relative z-10'>
-                                <div className='w-[50px] pb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3'>
+                                
+                                <div className='w-[90px] pb-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3'>
                                     <img
                                         src={feature.icon}
                                         alt={feature.title}
-                                        className="transition-all duration-300 group-hover:brightness-110"
+                                        className="w-full h-auto transition-all duration-300 group-hover:brightness-110"
                                     />
                                 </div>
                                 <div>
@@ -70,14 +76,6 @@ export default function Whychooseus() {
                                         {feature.description}
                                     </p>
                                 </div>
-
-                                {/* Learn more link that appears on hover */}
-                                {/* <div className="mt-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-                                    <button className="text-[#8dc84b] font-medium text-sm flex items-center gap-1 hover:gap-2 transition-all duration-300">
-                                        Learn more
-                                        <span className="text-xs">→</span>
-                                    </button>
-                                </div> */}
                             </div>
                         </div>
                     ))}
