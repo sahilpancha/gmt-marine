@@ -27,8 +27,8 @@ export default function Header({ locale }: { locale: string }) {
     return (
         <header className={`sticky w-full top-0 z-30 bg-[#E2F9CB] backdrop-blur-sm border-b border-[#e5eee9]`}>
             <div className="p-3">
-                <div className="container">
-                    <div className="flex items-center justify-between">
+                {/* <div className=""> */}
+                    <div className="flex items-center justify-center gap-15">
                         {/* Logo */}
                         <div className="flex items-center font-extrabold mx-2">
                             <Link href={`/${locale}`}>
@@ -87,13 +87,22 @@ export default function Header({ locale }: { locale: string }) {
 
                         {/* Desktop Actions */}
                         <div className='hidden lg:flex gap-2 flex-wrap items-center'>
+                            
                             <ClientButton
                                 as={Link}
-                                href={`/${locale}/became-a-partner/login`}
+                                href={`/${locale}/became-a-partner/signup`}
                                 variant="solid"
                                 className="bg-gradient-primary font-medium rounded-1 text-[14px] p-5 text-white"
                             >
                                 {t('cta_partner')}
+                            </ClientButton>
+                            <ClientButton
+                                as={Link}
+                                href={`/${locale}/became-a-partner/login`}
+                                variant="bordered"
+                                className="bg-white font-medium  rounded-1 text-[14px] p-5 text-black"
+                            >
+                                {t('cta_pro')}
                             </ClientButton>
                             <LanguageDropdown />
                         </div>
@@ -116,7 +125,7 @@ export default function Header({ locale }: { locale: string }) {
                             </button>
                         </div>
                     </div>
-                </div>
+                {/* </div> */}
 
                 {/* Mobile Menu with Smooth Animation - Absolute Positioned */}
                 <div

@@ -4,10 +4,11 @@ import httpService from './http-service';
 import { ApiResponseModel } from './api';
 import { IProductModel } from '@/models/product';
 import { Pagination } from '@/models/base-type';
+import { pulls } from '@/utils/constant';
 
 const endPointBaseURL = `product`;
 
-const getAllProducts = async (search: string, 
+const getAllProducts = async (search: string,
     pagination: Pagination): Promise<AxiosResponse<ApiResponseModel<Array<any>>>> =>
     httpService.get<ApiResponseModel<Array<IProductModel>>>(`${endPointBaseURL}/getAll?limit=${pagination?.limit ?? 10}&page=${pagination?.page ?? 1}${search ? `&search=${search}` : ""}${status ? `&status=${status}` : ""}`);
 
@@ -23,10 +24,18 @@ const updateProduct = async (id: number, requestBody: FormData): Promise<AxiosRe
 const deleteProduct = async (id: number): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
     httpService.delete<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}`);
 
+
+
+const getProductDetails = (id: number) => {
+    // Simulate slug lookup (slug is name in lowercase)
+    return pulls.find((p) => p.id === id);
+};
+
 export default {
     getAllProducts,
     getProductById,
     addProduct,
     updateProduct,
     deleteProduct,
+    getProductDetails
 };

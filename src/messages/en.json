@@ -360,11 +360,11 @@
   "contact_send_button": "Send Message",
 
   "about_page_title": "DIMA HANDLE",
-  "about_quote": "IT IS IMPOSSIBLE TO PRODUCE A SUSTAINABLE PRODUCT WITHOUT AN ECO-FRIENDLY COATING",
+  "about_quote": "TRUE SUSTAINABILITY IS IN THE DETAILS",
   "about_intro_story_p1": "In a world where the furniture accessory industry has been stuck for decades in the mire of model replication and planned obsolescence, a silent revolution has begun. This revolution has a face, a name, and an expertise: Mr. Driss Massanou, founder and expert in surface coating engineering.",
-  "about_intro_story_p2": "With over 25 years of experience in the accessory and surface coating sector, the founder observed the industry's evolution and understood early on that for a viable future, we must abandon our traditional habits and the products made with outdated methods. In the future, existing products will be replaced by eco-friendly alternatives. The future belongs only to bio and eco—this is the terminology of tomorrow.",
-  "about_intro_story_p3": "After experiencing the dysfunctions of this industry from the inside for decades, Mr. Driss Massanou reached the revolutionary conclusion that gives this story its title. This awareness, the fruit of 25 years of observation and technical expertise, would become the foundation of an industrial revolution.",
-  "about_intro_story_p4": "It was this deep conviction that first pushed him to invest in a 100% ecological coating line. For him, the logic was clear: first, master eco-friendly coating technology, then develop the production. After mastering this eco-friendly coating technology, he established the complete eco-friendly production chain for his first sustainable product: Dima Handle — the one and only brand of eco-friendly furniture accessories.",
+  "about_intro_story_p2": "In a world where the decorative hardware industry has been stuck for decades in the mire of model replication and planned obsolescence, a silent change has begun. It's led by Mr. Driss Massanou, a surface coating expert with over 25 years of experience.",
+  "about_intro_story_p3": "He observed the industry's dysfunctions and realized that the smallest, most overlooked components held the key to a truly sustainable product. This awareness, born from an obsession with detail, became the foundation for a new approach.",
+  "about_intro_story_p4": "It was this deep conviction that pushed him to master eco-friendly coating technology and establish the complete production chain for his first sustainable product: Dima Handle, the world's first decorative hardware brand built on the principle that true sustainability is in the details.",
   "explore_products": "Explore Our Products",
   "contact_us": "Contact Us",
   "about_founder_story_title": "The Founder’s Vision",
@@ -395,12 +395,21 @@
   "chaos_problem_3": "Impossible automation: Too many models and small series make automation unprofitable.",
   "chaos_problem_4": "Very high production costs: Inefficiency reduces competitiveness.",
 
+  "broken_title": "A BROKEN SYSTEM",
+  "broken_para_1": "Today, the decorative hardware industry is built on a flawed premise: more is better. Manufacturers' catalogs overflow with hundreds of models, creating an illusion of choice. This overwhelming variety is then pushed down the supply chain to resellers and showrooms, who are forced to manage complex, constantly changing collections.",
+  "broken_para_2": "But this system is fundamentally broken. To offer such a wide range of products, most manufacturers rely on a chaotic and fragmented network of subcontractors for every stage of production. This fragmentation, driven by the obsession with quantity over quality, has disastrous consequences for everyone, including our reseller partners:",
+  "broken_problem_1": "Inconsistent Quality: With multiple subcontractors, achieving a standard quality for details like color and finish is impossible.",
+  "broken_problem_2": "Constant Delays: Each extra step in the chain adds risk and extends delivery times.",
+  "broken_problem_3": "High Costs: Inefficiency and a lack of automation drive up production costs.",
+  "broken_problem_4": "The focus remains on replicating models, not on genuine improvement.",
+  "broken_result": "The result is an industry that prioritizes superficial variety over true excellence. This can only be fixed by a radical transformation at the source: the production itself.",
+
   "toxic_title": "THE TOXIC REALITIES OF THE CURRENT PRODUCTION CHAIN",
-  "toxic_intro": "The greatest tragedy lies in the devastating effects of this fragmented system on human health and the environment:",
+  "toxic_intro": "The greatest tragedy of this system lies in the devastating effects of its neglected details on human health and the environment:",
   "toxic_issue_1_title": "Toxic polishing processes",
-  "toxic_issue_1_text": "Impossible to automate due to hundreds of different models. Workers inhale metallic nanoparticles, it is dirty and can cause cancer. A profession to be avoided, but the industry continues.",
-  "toxic_issue_2_title": "The health tragedy of toxic electrolytic surface coating",
-  "toxic_issue_2_text": "At the heart of this failing industry lies a process that embodies all its dysfunctions: traditional electrolytic plating. Used by 99% of global manufacturers, this process imposes different technical sequences depending on the base material, but all lead to the same toxic outcome.",
+  "toxic_issue_1_text": "Impossible to automate, exposing workers to metallic nanoparticles.",
+  "toxic_issue_2_title": "The Toxic Cocktail of Electrolytic Plating",
+  "toxic_issue_2_text": "This outdated process involves submerging hardware in a chemical bath of heavy metals, including allergenic Nickel and carcinogenic Chrome (a Class 1 carcinogen, WHO). This method produces a product coated in toxins and creates highly contaminated industrial sludge.",
   "toxic_common_process_title": "THE COMMON TOXIC PROCESS:",
   "toxic_step_1": "Mandatory acid use – Acid is used for all materials: either for etching or for cleaning.",
   "toxic_step_2": "Pre-coating – For most materials (including zincate), a Cu/cyanide or alkaline pre-treatment is necessary.",
@@ -413,58 +422,43 @@
 
   "hidden_danger_title": "THE HIDDEN DANGER IN OUR HOMES",
   "hidden_danger_intro": "The real serious issue in this industry is not just the toxic nature of the production processes. The real danger is the silent impact of the products that enter our homes.",
-
   "hidden_danger_para1": "Today, almost all brands in the furniture accessory sector still offer their products with iron screws—iron screws that rust and oxidize quickly. Moreover, the surfaces of these screws are often coated with nickel or zinc; that is, the most dangerous surface treatments containing toxic chemicals.",
-
   "hidden_danger_para2": "This situation creates a major, unrecognized health risk for consumers. The danger is not limited to direct contact with rusty screws. The real risk is the silent spread of these rust particles inside your cabinets.",
-
   "hidden_danger_para3": "Over time, these oxidized particles flake off and contaminate your clothes, your children's toys, and other personal belongings. End-users are unaware of this invisible pollution emanating from their cabinets. Yet, children and pets, who frequently open and close cabinet doors, are in constant contact with both the rusty screws and the items contaminated by this rust.",
-
   "hidden_danger_para4_header": "And this is not just the beginning of a nightmare, it is a scientific fact:",
   "hidden_danger_para4_content": "Research shows that oxide particles released from rusted iron screws can cause contact dermatitis upon skin contact and oxidative stress if inhaled (Source: Journal of Environmental Health Science, 2022).",
-
   "hidden_danger_para5": "What is even more alarming is that children with developing immune systems and small pets are 4 times more sensitive to these particles than adults. Even a single rusty screw in the home can pave the way for years of low-dose toxic exposure, both directly and indirectly through contaminated items.",
-
   "hidden_danger_section_trap_title": "The Economic and Environmental Trap",
-
   "hidden_danger_para6": "Iron screws manufactured with rapidly deteriorating nickel or zinc coatings that rust in a short time. This is the product of a planned obsolescence strategy. It forces consumers to repurchase regularly, creating a continuous revenue stream for manufacturers, but it is ignored that this comes at the cost of enormous resource waste and significant environmental pollution.",
-
   "hidden_danger_para7": "This industry has turned unsustainability into an economic model.",
-
   "hidden_danger_para8": "The profitability of manufacturers is maximized only through the planned obsolescence of products. But what is the cost to our planet and our health?",
-
   "hidden_danger_final_question": "But what is the cost to our planet and our health?",
+
+  "poision_screw_title": "THE POISONOUS SCREW",
+  "poision_screw_para_1": "The clearest proof that true sustainability is in the details lies in a component engineered to fail: the screw.",
+  "poision_screw_para_2": "The market is flooded with cheap steel screws, hastily plated with Nickel, Chrome, or Zinc. This is not an accident; it's a strategy. Each screw becomes a poisonous hive installed directly into our homes. A single kitchen can contain over a hundred.",
+  "poision_screw_para_3": "The consequences are inevitable: The cheap plating wears off, the steel rusts, and a toxic dust containing flakes of allergenic Nickel and carcinogenic Chrome contaminates your clothes, food, and air. This corrosion also produces foul metallic odors and can leach chemicals onto your belongings.",
+  "poision_screw_para_4": "Once rusted, these screws cannot be recycled. They become permanent hazardous waste. The industry has turned a simple screw into a weapon of planned obsolescence. This is the real cost of ignoring the details.",
 
   "vision_title": "THE BIRTH OF A REVOLUTIONARY VISION",
   "vision_intro": "Faced with this bleak picture, an inevitable question arises:",
-
   "vision_question": "What if, instead of multiplying models to hide process flaws, we focused on radically transforming production to perfect a single model?",
-
   "vision_paradigm": "This is a seemingly simple but powerful question. Because its answer points to a paradigm shift that will shake the entire logic of the sector: a shift from quantity to quality, from superficial diversity to technical excellence, from rapid obsolescence to longevity.",
-
   "vision_model_intro": "The chosen model? The stainless steel bar pull, known in the industry by the cold and technical term \"Stainless T bar pull.\" Yet, this terminology in no way reflects the timeless beauty and elegant simplicity of the model.",
-
   "vision_technical_name": "It is at this point that the name \"dima handle\" was born to give a soul to this perfect model. Where the industry saw only a technical reference, a name carrying simplicity and human meaning.",
-
   "vision_design_philosophy": "The bar pull, with its practicality and simplicity, adapts to any environment. Its real strength lies in its durability: a design that never goes out of style, both classic and modern at the same time. dima handle is the very symbol of this natural beauty, functionality, and permanence.",
-
   "vision_dima_word": "Dima",
   "vision_dima_meaning": "means always in Moroccan Darija.",
   "vision_dima_description": "This word reflects permanence, excellence, and continuity: always beautiful, always functional, always durable, always sustainable.",
-
   "vision_handle_word": "Handle",
   "vision_handle_meaning": "the English word for a handle.",
   "vision_handle_description": "A simple, plain stainless steel bar pull... but this time equipped with the revolutionary PVDuv coating and aluminum screws.",
 
   "slow_philosophy_title": "THE SLOW ACCESSORY PHILOSOPHY",
   "slow_philosophy_fashion_intro": "In the fashion industry, the \"Slow Fashion\" movement created a revolution. This approach, which advocates for quality, durable, and environmentally friendly products in place of fast fashion, cheap production, and constant renewal, has radically changed consumer habits.",
-
   "slow_philosophy_same_applies": "The same philosophy applies to the furniture accessory sector: \"Slow Accessory.\"",
-
   "slow_philosophy_why_not": "If there are environmentally conscious brands in textiles today, why not in furniture accessories? It is here that dima handle answers this question as the first brand to carry the banner of the \"Slow Accessory\" movement in the furniture accessory industry. Although it stands alone as a pioneer in this field today, it aims to pave the way for other brands in the future.",
-
   "slow_philosophy_sector_ready": "The furniture accessory sector, like all other sectors, is ready for new trends. A few manufacturers are already trying to offer eco-friendly products, chasing new trends. This is exactly where dima handle comes in: with its different approach, it shows that a responsible, green transformation is possible.",
-
   "slow_philosophy_approach": "This is exactly where dima handle comes in: with its different approach, it shows that a responsible, green transformation is possible.",
 
   "slow_philosophy_compare_1_traditional": "Traditional Industry Philosophy",
@@ -483,17 +477,11 @@
   "slow_philosophy_compare_3_dima_text": "For dima handle, obsolescence is a failure.",
 
   "slow_philosophy_production_title": "The Different Path",
-
   "slow_philosophy_search_models": "While other brands search for new models and materials, dima handle chooses a different path: it only offers trends in coatings and colors.",
-
   "slow_philosophy_dima_path": "Traditional production relies on heavy products, intensive mining, giant molds, and high-emission processes that require re-melting.",
-
   "slow_philosophy_traditional_relies": "But at dima handle, there is no melting, no molds, no high emissions.",
-
   "slow_philosophy_lightest": "It offers the lightest and most durable handle on Earth:",
-
   "slow_philosophy_dima_no": "What Makes Dima Handle Different",
-
   "slow_philosophy_benefits_title": "Environmental Commitments",
   "slow_philosophy_benefit_1": "100% recyclable",
   "slow_philosophy_benefit_2": "Very low carbon emissions",
@@ -503,6 +491,40 @@
 
   "slow_philosophy_closing": "Dima handle is the name of a new philosophy in furniture accessories.",
   "slow_philosophy_eco_domain": "Even the '.eco' domain name testifies to this deep environmental commitment, showing customers that ecology is at the heart of the company's identity.",
+
+  "solution_title": "THE DIMA HANDLE SOLUTION",
+  "solution_para_1": "Faced with this bleak picture, we chose a different path. Instead of multiplying flawed models, we focused on perfecting every single detail of one timeless design: the stainless steel bar pull.",
+  "solution_para_2": "Our solution is built on a new philosophy for the industry, inspired by the `Slow Fashion` movement. We call it the *Slow Accessory Philosophy*. This is a commitment to quality and durability over cheap, disposable products. While other brands chase new models, we focus on perfecting the core product, offering trends only in coatings and colors. Our production process has no melting, no molds, and no high emissions.",
+  "solution_para_3": "This philosophy is also a *Revolution of Values*. We believe new generations of consumers deserve authenticity and real value. Dima Handle meets this expectation by offering the highest quality, born from an obsession with detail, at the fairest price.",
+  "solution_para_4": "This approach is brought to life through tangible innovations, starting from the inside out.",
+
+  "solution_first_section_title": "1. The Internal Assembly Screw",
+  "solution_first_section_description": "Our revolution begins with a detail most manufacturers ignore because it's hidden: the internal screw that holds the handle together. While others use a cheap steel screw prone to corrosion, we developed and patented a specialized, aerospace-grade aluminum assembly screw. Its unique treatment ensures it will never loosen or corrode. We perfected this invisible component because for us, true sustainability leaves no detail behind.",
+
+  "solution_second_section_title": "2. The Mounting Screw System: A World-First in Convenience and Durability",
+  "solution_second_section_description": "Next, we tackled the screws you can see. We are the first and only manufacturer in the world to provide 100% aluminum mounting screws, guaranteed against corrosion for life. But we didn't stop there. With every handle, we provide four screws, not two: a pair of 25mm and a pair of 45mm screws. This ensures our handles can be installed perfectly on any cabinet or drawer, of any thickness, without the end-user ever needing to search for another screw.",
+
+  "solution_third_section_title": "3. The PVDuv Coating: The Ultimate Protective Shield",
+  "solution_third_section_description": "Finally, the visible surface. The technological heart of our solution is our *PVDuv Coating*. Instead of toxic chemical baths, we use a clean, vacuum-based process (Magnetron Sputtering) to deposit an ultra-thin film of noble metals onto the surface, protected by a special UV varnish. This fully automated process ensures a perfect, consistent, and durable finish—a beautiful and resilient shield.",
+
+  "solution_fourth_section_title": "4. The Proof: Measurable and Certified Details",
+  "solution_fourth_section_description": "Our commitment is not just a story; it's backed by a *lifetime structural guarantee* and proven by rigorous, independent laboratory tests.",
+
+  "solution_fifth_section_title": "5. The Result: An Economic and Environmental Advantage",
+  "solution_fifth_section_description": "This obsession with detail transforms the consumer's economy. A quality product built to last for 15+ years means long-term savings and minimal environmental impact.",
+
+  "solution_certification_title": "We certify our quality with leading industry standards, including:",
+
+  "solution_certification_card_title": "We certify our quality with leading industry standards, including:",
+
+  "solution_certification_card_1_title": "ISO 9227",
+  "solution_certification_card_1_description": "for extreme corrosion resistance",
+
+  "solution_certification_card_2_title": "Solvent Rub Tests",
+  "solution_certification_card_2_description": "for chemical durability",
+
+  "solution_certification_card_3_title": "SGS Certifications",
+  "solution_certification_card_3_description": "confirming our products are 100% Heavy Metal-Free, including Nickel and carcinogenic Chrome VI",
 
   "values_revolution_title": "A REVOLUTION OF VALUES",
   "values_revolution_awareness": "The awareness happening today is part of a larger revolution in consumption patterns. New generations are no longer looking for high-priced brands, but for authenticity, sustainability, and real values. They act with a sense of responsibility towards the future.",
@@ -566,14 +588,17 @@
   "economic_dima": "Dima handle equation: Quality product × 15+ years durability = Long-term savings + Minimal environmental impact",
   "economic_conclusion": "Thus, sustainability becomes an economic advantage, not a costly constraint. The consumer wins on all fronts: superior quality, long-term savings, and environmental consciousness.",
 
-  "cta_title": "Join the Revolution That is Transforming the Industry",
-  "cta_intro": "Our mission is just beginning. Every Dima Handle pull carries a promise of excellence:",
+  "cta_title": "JOIN THE MOVEMENT",
+  "cta_mission_word": "Our Mission",
+  "cta_intro": " is to help all our clients complete their production with guaranteed sustainable and eco-friendly articles. We position ourselves as the partner brand for 'green, safe, sustainable, circular' hardware, offering a single product that meets all tastes and ensures our partners can complete their production with a healthy and reliable accessory",
+  "cta_para_1": "We do this by redefining industry standards. Every Dima Handle pull carries this promise to our partners: technical excellence, environmental respect, and guaranteed profitability. While competitors compromise on the details, we elevate them",
+  "cta_para_2": "Driss Massanou and his team have developed this technology to offer you a decisive competitive advantage. Our partners don't just sell handles – they sell the future of the industry.",
   "cta_b1": "Technical excellence in every product",
   "cta_b2": "Environmental respect and sustainable practices",
   "cta_b3": "Guaranteed profitability for our partners",
   "cta_b4": "Industry standards rewritten with innovation",
   "cta_b5": "Competitive advantage through revolutionary technology",
-  "cta_button": "Join the revolution. Become a Dima Handle partner.",
+  "cta_button": "Join us. Become a Dima Handle partner.",
 
   "rights": "All rights reserved.",
   "error_not_authorized": "You are not authorized to access this page.",
