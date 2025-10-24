@@ -176,7 +176,7 @@ const AdminDashboard: React.FC = () => {
           { label: t('total_orders'), value: dashboardTiles?.total_orders },
           { label: t('completed_orders'), value: dashboardTiles?.completed_orders },
           { label: t('pending_orders'), value: dashboardTiles?.total_pending_orders },
-          { label: t('total_payment'), value: dashboardTiles?.total_payment },
+          { label: t('total_payment'), value: dashboardTiles?.total_payment ? '$' + dashboardTiles?.total_payment : '-' },
         ].map((item, idx) => (
           <div key={idx} className="border p-6 bg-white rounded-2xl">
             <div className="border-s-4 border-primary ps-4">

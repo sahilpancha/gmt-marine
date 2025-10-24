@@ -194,8 +194,13 @@
   "pending_orders": "Pending Orders",
   "total_revenue": "Total Revenue",
   "total_payment": "Total Payment",
+  "total_active_resellers": "Total Active Resellers",
+  "total_inactive_resellers": "Total Inactive Resellers",
+  "total_active_agents": "Total Active Agents",
+  "total_inactive_agents": "Total Inactive Agents",
   "payments": "Payments",
   "users": "Users",
+  "resellers": "Resellers",
   "deleted": "Deleted",
 
   "sidebar_product": "Product",

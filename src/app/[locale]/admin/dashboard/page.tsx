@@ -1,6 +1,7 @@
 'use client'
 
 import PieChart from '@/components/PieChart';
+import adminService from '@/services/admin-service';
 import { FormikProps } from 'formik';
 import { debounce } from 'lodash';
 import { useTranslations } from 'next-intl';
@@ -15,11 +16,16 @@ interface IDashboardTiles {
   total_orders?: number;
   completed_orders?: number;
   total_pending_orders?: number;
-  total_completed_orders?: number;
+  total_payment?: number;
+  total_users?: number,
+  active_resellers?: number,
+  inactive_resellers?: number,
+  active_agents?: number,
+  inactive_agents?: number,
   graph_data?: {
     orders?: Record<string, number>;
     payments?: Record<string, number>;
-    users?: Record<string, number>;
+    reseller?: Record<string, number>;
   };
 }
 
@@ -27,7 +33,7 @@ const staticDashboardData: IDashboardTiles = {
   total_orders: 25,
   completed_orders: 180,
   total_pending_orders: 152000,
-  total_completed_orders: 78000,
+  total_payment: 78000,
   graph_data: {
     orders: {
       "pending_orders": 78000,
@@ -38,7 +44,7 @@ const staticDashboardData: IDashboardTiles = {
       "unpaid": 620,
       "paid": 450,
     },
-    users: {
+    reseller: {
       "active": 620,
       "inactive": 450,
       "deleted": 4,
@@ -64,14 +70,41 @@ const AdminDashboard: React.FC = () => {
 
   const getDashboard = async (filter: IDashboardFilter) => {
     try {
-      // const response = await dashboardService.getAllDashboardTiles(
-      //   filter?.start_date ? DateToLocalDateString(filter?.start_date) : '',
-      //   filter?.end_date ? DateToLocalDateString(filter?.end_date) : ''
-      // );
+      const response = await adminService.getDashboardData();
+      console.log("🚀 ~ getDashboard ~ response:", response.data.data)
 
-      // if (response?.data?.status) {
-      setDashboardTiles(staticDashboardData);
-      // }
+      const data: any = response.data.data;
+      const formattedDashboardData = {
+        total_orders: data.total_orders,
+        completed_orders: data.completed_orders,
+        total_pending_orders: data.pending_orders,
+        total_payment: data.total_payment,
+        total_users: data.total_users,
+        active_resellers: data.active_resellers,
+        inactive_resellers: data.inactive_resellers,
+        active_agents: data.active_agents,
+        inactive_agents: data.inactive_agents,
+
+        graph_data: {
+          orders: {
+            pending_orders: data.graph_data.orders.pending_orders,
+            completed_orders: data.graph_data.orders.completed_orders,
+            shipped_orders: data.graph_data.orders.shipped_orders,
+          },
+          payments: {
+            unpaid: data.graph_data.payments.pending_payment,
+            paid: data.graph_data.payments.completed_payment,
+          },
+          reseller: {
+            active: data.graph_data.reseller.active,
+            inactive: data.graph_data.reseller.inactive,
+          },
+        },
+      };
+
+      if (response?.data) {
+        setDashboardTiles(formattedDashboardData);
+      }
     } catch (error: any) {
       console.error('Dashboard Fetch Error:', error?.message);
     }
@@ -99,9 +132,9 @@ const AdminDashboard: React.FC = () => {
       value,
     }));
 
-  const users_piedata =
-    dashboardTiles?.graph_data?.users &&
-    Object.entries(dashboardTiles.graph_data.users).map(([key, value]) => ({
+  const resellers_piedata =
+    dashboardTiles?.graph_data?.reseller &&
+    Object.entries(dashboardTiles.graph_data.reseller).map(([key, value]) => ({
       name: t(key),
       value,
     }));
@@ -167,19 +200,24 @@ const AdminDashboard: React.FC = () => {
       {/* Dashboard Summary Tiles */}
       <div className="grid grid-cols-4 gap-6 mb-5">
         {[
-          { label: t('total_orders'), value: dashboardTiles?.total_orders },
-          { label: t('completed_orders'), value: dashboardTiles?.completed_orders },
-          { label: t('pending_orders'), value: dashboardTiles?.total_pending_orders },
-          { label: t('total_completed_orders'), value: dashboardTiles?.total_completed_orders },
+          { label: t('total_orders'), value: dashboardTiles?.total_orders ?? '-' },
+          { label: t('completed_orders'), value: dashboardTiles?.completed_orders ?? '-' },
+          { label: t('pending_orders'), value: dashboardTiles?.total_pending_orders ?? '-' },
+          { label: t('total_revenue'), value: dashboardTiles?.total_payment ? '$' + dashboardTiles.total_payment : '-' },
+          { label: t('total_active_resellers'), value: dashboardTiles?.active_resellers ?? '-' },
+          { label: t('total_inactive_resellers'), value: dashboardTiles?.inactive_resellers ?? '-' },
+          { label: t('total_active_agents'), value: dashboardTiles?.active_agents ?? '-' },
+          { label: t('total_inactive_agents'), value: dashboardTiles?.inactive_agents ?? '-' },
         ].map((item, idx) => (
           <div key={idx} className="border p-6 bg-white rounded-2xl">
             <div className="border-s-4 border-primary ps-4">
               <p>{item.label}</p>
-              <h1 className="font-bold text-2xl">{item.value ?? '-'}</h1>
+              <h1 className="font-bold text-2xl">{item.value}</h1>
             </div>
           </div>
         ))}
       </div>
+
 
       {/* Charts */}
       <div className="flex w-full gap-6 my-6">
@@ -190,7 +228,7 @@ const AdminDashboard: React.FC = () => {
           <PieChart data={orders_piedata || []} subtext="" text={t('sidebar_orders')} />
         </div>
         <div className="w-1/3 border p-5 bg-white rounded-2xl">
-          <PieChart data={users_piedata || []} subtext="" text={t('users')} />
+          <PieChart data={resellers_piedata || []} subtext="" text={t('resellers')} />
         </div>
       </div>
     </>
