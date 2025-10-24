@@ -43,6 +43,9 @@ const deleteAgent = async (id: number): Promise<AxiosResponse<ApiResponseModel<a
 const getCountryAgent = async (): Promise<AxiosResponse<ApiResponseModel<any>>> =>
     httpService.get<ApiResponseModel<any>>(`${endPointBaseURL}/get-country-agent`);
 
+const getDashboardData = async (): Promise<AxiosResponse<ApiResponseModel<any>>> =>
+    httpService.get<ApiResponseModel<any>>(`${endPointBaseURL}/dashboard`);
+
 export default {
     addAgent,
     updateAgent,
@@ -51,5 +54,6 @@ export default {
     deleteAgent,
     getCountryAgent,
     getAllAgent,
-    getAllReseller
+    getAllReseller,
+    getDashboardData
 };

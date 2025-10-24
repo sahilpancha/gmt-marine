@@ -1,6 +1,7 @@
 'use client'
 
 import PieChart from '@/components/PieChart';
+import resellerService from '@/services/reseller-service';
 import { FormikProps } from 'formik';
 import { debounce } from 'lodash';
 import { useTranslations } from 'next-intl';
@@ -15,7 +16,7 @@ interface IDashboardTiles {
   total_orders?: number;
   completed_orders?: number;
   total_pending_orders?: number;
-  total_completed_orders?: number;
+  total_payment?: number;
   graph_data?: {
     orders?: Record<string, number>;
     payments?: Record<string, number>;
@@ -27,7 +28,7 @@ const staticDashboardData: IDashboardTiles = {
   total_orders: 25,
   completed_orders: 180,
   total_pending_orders: 152000,
-  total_completed_orders: 78000,
+  total_payment: 78000,
   graph_data: {
     orders: {
       "pending_orders": 78000,
@@ -59,14 +60,31 @@ const AdminDashboard: React.FC = () => {
 
   const getDashboard = async (filter: IDashboardFilter) => {
     try {
-      // const response = await dashboardService.getAllDashboardTiles(
-      //   filter?.start_date ? DateToLocalDateString(filter?.start_date) : '',
-      //   filter?.end_date ? DateToLocalDateString(filter?.end_date) : ''
-      // );
+      const response = await resellerService.getDashboardData();
+      console.log("🚀 ~ getDashboard ~ response:", response.data.data)
 
-      // if (response?.data?.status) {
-      setDashboardTiles(staticDashboardData);
-      // }
+      const data: any = response.data.data;
+      const formattedDashboardData = {
+        total_orders: data.total_orders,
+        completed_orders: data.completed_orders,
+        total_pending_orders: data.pending_orders,
+        total_payment: data.total_payment,
+        graph_data: {
+          orders: {
+            pending_orders: data.graph_data.orders.pending_orders,
+            completed_orders: data.graph_data.orders.completed_orders,
+            shipped_orders: data.graph_data.orders.shipped_orders,
+          },
+          payments: {
+            unpaid: data.graph_data.payments.pending_payment,
+            paid: data.graph_data.payments.completed_payment,
+          },
+        },
+      };
+
+      if (response?.data) {
+        setDashboardTiles(formattedDashboardData);
+      }
     } catch (error: any) {
       console.error('Dashboard Fetch Error:', error?.message);
     }
@@ -158,7 +176,7 @@ const AdminDashboard: React.FC = () => {
           { label: t('total_orders'), value: dashboardTiles?.total_orders },
           { label: t('completed_orders'), value: dashboardTiles?.completed_orders },
           { label: t('pending_orders'), value: dashboardTiles?.total_pending_orders },
-          { label: t('total_completed_orders'), value: dashboardTiles?.total_completed_orders },
+          { label: t('total_payment'), value: dashboardTiles?.total_payment },
         ].map((item, idx) => (
           <div key={idx} className="border p-6 bg-white rounded-2xl">
             <div className="border-s-4 border-primary ps-4">

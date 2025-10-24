@@ -182,7 +182,7 @@
   "shipped_orders": "Commandes expédiées",
   "completed_orders": "Commandes terminées",
   "pending_orders": "Commandes en attente",
-  "total_completed_orders": "Total des paiements terminés",
+  "total_revenue": "Revenu total",
   "payments": "Paiements",
   "users": "Utilisateurs",
   "deleted": "Supprimé",

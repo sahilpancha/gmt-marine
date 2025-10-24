@@ -526,17 +526,18 @@ const AddProduct = () => {
                           </div>
                           <div className="flex flex-col items-end gap-2">
                             <IoMdClose className='text-xl text-danger cursor-pointer' onClick={() => {
-                              setSelectedType('cartoons')
+                              setSelectedType('cartoons');
+                              setPreQuantity(1);
                               removeBox(b.id)
                             }} />
                             <div className="flex items-center gap-2">
                               <CounterInput
                                 value={b.quantity}
                                 onChange={(v) => {
-                                  const newQty = Math.max(1, v);
+                                  const newQty = selectedType === 'pices' ? Math.max(240, v) : Math.max(1, v);
                                   setBoxes(prev => prev.map(pb => pb.id === b.id ? { ...pb, quantity: newQty, total_pieces: newQty * piecesPerBox } : pb));
                                 }}
-                                min={1}
+                                min={(selectedType && selectedType === 'pieces') ? 240 : 1}
                               />
                             </div>
                             <p>{(selectedType && selectedType === 'pieces') ? 'Pieces' : 'Cartoons'}</p>

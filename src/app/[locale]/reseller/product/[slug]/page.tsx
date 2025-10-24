@@ -202,28 +202,7 @@ const AddProduct = () => {
   return (
     <div className='grid grid-cols-6 md:grid-cols-12 gap-6 md:gap-4 justify-center p-4'>
       <div className="col-span-6 md:col-span-6">
-        {/* <div className="relative">
-          <Image
-            alt="Product image"
-            className="object-contain rounded-[20px]"
-            height="100%"
-            src={product?.secondary_image ? (process.env.NEXT_IMAGE_URL + product?.secondary_image) : ''}
-            width="100%"
-          />
-          <div className="absolute z-10 -bottom-[70px] left-[100px] w-[50%] h-[40%]">
-            <div className='h-[300px] w-[400px]'>
-              <Image
-                alt="Product image"
-                className="object-contain"
-                height="100%"
-                src={(selectedSize && selectedSize.image)
-                  ? (process.env.NEXT_IMAGE_URL + selectedSize.image)
-                  : (product?.primary_image ? (process.env.NEXT_IMAGE_URL + product?.primary_image) : '')}
-                width="100%"
-              />
-            </div>
-          </div>
-        </div> */}
+        
         <div className="relative w-[80%]">
           <Image
             alt="Product image"
@@ -245,115 +224,7 @@ const AddProduct = () => {
           </div>
         </div>
       </div>
-      {/* <div className='col-span-6 md:col-span-6'>
-        <Card
-          isBlurred
-          className="border-none bg-white/80 dark:bg-default-100/50 max-full"
-          shadow="md"
-        >
-          <CardBody className="relative">
-            <h2>{product?.name ?? 'Pulls'}</h2>
-            <p className="text-small text-text-secondary border-b-1 border-b-[#e5eee9] py-3">{product?.description ?? 'The T-Bar aluminium handle shown above features a sleek, modern cylindrical design, offering durability and a comfortable grip. Available in multiple sizes, it’s perfect for cabinets, drawers, and doors, enhancing both style and functionality.'}</p>
-            <div className="py-4">
-              <p className="mb-2 text-small">{t('select_size')}</p>
-              <div className="flex flex-wrap gap-2">
-                {sizes.map(sz => (
-                  <button
-                    key={sz?.id}
-                    onClick={() => setSelectedSize(sz)}
-                    className={`px-3 py-1 rounded-md border w-[170px] ${selectedSize?.id === sz?.id ? 'border-primary bg-primary/20' : 'border-gray-300 bg-white/50'}`}
-                  >
-                    {convertlbhValue(sz?.length, sz?.width, sz?.height)}
-                  </button>
-                ))}
-              </div>
-            </div>
 
-            <div>
-              <div className="flex flex-wrap gap-2 items-center">
-                <Select
-                  className="max-w-xs"
-                  label={t('select_finish')}
-                  placeholder={t('select_finish')}
-                  labelPlacement='outside'
-                  selectedKeys={selectedColor}
-                  variant="bordered"
-                  onChange={(e) => setSelectedColor && setSelectedColor(e.target.value)}
-                >
-                  {finishes.map((finish) => (
-                    <SelectItem key={finish.id}>{finish.name}</SelectItem>
-                  ))}
-                </Select>
-              </div>
-            </div>
-
-            <div className="flex justify-between items-end py-4">
-              <div>
-                <div className="text-small text-text-secondary">{t('unit_price')}</div>
-                <div className="font-medium">${unitPrice.toFixed(2)}</div>
-                <div className="text-small text-text-secondary">{t('pieces_per_carton')}</div>
-                <div className="font-medium">{piecesPerBox}</div>
-              </div>
-              <div className="flex flex-col gap-3">
-
-                <Tabs
-                  aria-label="Select Qty Type"
-                  selectedKey={selectedType}
-                  onSelectionChange={(key) => {
-                    const value = key.toString();
-                    console.log("🚀 ~ preQuantity:", preQuantity);
-
-                    if (value === 'pieces' && preQuantity) {
-                      const finalPiece = preQuantity * 240;
-                      setPreQuantity(finalPiece);
-                    } else if (value === 'cartoons' && preQuantity) {
-                      const finalPiece = preQuantity / 240;
-                      setPreQuantity(finalPiece);
-                    }
-
-                    setSelectedType(value);
-                    console.log("🚀 ~ selectedType:", value);
-                  }}
-                  variant="bordered"
-                  color="primary"
-                >
-                  {qtyType.map((type) => (
-                    <Tab key={type.value} title={type.title} />
-                  ))}
-                </Tabs>
-
-                <div className="flex justify-between items-center gap-2">
-                  <CounterInput
-                    value={preQuantity}
-                    onChange={(v) => {
-                      console.log("🚀 ~ v:", v)
-                      setPreQuantity(Math.max(1, v))
-                    }}
-                    min={(selectedType && selectedType === 'pieces') ? 240 : 1}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="flex gap-2 items-center">
-              <div className="flex items-center gap-3">
-                <Button color="primary" variant="shadow" onClick={createCarton} isDisabled={!selectedSize || !selectedColor}>
-                  {t('create_carton')}
-                </Button>
-              </div>
-              <div>
-                <div className="text-small text-text-secondary">
-                  {selectedSize ? `${t('selected_size')}: ${convertlbhValue(selectedSize.length, selectedSize.width, selectedSize.height)}` : t('no_size')}
-                </div>
-                <div className="text-small text-text-secondary">
-                  {(selectedColor && selectedColor != '0') ? `${t('selected_finish')}: ${finishes?.find(f => f.id == selectedColor)?.name}` : t('no_finish')}
-                </div>
-              </div>
-            </div>
-          </CardBody>
-        </Card>
-
-      </div> */}
       <div className="col-span-6 md:col-span-6">
         <Card
           isBlurred
@@ -527,16 +398,17 @@ const AddProduct = () => {
                           <div className="flex flex-col items-end gap-2">
                             <IoMdClose className='text-xl text-danger cursor-pointer' onClick={() => {
                               setSelectedType('cartoons')
+                              setPreQuantity(1);
                               removeBox(b.id)
                             }} />
                             <div className="flex items-center gap-2">
                               <CounterInput
                                 value={b.quantity}
                                 onChange={(v) => {
-                                  const newQty = Math.max(1, v);
+                                  const newQty = selectedType === 'pices' ? Math.max(240, v) : Math.max(1, v);
                                   setBoxes(prev => prev.map(pb => pb.id === b.id ? { ...pb, quantity: newQty, total_pieces: newQty * piecesPerBox } : pb));
                                 }}
-                                min={1}
+                                min={(selectedType && selectedType === 'pieces') ? 240 : 1}
                               />
                             </div>
                             <p>{(selectedType && selectedType === 'pieces') ? 'Pieces' : 'Cartoons'}</p>

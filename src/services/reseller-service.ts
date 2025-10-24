@@ -34,11 +34,15 @@ const updateResellerStatus = async (id: number, requestBody: ResellerStatus): Pr
 const deleteReseller = async (id: number): Promise<AxiosResponse<ApiResponseModel<any>>> =>
     httpService.delete<ApiResponseModel<any>>(`${endPointBaseURL}/${id}`);
 
+const getDashboardData = async (): Promise<AxiosResponse<ApiResponseModel<any>>> =>
+    httpService.get<ApiResponseModel<any>>(`${endPointBaseURL}/dashboard`);
+
 export default {
     signup,
     updateReseller,
     getAllReseller,
     getSearchedResellers,
     updateResellerStatus,
-    deleteReseller
+    deleteReseller,
+    getDashboardData
 };

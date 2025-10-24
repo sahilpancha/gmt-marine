@@ -12,11 +12,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
     const router = useRouter();
     return (
         <Provider store={store}>
-            <WhatsAppButton />
             <Toaster position="bottom-right" />
             <HeroUIProvider navigate={router.push}>
                 <Next13ProgressBar height="5px" color="#8DC84B" options={{ showSpinner: false }} showOnShallow />
                 {children}
+                <WhatsAppButton />
             </HeroUIProvider>
         </Provider>
     );

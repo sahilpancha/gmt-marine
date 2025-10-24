@@ -58,6 +58,7 @@ axios.interceptors.request.use(
         return config;
     },
     (error: AxiosError) => {
+        
         hideLoader();
         switch (error?.response?.status) {
             case HttpStatusCode.BadRequest:

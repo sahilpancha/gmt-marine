@@ -182,7 +182,7 @@
   "shipped_orders": "Gönderilen Siparişler",
   "completed_orders": "Tamamlanan Siparişler",
   "pending_orders": "Bekleyen Siparişler",
-  "total_completed_orders": "Toplam Tamamlanan Ödeme",
+  "total_revenue": "Toplam Gelir",
   "payments": "Ödemeler",
   "users": "Kullanıcılar",
   "deleted": "Silindi",

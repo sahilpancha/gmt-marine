@@ -862,53 +862,74 @@ export default function AboutPage() {
             <section className="py-24" style={{ backgroundColor: "#FFFBEB" }}>
                 <div className="max-w-7xl mx-auto px-6 md:px-8">
 
-                    <motion.div {...sectionFade(0.08)} className="mb-12">
-                        <h2 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-6 text-center">
-                            {t("solution_title")}
-                        </h2>
-
-
-                        <div className="max-w-7xl mb-8">
-                            <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
-                                {t("solution_para_1")}
-                            </p>
-
-                            <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
-                                {t("solution_para_2")}
-                            </p>
-
-                            <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
-                                {t("solution_para_3")}
-                            </p>
-
-                            <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
-                                {t("solution_para_4")}
-                            </p>
-
-                            {/* <p className="text-gray-700 leading-relaxed mb-6 sm:text-lg">
-                                {t("slow_philosophy_approach")}
-                            </p> */}
-                        </div>
-                    </motion.div>
-
+                    <h2 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-6 text-center">
+                        {t("solution_title")}
+                    </h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
                         {/* Image (now on left) */}
                         <motion.div {...sectionFade(0.05)} className="order-2">
                             <div className="p-10">
-                                 <Image
-                                    src="/dima_handle_solution.jpg"
+                                <Image
+                                    src="/dima-handle-solution-main.jpg"
                                     alt="dima handle vision"
                                     width={700}
                                     height={300}
-                                    className="rounded-2xl shadow-xl object-contain w-full h-125"
+                                    className="rounded-2xl shadow-xl object-contain w-full h-auto"
                                 />
                             </div>
                         </motion.div>
 
                         {/* Text (now on right) */}
-                        <motion.div {...sectionFade(0.05)} className="order-1 mt-10">
+                        <motion.div {...sectionFade(0.08)} >
+
+                            <div className="max-w-7xl mb-8">
+                                <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
+                                    {t("solution_para_1")}
+                                </p>
+
+                                <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
+                                    {t("solution_para_2")}
+                                </p>
+
+                                <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
+                                    {t("solution_para_3")}
+                                </p>
+
+                                <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
+                                    {t("solution_para_4")}
+                                </p>
+
+                                {/* <p className="text-gray-700 leading-relaxed mb-6 sm:text-lg">
+                                {t("slow_philosophy_approach")}
+                            </p> */}
+                            </div>
+                        </motion.div>
+
+
+                    </div>
+
+
+
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        {/* Image (now on left) */}
+                        <motion.div {...sectionFade(0.05)} className="order-1">
+                            <div className="p-10">
+                                <Image
+                                    src="/screw_2.jpg"
+                                    alt="dima handle vision"
+                                    width={700}
+                                    height={300}
+                                    className="rounded-2xl shadow-xl object-contain w-full h-auto"
+                                />
+                            </div>
+                        </motion.div>
+
+                        {/* Text (now on right) */}
+                        <motion.div {...sectionFade(0.05)} className="order-2 mt-10">
 
                             {/* Intro Paragraph */}
                             <div className="bg-white rounded-2xl shadow-md p-10 mb-6">
@@ -919,28 +940,8 @@ export default function AboutPage() {
                                 <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                                     {t("solution_first_section_description")}
                                 </p>
-
                             </div>
 
-                        </motion.div>
-                    </div>
-
-                    <div className="grid grid-cols-1">
-
-                        {/* <motion.div {...sectionFade(0.18)} className="max-w-12xl mb-4">
-                            <div className="bg-white rounded-2xl shadow-md p-8 mb-6">
-                                <h3 className="text-2xl font-bold text-emerald-800 mb-6">
-                                    {t("solution_first_section_title")}
-                                </h3>
-
-                                <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
-                                    {t("solution_first_section_description")}
-                                </p>
-
-                            </div>
-                        </motion.div> */}
-
-                        <motion.div {...sectionFade(0.18)} className="max-w-12xl mb-4">
                             <div className="bg-white rounded-2xl shadow-md p-8 mb-6">
                                 <h3 className="text-2xl font-bold text-emerald-800 mb-6">
                                     {t("solution_second_section_title")}
@@ -949,9 +950,14 @@ export default function AboutPage() {
                                 <p className="text-gray-700 leading-relaxed mb-4 sm:text-lg">
                                     {t("solution_second_section_description")}
                                 </p>
-
                             </div>
+
                         </motion.div>
+
+
+                    </div>
+
+                    <div className="grid grid-cols-1">
 
                         <motion.div {...sectionFade(0.18)} className="max-w-12xl mb-4">
                             <div className="bg-white rounded-2xl shadow-md p-8 mb-6">
@@ -982,47 +988,72 @@ export default function AboutPage() {
 
                     </div>
 
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        {/* Image (now on left) */}
+                        <motion.div {...sectionFade(0.05)} className="order-2">
+                            <div className="p-10">
+                                <Image
+                                    src="/proof-of-certified-details.jpg"
+                                    alt="dima handle vision"
+                                    width={700}
+                                    height={300}
+                                    className="rounded-2xl shadow-xl object-contain w-full h-auto"
+                                />
+                            </div>
+                        </motion.div>
+
+                        {/* Text (now on right) */}
+                        <motion.div {...sectionFade(0.05)} className="order-1 ">
+
+                            <div className="bg-white rounded-2xl shadow-md p-6 my-8 border-t-4 border-emerald-600">
+                                <div className="mb-4 border-b border-emerald-200">
+                                    <p className="text-emerald-700 font-semibold mb-2 sm:text-lg">
+                                        {t("solution_certification_card_1_title")}
+                                    </p>
+                                </div>
+                                <div >
+                                    <p className="text-emerald-600 text-sm leading-relaxed sm:text-lg">
+                                        {t("solution_certification_card_1_description")}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="bg-white my-8 rounded-2xl shadow-md p-6 border-t-4 border-emerald-600">
+                                <div className="mb-4 border-b border-emerald-200">
+                                    <p className="text-emerald-700 font-semibold mb-2 sm:text-lg">
+                                        {t("solution_certification_card_2_title")}
+                                    </p>
+                                </div>
+                                <div >
+                                    <p className="text-emerald-600 text-sm leading-relaxed sm:text-lg">
+                                        {t("solution_certification_card_2_description")}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="bg-white my-8 rounded-2xl shadow-md p-6 border-t-4 border-emerald-600">
+                                <div className="mb-4 border-b border-emerald-200">
+                                    <p className="text-emerald-700 font-semibold mb-2 sm:text-lg">
+                                        {t("solution_certification_card_3_title")}
+                                    </p>
+                                </div>
+                                <div >
+                                    <p className="text-emerald-600 text-sm leading-relaxed sm:text-lg">
+                                        {t("solution_certification_card_3_description")}
+                                    </p>
+                                </div>
+                            </div>
+
+                        </motion.div>
+
+
+                    </div>
+
 
 
                     <motion.div {...sectionFade(0.14)} className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                        <div className="bg-white rounded-2xl shadow-md p-6 border-t-4 border-emerald-600">
-                            <div className="mb-4 border-b border-emerald-200">
-                                <p className="text-emerald-700 font-semibold mb-2 sm:text-lg">
-                                    {t("solution_certification_card_1_title")}
-                                </p>
-                            </div>
-                            <div >
-                                <p className="text-emerald-600 text-sm leading-relaxed sm:text-lg">
-                                    {t("solution_certification_card_1_description")}
-                                </p>
-                            </div>
-                        </div>
 
-                        <div className="bg-white rounded-2xl shadow-md p-6 border-t-4 border-emerald-600">
-                            <div className="mb-4 border-b border-emerald-200">
-                                <p className="text-emerald-700 font-semibold mb-2 sm:text-lg">
-                                    {t("solution_certification_card_2_title")}
-                                </p>
-                            </div>
-                            <div >
-                                <p className="text-emerald-600 text-sm leading-relaxed sm:text-lg">
-                                    {t("solution_certification_card_2_description")}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="bg-white rounded-2xl shadow-md p-6 border-t-4 border-emerald-600">
-                            <div className="mb-4 border-b border-emerald-200">
-                                <p className="text-emerald-700 font-semibold mb-2 sm:text-lg">
-                                    {t("solution_certification_card_3_title")}
-                                </p>
-                            </div>
-                            <div >
-                                <p className="text-emerald-600 text-sm leading-relaxed sm:text-lg">
-                                    {t("solution_certification_card_3_description")}
-                                </p>
-                            </div>
-                        </div>
                     </motion.div>
 
                     <div className="grid grid-cols-1">
