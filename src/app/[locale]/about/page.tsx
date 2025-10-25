@@ -7,7 +7,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Card, CardBody, CardHeader, Button } from "@heroui/react";
-import { MdCancel, MdCheckCircle } from "react-icons/md";
+import {  MdCheckCircle } from "react-icons/md";
+import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { useParams } from "next/navigation";
 
 const sectionFade = (delay = 0) => ({
@@ -386,7 +387,11 @@ export default function AboutPage() {
                                         "broken_problem_4",
                                     ].map((key) => (
                                         <li key={key} className="flex items-start gap-3">
-                                            <MdCancel className="text-red-600 mt-1 w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
+                                            {/* <MdCancel className="text-red-600 mt-1 w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" /> */}
+                                            {/* <MdCheckCircle className="w-6 h-6 text-green-600 mt-1" /> */}
+                                            <IoMdCheckmarkCircleOutline 
+                                                className="w-5 h-5 sm:w-6 sm:h-6 text-green-600 flex-shrink-0"
+                                            />
                                             <span className="text-sm sm:text-lg leading-relaxed">{t(key)}</span>
                                         </li>
                                     ))}
@@ -476,7 +481,7 @@ export default function AboutPage() {
             </section> */}
 
             {/* TOXIC REALITIES NEW SECTION */}
-            <section className="py-24">
+            <section className="py-24 bg-[#F7F3EE]">
                 <div className="max-w-7xl mx-auto px-6 md:px-8">
                     <motion.div {...sectionFade(0.08)}>
                         <h2 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-4">
@@ -488,7 +493,7 @@ export default function AboutPage() {
 
                             {/* Image (now on left) */}
                             <motion.div {...sectionFade(0.05)} className="order-1">
-                                <div className="p-10">
+                                <div className="p-15">
                                     <Image
                                         src="/toxic_realities.jpg"
                                         alt="dima handle vision"
@@ -501,26 +506,57 @@ export default function AboutPage() {
 
                             <motion.div className="order-2">
                                 {/* <ul className="grid md:grid-cols-2 gap-8 text-gray-700 mt-6"> */}
-                                <ul className="p-20">
+                                <ul className="">
                                     {/* Toxic Issue 1 */}
-                                    <li className="flex items-start gap-3 mb-5">
-                                        <MdCancel className="text-red-600 mt-1 w-6 h-6 flex-shrink-0" />
-                                        <div>
+                                    <li className="flex items-start  ">
+                                        {/* <MdCancel className="text-red-600 mt-1 w-6 h-6 flex-shrink-0" /> */}
+                                        {/* <MdCheckCircle
+                                            className="w-5 h-5 sm:w-6 sm:h-6 text-green-600 flex-shrink-0"
+                                        /> */}
+
+                                        <div className="bg-white my-8 rounded-2xl shadow-md p-6 border-t-4 border-emerald-600">
+                                            <div className="mb-4 border-b border-emerald-200">
+                                                <p className="text-emerald-700 font-semibold mb-2 sm:text-lg">
+                                                    {t("toxic_issue_1_title")}
+                                                </p>
+                                            </div>
+                                            <div >
+                                                <p className="text-emerald-600 text-sm leading-relaxed sm:text-lg">
+                                                    {t("toxic_issue_1_text")}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        {/* <div>
                                             <strong className="block text-gray-900 mb-1 sm:text-lg">
                                                 {t("toxic_issue_1_title")}
                                             </strong>
                                             <p className="leading-relaxed sm:text-lg">{t("toxic_issue_1_text")}</p>
-                                        </div>
+                                        </div> */}
                                     </li>
 
                                     {/* Toxic Issue 2 */}
-                                    <li className="flex items-start gap-3">
-                                        <MdCancel className="text-red-600 mt-1 w-6 h-6 flex-shrink-0" />
-                                        <div>
+                                    <li className="flex items-start ">
+                                        {/* <MdCancel className="text-red-600 mt-1 w-6 h-6 flex-shrink-0" /> */}
+                                        {/* <MdCheckCircle
+                                            className="w-5 h-5 sm:w-6 sm:h-6 text-green-600 flex-shrink-0"
+                                        /> */}
+                                        {/* <div>
                                             <strong className="block text-gray-900 mb-1 sm:text-lg">
                                                 {t("toxic_issue_2_title")}
                                             </strong>
                                             <p className="sm:text-lg leading-relaxed">{t("toxic_issue_2_text")}</p>
+                                        </div> */}
+                                        <div className="bg-white my-8 rounded-2xl shadow-md p-6 border-t-4 border-emerald-600">
+                                            <div className="mb-4 border-b border-emerald-200">
+                                                <p className="text-emerald-700 font-semibold mb-2 sm:text-lg">
+                                                    {t("toxic_issue_2_title")}
+                                                </p>
+                                            </div>
+                                            <div >
+                                                <p className="text-emerald-600 text-sm leading-relaxed sm:text-lg">
+                                                    {t("toxic_issue_2_text")}
+                                                </p>
+                                            </div>
                                         </div>
                                     </li>
                                 </ul>
