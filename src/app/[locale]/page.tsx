@@ -1,5 +1,6 @@
 import CardExamples from '@/components/CardExamples';
 import { AnimatedCounter } from '@/components/home/AnimatedCounter';
+import BannerSlider from '@/components/home/banner';
 import Partner from '@/components/home/Partner';
 import WandC from '@/components/home/WandC';
 import InspirationSection from '@/components/InspirationSection';
@@ -15,65 +16,54 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     const WA_NUMBER = '905XXXXXXXXX';
     const WA_URL = `https://wa.me/${WA_NUMBER}?text=Hello%20Dima%20Handle%20—%20I%20want%20B2B%20pricing`;
 
+    const bannerData = {
+        data: [
+            {
+                id: 1,
+                banner: "/main-bg-new.png",
+                mobileBanner: "/img/banner1-mobile.jpg",
+                title: "Discover the New Collection",
+                description: "Trendy styles for every season.",
+                textColor: "#FFFFFF",
+            },
+            {
+                id: 2,
+                banner: "/hander.png",
+                mobileBanner: "/img/banner2-mobile.jpg",
+                title: "Upgrade Your Look",
+                description: "Get 30% off on accessories today!",
+                textColor: "#FFD700",
+            },
+            {
+                id: 3,
+                banner: "/dima-handle-solution-main.jpg",
+                mobileBanner: "/img/banner3-mobile.jpg",
+                title: "Exclusive Deals Await You",
+                description: "Shop now and enjoy free shipping.",
+                textColor: "#FFFFFF",
+            },
+        ],
+    };
+
+
     return (
         <>
-            {/* Hero */}
-            {/* <section id="home" className="relative w-full h-[565px] bg-cover bg-center  flex items-center"
-                style={{ backgroundImage: "url('/main_bg_with_logo.png')" }}>
-                <div className="absolute inset-0" style={{ background: "rgb(0 0 0 / 29%)", zIndex: 1 }}></div>
-                <div className="container grid justify-center ">
-                    <div className="relative z-10 px-6">
-
-                        <div className="flex flex-col justify-center items-center text-center lg:text-center space-y-6 opacity-0 translate-y-8 animate-[slideUp_0.8s_ease-out_0.3s_forwards] mb-15">
-                            
-
-                            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-                                {t('hero_title')}
-                            </h1>
-
-                            <p className="text-lg text-center md:text-xl text-white max-w-xl">
-                                {t('hero_sub')}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section> */}
-            <section
+            {/* <section
                 id="home"
                 className="relative group w-full h-[490px] bg-contain bg-center bg-no-repeat flex items-center justify-center"
                 style={{ backgroundImage: "url('/main-bg-new.png')" }}
             >
                 
-            </section>
-            <div
+            </section> */}
+            {/* <div
                 className="relative my-10 z-10 flex flex-col justify-center items-center text-center text-white"
             >
                 <h2 className="text-lg text-black md:text-xl  mb-6">
                     {t('hero_sub')}
                 </h2>
-            </div>
+            </div> */}
 
-            {/* Hero Section */}
-            {/* <section
-                id="home"
-                className="relative w-full h-screen flex items-center justify-center overflow-hidden"
-            >
-                <img
-                    src="/main_background.png"
-                    alt="Hero background"
-                    className="absolute inset-0 w-full h-full object-cover"
-                />
-            </section>
-
-            <section className="relative py-20 bg-white">
-                <div className="max-w-6xl mx-auto px-6 md:px-8 text-center">
-                    <h3 className="text-gray-600">
-                        {t('hero_sub')}
-                    </h3>
-                </div>
-            </section> */}
-
-
+            <BannerSlider banners={bannerData} />
 
             {/* Warranty / Certifications */}
             <WandC />

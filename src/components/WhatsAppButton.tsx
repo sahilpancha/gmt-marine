@@ -7,9 +7,9 @@ import { useSelector } from 'react-redux';
 const WhatsAppButton = () => {
   const userData = useSelector((state: any) => state?.UserData);
   
-  const ignoreRoles = ['admin', 'agent', 'reseller'];
-  const isIgnore = ignoreRoles.includes(userData.role);
-  if(isIgnore) return null;     
+  // const ignoreRoles = ['admin', 'agent', 'reseller'];
+  // const isIgnore = ignoreRoles.includes(userData.role);
+  // if(isIgnore) return null;     
   const phoneNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+905456159697';
   const message = encodeURIComponent('Hi! I would like to know more about your services.');
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;

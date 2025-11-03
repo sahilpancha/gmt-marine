@@ -70,7 +70,8 @@ export default function AboutPage() {
                         <motion.div {...sectionFade(0.2)} className="order-first md:order-last">
                             <div className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl sm:shadow-2xl w-full max-w-lg mx-auto md:max-w-none">
                                 <Image
-                                    src="/about_us_vision.jpg"
+                                    // src="/about_us_vision.jpg"
+                                    src="/handle_banner.jpg"
                                     alt="Dima Handle - sustainable hardware"
                                     width={1200}
                                     height={800}

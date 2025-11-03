@@ -1,5 +1,6 @@
 "use client";
 
+import RouteAware from "@/components/RouteAware";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import store from "@/store/store";
 import { HeroUIProvider } from "@heroui/react";
@@ -16,7 +17,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
             <HeroUIProvider navigate={router.push}>
                 <Next13ProgressBar height="5px" color="#8DC84B" options={{ showSpinner: false }} showOnShallow />
                 {children}
-                <WhatsAppButton />
+                <RouteAware hideOn={['reseller', 'admin', 'agent', 'after-signup', 'became-a-partner']}>
+                    <WhatsAppButton />
+                </RouteAware>
             </HeroUIProvider>
         </Provider>
     );

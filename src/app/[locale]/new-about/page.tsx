@@ -1,0 +1,1043 @@
+// /app/[locale]/about/page.tsx
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
+import { Card, CardBody, CardHeader, Button } from "@heroui/react";
+import { MdCheckCircle } from "react-icons/md";
+import { IoMdCheckmarkCircleOutline } from "react-icons/io";
+import { useParams } from "next/navigation";
+
+const sectionFade = (delay = 0) => ({
+    initial: { opacity: 0, y: 30 },
+    whileInView: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, delay },
+    viewport: { once: true, amount: 0.2 },
+});
+
+export default function AboutPage() {
+    const t = useTranslations();
+    const params = useParams();
+    const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
+
+    return (
+        <main className="bg-white text-gray-800">
+            {/* HERO */}
+            <section
+                className="relative overflow-hidden"
+                style={{ backgroundColor: "#FFFFFF" }}
+            >
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+                        {/* Image Section */}
+                        <motion.div {...sectionFade(0.2)} className="order-1 md:order-1">
+                            <div className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl sm:shadow-2xl w-full max-w-lg mx-auto md:max-w-none">
+                                <Image
+                                    // src="/about_us_vision.jpg"
+                                    src="/handle_banner.jpg"
+                                    alt="Dima Handle - sustainable hardware"
+                                    width={1200}
+                                    height={800}
+                                    // className="w-full h-100 object-cover"
+                                    className="object-cover w-full h-150"
+                                />
+                            </div>
+                        </motion.div>
+
+                        {/* Text Section */}
+                        <motion.div {...sectionFade(0.05)} className="space-y-6 text-center md:text-left order-2">
+                            <h1 className="text-xl sm:text-xl md:text-xl lg:text-xl  text-emerald-900 leading-tight">
+                                {t("about_page_title")}
+                            </h1>
+
+                            {/* <div className="text-base sm:text-lg md:text-xl text-gray-700  border-l-4  pl-4 md:pl-6 mx-auto md:mx-0 max-w-xl">
+                                {t("about_quote")}
+                            </div> */}
+                            <p className="mt-2 text-gray-600 text-7xl sm:text-7xl">
+                                "{t("about_quote", { default: "TRUE SUSTAINABILITY IS IN THE DETAILS" })}"
+                            </p>
+
+                            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                                In a world where the decorative hardware industry has been
+                                stuck for decades in the mire of model replication and planned
+                                obsolescence, a silent change has begun. It's led by Mr. Driss
+                                Massanou, a surface coating expert with over 25 years of
+                                experience.He observed the industry's dysfunctions and
+                                realized that the smallest, most overlooked components held
+                                the key to a truly sustainable product. This awareness, born
+                                from an obsession with detail,
+                                became the foundation for a new approach.
+                            </p>
+
+
+
+                            {/* <p className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto md:mx-0">
+                                {t("about_intro_story_p1")}
+                            </p> */}
+
+                            <div className="flex flex-col sm:flex-row sm:justify-center md:justify-start gap-4">
+                                <Button
+                                    as={Link}
+                                    href={`/${locale}/one-perfect-design`}
+                                    className="w-full sm:w-auto px-6 py-3 bg-[#437066] text-white font-semibold rounded-xl shadow-2xs transition-transform transform hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#9ED265] focus:ring-offset-2"
+                                >
+                                    {/* {t("explore_products")} */}
+                                    Become A Partner
+                                </Button>
+
+                                <Button
+                                    as={Link}
+                                    href={`/${locale}/contact`}
+                                    className="w-full sm:w-auto px-6 py-3 bg-transparent border-2 border-[#437066] text-[#1F3A13] font-semibold rounded-xl transition-transform transform hover:scale-105 hover:bg-[#437066] hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#9ED265] focus:ring-offset-2"
+                                >
+                                    {/* {t("contact_us")} */}
+                                    Learn More
+                                </Button>
+                            </div>
+                        </motion.div>
+
+
+                    </div>
+                </div>
+            </section>
+
+            {/* Born from Obsession with Detail */}
+            <section className="py-16 sm:py-20" style={{ backgroundColor: "#437066" }}>
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        {/* Image (now on left) */}
+                        <motion.div {...sectionFade(0.05)} className="order-1">
+                            <div className="sticky top-28">
+                                <Image
+                                    src="/about/born-of-obsession.png"
+                                    alt="dima handle vision"
+                                    width={700}
+                                    height={480}
+                                    className="rounded-2xl shadow-xl object-cover w-full h-120"
+                                />
+                            </div>
+                        </motion.div>
+
+                        {/* Text (now on right) */}
+                        <motion.div {...sectionFade(0.25)} className="space-y-6 text-gray-700 leading-relaxed sm:text-lg order-2">
+                            <motion.div {...sectionFade(0.15)} className="text-center mb-10">
+                                <h2 className="text-2xl max-w-3xl mx-auto leading-relaxed text-white text-left">
+                                    {/* {t("about_founder_story_title", { default: "The Founder’s Vision" })} */}
+                                    Born from Obsession with Detail
+                                </h2>
+                                <p className="text-xl max-w-3xl mx-auto leading-relaxed text-left text-white">
+                                    {/* {t("about_founder_story_sub", { default: "A journey of innovation, sustainability, and conviction." })} */}
+                                    It was this deep conviction that pushed him to master
+                                    eco-friendly coating technology and establish the complete
+                                    production chain for his first sustainable product: Dima Handle,
+                                    the world's first decorative hardware brand built on the
+                                    principle that true sustainability is in the details.
+                                </p>
+                            </motion.div>
+                        </motion.div>
+
+                    </div>
+
+                </div>
+            </section>
+
+            {/* A BROKEN SYSTEM */}
+            <section className="py-24 bg-white">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+
+                        <motion.div {...sectionFade(0.05)} className="order-1 md:order-2">
+                            <div className="sticky top-28">
+                                <Image
+                                    src="/about/broken-system.png"
+                                    alt="Fragmented production process"
+                                    width={200}
+                                    height={200}
+                                    className="rounded-2xl shadow-xl object-cover w-full h-140"
+                                />
+                            </div>
+                        </motion.div>
+
+
+                        <motion.div className="my-10">
+                            <motion.div className="py-5 text-center">
+                                <h2 className="text-3xl sm:text-4xl font-bold text-black leading-tight">
+                                    {t("broken_title")}
+                                </h2>
+
+                            </motion.div>
+                            <p className="text-xl max-w-3xl mx-auto leading-relaxed my-4">
+                                Today, the decorative hardware industry is built on a flawed premise: more is better.
+                                Manufacturers' catalogs overflow with hundreds of models, creating an illusion of choice.
+                                This overwhelming variety is then pushed down the supply chain to resellers and showrooms,
+                                who are forced to manage complex, constantly changing collections.
+                            </p>
+                            <p className="text-xl max-w-3xl mx-auto leading-relaxed">
+                                <b>But this system is fundamentally broken.</b> To offer such a wide range of products, most manufacturers
+                                rely on a chaotic and fragmented network of subcontractors for every stage of production.
+                                This fragmentation, driven by the obsession with quantity over quality, has disastrous consequences
+                                for everyone, including our reseller partners:
+                            </p>
+                        </motion.div>
+                    </div>
+                </div>
+            </section>
+
+            {/* bg-chain-image */}
+            <section
+                className="py-24 bg-white bg-[url('/about/bg-chain.png')] h-45 bg-cover bg-center bg-no-repeat"
+            >
+            </section>
+
+            {/* The Consequences of Fragmentation */}
+            <section className="py-24 bg-white">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
+
+                    {/* Title */}
+                    <motion.div className="text-center py-5">
+                        <h2 className="text-xl sm:text-xl  text-black leading-tight text-left">
+                            The Consequences of Fragmentation
+                        </h2>
+                    </motion.div>
+
+                    {/* Table layout */}
+                    <motion.div className="overflow-x-auto mt-10 ">
+
+                        <table className=" bg-[#DFECE9] w-full border border-gray-300 border-separate rounded-xl overflow-hidden text-center">
+                            <tbody>
+                                <tr className="border border-gray-300">
+                                    <td className="p-6 border border-gray-300 rounded-tl-xl text-left">
+                                        <h3 className="font-semibold mb-2 text-2xl max-w-3xl mx-auto leading-relaxed">Inconsistent Quality</h3>
+                                        <p className="text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                            With multiple subcontractors, achieving a standard quality
+                                            for details like color and finish is impossible.
+                                        </p>
+                                    </td>
+                                    <td className="p-6 border border-gray-300 rounded-tr-xl">
+                                        <h3 className="text-2xl max-w-3xl mx-auto leading-relaxed text-left">Constant Delays</h3>
+                                        <p className="text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                            With multiple subcontractors, achieving a standard quality
+                                            for details like color and finish is impossible.
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr className="border border-gray-300">
+                                    <td className="p-6 border border-gray-300 rounded-bl-xl">
+                                        <h3 className="text-2xl max-w-3xl mx-auto leading-relaxed text-left">High Costs</h3>
+                                        <p className="text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                            Inefficiency and a lack of automation drive up production costs.
+                                        </p>
+                                    </td>
+                                    <td className="p-6 border border-gray-300 rounded-br-xl">
+                                        <h3 className="text-2xl max-w-3xl mx-auto leading-relaxed text-left">Zero Innovation</h3>
+                                        <p className="text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                            The focus remains on replicating models, not on genuine improvement.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </motion.div>
+
+                    <motion.div className="text-start py-5">
+                        <p className="text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                            <b>
+                                The result is an industry that prioritizes superficial variety over true excellence.
+                            </b>
+                            This can only be fixed by a radical transformation at the source: the production itself.
+                        </p>
+                    </motion.div>
+                </div>
+            </section>
+
+            {/* TOXIC REALITIES NEW SECTION */}
+            <section className="py-24 bg-white">
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
+                    <motion.div {...sectionFade(0.08)}>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2  items-center">
+
+                            {/* Image (now on left) */}
+                            <motion.div {...sectionFade(0.05)} className="order-1">
+                                <div className="p-15">
+                                    <Image
+                                        src="/about/toxic-realities.png"
+                                        alt="dima handle vision"
+                                        width={700}
+                                        height={700}
+                                        className="rounded-2xl shadow-xl object-cover w-full h-200"
+                                    />
+                                </div>
+                            </motion.div>
+
+                            <motion.div className="order-2">
+                                {/* Table layout */}
+                                <motion.div>
+                                    <h2>
+                                        THE TOXIC REALITIES
+                                    </h2>
+                                    <p className="text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                        The greatest tragedy of this system lies in the devastating effects of its neglected details on human health and the environment:
+                                    </p>
+                                </motion.div>
+                                <motion.div className="overflow-x-auto mt-10 ">
+
+                                    <table className=" bg-[#DFECE9] w-full border border-gray-300 border-separate rounded-xl overflow-hidden text-center">
+                                        <tbody>
+                                            <tr className="border border-gray-300">
+                                                <td className="p-6 border border-gray-300 rounded-tl-xl text-left">
+                                                    <h2 className="font-semibold mb-2">Toxic Polishing Processes</h2>
+                                                    <p className="text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                                        Impossible to automate, exposing workers to metallic nanoparticles.
+                                                    </p>
+                                                </td>
+
+                                            </tr>
+                                            <tr className="border border-gray-300">
+                                                <td className="p-6 border border-gray-300 rounded-bl-xl">
+                                                    <h2 className="mb-2 text-left">The Toxic Cocktail of Electrolytic Plating</h2>
+                                                    <p className="text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                                        This outdated process involves submerging hardware in a chemical bath of heavy metals, including allergenic Nickel and carcinogenic Chrome (a Class 1 carcinogen, WHO).
+                                                        This method produces a product coated in toxins and creates highly contaminated industrial sludge.
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </motion.div>
+
+                            </motion.div>
+
+                        </div>
+                    </motion.div>
+                </div>
+            </section>
+
+            {/* THE POISSIONESS SCREW */}
+            <section className="py-24 bg-white">
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
+                    <motion.div {...sectionFade(0.08)}>
+                        <h2 className="text-3xl md:text-4xl font-bold text-[#437066] mb-4">
+                            {t("poision_screw_title")}
+                        </h2>
+                        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-2 my-5 gap-8 items-start">
+                            {/* Card 1 */}
+                            <div className="bg-[#DFECE9] rounded-xl h-100 shadow-md p-6 flex flex-col items-start">
+                                {/* Icon at top-left (normal flow, not absolute) */}
+                                <div className="w-18 h-18 bg-[#437066] rounded-full flex items-center justify-center mb-4">
+                                    <img
+                                        src="/about/screw-svg.svg"
+                                        alt="Screw Icon"
+                                        className="w-6 h-6 invert"
+                                    />
+                                </div>
+
+                                {/* Text below icon */}
+                                <p className="text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                    The clearest proof that true sustainability is in the details lies
+                                    in a component engineered to fail: the screw.
+                                </p>
+                            </div>
+
+
+
+                            {/* Card 2 */}
+                            <div className="bg-[#DFECE9] rounded-xl h-100 shadow-md p-6 flex flex-col items-start">
+                                {/* Icon at top-left (normal flow, not absolute) */}
+                                <div className="w-18 h-18 bg-[#437066] rounded-full flex items-center justify-center mb-4">
+                                    <img
+                                        src="/about/water.svg"
+                                        alt="Screw Icon"
+                                        className="w-6 h-6 invert"
+                                    />
+                                </div>
+
+                                {/* Text below icon */}
+                                <p className="text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                    The market is flooded with cheap steel screws, hastily plated with Nickel, Chrome, or Zinc. This is not an accident; it's a strategy. Each screw becomes a
+                                    poisonous hive installed directly into our homes. A single kitchen can contain over a hundred.
+                                </p>
+                            </div>
+
+                            {/* Card 3 */}
+                            <div className="bg-[#DFECE9] rounded-xl h-100 shadow-md p-6 flex flex-col items-start">
+                                {/* Icon at top-left (normal flow, not absolute) */}
+                                <div className="w-18 h-18 bg-[#437066] rounded-full flex items-center justify-center mb-4">
+                                    <img
+                                        src="/about/leaf.svg"
+                                        alt="Screw Icon"
+                                        className="w-6 h-6 invert"
+                                    />
+                                </div>
+
+                                {/* Text below icon */}
+                                <p className="text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                    <b>The consequences are inevitable:</b>
+                                    The cheap plating wears off, the steel rusts,
+                                    and a toxic dust containing flakes of allergenic Nickel and carcinogenic Chrome
+                                    contaminates your clothes, food, and air. This corrosion also produces foul metallic
+                                    odors and can leach chemicals onto your belongings.
+                                </p>
+                            </div>
+
+                            {/* Card 4 */}
+                            <div className="bg-[#DFECE9] rounded-xl h-100 shadow-md p-6 flex flex-col items-start">
+                                {/* Icon at top-left (normal flow, not absolute) */}
+                                <div className="w-18 h-18 bg-[#437066] rounded-full flex items-center justify-center mb-4">
+                                    <img
+                                        src="/about/dustbin.svg"
+                                        alt="Screw Icon"
+                                        className="w-6 h-6 invert"
+                                    />
+                                </div>
+
+                                {/* Text below icon */}
+                                <p className="text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                    Once rusted, these screws cannot be recycled.
+                                    They become permanent hazardous waste. <b>The industry has turned a
+                                        simple screw into a weapon of planned obsolescence.</b>
+                                    This is the real cost of ignoring the details.
+                                </p>
+                            </div>
+                        </div>
+
+
+                        {/* SECTION DIVIDER - Economic and Environmental Trap */}
+                        <div className="grid grid-cols-1 md:grid-cols-1 gap-12 items-center">
+                            {/* Image (now on left) */}
+                            <motion.div {...sectionFade(0.05)} className="order-2">
+                                <div className="">
+                                    <Image
+                                        src="/about/poisonous-screw.png"
+                                        alt="dima handle vision"
+                                        width={700}
+                                        height={300}
+                                        className="rounded-2xl shadow-xl object-contain w-full h-auto"
+                                    />
+                                </div>
+                            </motion.div>
+                        </div>
+                    </motion.div>
+                </div>
+            </section>
+
+            {/* DIMA HANDLE SOLUTION */}
+            <section className="py-24" style={{ backgroundColor: "#FFFFF" }}>
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
+
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        <motion.div {...sectionFade(0.05)} className="order-1">
+                            <h2 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-6 items-start">
+                                {t("solution_title")}
+                            </h2>
+
+                            <p className="my-5 text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                Faced with this bleak picture, we chose a different path.
+                                Instead of multiplying flawed models, we focused on perfecting every single
+                                detail of one timeless design: the stainless steel bar pull.
+                            </p>
+
+                            <p className="text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                Our solution is built on a new philosophy for the industry, inspired by the "Slow Fashion" movement.
+                                We call it the <b>Slow Accessory Philosophy</b>. This is a commitment to quality and durability over cheap, disposable products.
+                                While other brands chase new models, we focus on perfecting the core product, offering trends only
+                                in coatings and colors.Our production process has no melting, no molds, and no high emissions.
+                            </p>
+                        </motion.div>
+
+                        {/* Image (now on left) */}
+                        <motion.div {...sectionFade(0.05)} className="order-2">
+                            <div className="p-10">
+                                <Image
+                                    src="/about/dima-handle-solution.png"
+                                    alt="dima handle vision"
+                                    width={700}
+                                    height={300}
+                                    className="rounded-2xl shadow-xl object-cover w-full h-auto"
+                                />
+                            </div>
+                        </motion.div>
+                    </div>
+                </div>
+            </section>
+
+            {/* A Revolution of Values */}
+            <section className="py-24" style={{ backgroundColor: "#FFFFF" }}>
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
+
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        <motion.div {...sectionFade(0.05)} className="order-1">
+                            <h2 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-6 items-start">
+                                A Revolution of Values
+                            </h2>
+
+                            <p className="my-5 text-gray-700 text-2xl max-w-3xl mx-auto leading-relaxed text-left">
+                                This philosophy is also a Revolution of Values.
+                                We believe new generations of consumers deserve authenticity and real value.
+                                Dima Handle meets this expectation by offering the highest quality, born from an obsession with detail,
+                                at the fairest price.
+                            </p>
+
+                            <div className="flex my-5 rounded-xl shadow-md border border-[#437066] overflow-hidden bg-white">
+                                {/* Left Colored Section (20%) */}
+                                <div className="w-1/5 bg-[#437066] flex items-center justify-center">
+                                    <img
+                                        src="/about/authenticity.svg"
+                                        alt="Screw Icon"
+                                        className="w-8 h-8 invert"
+                                    />
+                                </div>
+
+                                {/* Right Text Section (80%) */}
+                                <div className="w-4/5 p-6">
+                                    <p className="text-gray-700  text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                        <b>Authenticity</b>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="flex my-5 rounded-xl shadow-md border border-[#437066] overflow-hidden bg-white">
+                                {/* Left Colored Section (20%) */}
+                                <div className="w-1/5 bg-[#437066] flex items-center justify-center">
+                                    <img
+                                        src="/about/real-value.svg"
+                                        alt="Screw Icon"
+                                        className="w-8 h-8 invert"
+                                    />
+                                </div>
+
+                                {/* Right Text Section (80%) */}
+                                <div className="w-4/5 p-6">
+                                    <p className="text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                        <b>Real Value</b>
+                                    </p>
+                                </div>
+                            </div>
+
+
+
+                            <p className="text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                This approach is brought to life through tangible innovations, starting from the inside out.
+                            </p>
+                        </motion.div>
+
+                        {/* Image (now on left) */}
+                        <motion.div {...sectionFade(0.05)} className="order-2">
+                            <div className="p-10">
+                                <Image
+                                    src="/about/revolution-values.png"
+                                    alt="dima handle vision"
+                                    width={700}
+                                    height={300}
+                                    className="rounded-2xl shadow-xl object-contain w-75 h-100"
+                                />
+                            </div>
+                        </motion.div>
+                    </div>
+                </div>
+            </section>
+
+            <section className="py-24 bg-white">
+                {/* A 1. The Internal Assembly Screw */}
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        <motion.div {...sectionFade(0.05)} className="order-1 md:order-1">
+                            <div className="sticky top-28">
+                                <Image
+                                    src="/about/internal-screw.png"
+                                    alt="Fragmented production process"
+                                    width={200}
+                                    height={200}
+                                    className="rounded-2xl shadow-xl object-cover w-100 h-100"
+                                />
+                            </div>
+                        </motion.div>
+
+                        <motion.div className="my-10 order-2">
+                            <motion.div className="py-5 items-start">
+                                <p className="text-3xl sm:text-3xl  text-black  max-w-3xl mx-auto leading-relaxed text-left ">
+                                    1. The Internal Assembly Screw
+                                </p>
+
+                            </motion.div>
+                            <p className="text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                Our revolution begins with a detail most manufacturers
+                                ignore because it's hidden: the internal screw that holds the handle together.
+                                While others use a cheap steel screw prone to corrosion, we developed and patented a specialized,
+                                aerospace-grade aluminum assembly screw. Its unique treatment ensures it will never loosen or corrode.
+                            </p>
+
+                            <div className="flex my-5 rounded-xl shadow-md border bg-[#C4D6D2] border-[#437066] overflow-hidden">
+                                {/* Left Colored Section (20%) */}
+                                <div className="w-1/5  flex items-center justify-center">
+                                    <img
+                                        src="/about/authenticity.svg"
+                                        alt="Screw Icon"
+                                        className="w-8 h-8"
+                                    />
+                                </div>
+
+                                {/* Right Text Section (80%) */}
+                                <div className="w-4/5 p-2">
+                                    <p className=" text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left">
+                                        We perfected this invisible component because, for us, true sustainability leaves no detail behind.
+                                    </p>
+                                </div>
+                            </div>
+                        </motion.div>
+
+                    </div>
+                </div>
+
+                {/* A 2.  The Mounting Screw System: A World-First in Convenience and Durability */}
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        <motion.div {...sectionFade(0.05)} className="order-2 md:order-2">
+                            <div className="sticky top-28">
+                                <Image
+                                    src="/about/mounting-screw-system.png"
+                                    alt="Fragmented production process"
+                                    width={200}
+                                    height={200}
+                                    className="rounded-2xl shadow-xl object-cover w-100 h-100"
+                                />
+                            </div>
+                        </motion.div>
+
+                        <motion.div className="my-10 order-1">
+                            <motion.div className="py-5 items-start">
+                                <p className="text-2xl sm:text-3xl  text-black ">
+                                    2. The Mounting Screw System: A World-First in Convenience and Durability
+                                </p>
+
+                            </motion.div>
+                            <p className="text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left my-5">
+                                Next, we tackled the screws you can see.
+                                We are the first and only manufacturer in the world to provide 100% aluminum
+                                mounting screws, guaranteed against corrosion for the life of the product.
+                                But we didn't stop there. With every handle, we provide four screws, not two: a pair
+                                of 25mm and a pair of 45mm screws. This ensures our handles can be installed perfectly
+                                on any cabinet or drawer,
+                            </p>
+
+                            <p className="text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left my-5 font-bold">
+                                regardless of thickness, without the end-user needing to search for another screw.
+                            </p>
+
+                        </motion.div>
+
+                    </div>
+                </div>
+            </section>
+
+            {/* bg-razer-image */}
+            <section
+                className="py-24 bg-white bg-[url('/about/razer-bg.png')] h-40 bg-cover bg-center bg-no-repeat"
+            >
+            </section>
+
+            {/* 3. The PVDuv Revolution – When Innovation Meets Ecology */}
+            <section className="py-24 bg-white">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
+
+                    <div className="grid grid-cols-1 md:grid-cols-1 gap-12 items-center">
+
+                        <motion.div className="my-10 order-2">
+                            <motion.div className="py-5 items-start">
+                                <p className="text-2xl sm:text-3xl  text-black ">
+                                    3. The PVDuv Revolution – When Innovation Meets Ecology
+                                </p>
+
+                            </motion.div>
+                            {/* <p className="leading-relaxed my-5 sm:text-lg text-2xl mx-auto text-left  "> */}
+                            <p className="text-gray-700 text-xl max-w-3xl leading-relaxed text-left my-5">
+                                The technological heart of this revolutionary transformation is
+                                called PVDuv (Magnetron Sputtering + UV Varnish Protection).
+                                The product of years of R&D, this technology provides a single
+                                solution to the chronic problems of the traditional industry.
+                            </p>
+
+
+                        </motion.div>
+
+                    </div>
+                </div>
+
+            </section>
+
+            {/* How PVDuv Works */}
+            <section className="py-24" style={{ backgroundColor: "#437066" }}>
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
+
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        <motion.div {...sectionFade(0.05)} className="order-1">
+                            <h2 className="text-2xl md:text-4xl font-bold text-white mb-6 items-start">
+                                How PVDuv Works
+                            </h2>
+
+                            <p className="text-white text-xl max-w-3xl leading-relaxed text-left my-5">
+                                The PVDuv process works on a completely different principle from electrolytic plating.
+                                Instead of toxic chemical baths, atoms extracted from noble metal targets using the magnetron
+                                sputtering method in a vacuum environment are deposited as an ultra-thin film layer onto the stainless
+                                steel surface. Then, this precious layer is protected with a special UV varnish.
+                            </p>
+
+                            <div className="flex my-5 rounded-xl shadow-md border border-white overflow-hidden ">
+                                {/* Left Colored Section (20%) */}
+                                <div className="w-1/5 flex text-2xl items-center justify-center bg-white">
+                                    1
+                                </div>
+
+                                {/* Right Text Section (80%) */}
+                                <div className="w-4/5 p-6">
+                                    <p className="text-white text-2xl">
+                                        <b>Vacuum Environment</b>
+                                    </p>
+                                    <p className="text-white text-xl max-w-3xl leading-relaxed text-left my-5">
+                                        <b>Process begins in controlled vacuum chamber</b>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="flex my-5 rounded-xl shadow-md border border-white overflow-hidden ">
+                                {/* Left Colored Section (20%) */}
+                                <div className="w-1/5 text-2xl flex items-center justify-center bg-white">
+                                    2
+                                </div>
+
+                                {/* Right Text Section (80%) */}
+                                <div className="w-4/5 p-6">
+                                    <p className="text-white text-2xl">
+                                        <b>Magnetron Sputtering</b>
+                                    </p>
+                                    <p className="text-white text-xl max-w-3xl leading-relaxed text-left my-5">
+                                        <b>Noble metal atoms extracted from targets</b>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="flex my-5 rounded-xl shadow-md border border-white overflow-hidden ">
+                                {/* Left Colored Section (20%) */}
+                                <div className="w-1/5 text-2xl flex items-center justify-center bg-white">
+                                    3
+                                </div>
+
+                                {/* Right Text Section (80%) */}
+                                <div className="w-4/5 p-6">
+                                    <p className="text-white text-2xl">
+                                        <b>Ultra-Thin Film Deposition</b>
+                                    </p>
+                                    <p className="text-white text-xl max-w-3xl leading-relaxed text-left my-5">
+                                        <b>Atoms deposited onto stainless steel surface</b>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="flex my-5 rounded-xl shadow-md border border-white overflow-hidden ">
+                                {/* Left Colored Section (20%) */}
+                                <div className="w-1/5 text-2xl flex items-center justify-center bg-white">
+                                    4
+                                </div>
+
+                                {/* Right Text Section (80%) */}
+                                <div className="w-4/5 p-6">
+                                    <p className="text-white text-2xl">
+                                        <b>UV Varnish Protection</b>
+                                    </p>
+                                    <p className="text-white text-xl max-w-3xl leading-relaxed text-left my-5">
+                                        <b>Special protective layer seals the coating</b>
+                                    </p>
+                                </div>
+                            </div>
+                        </motion.div>
+
+                        {/* Image (now on left) */}
+                        <motion.div {...sectionFade(0.05)} className="order-2">
+                            <div className="p-10">
+                                <Image
+                                    src="/about/pduv.png"
+                                    alt="dima handle vision"
+                                    width={700}
+                                    height={300}
+                                    className="rounded-2xl shadow-xl object-contain w-full h-auto"
+                                />
+                            </div>
+                        </motion.div>
+                    </div>
+                </div>
+            </section>
+
+            {/* How PVDuv Works */}
+            <section className="py-24" style={{ backgroundColor: "#FFFFFF" }}>
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
+
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        <motion.div {...sectionFade(0.05)} className="order-1">
+                            <h2 className="text-2xl md:text-4xl font-bold text-black mb-6 items-start">
+                                Mastery Through Experience
+                            </h2>
+
+                            <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
+                                This advanced technology is a complex process that requires serious investment and deep expertise.
+                                Fully automated production systems ensure consistent quality and repeatability.
+                                The dima handle team, with its years of R&D experience, has achieved perfect mastery of this technology and
+                                guarantees the same high standard in every product.
+                            </p>
+
+
+                        </motion.div>
+
+                        {/* Image (now on left) */}
+                        <motion.div {...sectionFade(0.05)} className="order-2">
+
+                            <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
+                                <h2 className="text-4xl md:text-4xl my-5  text-black  items-start">
+                                    4. The Proof: Measurable and Certified Details
+                                </h2>
+                                Our commitment is not just a story;
+                                it's backed by a <b>lifetime structural guarantee</b> and proven by rigorous,
+                                independent laboratory tests.
+                            </p>
+                        </motion.div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Insustry Leading Certifications */}
+            <section className="py-24 bg-white">
+                <div className="max-w-7xl mx-auto px-6 md:px-10 ">
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        {/* LEFT COLUMN WITH GREY BLUR BACKGROUND */}
+                        <motion.div {...sectionFade(0.05)} className="order-1 md:order-1 relative ">
+                            {/* Background overlay */}
+                            <div className="absolute inset-0  backdrop-blur-md rounded-2xl"></div>
+
+                            {/* Content (Image) */}
+                            <div className="relative flex items-center justify-center min-h-[400px]">
+                                <Image
+                                    src="/about/industry-leading-certification.png"
+                                    alt="Fragmented production process"
+                                    width={400}
+                                    height={400}
+                                    className="rounded-2xl shadow-xl object-contain h-auto w-500"
+                                />
+                            </div>
+                        </motion.div>
+
+                        <motion.div className="my-10 order-2">
+                            <motion.div className="py-5 items-start">
+                                <p className="text-3xl sm:text-3xl  text-black ">
+                                    Industry-Leading Certifications
+                                </p>
+
+                            </motion.div>
+                            <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
+                                We certify our quality with leading industry standards, including
+                            </p>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-10 mt-10">
+
+
+                                {/* Card 2 */}
+                                <div className="relative bg-white border border-gray-300 rounded-lg shadow-md pt-10 px-6 text-center">
+                                    <div className="absolute top-0 left-0 w-full h-2 bg-[#437066]" />
+                                    <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#437066] w-12 h-12 rounded-full flex items-center justify-center">
+                                        <img
+                                            src="/about/shield-check.svg"
+                                            alt="Icon"
+                                            className="w-6 h-6 invert"
+                                        />
+                                    </div>
+
+                                    {/* Card content */}
+                                    <div className="p-6 text-left">
+                                        <h3 className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">ISO 9227</h3>
+                                        <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
+                                            Extreme corrosion resistance certification
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* Card 3 */}
+                                <div className="relative bg-white border border-gray-300 rounded-lg shadow-md pt-10 px-6 text-center">
+                                    <div className="absolute top-0 left-0 w-full h-2 bg-[#437066]" />
+                                    <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#437066] w-12 h-12 rounded-full flex items-center justify-center">
+                                        <img
+                                            src="/about/flask.svg"
+                                            alt="Icon"
+                                            className="w-6 h-6 invert"
+                                        />
+                                    </div>
+
+                                    {/* Card content */}
+                                    <div className="p-6 text-left">
+                                        <h3 className="text-black text-xl max-w-3xl leading-relaxed text-left my-5  whitespace-nowrap">Solvent Rub Tests</h3>
+                                        <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
+                                            Chemical durability verification
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-10 mt-10">
+                                {/* Card 1 */}
+                                <div className="relative bg-white border border-gray-300 rounded-lg shadow-md pt-10 px-6 text-center">
+                                    <div className="absolute top-0 left-0 w-full h-2 bg-[#437066]" />
+
+                                    {/* Top Icon */}
+                                    <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#437066] w-12 h-12 rounded-full flex items-center justify-center">
+                                        <img
+                                            src="/about/leaf-2.svg"
+                                            alt="Icon"
+                                            className="w-6 h-6 invert"
+                                        />
+                                    </div>
+
+                                    {/* Card content */}
+                                    <div className="p-6 text-left">
+                                        <h3 className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">SGS Certifications</h3>
+                                        <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
+                                            100% Heavy Metal-Free, including Nickel and carcinogenic Chrome VI
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div className="flex my-5 rounded-xl p-2 bg-[#CFE2DE]  overflow-hidden">
+                                {/* Left Colored Section (20%) */}
+                                <div className="w-1/5  flex items-center justify-center">
+                                    <img
+                                        src="/about/authenticity.svg"
+                                        alt="Screw Icon"
+                                        className="w-8 h-8"
+                                    />
+                                </div>
+
+                                {/* Right Text Section (80%) */}
+                                <div className="w-4/5 p-2">
+                                    <p className="text-black">
+                                        The full details of our testing and certifications are available for review. This is what we mean by total transparency.
+                                    </p>
+                                </div>
+                            </div>
+                            <motion.div className="py-5 items-start">
+                                <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
+                                    5. The Result: An Economic and Environmental Advantage
+                                </p>
+
+                                <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
+                                    This obsession with detail transforms the consumer's economy.
+                                    A quality product built to last for 15+ years means long-term savings and minimal environmental impact.
+                                </p>
+
+                            </motion.div>
+                        </motion.div>
+
+
+
+                    </div>
+                </div>
+            </section>
+
+            <section className="py-24 bg-white">
+                {/* A 1. The Internal Assembly Screw */}
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        <motion.div {...sectionFade(0.05)} className="order-2 md:order-2">
+                            <div className="sticky top-28">
+                                <Image
+                                    src="/about/join-the-movement.png"
+                                    alt="Fragmented production process"
+                                    width={200}
+                                    height={200}
+                                    className="rounded-2xl shadow-xl object-cover w-full h-auto"
+                                />
+                            </div>
+                        </motion.div>
+
+                        <motion.div className="my-10 order-1">
+                            <motion.div className="py-5 items-start">
+                                <h2 className="text-3xl sm:text-3xl  text-black ">
+                                    JOIN THE MOVEMENT
+                                </h2>
+
+                            </motion.div>
+                            <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
+                                <b>Our Mission</b> is to help all our clients complete their
+                                production with guaranteed sustainable and eco-friendly articles.
+                                We position ourselves as the partner brand for 'green, safe, sustainable, circular' hardware,
+                                offering a single product that meets all tastes and ensures our partners can complete their
+                                production with a healthy and reliable accessory.
+                            </p>
+
+                            <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
+                                We do this by redefining industry standards.
+                                Every Dima Handle pull carries this promise to our partners:
+                                technical excellence, environmental respect, and guaranteed profitability.
+                                While competitors compromise on the details, we elevate them.
+                            </p>
+
+                            <blockquote className="text-base my-5 sm:text-lg md:text-xl text-gray-700 italic border-l-4 border-emerald-300 pl-4 md:pl-6 mx-auto md:mx-0 max-w-xl">
+                                Driss Massanou and his team have developed this technology to offer you a decisive competitive advantage.
+                                Our partners don't just sell handles – they sell the future of the industry.
+                            </blockquote>
+
+                            <h1 className="text-[#437066]">Join us. Become a Dima Handle partner.</h1>
+
+                            <div className="flex flex-col sm:flex-row sm:justify-center md:justify-start gap-4 my-5">
+                                <Button
+                                    as={Link}
+                                    href={`/${locale}/one-perfect-design`}
+                                    className="w-full sm:w-auto px-6 py-3 bg-[#437066] text-white font-semibold rounded-xl shadow-2xs transition-transform transform hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#9ED265] focus:ring-offset-2"
+                                >
+                                    Contact Us Today
+                                </Button>
+
+                                <Button
+                                    as={Link}
+                                    href={`/${locale}/contact`}
+                                    className="w-full sm:w-auto px-6 py-3 bg-transparent border-2 border-[#437066] text-[#1F3A13] font-semibold rounded-xl transition-transform transform hover:scale-105 hover:bg-[#437066] hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#9ED265] focus:ring-offset-2"
+                                >
+                                    View Product Catelog
+                                </Button>
+                            </div>
+                        </motion.div>
+
+                    </div>
+                </div>
+
+            </section>
+
+
+
+        </main>
+    );
+}
