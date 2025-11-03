@@ -333,7 +333,7 @@ export default function AboutPage() {
                         </h2>
                         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-2 my-5 gap-8 items-start">
                             {/* Card 1 */}
-                            <div className="bg-[#DFECE9] rounded-xl h-100 shadow-md p-6 flex flex-col items-start">
+                            <div className="bg-[#DFECE9] rounded-xl h-80 shadow-md p-6 flex flex-col items-start">
                                 {/* Icon at top-left (normal flow, not absolute) */}
                                 <div className="w-18 h-18 bg-[#437066] rounded-full flex items-center justify-center mb-4">
                                     <img
@@ -353,7 +353,7 @@ export default function AboutPage() {
 
 
                             {/* Card 2 */}
-                            <div className="bg-[#DFECE9] rounded-xl h-100 shadow-md p-6 flex flex-col items-start">
+                            <div className="bg-[#DFECE9] rounded-xl h-80 shadow-md p-6 flex flex-col items-start">
                                 {/* Icon at top-left (normal flow, not absolute) */}
                                 <div className="w-18 h-18 bg-[#437066] rounded-full flex items-center justify-center mb-4">
                                     <img
@@ -371,7 +371,7 @@ export default function AboutPage() {
                             </div>
 
                             {/* Card 3 */}
-                            <div className="bg-[#DFECE9] rounded-xl h-100 shadow-md p-6 flex flex-col items-start">
+                            <div className="bg-[#DFECE9] rounded-xl h-80 shadow-md p-6 flex flex-col items-start">
                                 {/* Icon at top-left (normal flow, not absolute) */}
                                 <div className="w-18 h-18 bg-[#437066] rounded-full flex items-center justify-center mb-4">
                                     <img
@@ -392,7 +392,7 @@ export default function AboutPage() {
                             </div>
 
                             {/* Card 4 */}
-                            <div className="bg-[#DFECE9] rounded-xl h-100 shadow-md p-6 flex flex-col items-start">
+                            <div className="bg-[#DFECE9] rounded-xl h-80 shadow-md p-6 flex flex-col items-start">
                                 {/* Icon at top-left (normal flow, not absolute) */}
                                 <div className="w-18 h-18 bg-[#437066] rounded-full flex items-center justify-center mb-4">
                                     <img
