@@ -780,7 +780,7 @@ export default function AboutPage() {
                                     alt="dima handle vision"
                                     width={700}
                                     height={300}
-                                    className="rounded-2xl shadow-xl object-contain w-full h-auto"
+                                    className="rounded-2xl shadow-xl object-cover w-250 h-250"
                                 />
                             </div>
                         </motion.div>

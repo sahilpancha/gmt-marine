@@ -124,6 +124,10 @@ export default function BannerSlider({ banners }: any) {
                     bulletActiveClass: "custom-bullet-active",
                 }}
                 navigation={{ nextEl: ".custom-next", prevEl: ".custom-prev" }}
+                autoplay={{
+                    delay: 10000, // 10 seconds
+                    disableOnInteraction: false, // continue autoplay after user interaction
+                }}
             >
                 {banners.data?.map((banner: any) => {
                     const mainBanner = isMobile ? banner.mobileBanner : banner.banner;

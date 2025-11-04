@@ -39,8 +39,8 @@ export default function Header({ locale }: { locale: string }) {
                     {/* Desktop Navigation */}
                     <nav className='hidden lg:flex flex-wrap gap-2 lg:gap-6 !py-3'>
                         <Link
-                            href={`/${locale}/about`}
-                            className={`text-[#000000] hover:text-primary transition-colors ${isActive('/about') ? 'font-bold text-primary' : ''
+                            href={`/${locale}/new-about`}
+                            className={`text-[#000000] hover:text-primary transition-colors ${isActive('/new-about') ? 'font-bold text-primary' : ''
                                 }`}
 
                         >
@@ -135,7 +135,7 @@ export default function Header({ locale }: { locale: string }) {
                     <div className="container pt-4 pb-4 border-t border-[#8dc84b]/20">
                         <nav className='flex flex-col gap-4'>
                             <Link
-                                href={`/${locale}/about`}
+                                href={`/${locale}/new-about`}
                                 className="text-[#000000] hover:text-primary hover:bg-[#8dc84b]/10 p-3 rounded-lg transition-all"
                                 onClick={closeMobileMenu}
                             >

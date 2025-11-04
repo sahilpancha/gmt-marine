@@ -2,6 +2,7 @@ import CardExamples from '@/components/CardExamples';
 import { AnimatedCounter } from '@/components/home/AnimatedCounter';
 import BannerSlider from '@/components/home/banner';
 import Partner from '@/components/home/Partner';
+import TrustMetrics from '@/components/home/TrustMetrics';
 import WandC from '@/components/home/WandC';
 import InspirationSection from '@/components/InspirationSection';
 import Whychooseus from '@/components/Whychooseus';
@@ -65,6 +66,27 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
             <BannerSlider banners={bannerData} />
 
+            <section id="warranty" className="pt-20 bg-gradient-to-b from-gray-50 to-white">
+                <div className="container">
+                    {/* Header Section */}
+                    <div className="text-center ">
+                        {/* <div className="inline-flex items-center px-4 py-2 bg-[#8dc84b]/10 text-[#8dc84b] rounded-full text-sm font-semibold mb-4">
+                                        🛡️ QUALITY GUARANTEE
+                                    </div> */}
+                        <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                            {t('w_header')}
+                        </h2>
+                        <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                            {t('w_sub_header')}
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            {/* New one why */}
+            <Whychooseus />
+
+
             {/* Warranty / Certifications */}
             <WandC />
 
@@ -118,8 +140,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </section> */}
 
 
-            {/* New one why */}
-            <Whychooseus />
 
 
 
@@ -259,7 +279,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
 
             {/* Trust Metrics with Animated Counters */}
-            <section id="warranty" className="py-20 bg-gradient-to-b from-gray-50 to-white">
+            {/* <section id="warranty" className="py-20 bg-gradient-to-b from-gray-50 to-white">
                 <div className="container">
 
                     <div className=" bg-white rounded-3xl p-8 border border-gray-200 shadow-lg">
@@ -283,7 +303,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                         </div>
                     </div>
                 </div>
-            </section>
+            </section> */}
+            {/* Trust Metrics Section - Modern Design */}
+            <TrustMetrics translations={{
+                years_warranty: t("years_warranty"),
+                countries_served: t("countries_served"),
+                products_installed: t("products_installed"),
+                customer_satisfaction: t("customer_satisfaction")
+            }} />
+
 
 
         </>

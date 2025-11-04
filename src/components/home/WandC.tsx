@@ -11,20 +11,19 @@ const WandC = () => {
      
     return (
         <>
-            <section id="warranty" className="py-20 bg-gradient-to-b from-gray-50 to-white">
+            {/* <section id="warranty" className="py-20 bg-gradient-to-b from-gray-50 to-white"> */}
+            <section id="warranty" className="py-20 bg-white">
                 <div className="container">
                     {/* Header Section */}
-                    <div className="text-center mb-16">
-                        {/* <div className="inline-flex items-center px-4 py-2 bg-[#8dc84b]/10 text-[#8dc84b] rounded-full text-sm font-semibold mb-4">
-                            🛡️ QUALITY GUARANTEE
-                        </div> */}
+                    {/* <div className="text-center mb-16">
+                        
                         <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
                             {t('w_header')}
                         </h2>
                         <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
                           {t('w_sub_header')}
                         </p>
-                    </div>
+                    </div> */}
 
                     {/* Main Grid - All Cards */}
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
