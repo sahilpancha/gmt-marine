@@ -34,11 +34,11 @@ const Partner = () => {
                 <div className="container flex flex-col lg:flex-row gap-10 lg:gap-16">
                     {/* Left Content */}
                     <div className='lg:flex-1'>
-                        <Card className="w-full h-[600px] col-span-12 sm:col-span-7 group overflow-hidden">
+                        <Card className="w-[439px] h-[600px] mx-auto col-span-12 sm:col-span-7 group overflow-hidden">
                             <Image
                                 removeWrapper
                                 alt="Relaxing app background"
-                                className="z-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                                className="z-0 w-full h-auto object-contain"
                                 src="/your-success.jpg"
                             />
                             {/* <CardFooter className="absolute z-10 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-gradient-to-t from-black/80 via-black/60 to-transparent backdrop-blur-sm flex-col items-start w-full p-4">
