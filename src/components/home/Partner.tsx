@@ -17,43 +17,42 @@ const Partner = () => {
         {
             title: t('partner_card3_title'),
             description: t('partner_card3_desc')
+        },
+        {
+            title: '72H Fast Delivery',
+            description: 'All orders under 5 cartons per color & size are shipped within 72 hours after confirmation — ensuring fast dispatch and reliable B2B logistics.'
+        },
+        {
+            title: 'Smart Logistics, Smarter Business',
+            description: 'Forget container stock. With Dima Handle, you order only what you need — when you need it. Our compact packaging is optimized for air shipping, giving you fast 72h delivery, low transport costs, and zero stock pressure. Your capital stays free — your business stays agile.'
         }
     ]
 
     return (
         <>
             <section id="partner" className='bg-[#202020] py-16'>
-                {/* <div className="h-30 mb-10 sm:mb-4 md:mb-2 flex flex-col justify-center">
-                    <h2 className='text-[40px] font-bold text-white'>{t('partner_title')}</h2>
-                    <p className="text-white text-lg opacity-90">{t('partner_sub')}</p>
-                </div> */}
-                <div className="h-30 mb-20 sm:mb-4 md:mb-2 flex flex-col justify-center items-center text-center">
-                    <h2 className="text-[40px] font-bold text-white">{t('partner_title')}</h2>
-                    <p className="text-white text-lg opacity-90">{t('partner_sub')}</p>
-                </div>
+
                 <div className="container flex flex-col lg:flex-row gap-10 lg:gap-16">
-                    {/* Left Content */}
-                    <div className='lg:flex-1'>
-                        <Card className="w-[439px] h-[600px] mx-auto col-span-12 sm:col-span-7 group overflow-hidden">
+
+                    <div className="lg:flex-1">
+                        <Card className="w-full h-full mx-auto overflow-hidden rounded-3xl">
                             <Image
                                 removeWrapper
                                 alt="Relaxing app background"
-                                className="z-0 w-full h-auto object-contain"
+                                className="w-full h-full object-cover object-center"
                                 src="/your-success.jpg"
                             />
-                            {/* <CardFooter className="absolute z-10 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-gradient-to-t from-black/80 via-black/60 to-transparent backdrop-blur-sm flex-col items-start w-full p-4">
-                                <p className="text-tiny text-white/80 uppercase font-bold">{t('partner_title')}</p>
-                                <h4 className="text-white font-medium text-2xl">{t('partner_sub')}</h4>
-                            </CardFooter> */}
                         </Card>
                     </div>
 
-                    {/* Right Content - Cards Grid */}
-                    <div className="lg:flex-1 grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {/* Partner Cards */}
+
+
+                    <div className="lg:flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 ">
+
                         {cards.map((partner, i) => (
                             <div
-                                className="partner-card px-6 py-8 rounded-[10px] shadow-[0_4px_15px_rgba(0,0,0,0.3)] border border-[#333] bg-[#2a2a2a] hover:bg-[#333] transition-all duration-500 cursor-pointer group relative overflow-hidden"
+                                className={`partner-card px-6 py-8 rounded-[10px] shadow-[0_4px_15px_rgba(0,0,0,0.3)] border border-[#333] bg-[#2a2a2a] hover:bg-[#333] transition-all duration-500 cursor-pointer group relative overflow-hidden
+                                    ${i === cards.length - 1 ? "md:col-span-2" : ""}`}
                                 key={i}
                                 onMouseEnter={(e) => {
                                     e.currentTarget.style.transform = 'translateY(-8px)';
@@ -88,19 +87,11 @@ const Partner = () => {
                                         {partner.description}
                                     </p>
 
-                                    {/* Learn More Link */}
-                                    {/* <div className="mt-4 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                                        <span className="text-[#8dc84b] text-sm font-medium flex items-center gap-1">
-                                            Learn more
-                                            <span className="text-xs transform group-hover:translate-x-1 transition-transform duration-300">→</span>
-                                        </span>
-                                    </div> */}
                                 </div>
                             </div>
                         ))}
 
-                        {/* MOQ Card - Special Styling */}
-                        <div
+                        {/* <div
                             className="moq-card px-6 py-8 rounded-[10px] shadow-[0_4px_15px_rgba(0,0,0,0.3)] border border-[#333] bg-gradient-to-br from-[#2a2a2a] to-[#1f1f1f] hover:from-[#8dc84b]/10 hover:to-[#1f1f1f] transition-all duration-500 cursor-pointer group relative overflow-hidden"
                             onMouseEnter={(e) => {
                                 e.currentTarget.style.transform = 'translateY(-8px) scale(1.02)';
@@ -111,7 +102,6 @@ const Partner = () => {
                                 e.currentTarget.style.boxShadow = '0 4px 15px rgba(0,0,0,0.3)';
                             }}
                         >
-                            {/* Special Icon/Emoji */}
                             <div className="text-3xl mb-4 transform group-hover:scale-110 transition-transform duration-300">
                                 📦
                             </div>
@@ -121,16 +111,14 @@ const Partner = () => {
                                     {t('moq_title')}
                                 </b>
                                 <p className="text-gray-300 text-base leading-relaxed group-hover:text-gray-200 transition-colors duration-300">
-                                    {/* Orders below 240 pcs are available via local resellers. */}
                                     {t('moq_note')}
                                 </p>
                             </div>
 
-                            {/* Special Badge */}
                             <div className="absolute top-4 right-4 bg-[#8dc84b] text-white text-xs px-2 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                                 Special Offer
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
             </section>

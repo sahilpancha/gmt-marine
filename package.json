@@ -25,6 +25,7 @@
     "formik": "^2.4.6",
     "framer-motion": "^12.23.14",
     "lodash": "^4.17.21",
+    "lucide-react": "^0.552.0",
     "moment": "^2.30.1",
     "next": "15.5.3",
     "next-intl": "^4.3.9",
@@ -40,6 +41,7 @@
     "react-phone-input-2": "^2.15.1",
     "react-redux": "^9.2.0",
     "redux-state-sync": "^3.1.4",
+    "swiper": "^12.0.3",
     "yup": "^1.7.0"
   },
   "devDependencies": {

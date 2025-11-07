@@ -1,3 +1,4 @@
+import B2BAdvantages from '@/components/BtoBAdvantages';
 import CardExamples from '@/components/CardExamples';
 import { AnimatedCounter } from '@/components/home/AnimatedCounter';
 import BannerSlider from '@/components/home/banner';
@@ -5,6 +6,7 @@ import Partner from '@/components/home/Partner';
 import TrustMetrics from '@/components/home/TrustMetrics';
 import WandC from '@/components/home/WandC';
 import InspirationSection from '@/components/InspirationSection';
+import WhyChooseDimaHandle from '@/components/whyChooseDimaHandle';
 import Whychooseus from '@/components/Whychooseus';
 import { getTranslations } from 'next-intl/server';
 
@@ -66,13 +68,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
             <BannerSlider banners={bannerData} />
 
-            <section id="warranty" className="pt-20 bg-gradient-to-b from-gray-50 to-white">
+            {/* <section id="warranty" className="pt-20 bg-gradient-to-b from-gray-50 to-white">
                 <div className="container">
-                    {/* Header Section */}
-                    <div className="text-center ">
-                        {/* <div className="inline-flex items-center px-4 py-2 bg-[#8dc84b]/10 text-[#8dc84b] rounded-full text-sm font-semibold mb-4">
-                                        🛡️ QUALITY GUARANTEE
-                                    </div> */}
+                    <div className="text-center ">    
                         <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
                             {t('w_header')}
                         </h2>
@@ -81,14 +79,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                         </p>
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             {/* New one why */}
-            <Whychooseus />
+            {/* <Whychooseus /> */}
+            <WhyChooseDimaHandle />
 
 
             {/* Warranty / Certifications */}
-            <WandC />
+            {/* <WandC /> */}
 
 
             {/* Card section */}
@@ -171,6 +170,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
             {/* Partner */}
             <Partner />
+            {/* <B2BAdvantages /> */}
 
             {/* Warranty / Certifications */}
             {/* <section id="warranty">
@@ -309,7 +309,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 years_warranty: t("years_warranty"),
                 countries_served: t("countries_served"),
                 products_installed: t("products_installed"),
-                customer_satisfaction: t("customer_satisfaction")
+                customer_satisfaction: 'Eco Friendly'
             }} />
 
 

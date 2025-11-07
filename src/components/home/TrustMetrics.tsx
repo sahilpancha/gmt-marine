@@ -5,8 +5,8 @@ import { AnimatedCounter } from "./AnimatedCounter";
 export default function TrustMetrics({ translations }: any) {
   const stats = [
     { number: "10+", label: translations.years_warranty, icon: "🛡️" },
-    { number: "50+", label: translations.countries_served, icon: "🌍" },
-    { number: "100K+", label: translations.products_installed, icon: "⚡" },
+    { number: "3+", label: translations.countries_served, icon: "🌍" },
+    { number: "500K+", label: translations.products_installed, icon: "⚡" },
     { number: "99.8%", label: translations.customer_satisfaction, icon: "⭐" },
   ];
 
