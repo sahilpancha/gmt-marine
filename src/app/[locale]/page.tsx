@@ -299,8 +299,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     </div>
                 </div>
             </section> */}
+
+            <ClientShowcase />
+
+
             {/* Trust Metrics Section - Modern Design */}
-            
             <TrustMetrics translations={{
                 years_warranty: t("years_warranty"),
                 countries_served: t("countries_served"),
@@ -308,7 +311,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 customer_satisfaction: 'Eco Friendly'
             }} />
 
-            <ClientShowcase />
 
 
 
