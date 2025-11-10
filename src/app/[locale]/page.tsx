@@ -1,13 +1,8 @@
-import B2BAdvantages from '@/components/BtoBAdvantages';
-import CardExamples from '@/components/CardExamples';
-import { AnimatedCounter } from '@/components/home/AnimatedCounter';
 import BannerSlider from '@/components/home/banner';
+import { ClientShowcase } from '@/components/home/ClientShowcase';
 import Partner from '@/components/home/Partner';
 import TrustMetrics from '@/components/home/TrustMetrics';
-import WandC from '@/components/home/WandC';
-import InspirationSection from '@/components/InspirationSection';
 import WhyChooseDimaHandle from '@/components/whyChooseDimaHandle';
-import Whychooseus from '@/components/Whychooseus';
 import { getTranslations } from 'next-intl/server';
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
@@ -305,12 +300,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 </div>
             </section> */}
             {/* Trust Metrics Section - Modern Design */}
+            
             <TrustMetrics translations={{
                 years_warranty: t("years_warranty"),
                 countries_served: t("countries_served"),
                 products_installed: t("products_installed"),
                 customer_satisfaction: 'Eco Friendly'
             }} />
+
+            <ClientShowcase />
 
 
 

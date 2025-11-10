@@ -4,10 +4,10 @@ import { AnimatedCounter } from "./AnimatedCounter";
 
 export default function TrustMetrics({ translations }: any) {
   const stats = [
-    { number: "10+", label: translations.years_warranty, icon: "🛡️" },
-    { number: "3+", label: translations.countries_served, icon: "🌍" },
-    { number: "500K+", label: translations.products_installed, icon: "⚡" },
-    { number: "99.8%", label: translations.customer_satisfaction, icon: "⭐" },
+    { number: "Life Time", label: translations.years_warranty, icon: "🛡️" },
+    { number: "48", label: 'Finishes', icon: "🎨" },
+    { number: "100%", label: 'Recyclable', icon: "♻" },
+    { number: "0%", label: 'Heavy Metals', icon: "✨" },
   ];
 
   return (
