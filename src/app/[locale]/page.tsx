@@ -310,10 +310,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 products_installed: t("products_installed"),
                 customer_satisfaction: 'Eco Friendly'
             }} />
-
-
-
-
+            
         </>
     );
 }
