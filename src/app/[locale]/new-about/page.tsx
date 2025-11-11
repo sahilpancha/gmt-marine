@@ -759,7 +759,7 @@ export default function AboutPage() {
                                 </div>
 
                                 <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-black leading-tight">
-                                    The Proof: Measurable and Certified Details
+                                    The Proof
                                 </h2>
                             </motion.div>
                             <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
