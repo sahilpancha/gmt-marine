@@ -613,7 +613,7 @@ export default function AboutPage() {
                         </motion.div>
 
                         <motion.div className="my-10 order-1">
-                            <motion.div className="py-5 items-start">
+                               <motion.div className="py-5 items-start">
 
                                 <motion.div
                                     initial={{ opacity: 0, y: 12 }}
@@ -920,7 +920,7 @@ export default function AboutPage() {
                                 className="mb-6"
                             >
                                 <div className="flex items-center gap-3">
-                                    <div className="w-14 h-1.5 rounded-full bg-[#8DC84C]"></div>
+                                    <div className="w-14 h-1.5 rounded-full bg-white"></div>
                                     <span className="text-lg font-semibold text-[#437066] uppercase tracking-wider">
                                         Innovation 5
                                     </span>
