@@ -592,19 +592,22 @@ export default function AboutPage() {
                     </div>
                 </div>
 
+            </section>
+            <section className="py-20 bg-[#A4D36F]">
+                
                 {/* A 2.  The Mounting Screw System: A World-First in Convenience and Durability */}
-                <div className="max-w-7xl mx-auto px-6 md:px-10">
+                <div className="max-w-7xl mx-auto px-6 md:px-10 ">
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
                         <motion.div {...sectionFade(0.05)} className="order-2 md:order-2">
                             <div className="sticky top-28">
                                 <Image
-                                    src="/about/mounting-screw-system.png"
+                                    src="/about/mounting-screw-3.png"
                                     alt="Fragmented production process"
-                                    width={200}
-                                    height={200}
-                                    className="rounded-2xl shadow-xl object-cover w-100 h-100"
+                                    width={400}
+                                    height={400}
+                                    className="rounded-2xl shadow-xl object-contain w-full h-auto"
                                 />
                             </div>
                         </motion.div>
@@ -652,7 +655,7 @@ export default function AboutPage() {
             </section>
 
             {/* 3. The PVDuv Revolution – When Innovation Meets Ecology */}
-            <section className="py-24 bg-[#A4D36F]">
+            <section className="py-24 bg-white">
                 <div className="max-w-7xl mx-auto px-6 md:px-10">
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
@@ -660,7 +663,7 @@ export default function AboutPage() {
                         <motion.div {...sectionFade(0.05)} className="order-1 md:order-2">
                             <div className="sticky top-28">
                                 <Image
-                                    src="/about/broken-system-2.jpg"
+                                    src="/about/PVDuv-2.png"
                                     alt="Fragmented production process"
                                     width={200}
                                     height={200}
@@ -720,7 +723,7 @@ export default function AboutPage() {
 
 
             {/* 4. The Proof */}
-            <section className="py-24" style={{ backgroundColor: "#FFFFFF" }}>
+            <section className="py-24" style={{ backgroundColor: "#A4D36F" }}>
                 <div className="max-w-7xl mx-auto px-6 md:px-8">
 
 
@@ -731,9 +734,9 @@ export default function AboutPage() {
                                 <Image
                                     src="/about/the-proof.png"
                                     alt="Fragmented production process"
-                                    width={200}
-                                    height={200}
-                                    className="rounded-2xl shadow-xl object-cover w-full h-140"
+                                    width={1000}
+                                    height={1000}
+                                    className="rounded-2xl shadow-xl object-cover w-full h-150"
                                 />
                             </div>
                         </motion.div>
@@ -894,11 +897,11 @@ export default function AboutPage() {
                         <motion.div {...sectionFade(0.05)} className="order-1 md:order-2">
                             <div className="sticky top-28">
                                 <Image
-                                    src="/about/the-proof.png"
+                                    src="/about/the-result.png"
                                     alt="Fragmented production process"
-                                    width={200}
-                                    height={200}
-                                    className="rounded-2xl shadow-xl object-cover w-full h-140"
+                                    width={500}
+                                    height={500}
+                                    className="rounded-2xl shadow-xl object-cover w-full h-150"
                                 />
                             </div>
                         </motion.div>
@@ -1276,7 +1279,7 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            <section className="py-12 sm:py-16 bg-[#E2F9CB]/60 rounded-3xl mt-10">
+            {/* <section className="py-12 sm:py-16 bg-[#E2F9CB]/60 rounded-3xl mt-10">
                 <div className="container mx-auto px-4 sm:px-6 md:px-12">
 
                     <h2 className="text-3xl sm:text-4xl font-bold text-black text-center">
@@ -1302,7 +1305,7 @@ export default function AboutPage() {
                     </div>
 
                 </div>
-            </section>
+            </section> */}
 
 
             {/* <section className="py-24 bg-white">
