@@ -543,9 +543,24 @@ export default function AboutPage() {
                         {/* Content Section */}
                         <motion.div {...sectionFade(0.1)} className="order-2 p-10 space-y-6 ">
                             {/* Heading */}
-                            <h2 className="text-3xl sm:text-4xl font-bold text-black leading-tight">
-                                1. The Internal Assembly Screw
-                            </h2>
+                            <motion.div
+                                initial={{ opacity: 0, y: 12 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5 }}
+                                viewport={{ once: true }}
+                                className="mb-6"
+                            >
+                                <div className="flex items-center gap-3">
+                                    <div className="w-14 h-1.5 rounded-full bg-[#8DC84C]"></div>
+                                    <span className="text-lg font-semibold text-[#437066] uppercase tracking-wider">
+                                        Innovation 1
+                                    </span>
+                                </div>
+
+                                <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-black leading-tight">
+                                    The Internal Assembly Screw
+                                </h2>
+                            </motion.div>
 
                             {/* Description */}
                             <p className="text-gray-700 text-lg sm:text-lg leading-relaxed">
@@ -596,9 +611,25 @@ export default function AboutPage() {
 
                         <motion.div className="my-10 order-1">
                             <motion.div className="py-5 items-start">
-                                <p className="text-2xl sm:text-3xl  text-black ">
-                                    2. The Mounting Screw System: A World-First in Convenience and Durability
-                                </p>
+
+                                <motion.div
+                                    initial={{ opacity: 0, y: 12 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.5 }}
+                                    viewport={{ once: true }}
+                                    className="mb-6"
+                                >
+                                    <div className="flex items-center gap-3">
+                                        <div className="w-14 h-1.5 rounded-full bg-[#8DC84C]"></div>
+                                        <span className="text-lg font-semibold text-[#437066] uppercase tracking-wider">
+                                            Innovation 2
+                                        </span>
+                                    </div>
+
+                                    <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-black leading-tight">
+                                        The Mounting Screw System: A World-First in Convenience and Durability
+                                    </h2>
+                                </motion.div>
 
                             </motion.div>
                             <p className="text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left my-5">
@@ -639,9 +670,23 @@ export default function AboutPage() {
                         </motion.div>
 
                         <motion.div className="my-10">
-                            <motion.div className="py-5">
-                                <h2 className="text-3xl sm:text-4xl font-bold text-black leading-tight">
-                                    3. The PVDuv Revolution – When Innovation Meets Ecology
+
+                            <motion.div
+                                initial={{ opacity: 0, y: 12 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5 }}
+                                viewport={{ once: true }}
+                                className="mb-6"
+                            >
+                                <div className="flex items-center gap-3">
+                                    <div className="w-14 h-1.5 rounded-full bg-[#8DC84C]"></div>
+                                    <span className="text-lg font-semibold text-[#437066] uppercase tracking-wider">
+                                        Innovation 3
+                                    </span>
+                                </div>
+
+                                <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-black leading-tight">
+                                    The PVDuv Revolution – When Innovation Meets Ecology
                                 </h2>
                             </motion.div>
 
@@ -664,7 +709,7 @@ export default function AboutPage() {
 
                     <div className="mt-10">
                         <p className="text-xl leading-relaxed mt-6">
-                            This advanced technology is a complex process that requires serious investment and deep expertise. 
+                            This advanced technology is a complex process that requires serious investment and deep expertise.
                             Fully automated production systems ensure consistent quality and repeatability.
                             The dima handle team, with its years of R&D experience, has achieved perfect mastery of this technology and guarantees the same high standard in every product.
                         </p>
@@ -673,130 +718,49 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            {/* How PVDuv Works */}
-            {/* <section className="py-24" style={{ backgroundColor: "#437066" }}>
+
+            {/* 4. The Proof */}
+            <section className="py-24" style={{ backgroundColor: "#FFFFFF" }}>
                 <div className="max-w-7xl mx-auto px-6 md:px-8">
 
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
-                        <motion.div {...sectionFade(0.05)} className="order-1">
-                            <h2 className="text-2xl md:text-4xl font-bold text-white mb-6 items-start">
-                                How PVDuv Works
-                            </h2>
-
-                            <p className="text-white text-xl max-w-3xl leading-relaxed text-left my-5">
-                                The PVDuv process works on a completely different principle from electrolytic plating.
-                                Instead of toxic chemical baths, atoms extracted from noble metal targets using the magnetron
-                                sputtering method in a vacuum environment are deposited as an ultra-thin film layer onto the stainless
-                                steel surface. Then, this precious layer is protected with a special UV varnish.
-                            </p>
-
-                            <div className="flex my-5 rounded-xl shadow-md border border-white overflow-hidden ">
-                                
-                                <div className="w-1/5 flex text-2xl items-center justify-center bg-white">
-                                    1
-                                </div>
-
-                                <div className="w-4/5 p-6">
-                                    <p className="text-white text-2xl">
-                                        <b>Vacuum Environment</b>
-                                    </p>
-                                    <p className="text-white text-xl max-w-3xl leading-relaxed text-left my-5">
-                                        <b>Process begins in controlled vacuum chamber</b>
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div className="flex my-5 rounded-xl shadow-md border border-white overflow-hidden ">
-                                <div className="w-1/5 text-2xl flex items-center justify-center bg-white">
-                                    2
-                                </div>
-
-                                <div className="w-4/5 p-6">
-                                    <p className="text-white text-2xl">
-                                        <b>Magnetron Sputtering</b>
-                                    </p>
-                                    <p className="text-white text-xl max-w-3xl leading-relaxed text-left my-5">
-                                        <b>Noble metal atoms extracted from targets</b>
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div className="flex my-5 rounded-xl shadow-md border border-white overflow-hidden ">
-                                <div className="w-1/5 text-2xl flex items-center justify-center bg-white">
-                                    3
-                                </div>
-
-                                <div className="w-4/5 p-6">
-                                    <p className="text-white text-2xl">
-                                        <b>Ultra-Thin Film Deposition</b>
-                                    </p>
-                                    <p className="text-white text-xl max-w-3xl leading-relaxed text-left my-5">
-                                        <b>Atoms deposited onto stainless steel surface</b>
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div className="flex my-5 rounded-xl shadow-md border border-white overflow-hidden ">
-                                <div className="w-1/5 text-2xl flex items-center justify-center bg-white">
-                                    4
-                                </div>
-
-                                <div className="w-4/5 p-6">
-                                    <p className="text-white text-2xl">
-                                        <b>UV Varnish Protection</b>
-                                    </p>
-                                    <p className="text-white text-xl max-w-3xl leading-relaxed text-left my-5">
-                                        <b>Special protective layer seals the coating</b>
-                                    </p>
-                                </div>
-                            </div>
-                        </motion.div>
-
-                        <motion.div {...sectionFade(0.05)} className="order-2">
-                            <div className="p-10">
+                        <motion.div {...sectionFade(0.05)} className="order-1 md:order-2">
+                            <div className="sticky top-28">
                                 <Image
-                                    src="/about/pduv.png"
-                                    alt="dima handle vision"
-                                    width={700}
-                                    height={300}
-                                    className="rounded-2xl shadow-xl object-cover w-250 h-250"
+                                    src="/about/the-proof.png"
+                                    alt="Fragmented production process"
+                                    width={200}
+                                    height={200}
+                                    className="rounded-2xl shadow-xl object-cover w-full h-140"
                                 />
                             </div>
                         </motion.div>
-                    </div>
-                </div>
-            </section> */}
-
-            {/* How PVDuv Works */}
-            {/* <section className="py-24" style={{ backgroundColor: "#FFFFFF" }}>
-                <div className="max-w-7xl mx-auto px-6 md:px-8">
-
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-
-                        <motion.div {...sectionFade(0.05)} className="order-1">
-                            <h2 className="text-2xl md:text-4xl font-bold text-black mb-6 items-start">
-                                Mastery Through Experience
-                            </h2>
-
-                            <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
-                                This advanced technology is a complex process that requires serious investment and deep expertise.
-                                Fully automated production systems ensure consistent quality and repeatability.
-                                The dima handle team, with its years of R&D experience, has achieved perfect mastery of this technology and
-                                guarantees the same high standard in every product.
-                            </p>
-
-
-                        </motion.div>
 
                         <motion.div {...sectionFade(0.05)} className="order-2">
 
-                            <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
-                                <h2 className="text-4xl md:text-4xl my-5  text-black  items-start">
-                                    4. The Proof: Measurable and Certified Details
+
+                            <motion.div
+                                initial={{ opacity: 0, y: 12 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5 }}
+                                viewport={{ once: true }}
+                                className="mb-6"
+                            >
+                                <div className="flex items-center gap-3">
+                                    <div className="w-14 h-1.5 rounded-full bg-[#8DC84C]"></div>
+                                    <span className="text-lg font-semibold text-[#437066] uppercase tracking-wider">
+                                        Innovation 4
+                                    </span>
+                                </div>
+
+                                <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-black leading-tight">
+                                    The Proof: Measurable and Certified Details
                                 </h2>
+                            </motion.div>
+                            <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
+
                                 Our commitment is not just a story;
                                 it's backed by a <b>lifetime structural guarantee</b> and proven by rigorous,
                                 independent laboratory tests.
@@ -804,149 +768,544 @@ export default function AboutPage() {
                         </motion.div>
                     </div>
                 </div>
-            </section> */}
+            </section>
 
-            {/* Insustry Leading Certifications */}
+            {/* Industry Leading Certifications */}
             <section className="py-24 bg-white">
-                <div className="max-w-7xl mx-auto px-6 md:px-10 ">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
+
+                    {/* Title */}
+                    <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
+                        Measurable and Certified Details
+                    </h2>
+                    <p className="text-black text-xl leading-relaxed max-w-3xl mb-12">
+                        We certify our quality with leading industry standards, including:
+                    </p>
+
+                    {/* Certifications Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+                        {/* Certificate 1 */}
+                        <div className="relative rounded-2xl border-[#A4D36F] border-3 shadow-md hover:shadow-xl transition-all duration-300">
+
+                            {/* Floating Icon (Will now show fully) */}
+                            <div className="absolute -top-7 left-1/2 -translate-x-1/2 bg-[#A4D36F] w-14 h-14 rounded-full flex items-center justify-center shadow-lg z-20">
+                                <img src="/about/shield-check.svg" alt="ISO Icon" className="w-7 h-7" />
+                            </div>
+
+                            {/* Inner body — NO overflow-hidden here */}
+                            <div className="pt-14 pb-8 px-6">
+
+                                {/* Only apply overflow-hidden to the image container */}
+                                <div className="w-full h-56 flex items-center justify-center px-6 overflow-hidden rounded-xl">
+                                    <Image
+                                        src="/about/iso.png"
+                                        alt="ISO 9227 Certificate"
+                                        width={400}
+                                        height={400}
+                                        className="object-contain w-full h-full"
+                                    />
+                                </div>
+
+                                <h3 className="text-xl font-semibold text-black text-center mt-6">ISO 9227</h3>
+                                <p className="text-black mt-3 leading-relaxed text-center">
+                                    Extreme corrosion resistance certification.
+                                </p>
+
+                            </div>
+                        </div>
+
+
+
+                        {/* Certificate 2 */}
+                        <div className="relative bg-white border-3 border-[#A4D36F] rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 pt-14 pb-8">
+
+                            <div className="absolute -top-7 left-1/2 -translate-x-1/2 bg-[#A4D36F] w-14 h-14 rounded-full flex items-center justify-center shadow-md">
+                                <img src="/about/flask.svg" alt="Solvent Test Icon" className="w-7 h-7" />
+                            </div>
+
+                            <div className="w-full h-56 flex items-center justify-center px-6">
+                                <Image
+                                    src="/about/solvent-rub-test.png"
+                                    alt="Solvent Rub Test Certificate"
+                                    width={400}
+                                    height={400}
+                                    className="object-contain w-full h-full rounded-xl"
+                                />
+                            </div>
+
+                            <div className="px-6 mt-4">
+                                <h3 className="text-xl font-semibold flex justify-center text-black whitespace-nowrap">Solvent Rub Tests</h3>
+                                <p className="text-black flex justify-center  mt-3 leading-relaxed">
+                                    Chemical durability verification.
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Certificate 3 */}
+                        <div className="relative bg-white border-3 border-[#A4D36F] rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 pt-14 pb-8">
+                            {/* <div className="absolute top-0 left-0 w-full h-2 bg-[#A4D36F]" /> */}
+                            <div className="absolute -top-7 left-1/2 -translate-x-1/2 bg-[#A4D36F] w-14 h-14 rounded-full flex items-center justify-center shadow-md">
+                                <img src="/about/leaf-2.svg" alt="SGS Icon" className="w-7 h-7" />
+                            </div>
+
+                            <div className="w-full h-56 flex items-center justify-center px-6">
+                                <Image
+                                    src="/about/sgs-certification.png"
+                                    alt="SGS Certification"
+                                    width={400}
+                                    height={400}
+                                    className="object-contain w-full h-full rounded-xl"
+                                />
+                            </div>
+
+                            <div className="px-6 mt-4">
+                                <h3 className="text-xl font-semibold flex justify-center text-black">SGS Certifications</h3>
+                                <p className="text-black mt-3 leading-relaxed">
+                                    100% Heavy Metal-Free, including Nickel and carcinogenic Chrome VI.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {/* Bottom Transparency Bar */}
+                    <div className="flex items-center mt-14 rounded-xl p-4 bg-[#A4D36F]">
+                        <img src="/about/authenticity.svg" alt="" className="w-8 h-8 mr-4" />
+                        <p className="text-black text-lg">
+                            The full details of our testing and certifications are available for review.
+                            This is what we mean by total transparency.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+
+
+
+            {/* 5. The Result */}
+            <section className="py-24" style={{ backgroundColor: "#A4D36F" }}>
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
+
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
-                        {/* LEFT COLUMN WITH GREY BLUR BACKGROUND */}
-                        <motion.div {...sectionFade(0.05)} className="order-1 md:order-1 relative ">
-                            {/* Background overlay */}
-                            <div className="absolute inset-0  backdrop-blur-md rounded-2xl"></div>
-
-                            {/* Content (Image) */}
-                            <div className="relative flex items-center justify-center min-h-[400px]">
+                        <motion.div {...sectionFade(0.05)} className="order-1 md:order-2">
+                            <div className="sticky top-28">
                                 <Image
-                                    src="/about/industry-leading-certification.png"
+                                    src="/about/the-proof.png"
                                     alt="Fragmented production process"
-                                    width={400}
-                                    height={400}
-                                    className="rounded-2xl shadow-xl object-contain h-auto w-500"
+                                    width={200}
+                                    height={200}
+                                    className="rounded-2xl shadow-xl object-cover w-full h-140"
                                 />
                             </div>
                         </motion.div>
 
-                        <motion.div className="my-10 order-2">
-                            <motion.div className="py-5 items-start">
-                                <p className="text-3xl sm:text-3xl  text-black ">
-                                    Industry-Leading Certifications
-                                </p>
+                        <motion.div {...sectionFade(0.05)} className="order-1">
 
+
+                            <motion.div
+                                initial={{ opacity: 0, y: 12 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5 }}
+                                viewport={{ once: true }}
+                                className="mb-6"
+                            >
+                                <div className="flex items-center gap-3">
+                                    <div className="w-14 h-1.5 rounded-full bg-[#8DC84C]"></div>
+                                    <span className="text-lg font-semibold text-[#437066] uppercase tracking-wider">
+                                        Innovation 5
+                                    </span>
+                                </div>
+
+                                <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-black leading-tight">
+                                    The Result: An Economic and Environmental Advantage
+                                </h2>
                             </motion.div>
-                            <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
-                                We certify our quality with leading industry standards, including
-                            </p>
+                            <div className="grid grid-cols-2 gap-4 my-13">
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-10 mt-10">
-
-
-                                {/* Card 2 */}
-                                <div className="relative bg-white border border-[#A4D36F] rounded-lg shadow-md pt-10 px-6 text-center">
-                                    <div className="absolute top-0 left-0 w-full h-2 bg-[#A4D36F]" />
-                                    <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#A4D36F] w-12 h-12 rounded-full flex items-center justify-center">
-                                        <img
-                                            src="/about/shield-check.svg"
-                                            alt="Icon"
-                                            className="w-6 h-6"
-                                        />
-                                    </div>
-
-                                    {/* Card content */}
-                                    <div className="p-6 text-left">
-                                        <h3 className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">ISO 9227</h3>
-                                        <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
-                                            Extreme corrosion resistance certification
-                                        </p>
-                                    </div>
-                                </div>
-
-                                {/* Card 3 */}
-                                <div className="relative bg-white border border-[#A4D36F] rounded-lg shadow-md pt-10 px-6 text-center">
-                                    <div className="absolute top-0 left-0 w-full h-2 bg-[#A4D36F]" />
-                                    <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#A4D36F] w-12 h-12 rounded-full flex items-center justify-center">
-                                        <img
-                                            src="/about/flask.svg"
-                                            alt="Icon"
-                                            className="w-6 h-6"
-                                        />
-                                    </div>
-
-                                    {/* Card content */}
-                                    <div className="p-6 text-left">
-                                        <h3 className="text-black text-xl max-w-3xl leading-relaxed text-left my-5  whitespace-nowrap">Solvent Rub Tests</h3>
-                                        <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
-                                            Chemical durability verification
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-10 mt-10">
-                                {/* Card 1 */}
-                                <div className="relative bg-white border border-[#A4D36F] rounded-lg shadow-md pt-10 px-6 text-center">
-                                    <div className="absolute top-0 left-0 w-full h-2 bg-[#A4D36F]" />
-
-                                    {/* Top Icon */}
-                                    <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#A4D36F] w-12 h-12 rounded-full flex items-center justify-center">
-                                        <img
-                                            src="/about/leaf-2.svg"
-                                            alt="Icon"
-                                            className="w-6 h-6"
-                                        />
-                                    </div>
-
-                                    {/* Card content */}
-                                    <div className="p-6 text-left">
-                                        <h3 className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">SGS Certifications</h3>
-                                        <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
-                                            100% Heavy Metal-Free, including Nickel and carcinogenic Chrome VI
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-
-                            <div className="flex my-5 rounded-xl p-2 bg-[#A4D36F]  overflow-hidden">
-                                {/* Left Colored Section (20%) */}
-                                <div className="w-1/5  flex items-center justify-center">
-                                    <img
-                                        src="/about/authenticity.svg"
-                                        alt="Screw Icon"
-                                        className="w-8 h-8"
-                                    />
-                                </div>
-
-                                {/* Right Text Section (80%) */}
-                                <div className="w-4/5 p-2">
-                                    <p className="text-black">
-                                        The full details of our testing and certifications are available for review. This is what we mean by total transparency.
+                                <motion.div {...sectionFade(0.12)} className="bg-[#E2F9CB] p-6 md:p-8 rounded-2xl border border-gray-200 shadow-sm">
+                                    <h3 className="text-2xl font-semibold text-gray-900 mb-3">
+                                        Long-Term Savings
+                                    </h3>
+                                    <p className="text-lg text-gray-700 leading-relaxed">
+                                        A quality product built to last for 15+ years means significant long-term savings
+                                        for consumers and businesses alike.
                                     </p>
-                                </div>
+                                </motion.div>
+
+                                <motion.div {...sectionFade(0.12)} className="bg-[#E2F9CB] p-6 md:p-8 rounded-2xl border border-gray-200 shadow-sm">
+                                    <h3 className="text-2xl font-semibold text-gray-900 mb-3">
+                                        Minimal Impact
+                                    </h3>
+                                    <p className="text-lg text-gray-700 leading-relaxed">
+                                        Durability translates directly to minimal environmental impact, reducing waste and the need for replacement.
+                                    </p>
+                                </motion.div>
                             </div>
-                            <motion.div className="py-5 items-start">
-                                <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
-                                    5. The Result: An Economic and Environmental Advantage
-                                </p>
-
-                                <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
+                            {/* Bottom Transparency Bar */}
+                            <div className="flex items-center  rounded-xl p-4 bg-[#A4D36F]">
+                                {/* <img src="/about/authenticity.svg" alt="" className="w-8 h-8 mr-4" /> */}
+                                <p className="text-black text-lg">
                                     This obsession with detail transforms the consumer's economy.
-                                    A quality product built to last for 15+ years means long-term savings and minimal environmental impact.
+
                                 </p>
+                            </div>
 
-                            </motion.div>
+
                         </motion.div>
-
-
-
                     </div>
                 </div>
             </section>
 
-            <section className="py-24 bg-white">
-                {/* A 1. The Internal Assembly Screw */}
+            {/* Our Mission */}
+            <section className="py-24" style={{ backgroundColor: "#FFFFFF" }}>
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
+
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        <motion.div {...sectionFade(0.05)} className="order-1 md:order-1">
+                            <div className="sticky top-28">
+                                <Image
+                                    src="/about/our-mission.png"
+                                    alt="Fragmented production process"
+                                    width={200}
+                                    height={200}
+                                    className="rounded-2xl shadow-xl object-cover w-full h-170"
+                                />
+                            </div>
+                        </motion.div>
+
+                        <motion.div {...sectionFade(0.05)} className="order-2">
+
+
+                            <motion.div
+                                initial={{ opacity: 0, y: 12 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5 }}
+                                viewport={{ once: true }}
+                                className="mb-6"
+                            >
+
+                                <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-black leading-tight">
+                                    Our Mission
+                                </h2>
+                            </motion.div>
+
+                            <blockquote className="text-base my-5 sm:text-lg md:text-xl text-gray-700 italic border-l-4 border-green-700 pl-4 md:pl-6 mx-auto md:mx-0 max-w-xl">
+                                Our Mission is to help all our clients complete their production with guaranteed sustainable and eco-friendly articles.
+                            </blockquote>
+
+                            <p className="text-lg text-gray-700 leading-relaxed">
+                                We position ourselves as the partner brand for 'green, safe, sustainable, circular' hardware, offering a single product that meets all tastes and ensures our partners can complete their production with a healthy and reliable accessory.
+
+                            </p>
+
+                            {/* Highlight Box */}
+                            <div className="flex rounded-xl my-5 shadow-md border border-[#8DC84B] overflow-hidden bg-white">
+                                {/* Icon Section */}
+                                <div className="w-10 sm:w-24 bg-[#8DC84C] flex items-center justify-center flex-shrink-0">
+                                    <img
+                                        src="/about/leaf-3.png"
+                                        alt="Screw Icon"
+                                        className="w-8 h-8 sm:w-10 sm:h-10 invert "
+                                    />
+                                </div>
+
+                                {/* Text Section */}
+                                <div className="flex-1 p-4 sm:p-6">
+                                    <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-3">
+                                        Green & Sustainable
+                                    </h3>
+
+                                    <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
+                                        Eco-friendly production with zero toxic chemicals
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Highlight Box */}
+                            <div className="flex rounded-xl my-5 shadow-md border border-[#8DC84B] overflow-hidden bg-white">
+                                {/* Icon Section */}
+                                <div className="w-10 sm:w-24 bg-[#8DC84C] flex items-center justify-center flex-shrink-0">
+                                    <img
+                                        src="/about/shield-check-2.png"
+                                        alt="Screw Icon"
+                                        className="w-8 h-8 sm:w-10 sm:h-10 invert"
+                                    />
+                                </div>
+
+                                {/* Text Section */}
+                                <div className="flex-1 p-4 sm:p-6">
+                                    <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-3">
+                                        Safe & Certified
+                                    </h3>
+
+                                    <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
+                                        100% heavy metal-free, independently tested
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Highlight Box */}
+                            <div className="flex rounded-xl my-5 shadow-md border border-[#8DC84B] overflow-hidden bg-white">
+                                {/* Icon Section */}
+                                <div className="w-10 sm:w-24 bg-[#8DC84C] flex items-center justify-center flex-shrink-0">
+                                    <img
+                                        src="/about/economy.png"
+                                        alt="Screw Icon"
+                                        className="w-8 h-8 sm:w-10 sm:h-10 invert"
+                                    />
+                                </div>
+
+                                {/* Text Section */}
+                                <div className="flex-1 p-4 sm:p-6">
+                                    <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-3">
+                                        Circular Economy
+                                    </h3>
+
+                                    <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
+                                        Built to last 15+ years, fully recyclable
+                                    </p>
+                                </div>
+                            </div>
+
+
+                        </motion.div>
+                    </div>
+                </div>
+            </section>
+
+            {/* 5. Redefining Industry Standards */}
+            <section className="py-24" style={{ backgroundColor: "#A4D36F" }}>
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
+
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        <motion.div {...sectionFade(0.05)} className="order-2 md:order-2">
+                            <div className="sticky top-28">
+                                <Image
+                                    src="/about/redefining-industry.png"
+                                    alt="Fragmented production process"
+                                    width={200}
+                                    height={200}
+                                    className="rounded-2xl shadow-xl object-cover w-full h-190"
+                                />
+                            </div>
+                        </motion.div>
+
+                        <motion.div {...sectionFade(0.05)} className="order-1">
+
+
+                            <motion.div
+                                initial={{ opacity: 0, y: 12 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5 }}
+                                viewport={{ once: true }}
+                                className="mb-6"
+                            >
+
+                                <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-black leading-tight">
+                                    Redefining Industry Standards
+                                </h2>
+                                <p className="text-lg my-5 text-gray-700 leading-relaxed">
+                                    We do this by redefining industry standards. Every Dima Handle pull carries this promise to our partners: technical excellence, environmental respect, and guaranteed profitability. While competitors compromise on the details, we elevate them.
+                                </p>
+                            </motion.div>
+
+                            <div className="grid grid-cols-2 gap-4 my-5">
+
+                                <motion.div {...sectionFade(0.12)} className="bg-[#E2F9CB] p-6 md:p-8 rounded-2xl border border-gray-200 shadow-sm">
+                                    <h3 className="text-2xl font-semibold text-gray-900 mb-3">
+                                        Technical Excellence
+                                    </h3>
+                                    <p className="text-lg text-gray-700 leading-relaxed">
+                                        Patented aerospace-grade components and PVDuv coating technology
+                                    </p>
+                                </motion.div>
+
+                                <motion.div {...sectionFade(0.12)} className="bg-[#E2F9CB] p-6 md:p-8 rounded-2xl border border-gray-200 shadow-sm">
+                                    <h3 className="text-2xl font-semibold text-gray-900 mb-3">
+                                        Environmental Respect
+                                    </h3>
+                                    <p className="text-lg text-gray-700 leading-relaxed">
+                                        Zero toxic chemicals, minimal waste, maximum durability
+                                    </p>
+                                </motion.div>
+                            </div>
+                            {/* Bottom Transparency Bar */}
+                            <motion.div {...sectionFade(0.12)} className="bg-[#E2F9CB] p-6 md:p-8 rounded-2xl border border-gray-200 shadow-sm">
+                                <h3 className="text-2xl font-semibold text-gray-900 mb-3">
+                                    Guaranteed Profitability
+                                </h3>
+                                <p className="text-lg text-gray-700 leading-relaxed">
+                                    Lifetime warranty, consistent quality, decisive competitive advantage
+                                </p>
+                            </motion.div>
+
+                            <p className="text-lg my-5 text-gray-700 leading-relaxed">
+                                Driss Massanou and his team have developed this technology to offer
+                                you a decisive competitive advantage.
+                                Our partners don't just sell handles – they sell the future of the industry.
+                            </p>
+
+
+                        </motion.div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Join Us */}
+            <section className="py-24" style={{ backgroundColor: "#FFFFFF" }}>
+                <div className="max-w-7xl mx-auto px-6 md:px-8">
+
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                        <motion.div {...sectionFade(0.05)} className="order-1 md:order-1">
+                            <div className="sticky top-28">
+                                <Image
+                                    src="/about/join-us.png"
+                                    alt="Fragmented production process"
+                                    width={200}
+                                    height={200}
+                                    className="rounded-2xl shadow-xl object-cover w-full h-170"
+                                />
+                            </div>
+                        </motion.div>
+
+                        <motion.div {...sectionFade(0.05)} className="order-2">
+
+
+                            <motion.div
+                                initial={{ opacity: 0, y: 12 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5 }}
+                                viewport={{ once: true }}
+                                className="mb-6"
+                            >
+
+                                <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-black leading-tight">
+                                    Join Us
+                                </h2>
+                            </motion.div>
+
+
+
+                            <p className="text-lg text-gray-700 leading-relaxed">
+                                We position ourselves as the partner brand for 'green, safe, sustainable, circular' hardware, offering a single product that meets all tastes and ensures our partners can complete their production with a healthy and reliable accessory.
+
+                            </p>
+                            {/* cards */}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+
+                                {/* Certificate 1 */}
+                                <div className="relative my-10 rounded-2xl border-[#A4D36F] border-3 shadow-md hover:shadow-xl transition-all duration-300">
+
+                                    {/* Floating Icon (Will now show fully) */}
+                                    <div className="absolute -top-7 left-1/2 -translate-x-1/2 bg-[#A4D36F] w-14 h-14 rounded-full flex items-center justify-center shadow-lg z-20">
+                                        <img src="/about/partner.png" alt="partner" className="w-7 h-7 invert" />
+                                    </div>
+
+                                    {/* Inner body — NO overflow-hidden here */}
+                                    <div className="pt-4 pb-8 px-6">
+
+
+                                        <h3 className="text-xl font-semibold text-black text-left mt-6 whitespace-nowrap">Partner with Innovation</h3>
+                                        <p className="text-black mt-3 leading-relaxed text-left">
+                                            Join a brand that's revolutionizing the hardware industry from the inside out
+                                        </p>
+
+                                    </div>
+                                </div>
+
+                                {/* Certificate 2 */}
+                                <div className="relative my-10 rounded-2xl border-[#A4D36F] border-3 shadow-md hover:shadow-xl transition-all duration-300">
+
+                                    {/* Floating Icon (Will now show fully) */}
+                                    <div className="absolute -top-7 left-1/2 -translate-x-1/2 bg-[#A4D36F] w-14 h-14 rounded-full flex items-center justify-center shadow-lg z-20">
+                                        <img src="/about/competitive-edge.png" alt="partner" className="w-7 h-7 invert" />
+                                    </div>
+
+                                    {/* Inner body — NO overflow-hidden here */}
+                                    <div className="pt-4 pb-8 px-6">
+
+
+                                        <h3 className="text-xl font-semibold text-black text-left mt-6 whitespace-nowrap">Gain Competitive Edge</h3>
+                                        <p className="text-black mt-3 leading-relaxed text-left">
+                                            Offer your customers the only truly sustainable, certified hardware solution
+                                        </p>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-1 gap-12">
+                                {/* Certificate 1 */}
+                                <div className="relative my-5 rounded-2xl border-[#A4D36F] border-3 shadow-md hover:shadow-xl transition-all duration-300">
+
+                                    {/* Floating Icon (Will now show fully) */}
+                                    <div className="absolute -top-7 left-1/2 -translate-x-1/2 bg-[#A4D36F] w-14 h-14 rounded-full flex items-center justify-center shadow-lg z-20">
+                                        <img src="/about/build-future.png" alt="partner" className="w-7 h-7 invert" />
+                                    </div>
+
+                                    {/* Inner body — NO overflow-hidden here */}
+                                    <div className="pt-4 pb-8 px-6">
+
+
+                                        <h3 className="text-xl font-semibold text-black text-left mt-6 whitespace-nowrap">Build the Future</h3>
+                                        <p className="text-black mt-3 leading-relaxed text-left">
+                                            Be part of the movement that proves true sustainability is in the details
+                                        </p>
+
+                                    </div>
+                                </div>
+                            </div>
+                            {/* .... */}
+                            <blockquote className="text-base my-5 sm:text-lg md:text-xl text-gray-700 italic border-l-4 border-green-700 pl-4 md:pl-6 mx-auto md:mx-0 max-w-xl">
+                                True sustainability is in the details. And the details are what set Dima Handle apart.
+                            </blockquote>
+
+
+                        </motion.div>
+                    </div>
+                </div>
+            </section>
+
+            <section className="py-12 sm:py-16 bg-[#E2F9CB]/60 rounded-3xl mt-10">
+                <div className="container mx-auto px-4 sm:px-6 md:px-12">
+
+                    <h2 className="text-3xl sm:text-4xl font-bold text-black text-center">
+                        Join Us Today
+                    </h2>
+
+                    <div className="flex flex-col sm:flex-row justify-center gap-4 mt-8">
+                        <Button
+                            as={Link}
+                            href={`/${locale}/one-perfect-design`}
+                            className="w-full sm:w-auto px-6 py-3 bg-[#A4D36F] text-white font-semibold rounded-xl shadow-2xs transition-transform hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#9ED265]"
+                        >
+                            Contact Us Today
+                        </Button>
+
+                        <Button
+                            as={Link}
+                            href={`/${locale}/contact`}
+                            className="w-full sm:w-auto px-6 py-3 bg-transparent border-2 border-[#A4D36F] text-[#A4D36F] font-semibold rounded-xl transition-transform hover:scale-105 hover:bg-[#A4D36F] hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#9ED265]"
+                        >
+                            View Product Catalog
+                        </Button>
+                    </div>
+
+                </div>
+            </section>
+
+
+            {/* <section className="py-24 bg-white">
                 <div className="max-w-7xl mx-auto px-6 md:px-10">
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
@@ -1014,7 +1373,7 @@ export default function AboutPage() {
                     </div>
                 </div>
 
-            </section>
+            </section> */}
 
 
 
