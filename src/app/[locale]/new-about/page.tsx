@@ -594,7 +594,7 @@ export default function AboutPage() {
 
             </section>
             <section className="py-20 bg-[#A4D36F]">
-                
+
                 {/* A 2.  The Mounting Screw System: A World-First in Convenience and Durability */}
                 <div className="max-w-7xl mx-auto px-6 md:px-10 ">
 
@@ -623,7 +623,7 @@ export default function AboutPage() {
                                     className="mb-6"
                                 >
                                     <div className="flex items-center gap-3">
-                                        <div className="w-14 h-1.5 rounded-full bg-[#8DC84C]"></div>
+                                        <div className="w-14 h-1.5 rounded-full bg-white"></div>
                                         <span className="text-lg font-semibold text-[#437066] uppercase tracking-wider">
                                             Innovation 2
                                         </span>
@@ -752,10 +752,13 @@ export default function AboutPage() {
                                 className="mb-6"
                             >
                                 <div className="flex items-center gap-3">
-                                    <div className="w-14 h-1.5 rounded-full bg-[#8DC84C]"></div>
-                                    <span className="text-lg font-semibold text-[#437066] uppercase tracking-wider">
+                                    <div className="w-14 h-1.5 rounded-full bg-white"></div>
+                                    <span className="text-lg font-semibold text-[#0B3D2E] uppercase tracking-wider">
                                         Innovation 4
                                     </span>
+                                    {/* <span className="text-lg font-semibold text-[#0B3D2E] uppercase tracking-[0.15em]">
+                                        Innovation 4
+                                    </span> */}
                                 </div>
 
                                 <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-black leading-tight">
