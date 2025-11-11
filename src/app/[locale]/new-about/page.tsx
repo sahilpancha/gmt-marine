@@ -1280,7 +1280,7 @@ export default function AboutPage() {
                 <div className="container mx-auto px-4 sm:px-6 md:px-12">
 
                     <h2 className="text-3xl sm:text-4xl font-bold text-black text-center">
-                        Join Us Today
+                        Join us. Become a Dima Handle partner.
                     </h2>
 
                     <div className="flex flex-col sm:flex-row justify-center gap-4 mt-8">
