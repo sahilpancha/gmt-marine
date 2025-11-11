@@ -287,70 +287,6 @@ export default function AboutPage() {
 
 
 
-
-            {/* The Consequences of Fragmentation */}
-            {/* <section className="py-24 bg-white">
-                <div className="max-w-7xl mx-auto px-6 md:px-10">
-
-
-                    <motion.div className="text-center py-5">
-                        <h2 className="text-xl sm:text-xl  text-black leading-tight text-left">
-                            The Consequences of Fragmentation
-                        </h2>
-                    </motion.div>
-
-                    <motion.div className="overflow-x-auto mt-10 ">
-
-                        <table className=" bg-[#DFECE9] w-full border border-gray-300 border-separate rounded-xl overflow-hidden text-center">
-                            <tbody>
-                                <tr className="border border-gray-300">
-                                    <td className="p-6 border border-gray-300 rounded-tl-xl text-left">
-                                        <h3 className="font-semibold mb-2 text-2xl max-w-3xl mx-auto leading-relaxed">Inconsistent Quality</h3>
-                                        <p className="text-xl max-w-3xl mx-auto leading-relaxed text-left">
-                                            With multiple subcontractors, achieving a standard quality
-                                            for details like color and finish is impossible.
-                                        </p>
-                                    </td>
-                                    <td className="p-6 border border-gray-300 rounded-tr-xl">
-                                        <h3 className="text-2xl max-w-3xl mx-auto leading-relaxed text-left">Constant Delays</h3>
-                                        <p className="text-xl max-w-3xl mx-auto leading-relaxed text-left">
-                                            With multiple subcontractors, achieving a standard quality
-                                            for details like color and finish is impossible.
-                                        </p>
-                                    </td>
-                                </tr>
-                                <tr className="border border-gray-300">
-                                    <td className="p-6 border border-gray-300 rounded-bl-xl">
-                                        <h3 className="text-2xl max-w-3xl mx-auto leading-relaxed text-left">High Costs</h3>
-                                        <p className="text-xl max-w-3xl mx-auto leading-relaxed text-left">
-                                            Inefficiency and a lack of automation drive up production costs.
-                                        </p>
-                                    </td>
-                                    <td className="p-6 border border-gray-300 rounded-br-xl">
-                                        <h3 className="text-2xl max-w-3xl mx-auto leading-relaxed text-left">Zero Innovation</h3>
-                                        <p className="text-xl max-w-3xl mx-auto leading-relaxed text-left">
-                                            The focus remains on replicating models, not on genuine improvement.
-                                        </p>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-
-                    </motion.div>
-
-                    <motion.div className="text-start py-5">
-                        <p className="text-xl max-w-3xl mx-auto leading-relaxed text-left">
-                            <b>
-                                The result is an industry that prioritizes superficial variety over true excellence.
-                            </b>
-                            This can only be fixed by a radical transformation at the source: the production itself.
-                        </p>
-                    </motion.div>
-                </div>
-            </section> */}
-
-
-
             {/* THE POISONOUS SCREW */}
             <section className="py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-6 md:px-10">
@@ -472,17 +408,20 @@ export default function AboutPage() {
                             </h2>
 
                             <p className="my-5 text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left">
-                                Faced with this bleak picture, we chose a different path.
-                                Instead of multiplying flawed models, we focused on perfecting every single
-                                detail of one timeless design: the stainless steel bar pull.
+                                Faced with this bleak picture, we chose a different path. Instead of multiplying flawed models,
+                                we focused on perfecting every single detail of one timeless design: the stainless steel bar pull.
+
                             </p>
 
                             <p className="text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left">
-                                Our solution is built on a new philosophy for the industry, inspired by the "Slow Fashion" movement.
-                                We call it the <b>Slow Accessory Philosophy</b>. This is a commitment to quality and durability over cheap, disposable products.
-                                While other brands chase new models, we focus on perfecting the core product, offering trends only
-                                in coatings and colors.Our production process has no melting, no molds, and no high emissions.
+                                Our solution is built on a new philosophy for the industry, inspired by the <b>Slow Fashion </b>
+                                movement. We call it the Slow Accessory Philosophy. This is a commitment to quality and durability
+                                over cheap, disposable products. While other brands chase new models, we focus on perfecting the
+                                core product, offering trends only in coatings and colors. Our production process has no melting,
+                                no molds, and no high emissions.
                             </p>
+
+
                         </motion.div>
 
                         {/* Image (now on left) */}
@@ -498,11 +437,20 @@ export default function AboutPage() {
                             </div>
                         </motion.div>
                     </div>
+                    <p className="text-gray-700 my-5 text-xl leading-relaxed text-left">
+                        This philosophy is also a Revolution of Values. We believe new generations of consumers
+                        deserve authenticity and real value. Dima Handle meets this expectation by offering the highest
+                        quality, born from an obsession with detail, at the fairest price.
+                    </p>
+
+                    <p className="text-gray-700 text-xl leading-relaxed text-left">
+                        This approach is brought to life through tangible innovations, starting from the inside out.
+                    </p>
                 </div>
             </section>
 
             {/* A Revolution of Values */}
-            <section className="py-24" style={{ backgroundColor: "#FFFFF" }}>
+            {/* <section className="py-24" style={{ backgroundColor: "#FFFFF" }}>
                 <div className="max-w-7xl mx-auto px-6 md:px-8">
 
 
@@ -521,7 +469,6 @@ export default function AboutPage() {
                             </p>
 
                             <div className="flex my-5 rounded-xl shadow-md border border-[#8DC84B] overflow-hidden bg-white">
-                                {/* Left Colored Section (20%) */}
                                 <div className="w-1/5 bg-[#8DC84B]  flex items-center justify-center">
                                     <img
                                         src="/about/authenticity.svg"
@@ -530,7 +477,6 @@ export default function AboutPage() {
                                     />
                                 </div>
 
-                                {/* Right Text Section (80%) */}
                                 <div className="w-4/5 p-6">
                                     <p className="text-gray-700  text-xl max-w-3xl mx-auto leading-relaxed text-left">
                                         <b>Authenticity</b>
@@ -539,7 +485,6 @@ export default function AboutPage() {
                             </div>
 
                             <div className="flex my-5 rounded-xl shadow-md border border-[#8DC84B] overflow-hidden bg-white">
-                                {/* Left Colored Section (20%) */}
                                 <div className="w-1/5 bg-[#8DC84B] flex items-center justify-center">
                                     <img
                                         src="/about/real-value.svg"
@@ -548,7 +493,6 @@ export default function AboutPage() {
                                     />
                                 </div>
 
-                                {/* Right Text Section (80%) */}
                                 <div className="w-4/5 p-6">
                                     <p className="text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left">
                                         <b>Real Value</b>
@@ -563,7 +507,6 @@ export default function AboutPage() {
                             </p>
                         </motion.div>
 
-                        {/* Image (now on left) */}
                         <motion.div {...sectionFade(0.05)} className="order-2">
                             <div className="p-10">
                                 <Image
@@ -577,9 +520,9 @@ export default function AboutPage() {
                         </motion.div>
                     </div>
                 </div>
-            </section>
+            </section> */}
 
-            <section className="py-20 bg-[#A4D36F]">
+            <section className="py-20 bg-white">
                 {/* A 1. The Internal Assembly Screw */}
                 <div className="max-w-7xl mx-auto px-6 md:px-10">
 
@@ -592,7 +535,7 @@ export default function AboutPage() {
                                     alt="Fragmented production process"
                                     width={500}
                                     height={500}
-                                    className="rounded-2xl shadow-xl object-contain w-110 h-120"
+                                    className="rounded-2xl shadow-xl object-contain w-110 h-118"
                                 />
                             </div>
                         </motion.div>
@@ -615,11 +558,11 @@ export default function AboutPage() {
                             {/* Highlight Box */}
                             <div className="flex rounded-xl shadow-md border border-[#8DC84B] overflow-hidden bg-white">
                                 {/* Icon Section */}
-                                <div className="w-10 sm:w-24 bg-[#E2F9CB] flex items-center justify-center flex-shrink-0">
+                                <div className="w-10 sm:w-24 bg-[#8DC84C] flex items-center justify-center flex-shrink-0">
                                     <img
                                         src="/about/authenticity.svg"
                                         alt="Screw Icon"
-                                        className="w-8 h-8 sm:w-10 sm:h-10"
+                                        className="w-8 h-8 sm:w-10 sm:h-10 invert"
                                     />
                                 </div>
 
@@ -677,38 +620,61 @@ export default function AboutPage() {
                 </div>
             </section>
 
-
             {/* 3. The PVDuv Revolution – When Innovation Meets Ecology */}
-            <section className="py-24 bg-white">
+            <section className="py-24 bg-[#A4D36F]">
                 <div className="max-w-7xl mx-auto px-6 md:px-10">
 
-                    <div className="grid grid-cols-1 md:grid-cols-1 gap-12 items-center">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
-                        <motion.div className="my-10 order-2">
-                            <motion.div className="py-5 items-start">
-                                <p className="text-2xl sm:text-3xl  text-black ">
+                        <motion.div {...sectionFade(0.05)} className="order-1 md:order-2">
+                            <div className="sticky top-28">
+                                <Image
+                                    src="/about/broken-system-2.jpg"
+                                    alt="Fragmented production process"
+                                    width={200}
+                                    height={200}
+                                    className="rounded-2xl shadow-xl object-cover w-full h-140"
+                                />
+                            </div>
+                        </motion.div>
+
+                        <motion.div className="my-10">
+                            <motion.div className="py-5">
+                                <h2 className="text-3xl sm:text-4xl font-bold text-black leading-tight">
                                     3. The PVDuv Revolution – When Innovation Meets Ecology
-                                </p>
-
+                                </h2>
                             </motion.div>
-                            {/* <p className="leading-relaxed my-5 sm:text-lg text-2xl mx-auto text-left  "> */}
-                            <p className="text-gray-700 text-xl max-w-3xl leading-relaxed text-left my-5">
-                                The technological heart of this revolutionary transformation is
-                                called PVDuv (Magnetron Sputtering + UV Varnish Protection).
-                                The product of years of R&D, this technology provides a single
-                                solution to the chronic problems of the traditional industry.
+
+                            <p className="text-xl leading-relaxed my-4">
+                                The technological heart of this revolutionary transformation is called
+                                PVDuv (Magnetron Sputtering + UV Varnish Protection). The product of years of R&D,
+                                this technology provides a single solution to the chronic problems of the traditional industry.
+                            </p>
+
+                            <p className="text-xl leading-relaxed">
+                                The PVDuv process works on a completely different principle from electrolytic plating.
+                                Instead of toxic chemical baths, atoms extracted from noble metal targets using the magnetron
+                                sputtering method in a vacuum environment are deposited as an ultra-thin film layer onto the
+                                stainless steel surface. Then, this precious layer is protected with a special UV varnish.
                             </p>
 
 
                         </motion.div>
-
                     </div>
-                </div>
 
+                    <div className="mt-10">
+                        <p className="text-xl leading-relaxed mt-6">
+                            This advanced technology is a complex process that requires serious investment and deep expertise. 
+                            Fully automated production systems ensure consistent quality and repeatability.
+                            The dima handle team, with its years of R&D experience, has achieved perfect mastery of this technology and guarantees the same high standard in every product.
+                        </p>
+                    </div>
+
+                </div>
             </section>
 
             {/* How PVDuv Works */}
-            <section className="py-24" style={{ backgroundColor: "#437066" }}>
+            {/* <section className="py-24" style={{ backgroundColor: "#437066" }}>
                 <div className="max-w-7xl mx-auto px-6 md:px-8">
 
 
@@ -727,12 +693,11 @@ export default function AboutPage() {
                             </p>
 
                             <div className="flex my-5 rounded-xl shadow-md border border-white overflow-hidden ">
-                                {/* Left Colored Section (20%) */}
+                                
                                 <div className="w-1/5 flex text-2xl items-center justify-center bg-white">
                                     1
                                 </div>
 
-                                {/* Right Text Section (80%) */}
                                 <div className="w-4/5 p-6">
                                     <p className="text-white text-2xl">
                                         <b>Vacuum Environment</b>
@@ -744,12 +709,10 @@ export default function AboutPage() {
                             </div>
 
                             <div className="flex my-5 rounded-xl shadow-md border border-white overflow-hidden ">
-                                {/* Left Colored Section (20%) */}
                                 <div className="w-1/5 text-2xl flex items-center justify-center bg-white">
                                     2
                                 </div>
 
-                                {/* Right Text Section (80%) */}
                                 <div className="w-4/5 p-6">
                                     <p className="text-white text-2xl">
                                         <b>Magnetron Sputtering</b>
@@ -761,12 +724,10 @@ export default function AboutPage() {
                             </div>
 
                             <div className="flex my-5 rounded-xl shadow-md border border-white overflow-hidden ">
-                                {/* Left Colored Section (20%) */}
                                 <div className="w-1/5 text-2xl flex items-center justify-center bg-white">
                                     3
                                 </div>
 
-                                {/* Right Text Section (80%) */}
                                 <div className="w-4/5 p-6">
                                     <p className="text-white text-2xl">
                                         <b>Ultra-Thin Film Deposition</b>
@@ -778,12 +739,10 @@ export default function AboutPage() {
                             </div>
 
                             <div className="flex my-5 rounded-xl shadow-md border border-white overflow-hidden ">
-                                {/* Left Colored Section (20%) */}
                                 <div className="w-1/5 text-2xl flex items-center justify-center bg-white">
                                     4
                                 </div>
 
-                                {/* Right Text Section (80%) */}
                                 <div className="w-4/5 p-6">
                                     <p className="text-white text-2xl">
                                         <b>UV Varnish Protection</b>
@@ -795,7 +754,6 @@ export default function AboutPage() {
                             </div>
                         </motion.div>
 
-                        {/* Image (now on left) */}
                         <motion.div {...sectionFade(0.05)} className="order-2">
                             <div className="p-10">
                                 <Image
@@ -809,10 +767,10 @@ export default function AboutPage() {
                         </motion.div>
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             {/* How PVDuv Works */}
-            <section className="py-24" style={{ backgroundColor: "#FFFFFF" }}>
+            {/* <section className="py-24" style={{ backgroundColor: "#FFFFFF" }}>
                 <div className="max-w-7xl mx-auto px-6 md:px-8">
 
 
@@ -833,7 +791,6 @@ export default function AboutPage() {
 
                         </motion.div>
 
-                        {/* Image (now on left) */}
                         <motion.div {...sectionFade(0.05)} className="order-2">
 
                             <p className="text-black text-xl max-w-3xl leading-relaxed text-left my-5">
@@ -847,7 +804,7 @@ export default function AboutPage() {
                         </motion.div>
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             {/* Insustry Leading Certifications */}
             <section className="py-24 bg-white">
@@ -887,13 +844,13 @@ export default function AboutPage() {
 
 
                                 {/* Card 2 */}
-                                <div className="relative bg-white border border-gray-300 rounded-lg shadow-md pt-10 px-6 text-center">
-                                    <div className="absolute top-0 left-0 w-full h-2 bg-[#437066]" />
-                                    <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#437066] w-12 h-12 rounded-full flex items-center justify-center">
+                                <div className="relative bg-white border border-[#A4D36F] rounded-lg shadow-md pt-10 px-6 text-center">
+                                    <div className="absolute top-0 left-0 w-full h-2 bg-[#A4D36F]" />
+                                    <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#A4D36F] w-12 h-12 rounded-full flex items-center justify-center">
                                         <img
                                             src="/about/shield-check.svg"
                                             alt="Icon"
-                                            className="w-6 h-6 invert"
+                                            className="w-6 h-6"
                                         />
                                     </div>
 
@@ -907,13 +864,13 @@ export default function AboutPage() {
                                 </div>
 
                                 {/* Card 3 */}
-                                <div className="relative bg-white border border-gray-300 rounded-lg shadow-md pt-10 px-6 text-center">
-                                    <div className="absolute top-0 left-0 w-full h-2 bg-[#437066]" />
-                                    <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#437066] w-12 h-12 rounded-full flex items-center justify-center">
+                                <div className="relative bg-white border border-[#A4D36F] rounded-lg shadow-md pt-10 px-6 text-center">
+                                    <div className="absolute top-0 left-0 w-full h-2 bg-[#A4D36F]" />
+                                    <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#A4D36F] w-12 h-12 rounded-full flex items-center justify-center">
                                         <img
                                             src="/about/flask.svg"
                                             alt="Icon"
-                                            className="w-6 h-6 invert"
+                                            className="w-6 h-6"
                                         />
                                     </div>
 
@@ -929,15 +886,15 @@ export default function AboutPage() {
 
                             <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-10 mt-10">
                                 {/* Card 1 */}
-                                <div className="relative bg-white border border-gray-300 rounded-lg shadow-md pt-10 px-6 text-center">
-                                    <div className="absolute top-0 left-0 w-full h-2 bg-[#437066]" />
+                                <div className="relative bg-white border border-[#A4D36F] rounded-lg shadow-md pt-10 px-6 text-center">
+                                    <div className="absolute top-0 left-0 w-full h-2 bg-[#A4D36F]" />
 
                                     {/* Top Icon */}
-                                    <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#437066] w-12 h-12 rounded-full flex items-center justify-center">
+                                    <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#A4D36F] w-12 h-12 rounded-full flex items-center justify-center">
                                         <img
                                             src="/about/leaf-2.svg"
                                             alt="Icon"
-                                            className="w-6 h-6 invert"
+                                            className="w-6 h-6"
                                         />
                                     </div>
 
@@ -952,7 +909,7 @@ export default function AboutPage() {
                             </div>
 
 
-                            <div className="flex my-5 rounded-xl p-2 bg-[#CFE2DE]  overflow-hidden">
+                            <div className="flex my-5 rounded-xl p-2 bg-[#A4D36F]  overflow-hidden">
                                 {/* Left Colored Section (20%) */}
                                 <div className="w-1/5  flex items-center justify-center">
                                     <img
@@ -1033,13 +990,13 @@ export default function AboutPage() {
                                 Our partners don't just sell handles – they sell the future of the industry.
                             </blockquote>
 
-                            <h1 className="text-[#437066]">Join us. Become a Dima Handle partner.</h1>
+                            <h1 className="text-green-700">Join us. Become a Dima Handle partner.</h1>
 
                             <div className="flex flex-col sm:flex-row sm:justify-center md:justify-start gap-4 my-5">
                                 <Button
                                     as={Link}
                                     href={`/${locale}/one-perfect-design`}
-                                    className="w-full sm:w-auto px-6 py-3 bg-[#437066] text-white font-semibold rounded-xl shadow-2xs transition-transform transform hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#9ED265] focus:ring-offset-2"
+                                    className="w-full sm:w-auto px-6 py-3 bg-[#A4D36F] text-white font-semibold rounded-xl shadow-2xs transition-transform transform hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#9ED265] focus:ring-offset-2"
                                 >
                                     Contact Us Today
                                 </Button>
@@ -1047,7 +1004,7 @@ export default function AboutPage() {
                                 <Button
                                     as={Link}
                                     href={`/${locale}/contact`}
-                                    className="w-full sm:w-auto px-6 py-3 bg-transparent border-2 border-[#437066] text-[#1F3A13] font-semibold rounded-xl transition-transform transform hover:scale-105 hover:bg-[#437066] hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#9ED265] focus:ring-offset-2"
+                                    className="w-full sm:w-auto px-6 py-3 bg-transparent border-2 border-[#A4D36F] text-[#A4D36F] font-semibold rounded-xl transition-transform transform hover:scale-105 hover:bg-[#A4D36F] hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#9ED265] focus:ring-offset-2"
                                 >
                                     View Product Catelog
                                 </Button>
