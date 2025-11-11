@@ -408,8 +408,8 @@ export default function AboutPage() {
                             </h2>
 
                             <p className="my-5 text-gray-700 text-xl max-w-3xl mx-auto leading-relaxed text-left">
-                                Faced with this bleak picture, we chose a different path. Instead of multiplying flawed models,
-                                we focused on perfecting every single detail of one timeless design: the stainless steel bar pull.
+                                Faced with this bleak picture, we chose a different path. Instead of multiplying flawed models, we focused on perfecting every single detail of one timeless design: the stainless steel bar pull.
+
 
                             </p>
 
@@ -437,6 +437,9 @@ export default function AboutPage() {
                             </div>
                         </motion.div>
                     </div>
+                    <h3 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-6 items-start">
+                        dima handle vision
+                    </h3>
                     <p className="text-gray-700 my-5 text-xl leading-relaxed text-left">
                         This philosophy is also a Revolution of Values. We believe new generations of consumers
                         deserve authenticity and real value. Dima Handle meets this expectation by offering the highest
@@ -613,7 +616,7 @@ export default function AboutPage() {
                         </motion.div>
 
                         <motion.div className="my-10 order-1">
-                               <motion.div className="py-5 items-start">
+                            <motion.div className="py-5 items-start">
 
                                 <motion.div
                                     initial={{ opacity: 0, y: 12 }}
