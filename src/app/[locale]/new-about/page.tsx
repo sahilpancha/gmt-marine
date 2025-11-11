@@ -349,61 +349,6 @@ export default function AboutPage() {
                 </div>
             </section> */}
 
-            {/* The Consequences of Fragmentation */}
-            <section className="py-20 bg-[#A4D36F]">
-                <div className="max-w-7xl mx-auto px-6 md:px-10">
-
-                    {/* Title */}
-                    <motion.div className="pb-8">
-                        <h2 className="text-2xl sm:text-3xl font-semibold text-black text-left">
-                            The Consequences of Fragmentation
-                        </h2>
-                    </motion.div>
-
-                    {/* Cards Grid */}
-                    <motion.div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-
-                        <div className="bg-[#E2F9CB] rounded-2xl p-6 shadow-sm border border-gray-200">
-                            <h3 className="text-2xl font-semibold mb-2 text-left">Inconsistent Quality</h3>
-                            <p className="text-lg leading-relaxed text-left">
-                                With multiple subcontractors, achieving a standard quality
-                                for details like color and finish is impossible.
-                            </p>
-                        </div>
-
-                        <div className="bg-[#E2F9CB] rounded-2xl p-6 shadow-sm border border-gray-200">
-                            <h3 className="text-2xl font-semibold mb-2 text-left">Constant Delays</h3>
-                            <p className="text-lg leading-relaxed text-left">
-                                With multiple subcontractors, achieving a standard quality
-                                for details like color and finish is impossible.
-                            </p>
-                        </div>
-
-                        <div className="bg-[#E2F9CB] rounded-2xl p-6 shadow-sm border border-gray-200">
-                            <h3 className="text-2xl font-semibold mb-2 text-left">High Costs</h3>
-                            <p className="text-lg leading-relaxed text-left">
-                                Inefficiency and a lack of automation drive up production costs.
-                            </p>
-                        </div>
-
-                        <div className="bg-[#E2F9CB] rounded-2xl p-6 shadow-sm border border-gray-200">
-                            <h3 className="text-2xl font-semibold mb-2 text-left">Zero Innovation</h3>
-                            <p className="text-lg leading-relaxed text-left">
-                                The focus remains on replicating models, not on genuine improvement.
-                            </p>
-                        </div>
-
-                    </motion.div>
-
-                    {/* Footer Text */}
-                    <motion.div className="pt-10">
-                        <p className="text-lg leading-relaxed text-left max-w-3xl">
-                            <b>The result is an industry that prioritizes superficial variety over true excellence.</b>
-                            This can only be fixed by a radical transformation at the source: the production itself.
-                        </p>
-                    </motion.div>
-                </div>
-            </section>
 
 
             {/* THE POISONOUS SCREW */}
