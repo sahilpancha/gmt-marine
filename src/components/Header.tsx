@@ -74,7 +74,7 @@ export default function Header({ locale }: { locale: string }) {
                         </div> */}
 
                         {/* Desktop Navigation */}
-                        <nav className='hidden lg:flex flex-wrap gap-8 lg:gap-16 !py-3 ml-auto'>
+                        <nav className='hidden lg:flex flex-wrap gap-12 lg:gap-25 !py-3 ml-auto'>
                             <Link
                                 href={`/${locale}/new-about`}
                                 className={`text-[#000000] hover:text-primary transition-colors ${isActive('/new-about') ? 'font-bold text-primary' : ''
@@ -113,13 +113,13 @@ export default function Header({ locale }: { locale: string }) {
                                 {t('nav_product_standard_price')}
                             </Link>
 
-                            <Link
+                            {/* <Link
                                 href={`/${locale}/reseller-page`}
                                 className={`text-[#000000] mr-6 hover:text-primary transition-colors ${isActive('/reseller-page') ? 'font-bold text-primary' : ''
                                     }`}
                             >
                                 {t('nav_reseller')}
-                            </Link>
+                            </Link> */}
                         </nav>
 
                         {/* Desktop Actions */}

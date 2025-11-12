@@ -417,8 +417,10 @@ export default function AboutPage() {
                                 Our solution is built on a new philosophy for the industry, inspired by the <b>Slow Fashion </b>
                                 movement. We call it the Slow Accessory Philosophy. This is a commitment to quality and durability
                                 over cheap, disposable products. While other brands chase new models, we focus on perfecting the
-                                core product, offering trends only in coatings and colors. Our production process has no melting,
-                                no molds, and no high emissions.
+                                core product, offering trends only in coatings and colors. Our production process has no melting, 
+                                no molds, and no high emissions. Unlike the fragmented traditional industry, our integrated, fully 
+                                automated production guarantees consistent quality and efficiency, making us a fast and reliable partner.
+
                             </p>
 
 
@@ -437,9 +439,9 @@ export default function AboutPage() {
                             </div>
                         </motion.div>
                     </div>
-                    <h3 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-6 items-start">
+                    {/* <h3 className="text-3xl md:text-4xl font-bold text-emerald-800 mb-6 items-start">
                         dima handle vision
-                    </h3>
+                    </h3> */}
                     <p className="text-gray-700 my-5 text-xl leading-relaxed text-left">
                         This philosophy is also a Revolution of Values. We believe new generations of consumers
                         deserve authenticity and real value. Dima Handle meets this expectation by offering the highest
