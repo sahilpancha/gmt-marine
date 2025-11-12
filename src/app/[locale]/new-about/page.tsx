@@ -981,11 +981,11 @@ export default function AboutPage() {
                         <motion.div {...sectionFade(0.05)} className="order-1 md:order-1">
                             <div className="sticky top-28">
                                 <Image
-                                    src="/about/our-mission.png"
+                                    src="/about/our-mission-2.jpg"
                                     alt="Fragmented production process"
                                     width={200}
                                     height={200}
-                                    className="rounded-2xl shadow-xl object-cover w-full h-170"
+                                    className="rounded-2xl shadow-xl object-cover w-full h-165"
                                 />
                             </div>
                         </motion.div>

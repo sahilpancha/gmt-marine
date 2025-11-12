@@ -11,6 +11,7 @@ import { useTranslations } from 'next-intl';
 import CustomDialogue from './CustomDialogue';
 import ChangePassword from './ChangePassword';
 import UpdateProfileForm from './UpdateProfileForm';
+import { UserIcon } from 'lucide-react';
 
 export default function ResellerHeaderUser() {
   const avatar = 'https://i.pravatar.cc/150?u=a042581f4e29026024d';
@@ -63,9 +64,14 @@ export default function ResellerHeaderUser() {
         <DropdownTrigger>
           <User
             as="button"
+            // avatarProps={{
+            //   isBordered: true,
+            //   src: avatar,
+            // }}
             avatarProps={{
               isBordered: true,
-              src: avatar,
+              color: "success",
+              icon: <UserIcon className="w-6 h-6 text-green-100" />, // 👈 always show this icon
             }}
             className="transition-transform"
             description={mounted ? `@${(userData?.first_name || '').toLowerCase()} ${(userData?.last_name || '').toLowerCase()}` : ''}

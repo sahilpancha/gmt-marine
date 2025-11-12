@@ -8,12 +8,15 @@ import ClientButton from './ClientButton';
 import LanguageDropdown from './LanguageDropdown';
 import { MdMenu } from "react-icons/md";
 import { IoClose } from "react-icons/io5";
+import { useSelector } from 'react-redux';
+import ResellerHeaderUser from './ResellerHeaderUser';
 
 export default function Header({ locale }: { locale: string }) {
     const t = useTranslations();
     const pathname = usePathname();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
+    const userData = useSelector((state: any) => state?.UserData);
+    console.log("🚀 ~ Header ~ userData:", userData)
     const isActive = (href: string) => pathname === `/${locale}${href}`;
 
     const toggleMobileMenu = () => {
@@ -45,9 +48,9 @@ export default function Header({ locale }: { locale: string }) {
                         {/* Right: Language */}
                         <div className='flex justify-between items-center'>
                             <div className="hidden md:flex items-center gap-2 mx-2">
-                                <span>verified .eco brand</span>
+                                <span>Verified .eco Brand</span>
                                 <span className="w-1.5 h-1.5 bg-black rounded-full inline-block"></span>
-                                <span>Sustainable decorative hardware</span>
+                                <span>Sustainable Decorative Hardware</span>
                                 <span className="w-1.5 h-1.5 bg-black rounded-full inline-block"></span>
                                 <span>B2B Only</span>
                             </div>
@@ -74,7 +77,8 @@ export default function Header({ locale }: { locale: string }) {
                         </div> */}
 
                         {/* Desktop Navigation */}
-                        <nav className='hidden lg:flex flex-wrap gap-12 lg:gap-25 !py-3 ml-auto'>
+                        {/* <nav className='hidden lg:flex flex-wrap gap-12 lg:gap-25 !py-3 ml-auto'> */}
+                        <nav className={`hidden lg:flex flex-wrap gap-12 ${userData && userData.id ? "lg:gap-36" : "lg:gap-25"} !py-3 ml-auto`}>
                             <Link
                                 href={`/${locale}/new-about`}
                                 className={`text-[#000000] hover:text-primary transition-colors ${isActive('/new-about') ? 'font-bold text-primary' : ''
@@ -106,8 +110,8 @@ export default function Header({ locale }: { locale: string }) {
                                 {t('nav_warranty')}
                             </Link>
                             <Link
-                                href={`/${locale}/product-standard-design`}
-                                className={`text-[#000000] hover:text-primary transition-colors ${isActive('/product-standard-design') ? 'font-bold text-primary' : ''
+                                href={`/${locale}/price-list`}
+                                className={`text-[#000000] hover:text-primary transition-colors ${isActive('/price-list') ? 'font-bold text-primary' : ''
                                     }`}
                             >
                                 {t('nav_product_standard_price')}
@@ -125,22 +129,32 @@ export default function Header({ locale }: { locale: string }) {
                         {/* Desktop Actions */}
                         <div className='hidden lg:flex gap-2 flex-wrap items-center'>
 
-                            <ClientButton
-                                as={Link}
-                                href={`/${locale}/became-a-partner/signup`}
-                                variant="solid"
-                                className="bg-gradient-primary font-medium rounded-1 text-[14px] p-5 text-white"
-                            >
-                                {t('cta_partner')}
-                            </ClientButton>
-                            <ClientButton
-                                as={Link}
-                                href={`/${locale}/became-a-partner/login`}
-                                variant="bordered"
-                                className="bg-white font-medium  rounded-1 text-[14px] p-5 text-black"
-                            >
-                                {t('cta_pro')}
-                            </ClientButton>
+                            {userData && userData.id ?
+                                <>
+                                    <ResellerHeaderUser />
+                                </>
+                                :
+                                <>
+                                    <ClientButton
+                                        as={Link}
+                                        href={`/${locale}/became-a-partner/signup`}
+                                        variant="solid"
+                                        className="bg-gradient-primary font-medium rounded-1 text-[14px] p-5 text-white"
+                                    >
+                                        {t('cta_partner')}
+                                    </ClientButton>
+                                    <ClientButton
+                                        as={Link}
+                                        href={`/${locale}/became-a-partner/login`}
+                                        variant="bordered"
+                                        className="bg-white font-medium  rounded-1 text-[14px] p-5 text-black"
+                                    >
+                                        {t('cta_pro')}
+                                    </ClientButton>
+                                </>
+                            }
+
+
 
                         </div>
 
@@ -196,7 +210,7 @@ export default function Header({ locale }: { locale: string }) {
                                     {t('nav_warranty')}
                                 </Link>
                                 <Link
-                                    href={`/${locale}/product-standard-design`}
+                                    href={`/${locale}/price-list`}
                                     className="text-[#000000] hover:text-primary hover:bg-[#8dc84b]/10 p-3 rounded-lg transition-all"
                                     onClick={closeMobileMenu}
                                 >
