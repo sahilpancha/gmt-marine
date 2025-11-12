@@ -85,14 +85,13 @@ const PriceListPage = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-3xl mx-auto text-center"
+          className="max-w-5xl mx-auto text-center py-12"
         >
           <h1 className="text-4xl font-bold mb-4 text-gray-800">
             Join the Dima Handle Partner Network
           </h1>
           <p className="text-lg text-gray-600 mb-10">
-            To access our exclusive product price list, become a certified Dima
-            Handle partner.
+            To access our exclusive product price list, become a certified Dima Handle partner.
           </p>
 
           <a
@@ -101,7 +100,38 @@ const PriceListPage = () => {
           >
             Become a Partner
           </a>
+
+          {/* 👇 New Cards Section */}
+          <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 text-left">
+            {[
+              {
+                title: "Exclusive Pricing",
+                desc: "Get access to partner-only discounted rates and seasonal offers.",
+                icon: "💰",
+              },
+              {
+                title: "Dedicated Support",
+                desc: "Enjoy priority assistance from our expert team whenever needed.",
+                icon: "🤝",
+              },
+              {
+                title: "Marketing Materials",
+                desc: "Receive branded assets and promotional content to boost sales.",
+                icon: "📦",
+              },
+            ].map((item, index) => (
+              <div
+                key={index}
+                className="bg-white p-6 rounded-2xl shadow hover:shadow-md transition-all border border-gray-100"
+              >
+                <div className="text-4xl mb-4">{item.icon}</div>
+                <h3 className="text-xl font-semibold text-gray-800 mb-2">{item.title}</h3>
+                <p className="text-gray-600">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </motion.div>
+
       ) : (
         <motion.div
           initial={{ opacity: 0 }}
@@ -197,7 +227,7 @@ const PriceListPage = () => {
 
               {/* 3️⃣ Image + Price table section */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                
+
                 {/* Left: Image */}
                 <div className="flex flex-col items-center">
                   <img
