@@ -95,7 +95,7 @@ const PriceListPage = () => {
           </p>
 
           <a
-            href={`/${locale}/became-a-partner/signup`}
+            href={`/${locale}/became-a-partner/login?from=price-list`}
             className="inline-block bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-8 rounded-full transition-all shadow"
           >
             Become a Partner

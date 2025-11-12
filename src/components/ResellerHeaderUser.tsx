@@ -29,6 +29,7 @@ export default function ResellerHeaderUser() {
   const handleDialogOpen = () => setOpenChangePasswordDialog(true);
   const handleDialogClose = () => setOpenChangePasswordDialog(false);
   const handleUpdateProfileDialogOpen = () => setOpenUpdateProfileDialog(true);
+  const handleDashboardOpen = () => router.push(`/${locale}/reseller/dashboard`);
   const handleUpdateProfileDialogClose = () => setOpenUpdateProfileDialog(false);
 
   const [mounted, setMounted] = useState(false);
@@ -80,6 +81,7 @@ export default function ResellerHeaderUser() {
         </DropdownTrigger>
         <DropdownMenu aria-label="User Actions" variant="flat">
           <DropdownItem key="profile" onClick={handleUpdateProfileDialogOpen}>{safeT('my_profile', 'My Profile')}</DropdownItem>
+          <DropdownItem key="profile" onClick={handleDashboardOpen}>{'Dashboard'}</DropdownItem>
           <DropdownItem key="changePassword" onClick={handleDialogOpen}>{safeT('change_password', 'Change Password')}</DropdownItem>
           <DropdownItem key="logout" color="danger" onClick={handleLogoutClick}>{safeT('logout', 'Log Out')}</DropdownItem>
         </DropdownMenu>

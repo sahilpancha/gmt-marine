@@ -7,7 +7,7 @@ import { HttpStatusCode } from '@/utils/enums';
 import { Button, Link } from '@heroui/react';
 import { Field, Form, Formik } from 'formik';
 import { useTranslations } from 'next-intl';
-import { useParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import { useRouter } from 'next13-progressbar';
 import toast from 'react-hot-toast';
 import { useDispatch } from 'react-redux';
@@ -16,9 +16,12 @@ import * as Yup from 'yup';
 export default function LoginPage() {
     const router = useRouter();
     const params = useParams();
+    const searchParams = useSearchParams();
     const locale = (params && (params as any).locale) || (typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : 'en');
     const t = useTranslations();
     const dispatch = useDispatch();
+
+     const from = searchParams.get("from"); 
 
     const initialValues = { email: '', password: '' };
     const schema = Yup.object({
@@ -37,7 +40,11 @@ export default function LoginPage() {
                     }
                     toast.success(response?.data?.message)
                     dispatch(adminLogin(response?.data?.data));
-                    router.push(`/${locale}/reseller/dashboard`);
+                    if(from && from === 'price-list') {
+                        router.push(`/${locale}/price-list`);
+                    } else {
+                        router.push(`/${locale}/reseller/dashboard`);
+                    }
                 }
             });
     };
