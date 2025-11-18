@@ -19,8 +19,7 @@ const PriceListPage = () => {
     window.open("/dima-handle-price-list-2.pdf", "_blank");
   };
 
-  const isAuthenticated =
-    userData && userData.id !== null && userData.id !== "" ? true : false;
+  const isAuthenticated = userData && userData.id !== null && userData.id !== "" ? true : false;
 
   const priceList = [
     {
