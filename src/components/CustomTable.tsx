@@ -22,7 +22,7 @@ import {
 } from "@heroui/react";
 import { useTranslations } from "next-intl";
 import React from "react";
-import { AiOutlineDelete, AiOutlineEdit, AiOutlineEye } from 'react-icons/ai';
+import { AiOutlineDelete, AiOutlineEdit, AiOutlineEye, AiOutlinePrinter } from 'react-icons/ai';
 import { CgRadioChecked } from 'react-icons/cg';
 import { PiInfoBold } from 'react-icons/pi';
 import './custom-table.css';
@@ -101,7 +101,7 @@ export function capitalize(str: string) {
 }
 
 const CustomTable = (props: any) => {
-    const { columns, data, ActiveDeActiveSwitch, Info, Edit, Delete, View, sortRef, formRef, pageRef, totalCountRef } = props;
+    const { columns, data, ActiveDeActiveSwitch, Info, Edit, Delete, View, sortRef, formRef, pageRef, totalCountRef, print } = props;
     const t = useTranslations();
 
     const handleActiveDeactiveClick = (row: any) => {
@@ -374,6 +374,14 @@ const CustomTable = (props: any) => {
                                 onClick={() => handleViewClick(user)}
                             >
                                 <AiOutlineEye />
+                            </span>
+                        </Tooltip>}
+                        {print && <Tooltip color="foreground" content={t('print')}>
+                            <span
+                                className="text-lg text-foreground cursor-pointer active:opacity-50 sidebar-icon "
+                                onClick={() => props.onPrintClickReceived(user)}
+                            >
+                                <AiOutlinePrinter />
                             </span>
                         </Tooltip>}
                     </div>

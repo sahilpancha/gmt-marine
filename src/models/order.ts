@@ -10,6 +10,7 @@ export interface IOrderModel extends IBaseCreateRequest, IBaseUpdateRequest {
     payment_status?: string;
     grace_period?: number;
     order_items?: IOrderItemModel[];
+    user?: any;
 }
 
 export interface IOrderItemModel extends IBaseCreateRequest, IBaseUpdateRequest {

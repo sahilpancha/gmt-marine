@@ -15,8 +15,9 @@ import { debounce } from 'lodash';
 import { useTranslations } from 'next-intl';
 import React from 'react';
 import toast from 'react-hot-toast';
-import OrderDetailPage from '../../reseller/orders/OrderDetailPage';
 import OrderEditPage from './OrderEditPage';
+import OrderDetailPage from './OrderDetailPage';
+import OrderPrintPage from './OrderPrintPage';
 
 
 interface IFilter {
@@ -38,6 +39,7 @@ export interface IOrderTableRow {
   grace_period?: number | string;
   createdAt?: string;
   order_items?: any[];
+  user?: any;
 }
 
 const AdminOrders = () => {
@@ -51,12 +53,16 @@ const AdminOrders = () => {
   const [resellerOrders, setResellerOrders] = React.useState<IOrderTableRow[]>([]);
   const [openDialog, setOpenDialog] = React.useState(false);
   const [openEdit, setOpenopenEdit] = React.useState(false);
+  const [openPrint, setOpenPrint] = React.useState(false);
 
   const handleDialogOpen = () => setOpenDialog(true);
   const handleDialogClose = () => setOpenDialog(false);
 
   const handleEditOpen = () => setOpenopenEdit(true);
   const handleEditClose = () => setOpenopenEdit(false);
+
+  const handlePrintOpen = () => setOpenPrint(true);
+  const handlePrintClose = () => setOpenPrint(false);
 
   const initialState: IFilter = {
     search: '',
@@ -161,6 +167,7 @@ const AdminOrders = () => {
               grace_period: res?.grace_period ?? '-',
               createdAt: res?.createdAt ? DateTimeToDate_String(res?.createdAt) : ``,
               order_items: res?.order_items?.map(mapResponseToInnerMap),
+              user: res?.user
             };
           };
 
@@ -172,8 +179,15 @@ const AdminOrders = () => {
   };
 
   const handleViewClick = (row: IOrderTableRow) => {
+    console.log("🚀 ~ handleViewClick ~ row:", row)
     orderRef.current = row;
     handleDialogOpen();
+  };
+
+  const handlePrintClick = (row: IOrderTableRow) => {
+    console.log("🚀 ~ handlePrintClick ~ row:", row)
+    orderRef.current = row;
+    handlePrintOpen();
   };
 
   const handleSetPageDetails = async (filter: IFilter, pageDetail: Pagination) => {
@@ -347,12 +361,14 @@ const AdminOrders = () => {
           totalCountRef={totalCountRef}
           View
           Edit
+          print
           onEditClickReceived={handleEditClick}
           orderStatusDropdown
           onOrderStatusChangeClickReceived={handleOrderStatusChange}
           onPaymentStatusChangeClickReceived={handlePaymentStatusChange}
           paymentStatusDropdown
           onViewClickReceived={handleViewClick}
+          onPrintClickReceived={handlePrintClick}
           pageRef={pageRef}
           formRef={formRef}
           onSetPageDetailsReceived={handleSetPageDetails}
@@ -377,6 +393,14 @@ const AdminOrders = () => {
           handleDialogClose={handleEditClose}
           refectch={refectch}
         />}
+      />
+
+      <CustomDialogue
+        size='5xl'
+        title={`${t('print')} ${t('order')} ${orderRef.current ? '- ' + orderRef.current.order_number : ''}`}
+        openDialog={openPrint}
+        handleDialogClose={handlePrintClose}
+        bodyContent={<OrderPrintPage order={orderRef.current} />}
       />
     </div>
   )
