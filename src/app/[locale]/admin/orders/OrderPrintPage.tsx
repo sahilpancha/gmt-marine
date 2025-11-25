@@ -136,7 +136,7 @@ const OrderPrintPage: React.FC<OrderPrintPageProps> = ({ order }) => {
                     <div className="space-y-3 print:space-y-2">
                         {order?.order_items?.map((item, index) => (
                             <div key={index} className="border border-gray-300 rounded print:rounded-none p-3 print:p-2 bg-gray-50 print:bg-white">
-                                <div className="grid grid-cols-4 gap-3 print:gap-2 text-sm print:text-xs">
+                                <div className="grid grid-cols-3 gap-3 print:gap-2 text-sm print:text-xs">
                                     <div>
                                         <p className="font-medium text-gray-600 print:text-black">{t('sidebar_product')}</p>
                                         <p className="font-semibold text-black">{item.product || 'N/A'}</p>
@@ -149,10 +149,10 @@ const OrderPrintPage: React.FC<OrderPrintPageProps> = ({ order }) => {
                                         <p className="font-medium text-gray-600 print:text-black">{t('size')}</p>
                                         <p className="text-black">{item.size || 'N/A'}</p>
                                     </div>
-                                    <div>
+                                    {/* <div>
                                         <p className="font-medium text-gray-600 print:text-black">{t('price_per_piece')}</p>
                                         <p className="font-semibold text-black">${item.price_per_piece || 'N/A'}</p>
-                                    </div>
+                                    </div>   */}
                                     <div>
                                         <p className="font-medium text-gray-600 print:text-black">{t('pieces_per_carton')}</p>
                                         <p className="text-black">{item.pieces_per_box || 'N/A'}</p>
@@ -161,14 +161,14 @@ const OrderPrintPage: React.FC<OrderPrintPageProps> = ({ order }) => {
                                         <p className="font-medium text-gray-600 print:text-black">{t('carton_quantity')}</p>
                                         <p className="text-black">{item.quantity || 'N/A'}</p>
                                     </div>
-                                    <div>
+                                    {/* <div>
                                         <p className="font-medium text-gray-600 print:text-black">{t('carton_price')}</p>
                                         <p className="font-semibold text-black">${item.box_price || 'N/A'}</p>
                                     </div>
                                     <div>
                                         <p className="font-medium text-gray-600 print:text-black">{t('total_cartons_price')}</p>
                                         <p className="font-bold text-black">${item.total_boxes_price || 'N/A'}</p>
-                                    </div>
+                                    </div> */}
                                 </div>
                             </div>
                         ))}
@@ -176,7 +176,7 @@ const OrderPrintPage: React.FC<OrderPrintPageProps> = ({ order }) => {
                 </div>
 
                 {/* Order Summary */}
-                <div className="border-t-2 border-black pt-4 print:pt-3">
+                {/* <div className="border-t-2 border-black pt-4 print:pt-3">
                     <div className="flex justify-end">
                         <div className="w-80 print:w-64">
                             <div className="space-y-2 print:space-y-1 text-sm print:text-xs">
@@ -195,7 +195,7 @@ const OrderPrintPage: React.FC<OrderPrintPageProps> = ({ order }) => {
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> */}
 
                 {/* Footer */}
                 <div className="text-center pt-3 print:pt-2 border-t border-black text-xs print:text-xs text-black mt-4 print:mt-3">

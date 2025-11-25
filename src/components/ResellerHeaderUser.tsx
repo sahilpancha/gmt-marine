@@ -60,7 +60,7 @@ export default function ResellerHeaderUser() {
   }
 
   return (
-    <div>
+    <div key={'menu-user-dropdown'}>
       <Dropdown placement="bottom-start">
         <DropdownTrigger>
           <User
@@ -80,8 +80,8 @@ export default function ResellerHeaderUser() {
           />
         </DropdownTrigger>
         <DropdownMenu aria-label="User Actions" variant="flat">
-          <DropdownItem key="profile" onClick={handleUpdateProfileDialogOpen}>{safeT('my_profile', 'My Profile')}</DropdownItem>
-          <DropdownItem key="profile" onClick={handleDashboardOpen}>{'Dashboard'}</DropdownItem>
+          <DropdownItem key="profile-1" onClick={handleUpdateProfileDialogOpen}>{safeT('my_profile', 'My Profile')}</DropdownItem>
+          <DropdownItem key="profile-2" onClick={handleDashboardOpen}>{'Dashboard'}</DropdownItem>
           <DropdownItem key="changePassword" onClick={handleDialogOpen}>{safeT('change_password', 'Change Password')}</DropdownItem>
           <DropdownItem key="logout" color="danger" onClick={handleLogoutClick}>{safeT('logout', 'Log Out')}</DropdownItem>
         </DropdownMenu>

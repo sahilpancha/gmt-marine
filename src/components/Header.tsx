@@ -1,7 +1,6 @@
 "use client";
-
 import Link from 'next/link';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import ClientButton from './ClientButton';
@@ -14,6 +13,7 @@ import ResellerHeaderUser from './ResellerHeaderUser';
 export default function Header({ locale }: { locale: string }) {
     const t = useTranslations();
     const pathname = usePathname();
+    const [navGap, setNavGap] = useState("lg:gap-24");
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const userData = useSelector((state: any) => state?.UserData);
     console.log("🚀 ~ Header ~ userData:", userData)
@@ -27,6 +27,11 @@ export default function Header({ locale }: { locale: string }) {
         setIsMobileMenuOpen(false);
     };
 
+    useEffect(() => {
+        if (userData?.id) {
+            setNavGap("lg:gap-36");
+        }
+    }, [userData]);
     return (
         <>
             <header className="sticky w-full top-0 z-30 bg-[#E2F9CB] backdrop-blur-sm border-b border-[#e5eee9]">
@@ -78,7 +83,8 @@ export default function Header({ locale }: { locale: string }) {
 
                         {/* Desktop Navigation */}
                         {/* <nav className='hidden lg:flex flex-wrap gap-12 lg:gap-25 !py-3 ml-auto'> */}
-                        <nav className={`hidden lg:flex flex-wrap gap-12 ${userData && userData.id ? "lg:gap-36" : "lg:gap-25"} !py-3 ml-auto`}>
+                        {/* <nav className={`hidden lg:flex flex-wrap gap-12 ${userData && userData.id ? "lg:gap-36" : "lg:gap-25"} !py-3 ml-auto`}> */}
+                        <nav className={`hidden lg:flex flex-wrap gap-12 ${navGap} !py-3 ml-auto`}>
                             <Link
                                 href={`/${locale}/new-about`}
                                 className={`text-[#000000] hover:text-primary transition-colors ${isActive('/new-about') ? 'font-bold text-primary' : ''
