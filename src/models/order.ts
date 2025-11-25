@@ -8,6 +8,8 @@ export interface IOrderModel extends IBaseCreateRequest, IBaseUpdateRequest {
     total: number;
     status?: string;
     payment_status?: string;
+    production_status?: string;
+    confirmation_status?: string;
     grace_period?: number;
     order_items?: IOrderItemModel[];
     user?: any;
@@ -29,6 +31,8 @@ export interface IOrderItemModel extends IBaseCreateRequest, IBaseUpdateRequest 
 export interface IOrderUpdateModel extends IBaseCreateRequest, IBaseUpdateRequest {
     status?: string;
     payment_status?: string;
+    confirmation_status?: string;
+    production_status?: string;
     grace_period?: string;
 }
 

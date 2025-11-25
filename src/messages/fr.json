@@ -234,10 +234,17 @@
   "agent": "Agent",
   "agent_not_available_msg": "Désolé, l'agent n'est pas disponible dans votre pays. Veuillez contacter le support pour obtenir de l'aide.",
 
+  "delivery_management": "Gestion des livraisons",
+  "production_management": "Gestion de la production",
+
   "search": "Rechercher",
   "date": "Date",
   "select_status": "Sélectionner le statut",
-  "select_payment_status": "Sélectionner le statut de paiement",
+  "select_payment_status": "Sélectionner l'état du paiement",
+  "select_period": "Sélectionner la période",
+  "daily": "Quotidien",
+  "weekly": "Hebdomadaire",
+  "monthly": "Mensuel",
   "add": "Ajouter",
   "update": "Mettre à jour",
   "confirm": "Confirmer",

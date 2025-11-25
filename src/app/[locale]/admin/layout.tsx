@@ -31,7 +31,7 @@ export default async function Layout({ children, params }: {
 
             <div className="flex flex-1 overflow-hidden">
                 {/* Sidebar */}
-                <aside className="w-60 bg-white shadow-md p-6 border-r">
+                <aside className="w-60 bg-white shadow-md p-4 border-r">
                     <div className="flex flex-col h-full justify-between">
                         <div>
                             <AdminNav locale={_locale} />

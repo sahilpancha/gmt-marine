@@ -36,9 +36,14 @@ const getAllAdminOrders = async (
     date: string,
     status: string,
     payment_status: string,
+    period: string,
+    finish_id: string,
+    size_id: string,
     pagination: Pagination,
+    confirmation_status?: string,
+    production_status?: string,
 ): Promise<AxiosResponse<ApiResponseModel<SearchResult<IOrderModel>>>> =>
-    httpService.get<ApiResponseModel<SearchResult<IOrderModel>>>(`${endPointBaseURL}/admin-orders?limit=${pagination?.limit ?? 10}&page=${pagination?.page ?? 1}${search ? `&search=${search}` : ""}${date ? `&date=${date}` : ""}${status ? `&status=${status}` : ""}${payment_status ? `&payment_status=${payment_status}` : ""}`);
+    httpService.get<ApiResponseModel<SearchResult<IOrderModel>>>(`${endPointBaseURL}/admin-orders?limit=${pagination?.limit ?? 10}&page=${pagination?.page ?? 1}${search ? `&search=${search}` : ""}${confirmation_status ? `&confirmation_status=${confirmation_status}` : ""}${production_status ? `&production_status=${production_status}` : ""}${date ? `&date=${date}` : ""}${status ? `&status=${status}` : ""}${payment_status ? `&payment_status=${payment_status}` : ""}${period ? `&period=${period}` : ""}${finish_id ? `&finish_id=${finish_id}` : ""}${size_id ? `&size_id=${size_id}` : ""}`);
 
 export default {
     createOrder,

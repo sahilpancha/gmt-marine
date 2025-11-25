@@ -16,7 +16,9 @@ export default function AdminNav({ locale }: { locale: string }) {
     const items: NavItem[] = [
         { href: `/${locale}/admin/dashboard`, label: 'sidebar_dashboard' },
         { href: `/${locale}/admin/product`, label: 'sidebar_product' },
-        { href: `/${locale}/admin/orders`, label: 'sidebar_orders' },
+        { href: `/${locale}/admin/delivery-management`, label: 'delivery_management' },
+        { href: `/${locale}/admin/production-management`, label: 'production_management' },
+        { href: `/${locale}/admin/customer-orders`, label: 'sidebar_orders' },
         { href: `/${locale}/admin/resellers`, label: 'sidebar_resellers' },
         { href: `/${locale}/admin/agents`, label: 'sidebar_agents' },
     ];
@@ -29,7 +31,7 @@ export default function AdminNav({ locale }: { locale: string }) {
                     <Link
                         key={item.href}
                         href={item.href}
-                        className={`flex items-center gap-3 px-3 py-2 rounded ${isActive ? 'bg-primary/10 text-primary font-semibold' : 'hover:bg-gray-50 text-gray-700'}`}
+                        className={`flex items-center gap-3 px-1 py-2 rounded ${isActive ? 'bg-primary/10 text-primary font-semibold' : 'hover:bg-gray-50 text-gray-700'}`}
                         aria-current={isActive ? 'page' : undefined}
                     >
                         <span className="ml-2">{t(item.label)}</span>

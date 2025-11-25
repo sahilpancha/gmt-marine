@@ -27,6 +27,7 @@ import { CgRadioChecked } from 'react-icons/cg';
 import { PiInfoBold } from 'react-icons/pi';
 import './custom-table.css';
 import TableFooter from "./TableFooter";
+import { reject } from "lodash";
 
 const CustomUserComponent = (props: any) => {
     const { className, description, name, src } = props;
@@ -56,6 +57,8 @@ const CustomUserComponent = (props: any) => {
 const statusColorMap: Record<string, "success" | "warning" | "danger" | "default" | "primary" | "secondary"> = {
     shipped: "primary",
     delivered: "success",
+    confirmed: "success",
+    rejected: "danger",
     pending: "warning",
     paid: "success",
     unpaid: "danger",
@@ -96,11 +99,42 @@ export enum ProviderOrderStatusColor {
     cancelled = "#c34a41",
 }
 
+export enum ConfirmOrderStatus {
+    Pending = 'pending',
+    Confirmed = 'confirmed',
+    Rejected = 'rejected',
+    Cancelled = 'cancelled',
+}
+
+
+export enum ConfirmOrderStatusColor {
+    pending = "#d27b3a",
+    confirmed = "#6f7983",
+    rejected = "#209563",
+    cancelled = "#c34a41",
+}
+
+export enum ProductionOrderStatus {
+    Pending = 'pending',
+    InProgress = 'inProgress',
+    ReadyForDispatch = 'readyForDispatch',
+    Delayed = 'delayed',
+}
+
+
+export enum ProductionOrderStatusColor {
+    pending = "#d27b3a",
+    InProgress = "#6f7983",
+    readyForDispatch = "#209563",
+    delayed = "#c34a41",
+}
+
 export function capitalize(str: string) {
     return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
 const CustomTable = (props: any) => {
+    console.log("🚀 ~ CustomTable ~ props:", props)
     const { columns, data, ActiveDeActiveSwitch, Info, Edit, Delete, View, sortRef, formRef, pageRef, totalCountRef, print } = props;
     const t = useTranslations();
 
@@ -273,6 +307,86 @@ const CustomTable = (props: any) => {
                                         className="drop-down-btn-li"
                                     >
                                         <CgRadioChecked color={ProviderOrderStatusColor[order as keyof typeof ProviderOrderStatusColor]} />
+                                        {t(order)}
+                                    </DropdownItem>
+                                );
+                            })}
+                        </DropdownMenu>
+                    </Dropdown>
+                );
+            case "confirmationStatusDropdown":
+                return (
+                    <Dropdown>
+                        <DropdownTrigger>
+                            <Button
+                                variant="bordered"
+                                className="drop-down-btn min-w-[110px]"
+                            >
+                                <CgRadioChecked
+                                    color={ConfirmOrderStatusColor[user?.status as keyof typeof ConfirmOrderStatusColor]}
+                                />
+                                {t(user?.status)}
+                                <img src="/back.svg" alt="Back" />
+                            </Button>
+                        </DropdownTrigger>
+                        <DropdownMenu
+                            aria-label="selection"
+                            variant="flat"
+                            disallowEmptySelection
+                            selectionMode="single"
+                            selectedKeys={user?.status}
+                            onSelectionChange={(e: any) =>
+                                handleOrderStatusChangeClick(user?.id, e?.currentKey)
+                            }
+                        >
+                            {Object.values(ConfirmOrderStatus).map((order) => {
+                                return (
+                                    <DropdownItem
+                                        textValue={order}
+                                        key={order}
+                                        className="drop-down-btn-li"
+                                    >
+                                        <CgRadioChecked color={ConfirmOrderStatusColor[order as keyof typeof ConfirmOrderStatusColor]} />
+                                        {t(order)}
+                                    </DropdownItem>
+                                );
+                            })}
+                        </DropdownMenu>
+                    </Dropdown>
+                );
+            case "productionStatusDropdown":
+                return (
+                    <Dropdown>
+                        <DropdownTrigger>
+                            <Button
+                                variant="bordered"
+                                className="drop-down-btn min-w-[110px]"
+                            >
+                                <CgRadioChecked
+                                    color={ProductionOrderStatusColor[user?.status as keyof typeof ProductionOrderStatusColor]}
+                                />
+                                {t(user?.status)}
+                                <img src="/back.svg" alt="Back" />
+                            </Button>
+                        </DropdownTrigger>
+                        <DropdownMenu
+                            aria-label="selection"
+                            variant="flat"
+                            disallowEmptySelection
+                            selectionMode="single"
+                            selectedKeys={user?.status}
+                            onSelectionChange={(e: any) =>
+                                handleOrderStatusChangeClick(user?.id, e?.currentKey)
+                            }
+                        >
+                            {Object.values(ProductionOrderStatus).map((order) => {
+                                return (
+                                    <DropdownItem
+                                        textValue={order}
+                                        key={order}
+                                        className="drop-down-btn-li"
+                                    >
+                                        <CgRadioChecked color={ProductionOrderStatusColor[order as keyof typeof ProductionOrderStatusColor]} />
                                         {t(order)}
                                     </DropdownItem>
                                 );
