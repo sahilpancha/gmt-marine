@@ -234,6 +234,13 @@
   "agent": "Agent",
   "agent_not_available_msg": "Désolé, l'agent n'est pas disponible dans votre pays. Veuillez contacter le support pour obtenir de l'aide.",
 
+  "sidebar_user_management": "Gestion des utilisateurs",
+
+  "select_role": "Sélectionner le rôle",
+  "admin": "Administrateur",
+  "production_manager": "Responsable de production",
+  "delivery_manager": "Responsable de livraison",
+
   "delivery_management": "Gestion des livraisons",
   "production_management": "Gestion de la production",
 

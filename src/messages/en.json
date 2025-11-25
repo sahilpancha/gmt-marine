@@ -247,6 +247,13 @@
   "agent": "Agent",
   "agent_not_available_msg": "Sorry, the agent is not available in your country. Please contact support for assistance.",
 
+  "sidebar_user_management": "User Management",
+
+  "select_role": "Select Role",
+  "admin": "Admin",
+  "production_manager": "Production Manager",
+  "delivery_manager": "Delivery Manager",
+
   "search": "Search",
   "date": "Date",
   "select_status": "Select Status",

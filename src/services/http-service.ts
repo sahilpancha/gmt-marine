@@ -37,8 +37,18 @@ function hideLoader() {
 axios.interceptors.request.use(
     (config: any) => {
         const storeData: IApplicationState = store?.getState();
+        console.log("🚀 ~ storeData:", storeData)
         let token = null;
         token = `bearer ${storeData?.UserData?.token}`;
+        console.log("🚀 ~ token:", token)
+
+        // Check token only for GET requests
+        // if(!storeData?.UserData?.token && config.method?.toLowerCase() === 'get') {
+        //     toast.error("Please login to continue.");
+        //     window.location.href = '/';
+        //     return;
+        // }
+        console.log("🚀 ~ storeData?.UserData?.token:", storeData?.UserData?.token)
 
         if (config.url) {
             const baseURL = process.env.NEXT_BASE_URL || "";

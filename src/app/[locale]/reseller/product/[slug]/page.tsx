@@ -99,12 +99,10 @@ const AddProduct = () => {
 
   const [selectedSize, setSelectedSize] = useState<ISizeModel | null>(null);
   const [selectedColor, setSelectedColor] = useState<string>('');
-
-
+  
   const piecesPerBox = (product as any)?.pieces_per_box ?? (product as any)?.piecesPerBox ?? 240;
   const unitPrice = product?.price ?? 0.2;
   const pricePerBox = +(unitPrice * piecesPerBox).toFixed(2);
-
 
   const [preQuantity, setPreQuantity] = useState<number>(1);
   const [inCurrencyTotal, setInCurrencyTotal] = useState<number | null>(null);

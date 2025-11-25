@@ -234,6 +234,13 @@
   "agent": "Ajan",
   "agent_not_available_msg": "Üzgünüz, ajan ülkenizde mevcut değil. Yardım için lütfen destek ile iletişime geçin.",
 
+  "sidebar_user_management": "Kullanıcı Yönetimi",
+
+  "select_role": "Rol Seçin",
+  "admin": "Yönetici",
+  "production_manager": "Üretim Müdürü",
+  "delivery_manager": "Teslimat Müdürü",
+
   "delivery_management": "Teslimat Yönetimi",
   "production_management": "Üretim Yönetimi",
 

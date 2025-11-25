@@ -31,13 +31,24 @@ export default function LoginPage() {
             .login(values)
             .then((response) => {
                 if (response?.data?.statusCode === HttpStatusCode.Success) {
-                    if (response?.data?.data?.role !== 'admin') {
+                    if (response?.data?.data?.role !== 'admin' && response?.data?.data?.role !== 'production_manager' && response?.data?.data?.role !== 'delivery_manager') {
                         toast.error(t('error_not_authorized', { defaultValue: 'You are not authorized to access this page.' }));
                         return;
                     }
                     toast.success(response?.data?.message)
                     dispatch(adminLogin(response?.data?.data));
-                    router.push(`/${locale}/admin/dashboard`);
+                    if (response?.data?.data?.role === 'production_manager') {
+                        router.push(`/${locale}/admin/production-management`);
+                        return;
+                    }
+                    if (response?.data?.data?.role === 'delivery_manager') {
+                        router.push(`/${locale}/admin/delivery-management`);
+                        return;
+                    }
+                    if (response?.data?.data?.role === 'admin') {
+                        router.push(`/${locale}/admin/dashboard`);
+                        return;
+                    }
                 }
             });
     };

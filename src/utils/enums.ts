@@ -54,3 +54,9 @@ export enum UserStatus {
     Active = 'active',
     InActive = 'inactive',
 }
+
+export enum userRole {
+    Admin = 'admin',
+    ProductionManager = 'production_manager',
+    DeliveryManager = 'delivery_manager',
+}
