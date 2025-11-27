@@ -223,6 +223,7 @@
   "total_cartons_price": "Toplam karton fiyatı",
 
   "sidebar_orders": "Siparişler",
+  "sidebar_orders_user": "Siparişler",
   "order_confirmed": "Sipariş Onaylandı",
   "order_confirmed_subtitle_1": "Siparişiniz başarıyla oluşturuldu. Yeni bir sipariş oluşturabilir veya bu siparişin ayrıntılarını görebilirsiniz.",
   "order_confirmed_subtitle_2": "Siparişinizi henüz görmüyorsanız, lütfen birkaç dakika içinde siparişler listesini yenileyin.",

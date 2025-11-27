@@ -223,6 +223,7 @@
   "total_cartons_price": "Prix total des cartons",
 
   "sidebar_orders": "Commandes",
+  "sidebar_orders_user": "Commandes",
   "order_confirmed": "Commande confirmée",
   "order_confirmed_subtitle_1": "Votre commande a été créée avec succès. Vous pouvez créer une nouvelle commande ou voir les détails de celle-ci.",
   "order_confirmed_subtitle_2": "Si vous ne voyez pas encore votre commande, veuillez actualiser la liste des commandes dans quelques instants.",

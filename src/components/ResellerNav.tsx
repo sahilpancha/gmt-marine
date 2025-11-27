@@ -16,7 +16,7 @@ export default function ResellerNav({ locale }: { locale: string }) {
     const items: NavItem[] = [
         { href: `/${locale}/reseller/dashboard`, label: 'sidebar_dashboard' },
         { href: `/${locale}/reseller/product`, label: 'sidebar_product' },
-        { href: `/${locale}/reseller/orders`, label: 'sidebar_orders' },
+        { href: `/${locale}/reseller/orders`, label: 'sidebar_orders_user' },
         { href: `/${locale}/reseller/resellers`, label: 'sidebar_resellers' },
         { href: `/${locale}/reseller/agent`, label: 'agent' },
     ];
