@@ -1,7 +1,7 @@
 'use client';
 
 import CustomDialogue from '@/components/CustomDialogue';
-import CustomTable from '@/components/CustomTable';
+import CustomTable, { ProductionOrderStatus } from '@/components/CustomTable';
 import { CustomDatePicker, CustomInput, CustomSelect } from '@/FormikFields';
 import { IColumn, Pagination } from '@/models/base-type';
 import { IOrderModel } from '@/models/order';
@@ -11,7 +11,7 @@ import sizeService from '@/services/size-service';
 import { PAGINATION } from '@/utils/constant';
 import { DateTimeToDate_String, DateToLocalDateString } from '@/utils/dateFormat';
 import { Digits, HttpStatusCode, OrderPaymentType, OrderType } from '@/utils/enums';
-import { Button } from '@heroui/react';
+import { Button, Card, CardBody, CardFooter, CardHeader, Chip, Select, SelectItem } from '@heroui/react';
 import { Field, Form, Formik } from 'formik';
 import { debounce } from 'lodash';
 import { useTranslations } from 'next-intl';
@@ -20,6 +20,7 @@ import toast from 'react-hot-toast';
 import OrderEditPage from './OrderEditPage';
 import OrderDetailPage from './OrderDetailPage';
 import OrderPrintPage from './OrderPrintPage';
+import { Eye, Edit, Package, Calendar, DollarSign, CreditCard } from 'lucide-react';
 
 
 interface IFilter {
@@ -456,21 +457,125 @@ const AdminOrders = () => {
             );
           }}
         </Formik>
-        <CustomTable
-          columns={columns}
-          data={resellerOrders}
-          totalCountRef={totalCountRef}
-          View
-          Edit
-          onEditClickReceived={handleEditClick}
-          orderStatusDropdown
-          productionStatusDropdown
-          onOrderStatusChangeClickReceived={handleProductionStatusChange}
-          onViewClickReceived={handleViewClick}
-          pageRef={pageRef}
-          formRef={formRef}
-          onSetPageDetailsReceived={handleSetPageDetails}
-        />
+        {/* Card View */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {resellerOrders.map((order) => (
+            <Card key={order.id} className="shadow-md hover:shadow-xl transition-shadow bg-[#F9FAFB]">
+              <CardHeader className="flex flex-col gap-3 items-start pb-3 border-b ">
+                <div className="flex justify-between items-center w-full">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4 text-primary" />
+                    <span className="text-sm font-medium text-gray-700">{order.createdAt}</span>
+                  </div>
+                  <span className="text-sm font-semibold text-primary">#{order.order_number}</span>
+                </div>
+              </CardHeader>
+
+              <CardBody className="py-4 space-y-4">
+                {/* Customer Info */}
+                <div className="bg-gray-50 p-3 rounded-lg">
+                  <p className="text-xs text-gray-500 mb-1">{t('customer_name')}</p>
+                  <p className="font-semibold text-base text-gray-800">{order.user?.first_name} {order.user?.last_name}</p>
+                  <p className="text-sm text-gray-600 mt-1">{order.user?.email}</p>
+                </div>
+
+                {/* Order Items */}
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Package className="w-4 h-4 text-primary" />
+                    <p className="text-sm font-semibold text-gray-800">
+                      {t('order_items')} ({order.order_items?.length || 0})
+                    </p>
+                  </div>
+                  <div className="space-y-2 max-h-40 overflow-y-auto bg-gray-50 p-3 rounded-lg">
+                    {order.order_items?.map((item: any, idx: number) => (
+                      <div key={idx} className="text-sm border-l-3 border-primary pl-3 py-1">
+                        <div className="flex justify-between items-start">
+                          <span className="font-medium text-gray-800">{item.product}</span>
+                          <span className="text-gray-600 font-semibold text-xs">{item.quantity} {t('pieces')}</span>
+                        </div>
+                        <div className="text-xs text-gray-500 mt-1">
+                          {item.size} • {item.finish}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Production Status Dropdown */}
+                <div className="pt-2">
+                  <Select
+                    label={t('production_status')}
+                    size="sm"
+                    variant="bordered"
+                    selectedKeys={order.status ? [order.status] : []}
+                    onChange={(e) => handleProductionStatusChange(order.id, e.target.value)}
+                    classNames={{
+                      trigger: "min-h-unit-10 h-unit-10 bg-white",
+                      value: "text-small font-medium"
+                    }}
+                  >
+                    {Object.entries(ProductionOrderStatus).map(([key, value]) => (
+                      <SelectItem key={value}>
+                        {t(value)}
+                      </SelectItem>
+                    ))}
+                  </Select>
+                </div>
+              </CardBody>
+            </Card>
+          ))}
+        </div>
+
+        {/* Pagination */}
+        {resellerOrders.length > 0 && (
+          <div className="flex justify-between items-center mt-6 px-2">
+            <div className="text-sm text-gray-600">
+              {t('showing')} {((pageRef.current.page - 1) * pageRef.current.limit) + 1} {t('to')} {Math.min(pageRef.current.page * pageRef.current.limit, totalCountRef.current)} {t('of')} {totalCountRef.current} {t('results')}
+            </div>
+            <div className="flex gap-2">
+              <Button
+                size="sm"
+                variant="flat"
+                isDisabled={pageRef.current.page === 1}
+                onClick={() => handleSetPageDetails(formRef.current?.values || initialState, { ...pageRef.current, page: pageRef.current.page - 1 })}
+              >
+                {t('previous')}
+              </Button>
+              <div className="flex items-center gap-1">
+                {Array.from({ length: Math.min(5, Math.ceil(totalCountRef.current / pageRef.current.limit)) }, (_, i) => {
+                  const pageNum = i + 1;
+                  return (
+                    <Button
+                      key={pageNum}
+                      size="sm"
+                      variant={pageRef.current.page === pageNum ? 'solid' : 'flat'}
+                      color={pageRef.current.page === pageNum ? 'primary' : 'default'}
+                      onClick={() => handleSetPageDetails(formRef.current?.values || initialState, { ...pageRef.current, page: pageNum })}
+                    >
+                      {pageNum}
+                    </Button>
+                  );
+                })}
+              </div>
+              <Button
+                size="sm"
+                variant="flat"
+                isDisabled={pageRef.current.page >= Math.ceil(totalCountRef.current / pageRef.current.limit)}
+                onClick={() => handleSetPageDetails(formRef.current?.values || initialState, { ...pageRef.current, page: pageRef.current.page + 1 })}
+              >
+                {t('next')}
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {resellerOrders.length === 0 && (
+          <div className="text-center py-12">
+            <Package className="w-16 h-16 mx-auto text-gray-300 mb-4" />
+            <p className="text-gray-500 text-lg">{t('no_data_found')}</p>
+          </div>
+        )}
       </div>
 
       <CustomDialogue

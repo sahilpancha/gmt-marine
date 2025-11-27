@@ -15,6 +15,8 @@ import { debounce } from 'lodash';
 import { useTranslations } from 'next-intl';
 import React from 'react';
 import OrderDetailPage from './OrderDetailPage';
+import ConfirmBox from '@/components/ConfirmBox';
+import toast from 'react-hot-toast';
 
 interface IFilter {
   search: string;
@@ -47,9 +49,13 @@ const Orders = () => {
 
   const [resellerOrders, setResellerOrders] = React.useState<IOrderTableRow[]>([]);
   const [openDialog, setOpenDialog] = React.useState(false);
+  const [openCancelDialog, setOpenCancelDialog] = React.useState(false);
 
   const handleDialogOpen = () => setOpenDialog(true);
   const handleDialogClose = () => setOpenDialog(false);
+
+  const handleOpenCancelDialogue = () => setOpenCancelDialog(true);
+  const handleCloseCancelDialogue = () => setOpenCancelDialog(false);
 
   const initialState: IFilter = {
     search: '',
@@ -77,16 +83,16 @@ const Orders = () => {
         data: 'sub_total',
       },
       {
-        name: 'discount',
-        data: 'discount',
-      },
-      {
         name: 'total',
         data: 'total',
       },
       {
         name: 'status',
         data: 'status',
+      },
+      {
+        name: 'confirmation_status',
+        data: 'confirmation_status',
       },
       {
         name: 'payment_status',
@@ -150,6 +156,7 @@ const Orders = () => {
               discount: res?.discount ?? '',
               total: res?.total ?? '',
               status: res?.status ?? '',
+              confirmation_status: res?.confirmation_status ?? '',
               payment_status: res?.payment_status ?? '',
               grace_period: res?.grace_period ?? '-',
               createdAt: res?.createdAt ? DateTimeToDate_String(res?.createdAt) : ``,
@@ -167,6 +174,32 @@ const Orders = () => {
   const handleViewClick = (row: IOrderTableRow) => {
     orderRef.current = row;
     handleDialogOpen();
+  };
+
+  const handleCnancelOrderClick = async (row: IOrderTableRow) => {
+    orderRef.current = row;
+    console.log("🚀 ~ handleCnancelOrderClick ~ row:", row)
+
+    handleOpenCancelDialogue();
+  };
+
+  const handleCancelConfirmation = async () => {
+
+    if (!orderRef.current) return;
+    if (orderRef.current.status !== OrderType.Pending) {
+      toast.error(t('only_pending_cancel'));
+      return;
+    };
+
+    const payload = {
+      confirmation_status: OrderType.Cancelled
+    };
+    const response: any = await orderService.updateOrder(Number(orderRef.current?.id), payload);
+    if (response?.data.statusCode === HttpStatusCode.Success) {
+      // toast.success(response?.data?.message);
+      getAllResellerOrders(formRef.current?.values || initialState);
+      handleCloseCancelDialogue();
+    }
   };
 
   const handleSetPageDetails = async (filter: IFilter, pageDetail: Pagination) => {
@@ -313,6 +346,8 @@ const Orders = () => {
           data={resellerOrders}
           totalCountRef={totalCountRef}
           View
+          cancelOrder
+          onCancelOrderClickReceived={handleCnancelOrderClick}
           onViewClickReceived={handleViewClick}
           pageRef={pageRef}
           formRef={formRef}
@@ -325,6 +360,14 @@ const Orders = () => {
           openDialog={openDialog}
           handleDialogClose={handleDialogClose}
           bodyContent={<OrderDetailPage order={orderRef.current} />}
+        />
+
+        <ConfirmBox
+          title={t('confirm_cancel')}
+          message={t('are_you_sure_cancel')}
+          openDialog={openCancelDialog}
+          handleDialogClose={handleCloseCancelDialogue}
+          handleSuccess={handleCancelConfirmation}
         />
       </div>
     </div>

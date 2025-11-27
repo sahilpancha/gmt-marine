@@ -28,6 +28,7 @@ import { PiInfoBold } from 'react-icons/pi';
 import './custom-table.css';
 import TableFooter from "./TableFooter";
 import { reject } from "lodash";
+import { MdCancel } from "react-icons/md";
 
 const CustomUserComponent = (props: any) => {
     const { className, description, name, src } = props;
@@ -134,8 +135,7 @@ export function capitalize(str: string) {
 }
 
 const CustomTable = (props: any) => {
-    console.log("🚀 ~ CustomTable ~ props:", props)
-    const { columns, data, ActiveDeActiveSwitch, Info, Edit, Delete, View, sortRef, formRef, pageRef, totalCountRef, print } = props;
+    const { columns, data, ActiveDeActiveSwitch, Info, Edit, Delete, View, sortRef, formRef, pageRef, totalCountRef, print, cancelOrder } = props;
     const t = useTranslations();
 
     const handleActiveDeactiveClick = (row: any) => {
@@ -170,8 +170,9 @@ const CustomTable = (props: any) => {
         props.onStatusChangeClickReceived(userId, newStatus)
     };
 
-    const handleOrderStatusChangeClick = (userId: string, newStatus: string) => {
-        props.onOrderStatusChangeClickReceived(userId, newStatus)
+    const handleOrderStatusChangeClick = (userId: string, newStatus: string, user?: any) => {
+
+        props.onOrderStatusChangeClickReceived(userId, newStatus, user)
     };
 
     const handlePaymentStatusChangeClick = (userId: string, newStatus: string) => {
@@ -236,6 +237,12 @@ const CustomTable = (props: any) => {
                         {t(cellValue)}
                     </Chip>
                 );
+            case "confirmation_status":
+                return (
+                    <Chip className="chip" color={statusColorMap[user.confirmation_status as keyof typeof statusColorMap]} size="sm" variant="flat">
+                        {t(cellValue)}
+                    </Chip>
+                );
             case "statusDropdown":
                 return (
                     <Dropdown>
@@ -296,7 +303,7 @@ const CustomTable = (props: any) => {
                             selectionMode="single"
                             selectedKeys={user?.status}
                             onSelectionChange={(e: any) =>
-                                handleOrderStatusChangeClick(user?.id, e?.currentKey)
+                                handleOrderStatusChangeClick(user?.id, e?.currentKey, user)
                             }
                         >
                             {Object.values(ProviderOrderStatus).map((order) => {
@@ -496,6 +503,14 @@ const CustomTable = (props: any) => {
                                 onClick={() => props.onPrintClickReceived(user)}
                             >
                                 <AiOutlinePrinter />
+                            </span>
+                        </Tooltip>}
+                        {cancelOrder && <Tooltip color="danger" content={t('cancel_order')}>
+                            <span
+                                className="text-lg text-danger cursor-pointer active:opacity-50 sidebar-icon "
+                                onClick={() => props.onCancelOrderClickReceived(user)}
+                            >
+                                <MdCancel />
                             </span>
                         </Tooltip>}
                     </div>

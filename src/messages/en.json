@@ -7,7 +7,7 @@
   "nav_finishes": "Finishes",
   "nav_warranty": "Warranty & Certifications",
   "nav_contact": "Contact",
-   "nav_product_standard_price": "Price List",
+  "nav_product_standard_price": "Price List",
   "nav_reseller": "Reseller",
   "cta_partner": "Become a Partner",
   "cta_pro": "Pro Ordering Login",
@@ -206,6 +206,7 @@
 
   "sidebar_product": "Product",
   "buy_now_btn": "Buy Now",
+  "send_order": "Send Order",
   "select_size": "Select Size",
   "select_finish": "Select Finish",
   "select_qty_type": "Select Qty Type",
@@ -215,6 +216,7 @@
   "selected_size": "Selected size",
   "no_size": "No size",
   "selected_finish": "Selected finish",
+  "total_pieces_added": "Total Pieces Added",
   "no_finish": "No finish",
   "created_cartons": "Created cartons",
   "size": "Size",
@@ -277,6 +279,7 @@
   "total": "Total",
   "status": "Status",
   "payment_status": "Payment Status",
+  "confirmation_status": "Confirmation Status",
   "grace_period": "Grace Period",
   "actions": "Actions",
   "select_a_file": "Select a file",
@@ -296,6 +299,11 @@
 
   "confirm_delete": "Confirm Delete",
   "are_you_sure_delete": "Are you sure you want to delete this {item}?",
+
+  "confirm_cancel": "Confirm Cancel",
+  "are_you_sure_cancel": "Are you sure you want to cancel this order?",
+
+  "only_pending_cancel": "Only pending orders can be cancelled.",
 
   "info": "Info",
   "edit": "Edit",
@@ -320,6 +328,10 @@
 
   "rows_per_page": "Rows per page",
   "out_of": "out of",
+
+  "delivery_partner": "Delivery Partner",
+  "tracking_id": "Tracking ID",
+  "cancel_order": "Cancel Order",
 
   "about_title": "About Dima Handle",
   "about_intro": "At Dima Handle, we craft eco-friendly and stylish handles built to last.",
@@ -633,5 +645,14 @@
 
   "rights": "All rights reserved.",
   "error_not_authorized": "You are not authorized to access this page.",
-  "no_data_found": "No data found"
+  "no_data_found": "No data found",
+  "pieces": "pieces",
+  "more": "more",
+  "showing": "Showing",
+  "to": "to",
+  "of": "of",
+  "results": "results",
+  "previous": "Previous",
+  "next": "Next",
+  "production_status": "Production Status"
 }

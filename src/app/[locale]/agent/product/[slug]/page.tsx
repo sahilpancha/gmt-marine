@@ -101,7 +101,8 @@ const AddProduct = () => {
   const [selectedColor, setSelectedColor] = useState<string>('');
 
 
-  const piecesPerBox = (product as any)?.pieces_per_box ?? (product as any)?.piecesPerBox ?? 240;
+  const piecesPerBox = (product as any)?.pieces_per_box ?? (product as any)?.piecesPerBox ?? 100;
+  console.log("🚀 ~ AddProduct ~ piecesPerBox:", piecesPerBox)
   const unitPrice = product?.price ?? 0.2;
   const pricePerBox = +(unitPrice * piecesPerBox).toFixed(2);
 
@@ -129,7 +130,7 @@ const AddProduct = () => {
       total_pieces: (selectedType && selectedType === 'pieces') ? preQuantity : preQuantity * piecesPerBox,
       price_per_piece: Number(effectiveUnitPrice.toFixed(2))
     };
-    const initialQty = (selectedType && selectedType === 'pieces') ? 240 : 1;
+    const initialQty = (selectedType && selectedType === 'pieces') ? 100 : 1;
     setBoxes(prev => [...prev, newBox]);
     setSelectedSize(null);
     setSelectedColor('0');
@@ -304,10 +305,10 @@ const AddProduct = () => {
                     console.log("🚀 ~ preQuantity:", preQuantity);
 
                     if (value === 'pieces' && preQuantity) {
-                      const finalPiece = preQuantity * 240;
+                      const finalPiece = preQuantity * 100;
                       setPreQuantity(finalPiece);
                     } else if (value === 'cartoons' && preQuantity) {
-                      const finalPiece = preQuantity / 240;
+                      const finalPiece = preQuantity / 100;
                       setPreQuantity(finalPiece);
                     }
 
@@ -329,7 +330,7 @@ const AddProduct = () => {
                       console.log("🚀 ~ v:", v)
                       setPreQuantity(Math.max(1, v))
                     }}
-                    min={(selectedType && selectedType === 'pieces') ? 240 : 1}
+                    min={(selectedType && selectedType === 'pieces') ? 100 : 1}
                   />
                 </div>
               </div>
@@ -424,10 +425,10 @@ const AddProduct = () => {
                     const value = key.toString();
 
                     if (value === 'pieces' && preQuantity) {
-                      const finalPiece = preQuantity * 240;
+                      const finalPiece = preQuantity * 100;
                       setPreQuantity(finalPiece);
                     } else if (value === 'cartoons' && preQuantity) {
-                      const finalPiece = preQuantity / 240;
+                      const finalPiece = preQuantity / 100;
                       setPreQuantity(finalPiece);
                     }
 
@@ -445,7 +446,7 @@ const AddProduct = () => {
                 <CounterInput
                   value={preQuantity}
                   onChange={(v) => setPreQuantity(Math.max(1, v))}
-                  min={(selectedType && selectedType === 'pieces') ? 240 : 1}
+                  min={(selectedType && selectedType === 'pieces') ? 100 : 1}
                 />
               </div>
             </div>
@@ -534,10 +535,10 @@ const AddProduct = () => {
                               <CounterInput
                                 value={b.quantity}
                                 onChange={(v) => {
-                                  const newQty = selectedType === 'pices' ? Math.max(240, v) : Math.max(1, v);
+                                  const newQty = selectedType === 'pices' ? Math.max(100, v) : Math.max(1, v);
                                   setBoxes(prev => prev.map(pb => pb.id === b.id ? { ...pb, quantity: newQty, total_pieces: newQty * piecesPerBox } : pb));
                                 }}
-                                min={(selectedType && selectedType === 'pieces') ? 240 : 1}
+                                min={(selectedType && selectedType === 'pieces') ? 100 : 1}
                               />
                             </div>
                             <p>{(selectedType && selectedType === 'pieces') ? 'Pieces' : 'Cartoons'}</p>
@@ -582,7 +583,7 @@ const AddProduct = () => {
                       </div>
                     </div>
                     <Button color="primary" variant="shadow" className="w-full" onClick={handleBuyNow} isDisabled={boxes.length === 0 || isSubmitting}>
-                      {isSubmitting ? t('processing') : t('buy_now_btn')}
+                      {isSubmitting ? t('processing') : t('send_order')}
                     </Button>
                   </div>
                 </CardBody>

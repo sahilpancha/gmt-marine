@@ -195,6 +195,7 @@
 
   "sidebar_product": "Produit",
   "buy_now_btn": "Acheter maintenant",
+  "send_order": "Envoyer la commande",
   "select_size": "Sélectionner la taille",
   "select_finish": "Sélectionner la finition",
   "select_qty_type": "Sélectionner le type de quantité",
@@ -204,6 +205,7 @@
   "selected_size": "Taille sélectionnée",
   "no_size": "Aucune taille",
   "selected_finish": "Finition sélectionnée",
+  "total_pieces_added": "Total des pièces ajoutées",
   "no_finish": "Aucune finition",
   "created_cartons": "Cartons créés",
   "size": "Taille",
@@ -241,6 +243,10 @@
   "production_manager": "Responsable de production",
   "delivery_manager": "Responsable de livraison",
 
+  "delivery_partner": "Partenaire de livraison",
+  "tracking_id": "ID de suivi",
+  "cancel_order": "Annuler la commande",
+
   "delivery_management": "Gestion des livraisons",
   "production_management": "Gestion de la production",
 
@@ -267,6 +273,7 @@
   "total": "Total",
   "status": "Statut",
   "payment_status": "Statut de paiement",
+  "confirmation_status": "Statut de confirmation",
   "grace_period": "Période de grâce",
   "actions": "Actions",
   "select_a_file": "Sélectionner un fichier",
@@ -283,6 +290,11 @@
 
   "confirm_delete": "Confirmer la suppression",
   "are_you_sure_delete": "Êtes-vous sûr de vouloir supprimer cet {item} ?",
+
+  "confirm_cancel": "Confirmer l'annulation",
+  "are_you_sure_cancel": "Êtes-vous sûr de vouloir annuler cette commande ?",
+
+  "only_pending_cancel": "Seules les commandes en attente peuvent être annulées.",
 
   "info": "Info",
   "edit": "Modifier",
@@ -591,5 +603,14 @@
 
   "rights": "Tous droits réservés.",
   "error_not_authorized": "Vous n'êtes pas autorisé à accéder à cette page.",
-  "no_data_found": "Aucune donnée trouvée"
+  "no_data_found": "Aucune donnée trouvée",
+  "pieces": "pièces",
+  "more": "plus",
+  "showing": "Affichage",
+  "to": "à",
+  "of": "sur",
+  "results": "résultats",
+  "previous": "Précédent",
+  "next": "Suivant",
+  "production_status": "Statut de production"
 }

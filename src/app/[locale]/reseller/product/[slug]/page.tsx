@@ -28,6 +28,10 @@ import toast from 'react-hot-toast';
 import { IoMdClose } from 'react-icons/io';
 import { useSelector } from 'react-redux';
 
+import { TbResize } from "react-icons/tb";      // Size
+import { MdColorLens } from "react-icons/md";   // Finish
+import { HiTemplate } from 'react-icons/hi';
+
 const qtyType = [
   {
     title: 'Cartoons',
@@ -99,8 +103,8 @@ const AddProduct = () => {
 
   const [selectedSize, setSelectedSize] = useState<ISizeModel | null>(null);
   const [selectedColor, setSelectedColor] = useState<string>('');
-  
-  const piecesPerBox = (product as any)?.pieces_per_box ?? (product as any)?.piecesPerBox ?? 240;
+
+  const piecesPerBox = (product as any)?.pieces_per_box ?? (product as any)?.piecesPerBox ?? 100;
   const unitPrice = product?.price ?? 0.2;
   const pricePerBox = +(unitPrice * piecesPerBox).toFixed(2);
 
@@ -127,7 +131,7 @@ const AddProduct = () => {
       total_pieces: (selectedType && selectedType === 'pieces') ? preQuantity : preQuantity * piecesPerBox,
       price_per_piece: Number(effectiveUnitPrice.toFixed(2))
     };
-    const initialQty = (selectedType && selectedType === 'pieces') ? 240 : 1;
+    const initialQty = (selectedType && selectedType === 'pieces') ? 100 : 1;
     setBoxes(prev => [...prev, newBox]);
     setSelectedSize(null);
     setSelectedColor('0');
@@ -173,7 +177,8 @@ const AddProduct = () => {
 
     setIsSubmitting(true);
     const payload = buildOrderPayload();
-
+    console.log("🚀 ~ handleBuyNow ~ payload:", payload)
+    
     await orderService
       .createOrder(payload)
       .then((response) => {
@@ -200,7 +205,7 @@ const AddProduct = () => {
   return (
     <div className='grid grid-cols-6 md:grid-cols-12 gap-6 md:gap-4 justify-center p-4'>
       <div className="col-span-6 md:col-span-6">
-        
+
         <div className="relative w-[80%]">
           <Image
             alt="Product image"
@@ -286,17 +291,17 @@ const AddProduct = () => {
 
               {/* Right: Quantity + Type */}
               <div className="flex flex-col items-end gap-3">
-                <Tabs
+                {/* <Tabs
                   aria-label="Select Qty Type"
                   selectedKey={selectedType}
                   onSelectionChange={(key) => {
                     const value = key.toString();
 
                     if (value === 'pieces' && preQuantity) {
-                      const finalPiece = preQuantity * 240;
+                      const finalPiece = preQuantity * 100;
                       setPreQuantity(finalPiece);
                     } else if (value === 'cartoons' && preQuantity) {
-                      const finalPiece = preQuantity / 240;
+                      const finalPiece = preQuantity / 100;
                       setPreQuantity(finalPiece);
                     }
 
@@ -309,12 +314,12 @@ const AddProduct = () => {
                   {qtyType.map((type) => (
                     <Tab key={type.value} title={type.title} />
                   ))}
-                </Tabs>
+                </Tabs> */}
 
                 <CounterInput
                   value={preQuantity}
                   onChange={(v) => setPreQuantity(Math.max(1, v))}
-                  min={(selectedType && selectedType === 'pieces') ? 240 : 1}
+                  min={(selectedType && selectedType === 'pieces') ? 100 : 1}
                 />
               </div>
             </div>
@@ -331,7 +336,12 @@ const AddProduct = () => {
                 {t('create_carton')}
               </Button>
 
-              <div className="text-small text-text-secondary space-y-1">
+              {/* <div className="text-small text-text-secondary space-y-1">
+                <div>
+                  {(preQuantity && preQuantity !== 0)
+                    ? `${t('total_pieces_added')}: ${preQuantity * piecesPerBox}`
+                    : t('no_finish')}
+                </div>
                 <div>
                   {selectedSize
                     ? `${t('selected_size')}: ${convertlbhValue(selectedSize.length, selectedSize.width, selectedSize.height)}`
@@ -342,7 +352,34 @@ const AddProduct = () => {
                     ? `${t('selected_finish')}: ${finishes?.find(f => f.id == selectedColor)?.name}`
                     : t('no_finish')}
                 </div>
+              </div> */}
+              <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600">
+                {/* Total Pieces */}
+                <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-gray-100">
+                  <HiTemplate className="text-base" />
+                  {(preQuantity && preQuantity !== 0)
+                    ? `${preQuantity * piecesPerBox} ${t('pieces')}`
+                    : t('no_finish')}
+                </div>
+
+                {/* Selected Size */}
+                <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-gray-100">
+                  <TbResize className="text-base" />
+                  {selectedSize
+                    ? convertlbhValue(selectedSize.length, selectedSize.width, selectedSize.height)
+                    : t('no_size')}
+                </div>
+
+                {/* Selected Finish */}
+                <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-gray-100">
+                  <MdColorLens className="text-base" />
+                  {(selectedColor && selectedColor !== '0')
+                    ? finishes?.find(f => f.id == selectedColor)?.name
+                    : t('no_finish')}
+                </div>
               </div>
+
+
             </div>
           </CardBody>
         </Card>
@@ -403,10 +440,10 @@ const AddProduct = () => {
                               <CounterInput
                                 value={b.quantity}
                                 onChange={(v) => {
-                                  const newQty = selectedType === 'pices' ? Math.max(240, v) : Math.max(1, v);
+                                  const newQty = selectedType === 'pices' ? Math.max(100, v) : Math.max(1, v);
                                   setBoxes(prev => prev.map(pb => pb.id === b.id ? { ...pb, quantity: newQty, total_pieces: newQty * piecesPerBox } : pb));
                                 }}
-                                min={(selectedType && selectedType === 'pieces') ? 240 : 1}
+                                min={(selectedType && selectedType === 'pieces') ? 100 : 1}
                               />
                             </div>
                             <p>{(selectedType && selectedType === 'pieces') ? 'Pieces' : 'Cartoons'}</p>
@@ -451,7 +488,7 @@ const AddProduct = () => {
                       </div>
                     </div>
                     <Button color="primary" variant="shadow" className="w-full" onClick={handleBuyNow} isDisabled={boxes.length === 0 || isSubmitting}>
-                      {isSubmitting ? t('processing') : t('buy_now_btn')}
+                      {isSubmitting ? t('processing') : t('send_order')}
                     </Button>
                   </div>
                 </CardBody>

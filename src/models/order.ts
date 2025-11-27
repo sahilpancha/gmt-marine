@@ -13,6 +13,8 @@ export interface IOrderModel extends IBaseCreateRequest, IBaseUpdateRequest {
     grace_period?: number;
     order_items?: IOrderItemModel[];
     user?: any;
+    delivery_partner?: string;
+    tracking_id?: string;
 }
 
 export interface IOrderItemModel extends IBaseCreateRequest, IBaseUpdateRequest {
@@ -33,6 +35,7 @@ export interface IOrderUpdateModel extends IBaseCreateRequest, IBaseUpdateReques
     payment_status?: string;
     confirmation_status?: string;
     production_status?: string;
+    tracking_id?: string;
     grace_period?: string;
 }
 

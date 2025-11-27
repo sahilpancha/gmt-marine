@@ -195,6 +195,7 @@
 
   "sidebar_product": "Ürün",
   "buy_now_btn": "Hemen Satın Al",
+  "send_order": "Siparişi Gönder",
   "select_size": "Boyut Seçin",
   "select_finish": "Kaplama Seçin",
   "select_qty_type": "Miktar türünü seçin",
@@ -204,6 +205,7 @@
   "selected_size": "Seçilen boyut",
   "no_size": "Boyut yok",
   "selected_finish": "Seçilmiş bitiş",
+  "total_pieces_added": "Eklenen Toplam Parça",
   "no_finish": "Bitiş yok",
   "created_cartons": "Oluşturulan kartonlar",
   "size": "Boyut",
@@ -244,6 +246,10 @@
   "delivery_management": "Teslimat Yönetimi",
   "production_management": "Üretim Yönetimi",
 
+  "delivery_partner": "Teslimat Ortağı",
+  "tracking_id": "Takip ID'si",
+  "cancel_order": "Siparişi İptal Et",
+
   "search": "Ara",
   "date": "Tarih",
   "select_status": "Durum Seç",
@@ -267,6 +273,7 @@
   "total": "Toplam",
   "status": "Durum",
   "payment_status": "Ödeme Durumu",
+  "confirmation_status": "Onay Durumu",
   "grace_period": "Muafiyet Süresi",
   "actions": "Eylemler",
   "select_a_file": "Bir dosya seçin",
@@ -283,6 +290,11 @@
 
   "confirm_delete": "Silme Onayı",
   "are_you_sure_delete": "Bu {item} öğesini silmek istediğinizden emin misiniz?",
+
+  "confirm_cancel": "İptal Onayı",
+  "are_you_sure_cancel": "Bu siparişi iptal etmek istediğinizden emin misiniz?",
+
+  "only_pending_cancel": "Yalnızca bekleyen siparişler iptal edilebilir.",
 
   "info": "Bilgi",
   "edit": "Düzenle",
@@ -592,5 +604,14 @@
 
   "rights": "Tüm hakları saklıdır.",
   "error_not_authorized": "Bu sayfaya erişim izniniz yok.",
-  "no_data_found": "Veri bulunamadı"
+  "no_data_found": "Veri bulunamadı",
+  "pieces": "parça",
+  "more": "daha fazla",
+  "showing": "Gösteriliyor",
+  "to": "ile",
+  "of": "toplam",
+  "results": "sonuç",
+  "previous": "Önceki",
+  "next": "Sonraki",
+  "production_status": "Üretim Durumu"
 }

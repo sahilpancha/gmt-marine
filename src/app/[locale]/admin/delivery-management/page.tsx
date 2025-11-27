@@ -19,6 +19,7 @@ import toast from 'react-hot-toast';
 import OrderEditPage from './OrderEditPage';
 import OrderDetailPage from './OrderDetailPage';
 import OrderPrintPage from './OrderPrintPage';
+import AddEditTrackingId from './AddEditTrackingId';
 
 
 interface IFilter {
@@ -31,6 +32,7 @@ interface IFilter {
   period: string;
   finish_id: string;
   size_id: string;
+  tracking_id?: string;
 }
 
 export interface IOrderTableRow {
@@ -46,6 +48,8 @@ export interface IOrderTableRow {
   createdAt?: string;
   order_items?: any[];
   user?: any;
+  delivery_partner?: string;
+  tracking_id?: string;
 }
 
 const AdminOrders = () => {
@@ -62,6 +66,7 @@ const AdminOrders = () => {
   const [openDialog, setOpenDialog] = React.useState(false);
   const [openEdit, setOpenopenEdit] = React.useState(false);
   const [openPrint, setOpenPrint] = React.useState(false);
+  const [openTracking, setOpenTracking] = React.useState(false);
 
   const handleDialogOpen = () => setOpenDialog(true);
   const handleDialogClose = () => setOpenDialog(false);
@@ -71,6 +76,9 @@ const AdminOrders = () => {
 
   const handlePrintOpen = () => setOpenPrint(true);
   const handlePrintClose = () => setOpenPrint(false);
+
+  const handleTrackingOpen = () => setOpenTracking(true);
+  const handleTrackingClose = () => setOpenTracking(false);
 
   const initialState: IFilter = {
     search: '',
@@ -97,16 +105,12 @@ const AdminOrders = () => {
         data: 'createdAt',
       },
       {
-        name: 'sub_total',
-        data: 'sub_total',
+        name: 'tracking_id',
+        data: 'tracking_id',
       },
       {
-        name: 'discount',
-        data: 'discount',
-      },
-      {
-        name: 'total',
-        data: 'total',
+        name: 'delivery_partner',
+        data: 'delivery_partner',
       },
       {
         name: 'orderStatusDropdown',
@@ -165,8 +169,8 @@ const AdminOrders = () => {
         filter?.finish_id ? filter?.finish_id : '',
         filter?.size_id ? filter?.size_id : '',
         pageRef.current,
-                filter?.confirmation_status ? filter?.confirmation_status : 'confirmed',
-                filter?.production_status ? filter?.production_status : 'readyForDispatch',
+        filter?.confirmation_status ? filter?.confirmation_status : 'confirmed',
+        filter?.production_status ? filter?.production_status : 'readyForDispatch',
       )
       .then((response: any) => {
         if (response?.data?.statusCode === HttpStatusCode.Success) {
@@ -183,6 +187,8 @@ const AdminOrders = () => {
               box_price: res?.unit_price ?? '',
               total_boxes_price: res?.total_price ?? '',
               product: res?.product?.name ?? '',
+              tracking_id: res?.tracking_id ?? '',
+              delivery_partner: res?.delivery_partner ?? '',
               primary_image: res?.product?.primary_image ?? '',
             };
           };
@@ -198,6 +204,8 @@ const AdminOrders = () => {
               status: res?.status ?? '',
               payment_status: res?.payment_status ?? '',
               grace_period: res?.grace_period ?? '-',
+              delivery_partner: res?.delivery_partner ?? '-',
+              tracking_id: res?.tracking_id ?? '-',
               createdAt: res?.createdAt ? DateTimeToDate_String(res?.createdAt) : ``,
               order_items: res?.order_items?.map(mapResponseToInnerMap),
               user: res?.user
@@ -205,6 +213,7 @@ const AdminOrders = () => {
           };
 
           const customResponse = responseData.map(mapResponseToColumns);
+          
           setResellerOrders(customResponse);
         }
       })
@@ -238,7 +247,15 @@ const AdminOrders = () => {
     };
   });
 
-  const handleOrderStatusChange = async (id: any, status: any) => {
+  const handleOrderStatusChange = async (id: any, status: any, row: any) => {
+    console.log("🚀 ~ handleOrderStatusChange ~ row:", row)
+
+    if (status === 'shipped') {      
+      orderRef.current = row || null;
+      handleTrackingOpen()
+      return;
+    }
+
     const response: any = await orderService.updateOrder(id, { status });
     if (response?.data.statusCode === HttpStatusCode.Success) {
       toast.success(response?.data?.message);
@@ -256,11 +273,11 @@ const AdminOrders = () => {
 
   const handleEditClick = async (row: any) => {
     orderRef.current = row;
-    handleEditOpen();
+    handleTrackingOpen();
   }
 
   const refectch = async () => {
-    handleEditClose();
+    handleTrackingClose();
     await getAllAdminOrders({} as IFilter)
   }
 
@@ -508,6 +525,18 @@ const AdminOrders = () => {
         openDialog={openPrint}
         handleDialogClose={handlePrintClose}
         bodyContent={<OrderPrintPage order={orderRef.current} />}
+      />
+
+      <CustomDialogue
+        size='xl'
+        title={`${t('add')} ${t('tracking_id')} ${orderRef.current ? '- ' + orderRef.current.order_number : ''}`}
+        openDialog={openTracking}
+        handleDialogClose={handleTrackingClose}
+        bodyContent={<AddEditTrackingId
+          order={orderRef.current}
+          handleDialogClose={handleTrackingClose}
+          refectch={refectch}
+        />}
       />
     </div>
   )
