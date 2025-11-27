@@ -8,7 +8,7 @@ import finishService from '@/services/finish-service';
 import orderService from '@/services/order-service';
 import productService from '@/services/product-service';
 import sizeService from '@/services/size-service';
-import { convertCurrency, convertlbhValue } from '@/utils/common-function';
+import { convertCurrency, convertInchValue, convertlbhValue } from '@/utils/common-function';
 import { HttpStatusCode } from '@/utils/enums';
 import {
   Button,
@@ -113,8 +113,14 @@ const AddProduct = () => {
   const [boxes, setBoxes] = useState<Array<{ id: string; size_id: number; size_label: string; color_id: number; color_name: string; quantity: number, total_pieces: number, price_per_piece: number }>>([]);
 
   const createCarton = () => {
-    if (!selectedSize || !selectedColor) return;
 
+    if (!selectedSize || !selectedColor) return;
+    const isSame = boxes.some((b: any) => b.size_id === selectedSize?.id && b.color_id === Number(selectedColor));
+    
+    if (isSame) {
+      toast.error(t('carton_already_added'));
+      return;
+    }
     const objColor = finishes?.find(f => f.id == selectedColor);
 
     if (!objColor) return;
@@ -178,7 +184,7 @@ const AddProduct = () => {
     setIsSubmitting(true);
     const payload = buildOrderPayload();
     console.log("🚀 ~ handleBuyNow ~ payload:", payload)
-    
+
     await orderService
       .createOrder(payload)
       .then((response) => {
@@ -248,15 +254,32 @@ const AddProduct = () => {
               <p className="mb-2 text-small font-medium">{t('select_size')}</p>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {sizes.map(sz => (
+                  // <button
+                  //   key={sz?.id}
+                  //   onClick={() => setSelectedSize(sz)}
+                  //   className={`px-3 py-1 rounded-md border text-sm transition-all duration-200 ${selectedSize?.id === sz?.id
+                  //     ? 'border-primary bg-primary/20 text-primary font-medium'
+                  //     : 'border-gray-300 bg-white hover:bg-gray-100'
+                  //     }`}
+                  // >
+                  //   {convertlbhValue(sz?.length, sz?.width, sz?.height)}
+                  //   {convertlbhValue(sz?.length, sz?.width, sz?.height)}
+                  // </button>
                   <button
                     key={sz?.id}
                     onClick={() => setSelectedSize(sz)}
-                    className={`px-3 py-1 rounded-md border text-sm transition-all duration-200 ${selectedSize?.id === sz?.id
-                      ? 'border-primary bg-primary/20 text-primary font-medium'
-                      : 'border-gray-300 bg-white hover:bg-gray-100'
+                    className={`px-3 py-2 rounded-md border text-sm transition-all duration-200 
+    ${selectedSize?.id === sz?.id
+                        ? 'border-primary bg-primary/20 text-primary font-medium'
+                        : 'border-gray-300 bg-white hover:bg-gray-100'
                       }`}
                   >
-                    {convertlbhValue(sz?.length, sz?.width, sz?.height)}
+                    <div className="flex flex-col leading-tight">
+                      <span>{convertlbhValue(sz.length, sz.width, sz.height)}</span>
+                      <span className="mt-2">
+                        {convertInchValue(sz.length, sz.width, sz.height)}
+                      </span>
+                    </div>
                   </button>
                 ))}
               </div>
@@ -353,9 +376,10 @@ const AddProduct = () => {
                     : t('no_finish')}
                 </div>
               </div> */}
-              <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600">
+              <div className="flex flex-wrap items-center gap-3 text-sm">
+
                 {/* Total Pieces */}
-                <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-gray-100">
+                <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-blue-100 text-blue-700">
                   <HiTemplate className="text-base" />
                   {(preQuantity && preQuantity !== 0)
                     ? `${preQuantity * piecesPerBox} ${t('pieces')}`
@@ -363,7 +387,7 @@ const AddProduct = () => {
                 </div>
 
                 {/* Selected Size */}
-                <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-gray-100">
+                <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-green-100 text-green-700">
                   <TbResize className="text-base" />
                   {selectedSize
                     ? convertlbhValue(selectedSize.length, selectedSize.width, selectedSize.height)
@@ -371,13 +395,15 @@ const AddProduct = () => {
                 </div>
 
                 {/* Selected Finish */}
-                <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-gray-100">
+                <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-purple-100 text-purple-700">
                   <MdColorLens className="text-base" />
                   {(selectedColor && selectedColor !== '0')
                     ? finishes?.find(f => f.id == selectedColor)?.name
                     : t('no_finish')}
                 </div>
+
               </div>
+
 
 
             </div>

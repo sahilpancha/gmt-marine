@@ -315,6 +315,11 @@
   "rows_per_page": "Sayfa başına satır",
   "out_of": "içinde",
 
+  "no_orders_found": "Sipariş bulunamadı.",
+  "box_price": "Karton Fiyatı",
+
+  "carton_already_added": "Aynı boyut ve kaplamaya sahip karton zaten eklendi.",
+
   "about_title": "Dima Handle Hakkında",
   "about_intro": "Dima Handle olarak, uzun ömürlü, çevre dostu ve şık kollar tasarlıyoruz.",
   "about_mission_title": "Misyonumuz",

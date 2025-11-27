@@ -315,6 +315,12 @@
   "rows_per_page": "Lignes par page",
   "out_of": "sur",
 
+  "no_orders_found": "Aucune commande trouvée.",
+
+  "box_price": "Prix du carton",
+
+  "carton_already_added": "Un carton de même taille et finition a déjà été ajouté.",
+
   "about_title": "À propos de Dima Handle",
   "about_intro": "Chez Dima Handle, nous concevons des poignées écologiques et élégantes, faites pour durer.",
   "about_mission_title": "Notre mission",

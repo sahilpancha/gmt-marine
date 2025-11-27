@@ -34,6 +34,11 @@ export const convertlbhValue = (length: number, width: number, height: number) =
     return `${length} x ${width}${height ? ` x ${height}` : ''} mm`;
 }
 
+export const convertInchValue = (length: number, width: number, height: number) => {
+    const toInch = (mm: number) => (mm / 25.4).toFixed(2);
+    return `${toInch(length)} x ${toInch(width)}${height ? ` x ${toInch(height)}` : ''} in`;
+};
+
 export const handlePageDetailChange = (action: any, value: any, pageDetails: Pagination) => {
     let pageDetail: Pagination = pageDetails;
 

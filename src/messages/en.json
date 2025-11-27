@@ -329,6 +329,11 @@
   "rows_per_page": "Rows per page",
   "out_of": "out of",
 
+  "no_orders_found": "No orders found.",
+  "box_price": "Box Price",
+
+  "carton_already_added": "Carton with same size and finish already added.",
+
   "delivery_partner": "Delivery Partner",
   "tracking_id": "Tracking ID",
   "cancel_order": "Cancel Order",
