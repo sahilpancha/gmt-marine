@@ -28,6 +28,10 @@ import toast from 'react-hot-toast';
 import { IoMdClose } from 'react-icons/io';
 import { useSelector } from 'react-redux';
 
+import { TbResize } from "react-icons/tb";      // Size
+import { MdColorLens } from "react-icons/md";   // Finish
+import { HiTemplate } from 'react-icons/hi';
+
 const qtyType = [
   {
     title: 'Cartoons',
@@ -418,7 +422,7 @@ const AddProduct = () => {
 
               {/* Right: Quantity + Type */}
               <div className="flex flex-col items-end gap-3">
-                <Tabs
+                {/* <Tabs
                   aria-label="Select Qty Type"
                   selectedKey={selectedType}
                   onSelectionChange={(key) => {
@@ -441,7 +445,7 @@ const AddProduct = () => {
                   {qtyType.map((type) => (
                     <Tab key={type.value} title={type.title} />
                   ))}
-                </Tabs>
+                </Tabs> */}
 
                 <CounterInput
                   value={preQuantity}
@@ -463,7 +467,7 @@ const AddProduct = () => {
                 {t('create_carton')}
               </Button>
 
-              <div className="text-small text-text-secondary space-y-1">
+              {/* <div className="text-small text-text-secondary space-y-1">
                 <div>
                   {selectedSize
                     ? `${t('selected_size')}: ${convertlbhValue(selectedSize.length, selectedSize.width, selectedSize.height)}`
@@ -472,6 +476,31 @@ const AddProduct = () => {
                 <div>
                   {(selectedColor && selectedColor !== '0')
                     ? `${t('selected_finish')}: ${finishes?.find(f => f.id == selectedColor)?.name}`
+                    : t('no_finish')}
+                </div>
+              </div> */}
+              <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600">
+                {/* Total Pieces */}
+                <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-gray-100">
+                  <HiTemplate className="text-base" />
+                  {(preQuantity && preQuantity !== 0)
+                    ? `${preQuantity * piecesPerBox} ${t('pieces')}`
+                    : t('no_finish')}
+                </div>
+
+                {/* Selected Size */}
+                <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-gray-100">
+                  <TbResize className="text-base" />
+                  {selectedSize
+                    ? convertlbhValue(selectedSize.length, selectedSize.width, selectedSize.height)
+                    : t('no_size')}
+                </div>
+
+                {/* Selected Finish */}
+                <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-gray-100">
+                  <MdColorLens className="text-base" />
+                  {(selectedColor && selectedColor !== '0')
+                    ? finishes?.find(f => f.id == selectedColor)?.name
                     : t('no_finish')}
                 </div>
               </div>
