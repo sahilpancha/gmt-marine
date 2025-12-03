@@ -91,7 +91,7 @@ export default function TurkeyLandingPage() {
             ),
             title: "National Delivery",
             items: [
-                "Delivery to all cities in Morocco",
+                "Delivery to all cities in Turkey",
                 "within 2-5 business days.",
                 "Real-time tracking included."
             ],
@@ -179,7 +179,7 @@ export default function TurkeyLandingPage() {
                                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                                     </svg>
                                     <span className="text-xs sm:text-sm font-medium text-emerald-800">
-                                        La Livraison dans tout le Maroc
+                                        Delivery throughout Turkey
                                     </span>
                                 </motion.div>
 
@@ -198,7 +198,7 @@ export default function TurkeyLandingPage() {
 
                                     <p className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-xl">
                                         Transform your spaces with our exclusive collection of door handles, drawer pulls and premium hardware accessories.
-                                        <span className="font-semibold text-slate-800"> European quality, competitive Moroccan prices.</span>
+                                        <span className="font-semibold text-slate-800"> European quality, competitive turkey prices.</span>
                                     </p>
                                 </div>
 
@@ -253,7 +253,7 @@ export default function TurkeyLandingPage() {
                                         </div>
                                         <div>
                                             <p className="font-semibold text-slate-900 text-sm sm:text-base">Fast Delivery </p>
-                                            <p className="text-xs sm:text-sm text-slate-600">Throughout Morocco</p>
+                                            <p className="text-xs sm:text-sm text-slate-600">Throughout Turkey</p>
                                         </div>
                                     </div>
 
@@ -315,7 +315,7 @@ export default function TurkeyLandingPage() {
                                             ))}
                                         </div>
                                     </div>
-                                    <p className="text-[10px] sm:text-xs text-slate-600 leading-tight">Over 500 satisfied<br className="sm:hidden" /> customers in Morocco</p>
+                                    <p className="text-[10px] sm:text-xs text-slate-600 leading-tight">Over 500 satisfied<br className="sm:hidden" /> customers in Turkey</p>
                                 </motion.div>
                             </motion.div>
                         </div>
@@ -538,7 +538,7 @@ export default function TurkeyLandingPage() {
                                     <div className="aspect-[4/3] relative overflow-hidden">
                                         <Image
                                             src="/handal-banner.webp"
-                                            alt="Modern Moroccan Kitchen Interior"
+                                            alt="Modern Turkey Kitchen Interior"
                                             fill
                                             className="object-cover group-hover:scale-105 transition-transform duration-700 z-10"
                                         />
@@ -573,7 +573,7 @@ export default function TurkeyLandingPage() {
                                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                                     </svg>
                                     <span className="text-xs sm:text-sm font-medium text-emerald-800">
-                                        Modern Moroccan Style
+                                        Modern Turkey Style
                                     </span>
                                 </motion.div>
 
@@ -588,7 +588,7 @@ export default function TurkeyLandingPage() {
                                     </h2>
 
                                     <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                                        Our handles and accessories combine traditional Moroccan craftsmanship with European quality standards. Each piece is selected for its durability and exceptional aesthetics.
+                                        Our handles and accessories combine traditional Turkey craftsmanship with European quality standards. Each piece is selected for its durability and exceptional aesthetics.
                                     </p>
                                 </div>
 
