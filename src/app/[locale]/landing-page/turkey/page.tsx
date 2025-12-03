@@ -537,10 +537,10 @@ export default function TurkeyLandingPage() {
                                     {/* Main Image */}
                                     <div className="aspect-[4/3] relative overflow-hidden">
                                         <Image
-                                            src="/dima-handle-solution-main.jpg"
+                                            src="/handal-banner.webp"
                                             alt="Modern Moroccan Kitchen Interior"
                                             fill
-                                            className="object-cover group-hover:scale-105 transition-transform duration-700"
+                                            className="object-cover group-hover:scale-105 transition-transform duration-700 z-10"
                                         />
 
                                         {/* Gradient Overlay */}
