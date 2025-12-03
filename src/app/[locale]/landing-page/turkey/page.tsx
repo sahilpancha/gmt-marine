@@ -679,7 +679,7 @@ export default function TurkeyLandingPage() {
                         </div>
 
                         {/* Rounded container with image */}
-                        <div className="max-w-6xl mx-auto">
+                        <div className="max-w-4xl mx-auto">
                             <div className="bg-gray-50 rounded-2xl md:rounded-3xl p-6 md:p-8 lg:p-10 shadow-lg">
                                 <div className="mb-6 md:mb-8 lg:mb-10 text-center">
                                     <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-gray-900 mb-2 md:mb-3">
