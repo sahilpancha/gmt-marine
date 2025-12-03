@@ -233,6 +233,13 @@
   "sidebar_resellers": "Revendeurs",
   "reseller": "Revendeur",
 
+  "price_list": "Liste de prix",
+  "add_price_list": "Ajouter une liste de prix",
+  "manage_price_list": "Gérer la liste de prix",
+
+  "select_product": "Sélectionner un produit",
+  "price_per_carton": "Prix par carton",
+
   "sidebar_agents": "Agents",
   "agent": "Agent",
   "agent_not_available_msg": "Désolé, l'agent n'est pas disponible dans votre pays. Veuillez contacter le support pour obtenir de l'aide.",
@@ -244,12 +251,34 @@
   "production_manager": "Responsable de production",
   "delivery_manager": "Responsable de livraison",
 
+  "logistic_information": "Informations logistiques",
+  "carton_length": "Longueur du carton",
+  "carton_width": "Largeur du carton",
+  "carton_height": "Hauteur du carton",
+  "carton_weight": "Poids du carton",
+  "quantity_per_carton": "Quantité par carton",
+  "net_weight": "Poids net",
+  "gross_weight": "Poids brut",
+
+  "standard": "Standard",
+  "custom": "Personnalisé",
+  "save": "Enregistrer",
+
+  "add_new": "Ajouter nouveau",
+  "pricing": "Tarification",
+
+  "dimensions": "Dimensions",
+
+  "no_records_found" : "Aucun enregistrement trouvé.",
+
   "delivery_partner": "Partenaire de livraison",
   "tracking_id": "ID de suivi",
   "cancel_order": "Annuler la commande",
 
   "delivery_management": "Gestion des livraisons",
   "production_management": "Gestion de la production",
+
+  "technical_diagram": "Schéma technique",
 
   "search": "Rechercher",
   "date": "Date",

@@ -6,6 +6,7 @@ interface IDialogFormProps {
     openDialog?: boolean;
     handleDialogClose?: () => void;
     bodyContent?: React.ReactNode;
+    className?: string;
 }
 
 const DialogForm: React.FC<IDialogFormProps> = ({
@@ -13,11 +14,12 @@ const DialogForm: React.FC<IDialogFormProps> = ({
     size,
     openDialog,
     handleDialogClose,
-    bodyContent
+    bodyContent,
+    className
 }) => {
     return (
         <Modal
-            className='overflow-y-visible'
+            className={`overflow-y-visible `}
             backdrop="blur"
             size={size} 
             placement="center"
@@ -44,7 +46,7 @@ const DialogForm: React.FC<IDialogFormProps> = ({
                 }
             }}
         >
-            <ModalContent>
+            <ModalContent >
                 {title && (<ModalHeader className="flex flex-col gap-1">{title}</ModalHeader>)}
                 {bodyContent}
             </ModalContent>
