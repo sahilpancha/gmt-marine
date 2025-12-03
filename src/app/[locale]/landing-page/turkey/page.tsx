@@ -9,6 +9,7 @@ import CartDrawer from '@/components/landing-page/CartDrawer';
 import { CartProvider } from '@/contexts/CartContext';
 import { FiShoppingCart } from "react-icons/fi";
 import { FiMessageCircle } from "react-icons/fi";
+import { Toaster } from 'react-hot-toast';
 
 export default function TurkeyLandingPage() {
     // Section 2 
@@ -775,6 +776,28 @@ export default function TurkeyLandingPage() {
                     </div>
                 </section>
             </div>
+
+            {/* Toast Notifications */}
+            <Toaster
+                position="bottom-right"
+                toastOptions={{
+                    duration: 3000,
+                    style: {
+                        background: '#fff',
+                        color: '#1f2937',
+                        padding: '16px',
+                        borderRadius: '12px',
+                        boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+                        border: '1px solid #e5e7eb',
+                    },
+                    success: {
+                        iconTheme: {
+                            primary: '#10b981',
+                            secondary: '#fff',
+                        },
+                    },
+                }}
+            />
         </CartProvider>
     );
 }

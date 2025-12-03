@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { useCart } from '@/contexts/CartContext';
 import { Product, ProductColor } from '@/types/cart';
+import toast from 'react-hot-toast';
 
 // Sample product data based on the images
 const availableColors: ProductColor[] = [
@@ -61,6 +62,15 @@ function ProductCard({ product }: { product: Product }) {
 
     const handleAddToCart = () => {
         addToCart(product, selectedColor, quantity);
+        // Show success toast notification
+        toast.success(
+            `${product.name} ${product.dimensions} (${selectedColor.label}) ajouté au panier (x${quantity})`,
+            {
+                style: {
+                    maxWidth: '500px',
+                },
+            }
+        );
         // Reset quantity after adding to cart
         setQuantity(1);
     };
