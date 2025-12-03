@@ -705,7 +705,7 @@ export default function TurkeyLandingPage() {
                                         <img
                                             src="/landing-page/collections.jpg"
                                             alt="48 finitions"
-                                            className="w-full h-auto object-contain"
+                                            className="w-full h-auto object-contain rounded-md"
                                         />
                                     </div>
                                     {/* Optional loading state */}
