@@ -60,7 +60,7 @@ export default function TurkeyLandingPage() {
             y: 0,
             transition: {
                 duration: 0.6,
-                ease: "easeOut"
+                ease: "easeInOut" as const
             }
         }
     };
