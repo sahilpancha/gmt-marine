@@ -190,9 +190,9 @@ export default function TurkeyLandingPage() {
                                         <br />
                                         <span className="text-emerald-600 relative inline-block">
                                             de Luxe
-                                            <svg className="absolute -bottom-1 sm:-bottom-2 left-0 w-full h-2 sm:h-3 text-emerald-300" viewBox="0 0 200 12" preserveAspectRatio="none">
+                                            {/* <svg className="absolute -bottom-1 sm:-bottom-2 left-0 w-full h-2 sm:h-3 text-emerald-300" viewBox="0 0 200 12" preserveAspectRatio="none">
                                                 <path d="M0,7 Q50,0 100,7 T200,7" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" />
-                                            </svg>
+                                            </svg> */}
                                         </span>
                                     </h1>
 
