@@ -4,6 +4,7 @@ import { FieldProps } from "formik";
 import React from 'react'
 import { GoEye, GoEyeClosed } from 'react-icons/go'
 import "./custom.css";
+import { get } from "lodash";
 
 type LabelPlacement = "outside" | "outside-left" | "outside-top" | "inside";
 type Variants = "flat" | "bordered" | "underlined" | "faded";
@@ -30,6 +31,9 @@ const CustomInput: React.FC<CustomInputProps> = ({
     const { type, label, disabled, value, variant, onChange, placeholder, labelPlacement, className } = props;
     const error = Boolean(_.get(touched, fields?.name) && _.get(errors, fields?.name));
 
+    const errorText = get(errors, fields.name);
+
+
     const [isVisible, setIsVisible] = React.useState(false);
 
     const toggleVisibility = () => setIsVisible(!isVisible);
@@ -40,11 +44,14 @@ const CustomInput: React.FC<CustomInputProps> = ({
                 type={type === 'password' ? isVisible ? "text" : "password" : type}
                 label={label}
                 className={className}
-                onChange={(e) => onChange && onChange(e?.target?.value)}
+                onChange={(e) => {
+                    console.log("🚀 ~ CustomInput ~ e:", e?.target?.value)
+                    return onChange && onChange(e?.target?.value);
+                }}
                 value={value}
                 disabled={disabled}
                 placeholder={placeholder}
-                variant={variant || "bordered"} 
+                variant={variant || "bordered"}
                 labelPlacement={labelPlacement || 'outside-top'}
                 endContent={
                     type === 'password' && (<button className="focus:outline-none" type="button" onClick={toggleVisibility}>
@@ -60,7 +67,7 @@ const CustomInput: React.FC<CustomInputProps> = ({
                     inputWrapper: `${disabled ? "!bg-gray-100 !cursor-not-allowed" : ""}`
                 }}
             />
-            {error && <span className="text-[12px] text-danger ms-2">{errors[fields?.name] as string}</span>}
+            {error && <span className="text-[12px] text-danger ms-2">{errorText ? errorText as any : errors[fields?.name] as string}</span>}
         </div>
     )
 }

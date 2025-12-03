@@ -233,9 +233,38 @@
   "sidebar_resellers": "Bayiler",
   "reseller": "Bayi",
 
+  "logistic_information": "Lojistik Bilgileri",
+  "carton_length": "Karton Uzunluğu",
+  "carton_width": "Karton Genişliği",
+  "carton_height": "Karton Yüksekliği",
+  "carton_weight": "Karton Ağırlığı",
+  "quantity_per_carton": "Karton Başına Miktar",
+  "net_weight": "Net Ağırlık",
+  "gross_weight": "Brüt Ağırlık",
   "sidebar_agents": "Ajanlar",
   "agent": "Ajan",
   "agent_not_available_msg": "Üzgünüz, ajan ülkenizde mevcut değil. Yardım için lütfen destek ile iletişime geçin.",
+
+  "standard": "Standart",
+  "custom": "Özel",
+  "save": "Kaydet",
+
+  "no_records_found": "Kayıt bulunamadı.",
+
+  "dimensions": "Boyutlar",
+
+  "add_new": "Yeni Ekle",
+  "pricing": "Fiyatlandırma",
+  
+
+  "price_list": "Fiyat Listesi",
+  "add_price_list": "Fiyat Listesi Ekle",
+  "manage_price_list": "Fiyat Listesini Yönet",
+
+  "select_product": "Ürün Seçin",
+  "price_per_carton": "Karton Başına Fiyat",
+
+  "technical_diagram": "Teknik Diyagram",
 
   "sidebar_user_management": "Kullanıcı Yönetimi",
 

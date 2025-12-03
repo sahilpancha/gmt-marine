@@ -250,6 +250,34 @@
   "agent": "Agent",
   "agent_not_available_msg": "Sorry, the agent is not available in your country. Please contact support for assistance.",
 
+  "price_list": "Price List",
+  "add_price_list": "Add Price List",
+  "manage_price_list": "Manage Price List",
+
+  "select_product": "Select Product",
+
+  "price_per_carton": "Price per Carton",
+  "technical_diagram": "Technical Diagram",
+
+  "logistic_information": "Logistic Information",
+  "carton_length": "Carton Length",
+  "carton_width": "Carton Width",
+  "carton_height": "Carton Height",
+  "carton_weight": "Carton Weight",
+  "quantity_per_carton": "Quantity per Carton",
+  "net_weight": "Net Weight",
+  "gross_weight": "Gross Weight",
+
+  "standard": "Standard",
+  "custom": "Custom",
+  "save": "Save",
+
+  "add_new": "Add New",
+  "pricing": "Pricing",
+
+  "no_records_found" : "No records found.",
+  "dimensions": "Dimensions",
+
   "sidebar_user_management": "User Management",
 
   "select_role": "Select Role",
