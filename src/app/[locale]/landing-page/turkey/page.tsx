@@ -443,7 +443,7 @@ export default function TurkeyLandingPage() {
                                         </svg>
                                     </div>
                                     <p className="leading-relaxed text-left sm:text-center">
-                                        <span className="font-semibold text-slate-900">Discounts are applied automatically</span> based on your total order quantity. The more you order, the more you save!
+                                        <span className="font-semibold text-slate-900">Discounts are applied automatically</span> based on your total order quantity.
                                     </p>
                                 </div>
                             </div>
