@@ -16,7 +16,7 @@ export default function TurkeyLandingPage() {
     const offers = [
         {
             discount: '10%',
-            range: '100 - 499 pièces',
+            range: '100 - 499 pieces',
             color: 'from-orange-400 to-orange-500',
             bgColor: 'bg-orange-50',
             borderColor: 'border-orange-200',
@@ -25,7 +25,7 @@ export default function TurkeyLandingPage() {
         },
         {
             discount: '20%',
-            range: '500 - 999 pièces',
+            range: '500 - 999 pieces',
             color: 'from-orange-500 to-orange-600',
             bgColor: 'bg-orange-100',
             borderColor: 'border-orange-300',
@@ -34,7 +34,7 @@ export default function TurkeyLandingPage() {
         },
         {
             discount: '30%',
-            range: '1000+ pièces',
+            range: '1000+ pieces',
             color: 'from-orange-600 to-orange-700',
             bgColor: 'bg-orange-50',
             borderColor: 'border-orange-200',
@@ -186,10 +186,10 @@ export default function TurkeyLandingPage() {
                                 {/* Main Heading */}
                                 <div className="space-y-3 sm:space-y-4">
                                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight">
-                                        <span className="text-slate-900">Poignées & Quincaillerie</span>
+                                        <span className="text-slate-900">Handles & Hardware</span>
                                         <br />
                                         <span className="text-emerald-600 relative inline-block">
-                                            de Luxe
+                                            Luxury
                                             {/* <svg className="absolute -bottom-1 sm:-bottom-2 left-0 w-full h-2 sm:h-3 text-emerald-300" viewBox="0 0 200 12" preserveAspectRatio="none">
                                                 <path d="M0,7 Q50,0 100,7 T200,7" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" />
                                             </svg> */}
@@ -197,8 +197,8 @@ export default function TurkeyLandingPage() {
                                     </h1>
 
                                     <p className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-xl">
-                                        Transformez vos espaces avec notre collection exclusive de poignées de portes, tiroirs et accessoires de quincaillerie haut de gamme.
-                                        <span className="font-semibold text-slate-800"> Qualité européenne, prix marocains compétitifs.</span>
+                                        Transform your spaces with our exclusive collection of door handles, drawer pulls and premium hardware accessories.
+                                        <span className="font-semibold text-slate-800"> European quality, competitive Moroccan prices.</span>
                                     </p>
                                 </div>
 
@@ -212,7 +212,7 @@ export default function TurkeyLandingPage() {
                                         <svg className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                                         </svg>
-                                        Voir le Catalogue
+                                        See the Catalog
                                         <svg className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                         </svg>
@@ -226,7 +226,7 @@ export default function TurkeyLandingPage() {
                                         <svg className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
-                                        Besoin d'aide ?
+                                        Need Help ?
                                     </motion.button>
                                 </div>
 
@@ -239,8 +239,8 @@ export default function TurkeyLandingPage() {
                                             </svg>
                                         </div>
                                         <div>
-                                            <p className="font-semibold text-slate-900 text-sm sm:text-base">Garantie Qualité</p>
-                                            <p className="text-xs sm:text-sm text-slate-600">Produits certifiés</p>
+                                            <p className="font-semibold text-slate-900 text-sm sm:text-base">Quality Guaranteed</p>
+                                            <p className="text-xs sm:text-sm text-slate-600">Certified Products</p>
                                         </div>
                                     </div>
 
@@ -252,8 +252,8 @@ export default function TurkeyLandingPage() {
                                             </svg>
                                         </div>
                                         <div>
-                                            <p className="font-semibold text-slate-900 text-sm sm:text-base">Livraison Rapide</p>
-                                            <p className="text-xs sm:text-sm text-slate-600">Partout au Maroc</p>
+                                            <p className="font-semibold text-slate-900 text-sm sm:text-base">Fast Delivery </p>
+                                            <p className="text-xs sm:text-sm text-slate-600">Throughout Morocco</p>
                                         </div>
                                     </div>
 
@@ -265,8 +265,8 @@ export default function TurkeyLandingPage() {
                                             </svg>
                                         </div>
                                         <div>
-                                            <p className="font-semibold text-slate-900 text-sm sm:text-base">Livraison GRATUITE</p>
-                                            <p className="text-xs sm:text-sm text-slate-600">dès 500 DH</p>
+                                            <p className="font-semibold text-slate-900 text-sm sm:text-base">FREE delivery</p>
+                                            <p className="text-xs sm:text-sm text-slate-600">on orders over 500 DH</p>
                                         </div>
                                     </div>
                                 </div>
@@ -315,7 +315,7 @@ export default function TurkeyLandingPage() {
                                             ))}
                                         </div>
                                     </div>
-                                    <p className="text-[10px] sm:text-xs text-slate-600 leading-tight">Plus de 500 clients<br className="sm:hidden" /> satisfaits au Maroc</p>
+                                    <p className="text-[10px] sm:text-xs text-slate-600 leading-tight">Over 500 satisfied<br className="sm:hidden" /> customers in Morocco</p>
                                 </motion.div>
                             </motion.div>
                         </div>
@@ -343,7 +343,7 @@ export default function TurkeyLandingPage() {
                                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                                 </svg>
                                 <span className="text-xs sm:text-sm font-bold uppercase tracking-wider">
-                                    Offres Spéciales en Gros
+                                    SPECIAL BULK OFFERS 
                                 </span>
                             </motion.div>
 
@@ -354,10 +354,10 @@ export default function TurkeyLandingPage() {
                                 transition={{ duration: 0.6, delay: 0.1 }}
                                 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-3 sm:mb-4"
                             >
-                                Remises Exceptionnelles
+                                Exceptional Quantity 
                                 <br />
                                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-700">
-                                    sur Quantité
+                                    Discounts
                                 </span>
                             </motion.h2>
 
@@ -368,7 +368,7 @@ export default function TurkeyLandingPage() {
                                 transition={{ duration: 0.6, delay: 0.2 }}
                                 className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto"
                             >
-                                Plus vous commandez, plus vous économisez ! Découvrez nos tarifs dégressifs
+                                The more you order, the more you save! Discover our tiered pricing.
                             </motion.p>
                         </div>
 
@@ -393,7 +393,7 @@ export default function TurkeyLandingPage() {
                                         {offer.popular && (
                                             <div className="absolute top-0 right-0 z-20">
                                                 <div className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-2 rounded-bl-3xl text-xs sm:text-sm font-bold shadow-sm uppercase tracking-wider">
-                                                    Populaire
+                                                    Popular
                                                 </div>
                                             </div>
                                         )}
@@ -406,7 +406,7 @@ export default function TurkeyLandingPage() {
                                                 {offer.discount}
                                             </div>
                                             <div className="text-sm sm:text-base text-slate-500 font-medium">
-                                                de remise
+                                                discount
                                             </div>
                                         </div>
 
@@ -443,7 +443,7 @@ export default function TurkeyLandingPage() {
                                         </svg>
                                     </div>
                                     <p className="leading-relaxed text-left sm:text-center">
-                                        <span className="font-semibold text-slate-900">Les remises sont appliquées automatiquement</span> en fonction de votre quantité totale de commande. Plus vous commandez, plus vous économisez !
+                                        <span className="font-semibold text-slate-900">Discounts are applied automatically</span> based on your total order quantity. The more you order, the more you save!
                                     </p>
                                 </div>
                             </div>
