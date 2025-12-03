@@ -25,7 +25,7 @@ const products: Product[] = [
         name: 'Bouton Hilbil',
         dimensions: '12x40mm',
         price: 20,
-        image: '/landing-page/product-1.png',
+        image: '/generate_product2.png',
         availableColors: availableColors,
         isPremium: true,
         inStock: true,
@@ -35,7 +35,7 @@ const products: Product[] = [
         name: 'Bouton Petit',
         dimensions: '12x50mm',
         price: 20,
-        image: '/landing-page/product-2.png',
+        image: '/generate_product.jpeg',
         availableColors: availableColors,
         isPremium: true,
         inStock: true,
@@ -45,7 +45,7 @@ const products: Product[] = [
         name: 'Poignée Elite',
         dimensions: '12x64x120mm',
         price: 22,
-        image: '/landing-page/product-3.png',
+        image: '/image_8.webp',
         availableColors: availableColors,
         isPremium: true,
         inStock: true,
@@ -101,7 +101,7 @@ function ProductCard({ product }: { product: Product }) {
                         src={product.image}
                         alt={product.name}
                         fill
-                        className="object-contain"
+                        className="object-contain rounded-xl"
                     />
                 </div>
             </div>
