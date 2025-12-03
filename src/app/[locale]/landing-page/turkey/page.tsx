@@ -1,5 +1,4 @@
 'use client';
-
 import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
@@ -8,6 +7,8 @@ import ProductCatalog from '@/components/landing-page/ProductCatalog';
 import FloatingCartButton from '@/components/landing-page/FloatingCartButton';
 import CartDrawer from '@/components/landing-page/CartDrawer';
 import { CartProvider } from '@/contexts/CartContext';
+import { FiShoppingCart } from "react-icons/fi";
+import { FiMessageCircle } from "react-icons/fi";
 
 export default function TurkeyLandingPage() {
     // Section 2 
@@ -732,6 +733,47 @@ export default function TurkeyLandingPage() {
 
                 {/* Cart Drawer */}
                 <CartDrawer />
+
+                {/* Final CTA Section */}
+                <section className="relative w-full py-12 md:py-16 lg:py-20">
+                    {/* Background Image */}
+                    <div className="absolute inset-0">
+                        <img
+                            src="/hander.png"
+                            alt="Background"
+                            className="w-full h-full object-cover opacity-40"
+                        />
+                        <div className="absolute inset-0 bg-emerald-800/70"></div>
+                    </div>
+
+                    {/* Content */}
+                    <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+                            Ready to Transform Your Space?
+                        </h2>
+
+                        <p className="text-white/90 text-base sm:text-lg md:text-xl mb-8">
+                            Order now and enjoy free shipping on orders over 500 MAD
+                        </p>
+
+                        {/* Buttons */}
+                        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                            <a
+                                href="#catalog"
+                                className="inline-flex items-center gap-2 bg-white text-emerald-700 px-6 py-3 rounded-lg font-semibold shadow hover:shadow-lg transition transform hover:-translate-y-1"
+                            >
+                                <span className="text-lg"><FiShoppingCart /></span> View Catalog
+                            </a>
+
+                            <a
+                                href="#contact"
+                                className="inline-flex items-center gap-2 border border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-emerald-700 transition transform hover:-translate-y-1"
+                            >
+                                <span className="text-lg"><FiMessageCircle /></span> Contact Us
+                            </a>
+                        </div>
+                    </div>
+                </section>
             </div>
         </CartProvider>
     );
