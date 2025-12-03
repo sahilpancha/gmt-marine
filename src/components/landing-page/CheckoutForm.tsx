@@ -67,7 +67,7 @@ export default function CheckoutForm({ isOpen, onClose }: CheckoutFormProps) {
 
         // Encode message for WhatsApp
         const encodedMessage = encodeURIComponent(message);
-        const whatsappNumber = '212123456789'; // Replace with actual WhatsApp number
+        const whatsappNumber = '905456159697'; // Turkish WhatsApp number (without + in URL)
         const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
 
         // Open WhatsApp
