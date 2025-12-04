@@ -161,7 +161,7 @@ export default function TurkeyLandingPage() {
                         animate={{ opacity: 1, y: 0, x: 0 }}
                         exit={{ opacity: 0, y: -50, x: 50 }}
                         transition={{ duration: 0.5, ease: "easeOut" }}
-                        className="fixed top-5 right-4 z-50"
+                        className="fixed top-5 right-4 z-50 mt-10"
                     >
                         <div className="relative bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 border-2 border-emerald-300 rounded-2xl shadow-2xl overflow-hidden max-w-sm">
                             {/* Decorative background pattern */}
@@ -174,8 +174,9 @@ export default function TurkeyLandingPage() {
                             <div className="relative px-6 py-4 flex items-start gap-4">
                                 {/* Icon */}
                                 <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg">
-                                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                                    <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+                                        <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1v-5a1 1 0 00-.293-.707l-2-2A1 1 0 0015 7h-1z" />
                                     </svg>
                                 </div>
 
@@ -185,12 +186,12 @@ export default function TurkeyLandingPage() {
                                         <h3 className="text-lg font-bold text-emerald-900">
                                             Free & Fast Delivery
                                         </h3>
-                                        <motion.div
+                                        {/* <motion.div
                                             animate={{ scale: [1, 1.2, 1] }}
                                             transition={{ duration: 2, repeat: Infinity }}
                                         >
                                             <span className="text-xl">🚚</span>
-                                        </motion.div>
+                                        </motion.div> */}
                                     </div>
                                     <p className="text-sm text-emerald-700 leading-relaxed">
                                         On all orders over <span className="font-bold text-emerald-900">500 DH</span>
