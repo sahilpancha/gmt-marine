@@ -1,4 +1,6 @@
-import { getTranslations } from 'next-intl/server';
+"use client";
+import { useTranslations } from 'next-intl';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import React from 'react'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -6,8 +8,15 @@ import { faEnvelope, faPhone, faGlobe } from "@fortawesome/free-solid-svg-icons"
 import { faFacebookF, faInstagram, faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import ClientButton from './ClientButton';
 
-export default async function Footer({ locale }: { locale: string }) {
-  const t = await getTranslations({ locale });
+export default function Footer({ locale }: { locale: string }) {
+  const t = useTranslations();
+  const pathname = usePathname();
+
+  // Check if current path is a landing page
+  const isLandingPage = pathname?.includes('/landing-page/') || pathname?.endsWith('/landing-page');
+
+  // Don't render footer on landing pages
+  if (isLandingPage) return null;
 
   return (
     <footer className="bg-[#709547] pt-10 text-white">
@@ -28,7 +37,7 @@ export default async function Footer({ locale }: { locale: string }) {
               href={`/${locale}/auth-agent/login`}
               variant="solid"
               className="bg-white text-[#709547] "
-              // className="bg-gradient-primary font-medium rounded-1 text-[14px] p-5 text-white"
+            // className="bg-gradient-primary font-medium rounded-1 text-[14px] p-5 text-white"
             >
               {t('foot_as_agent')}
             </ClientButton>
