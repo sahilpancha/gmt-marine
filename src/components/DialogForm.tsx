@@ -19,12 +19,13 @@ const DialogForm: React.FC<IDialogFormProps> = ({
 }) => {
     return (
         <Modal
-            className={`overflow-y-visible `}
+            className={className}
             backdrop="blur"
             size={size} 
             placement="center"
             isOpen={openDialog}
             onClose={handleDialogClose}
+            scrollBehavior="inside"
             motionProps={{
                 variants: {
                     enter: {
@@ -46,7 +47,7 @@ const DialogForm: React.FC<IDialogFormProps> = ({
                 }
             }}
         >
-            <ModalContent >
+            <ModalContent className="max-h-[90vh]">
                 {title && (<ModalHeader className="flex flex-col gap-1">{title}</ModalHeader>)}
                 {bodyContent}
             </ModalContent>

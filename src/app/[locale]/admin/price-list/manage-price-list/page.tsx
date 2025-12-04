@@ -198,7 +198,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { Button, Card, CardBody, CardHeader, Chip, Divider } from "@heroui/react";
+import { Button, Card, CardBody, CardHeader, Chip, Divider, Accordion, AccordionItem } from "@heroui/react";
 import priceListService from "@/services/price-list-service";
 import { HttpStatusCode } from "@/utils/enums";
 import toast from "react-hot-toast";
@@ -208,6 +208,7 @@ import ConfirmBox from "@/components/ConfirmBox";
 import DialogForm from "@/components/DialogForm";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import AddPriceListComponent from "../add-price-list/AddPriceList";
+import { convertInchValue, convertlbhValue } from "@/utils/common-function";
 
 const ManagePriceListPage = () => {
     const t = useTranslations();
@@ -323,220 +324,260 @@ const ManagePriceListPage = () => {
                         </CardBody>
                     </Card>
                 ) : (
-                    <div className="space-y-4">
-                        {items.map((item: any) => {
-                            const productName = item?.product?.name ?? item?.product_name ?? `Product #${item.id}`;
-                            const diagramUrl = item?.technical_diagram_url ? process.env.NEXT_IMAGE_URL + item?.technical_diagram_url : '';
-                            const priceList: Array<any> = Array.isArray(item?.priceList) ? item.priceList : [];
+                    <div className="price-list-accordion">
+                        <Accordion
+                            variant="splitted"
+                            selectionMode="multiple"
+                            defaultExpandedKeys={items.map((item: any) => String(item.id))}
+                            itemClasses={{
+                                base: "shadow-md hover:shadow-lg transition-shadow duration-300 mb-3 overflow-visible",
+                                title: "text-md font-bold text-gray-900",
+                                trigger:
+                                    "flex w-full px-6 py-4 bg-gradient-to-r from-blue-100 to-indigo-100 " +
+                                    "data-[hover=true]:from-blue-200 data-[hover=true]:to-indigo-200 rounded-t-2xl",
+                                content: "px-6 pb-4 pt-4 bg-white rounded-b-2xl",
+                                indicator: "text-gray-700"
+                            }}
+                            className="
+                            !px-0
+                            [&_div[data-slot='base']]:!px-0 
+                            [&_button[data-slot='trigger']]:!px-0
 
-                            return (
-                                <Card key={item.id} className="bg-white shadow-md hover:shadow-lg transition-shadow duration-300">
-                                    {/* Header */}
-                                    <CardHeader className="flex-col items-start gap-2 p-4 bg-gradient-to-r from-blue-50 to-indigo-50">
-                                        <div className="flex justify-between items-start w-full">
-                                            <div className="flex-1">
-                                                <h3 className="text-md font-bold text-gray-900">{productName}</h3>
+                            /* IMPORTANT → Fix internal alignment */
+                            [&_button[data-slot='trigger']>div]:justify-center
+                        "
+                        >
+                            {items.map((item: any) => {
+                                const productName = item?.product?.name ?? item?.product_name ?? `Product #${item.id}`;
+                                const diagramUrl = item?.technical_diagram_url ? process.env.NEXT_IMAGE_URL + item?.technical_diagram_url : '';
+                                const priceList: Array<any> = Array.isArray(item?.priceList) ? item.priceList : [];
+
+                                return (
+                                    <AccordionItem
+                                        key={item.id}
+                                        aria-label={productName}
+                                        title={
+                                            <div className="flex w-full items-center justify-between gap-4 px-4">
+
+                                                {/* LEFT — Product name */}
+                                                <div className="flex-shrink-0">
+                                                    <h3 className="text-lg font-bold text-gray-900">{productName}</h3>
+                                                </div>
+
+                                                {/* CENTER — Size Display */}
+                                                <div className="flex-shrink-0 flex flex-col items-center px-6 py-2 rounded-3xl bg-white/80 backdrop-blur-sm shadow-sm border border-gray-200">
+                                                    <span className="font-bold text-gray-900 text-base tracking-wide">
+                                                        {convertlbhValue(item.size.length, item.size.width, item.size.height)}
+                                                    </span>
+                                                    <span className="text-xs text-gray-600 mt-0.5">
+                                                        {convertInchValue(item.size.length, item.size.width, item.size.height)}
+                                                    </span>
+                                                </div>
+
+                                                {/* RIGHT — Buttons */}
+                                                <div className="flex gap-3 flex-shrink-0">
+                                                    <Button
+                                                        size="md"
+                                                        variant="flat"
+                                                        className="bg-blue-50 hover:bg-blue-100 text-blue-700 font-medium"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            currentRef.current = item;
+                                                            handleEditOpen();
+                                                        }}
+                                                    >
+                                                        {t("edit") || "Edit"}
+                                                    </Button>
+
+                                                    <Button
+                                                        size="md"
+                                                        variant="flat"
+                                                        className="bg-red-50 hover:bg-red-100 text-red-600 font-medium"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            setDeleteId(item.id);
+                                                            handleDeleteOpen();
+                                                        }}
+                                                    >
+                                                        {t("delete") || "Delete"}
+                                                    </Button>
+                                                </div>
                                             </div>
-                                            <div className="flex gap-2">
-                                                <Button
-                                                    size="md"
-                                                    variant="flat"
-                                                    color="primary"
-                                                    onClick={() => {
-                                                        // setEditId(item.id);
-                                                        currentRef.current = item;
-                                                        handleEditOpen();
-                                                    }}
-                                                >
-                                                    {t("edit") || "Edit"}
-                                                </Button>
-                                                <Button
-                                                    size="md"
-                                                    color="danger"
-                                                    variant="flat"
-                                                    onClick={() => {
-                                                        setDeleteId(item.id);
-                                                        handleDeleteOpen();
-                                                    }}
-                                                >
-                                                    {t("delete") || "Delete"}
-                                                </Button>
-                                            </div>
-                                        </div>
-                                    </CardHeader>
+                                        }
+                                    >
+                                        <div className="space-y-4 pt-4">
+                                            {/* Specifications Grid with Image */}
+                                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
 
-                                    <CardBody className="p-4 space-y-4">
-                                        {/* Specifications Grid with Image */}
-                                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+                                                {/* Left: Specifications */}
+                                                <div className="h-full ">
+                                                    <div className="bg-white rounded-lg border-2 border-gray-200 p-4 h-full">
+                                                        <h3 className="text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
+                                                            <span className="text-lg">📏</span>
+                                                            {t("specifications") || "Specifications"}
+                                                        </h3>
 
-                                            {/* Left: Specifications */}
-                                            <div className="h-full ">
+                                                        <div className="space-y-3 mt-12">
+
+                                                            {/* Dimensions */}
+                                                            <div className="bg-gray-50 p-3 rounded-lg border border-gray-200 flex justify-between items-center">
+                                                                <span className="text-sm text-gray-600 font-medium">
+                                                                    {t("dimensions") || "Dimensions"}
+                                                                </span>
+                                                                <span className="text-sm font-bold text-gray-900">
+                                                                    {item?.carton_length ?? '-'} × {item?.carton_width ?? '-'} × {item?.carton_height ?? '-'} {item?.unit ?? 'mm'}
+                                                                </span>
+                                                            </div>
+
+                                                            {/* Net Weight */}
+                                                            <div className="bg-green-50 p-3 rounded-lg border border-green-200 flex justify-between items-center">
+                                                                <span className="text-sm text-gray-600 font-medium">
+                                                                    {t("net_weight") || "Net Weight"}
+                                                                </span>
+                                                                <span className="text-sm font-bold text-green-700">
+                                                                    {item?.net_weight ?? '-'} {item?.net_weight_unit ?? 'kg'}
+                                                                </span>
+                                                            </div>
+
+                                                            {/* Gross Weight */}
+                                                            <div className="bg-purple-50 p-3 rounded-lg border border-purple-200 flex justify-between items-center">
+                                                                <span className="text-sm text-gray-600 font-medium">
+                                                                    {t("gross_weight") || "Gross Weight"}
+                                                                </span>
+                                                                <span className="text-sm font-bold text-purple-700">
+                                                                    {item?.gross_weight ?? '-'} {item?.gross_weight_unit ?? 'kg'}
+                                                                </span>
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+
+                                                {/* Right: Technical Diagram */}
                                                 <div className="bg-white rounded-lg border-2 border-gray-200 p-4 h-full">
                                                     <h3 className="text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
-                                                        <span className="text-lg">📏</span>
-                                                        {t("specifications") || "Specifications"}
+                                                        <span className="text-lg">📐</span>
+                                                        {t("technical_diagram") || "Technical Diagram"}
                                                     </h3>
 
-                                                    <div className="space-y-3 mt-12">
-
-                                                        {/* Dimensions */}
-                                                        <div className="bg-gray-50 p-3 rounded-lg border border-gray-200 flex justify-between items-center">
-                                                            <span className="text-sm text-gray-600 font-medium">
-                                                                {t("dimensions") || "Dimensions"}
-                                                            </span>
-                                                            <span className="text-sm font-bold text-gray-900">
-                                                                {item?.carton_length ?? '-'} × {item?.carton_width ?? '-'} × {item?.carton_height ?? '-'} {item?.unit ?? 'mm'}
-                                                            </span>
-                                                        </div>
-
-                                                        {/* Net Weight */}
-                                                        <div className="bg-green-50 p-3 rounded-lg border border-green-200 flex justify-between items-center">
-                                                            <span className="text-sm text-gray-600 font-medium">
-                                                                {t("net_weight") || "Net Weight"}
-                                                            </span>
-                                                            <span className="text-sm font-bold text-green-700">
-                                                                {item?.net_weight ?? '-'} {item?.net_weight_unit ?? 'kg'}
+                                                    {diagramUrl ? (
+                                                        <a href={diagramUrl} target="_blank" rel="noreferrer" className="block group">
+                                                            <div className="relative rounded-lg border-2 border-gray-300 bg-gray-50 p-2 h-full">
+                                                                <img
+                                                                    src={diagramUrl}
+                                                                    alt="Technical Diagram"
+                                                                    className="w-full h-48 object-contain cursor-pointer hover:opacity-80 transition-opacity"
+                                                                    onClick={() => window.open(diagramUrl, '_blank')}
+                                                                />
+                                                            </div>
+                                                        </a>
+                                                    ) : (
+                                                        <div className="w-full h-48 flex flex-col items-center justify-center bg-gray-100 rounded-lg border-2 border-dashed border-gray-300">
+                                                            <span className="text-4xl mb-2">📋</span>
+                                                            <span className="text-sm text-gray-500 font-medium">
+                                                                {t("no_diagram_available") || "No Diagram Available"}
                                                             </span>
                                                         </div>
-
-                                                        {/* Gross Weight */}
-                                                        <div className="bg-purple-50 p-3 rounded-lg border border-purple-200 flex justify-between items-center">
-                                                            <span className="text-sm text-gray-600 font-medium">
-                                                                {t("gross_weight") || "Gross Weight"}
-                                                            </span>
-                                                            <span className="text-sm font-bold text-purple-700">
-                                                                {item?.gross_weight ?? '-'} {item?.gross_weight_unit ?? 'kg'}
-                                                            </span>
-                                                        </div>
-
-                                                    </div>
-
+                                                    )}
                                                 </div>
+
                                             </div>
 
-                                            {/* Right: Technical Diagram */}
-                                            <div className="bg-white rounded-lg border-2 border-gray-200 p-4 h-full">
-                                                <h3 className="text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
-                                                    <span className="text-lg">📐</span>
-                                                    {t("technical_diagram") || "Technical Diagram"}
-                                                </h3>
 
-                                                {diagramUrl ? (
-                                                    <a href={diagramUrl} target="_blank" rel="noreferrer" className="block group">
-                                                        <div className="relative rounded-lg border-2 border-gray-300 bg-gray-50 p-2 h-full">
-                                                            <img
-                                                                src={diagramUrl}
-                                                                alt="Technical Diagram"
-                                                                className="w-full h-48 object-contain cursor-pointer hover:opacity-80 transition-opacity"
-                                                                onClick={() => window.open(diagramUrl, '_blank')}
-                                                            />
-                                                        </div>
-                                                    </a>
-                                                ) : (
-                                                    <div className="w-full h-48 flex flex-col items-center justify-center bg-gray-100 rounded-lg border-2 border-dashed border-gray-300">
-                                                        <span className="text-4xl mb-2">📋</span>
-                                                        <span className="text-sm text-gray-500 font-medium">
-                                                            {t("no_diagram_available") || "No Diagram Available"}
-                                                        </span>
+
+                                            <Divider />
+
+                                            {/* Price Lists */}
+                                            {priceList.length > 0 && (
+                                                <div>
+                                                    <h3 className="text-lg font-bold text-gray-900 mb-3">
+                                                        💰 {t("pricing") || "Pricing"}
+                                                    </h3>
+                                                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                                        {priceList.map((pl) => (
+                                                            <div
+                                                                key={pl.id}
+                                                                className="rounded-lg border-2 overflow-hidden hover:shadow-md transition-shadow duration-300"
+                                                            >
+                                                                {/* Price Type Header */}
+                                                                <div className="bg-gradient-to-r from-gray-900 to-gray-700 p-3">
+                                                                    <p className="text-white font-bold text-base">
+                                                                        {titleForType(pl.type)}
+                                                                    </p>
+                                                                </div>
+
+                                                                {/* Pricing Grid */}
+                                                                <div className="p-3 bg-white grid grid-cols-1 md:grid-cols-2 gap-3">
+
+                                                                    {/* Per Piece Pricing */}
+                                                                    <div className="bg-blue-50 rounded-lg p-3 border border-blue-200">
+                                                                        <p className="font-bold text-blue-900 mb-2 text-sm flex items-center gap-1">
+                                                                            <span>📦</span>
+                                                                            {t("price_per_piece") || "Price per Piece"}
+                                                                        </p>
+                                                                        <div className="space-y-1 text-sm">
+                                                                            <div className="flex justify-between items-center">
+                                                                                <span className="text-gray-600">{t("standard") || "Standard"}:</span>
+                                                                                <span className="font-bold text-gray-900">
+                                                                                    ${pl.std_price_per_piece ?? '-'}
+                                                                                </span>
+                                                                            </div>
+                                                                            <div className="flex justify-between items-center">
+                                                                                <span className="text-gray-600">500+ {t("pieces") || "pcs"}:</span>
+                                                                                <span className="font-bold text-green-600">
+                                                                                    ${pl.silver_price_per_piece ?? '-'}
+                                                                                </span>
+                                                                            </div>
+                                                                            <div className="flex justify-between items-center">
+                                                                                <span className="text-gray-600">1000+ {t("pieces") || "pcs"}:</span>
+                                                                                <span className="font-bold text-purple-600">
+                                                                                    ${pl.gold_price_per_piece ?? '-'}
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    {/* Per Carton Pricing */}
+                                                                    <div className="bg-green-50 rounded-lg p-3 border border-green-200">
+                                                                        <p className="font-bold text-green-900 mb-2 text-sm flex items-center gap-1">
+                                                                            <span>📦</span>
+                                                                            {t("price_per_carton") || "Price per Carton"}
+                                                                        </p>
+                                                                        <div className="space-y-1 text-sm">
+                                                                            <div className="flex justify-between items-center">
+                                                                                <span className="text-gray-600">{t("standard") || "Standard"}:</span>
+                                                                                <span className="font-bold text-gray-900">
+                                                                                    ${pl.std_price_per_carton ?? '-'}
+                                                                                </span>
+                                                                            </div>
+                                                                            <div className="flex justify-between items-center">
+                                                                                <span className="text-gray-600">500+ {t("pieces") || "pcs"}:</span>
+                                                                                <span className="font-bold text-green-600">
+                                                                                    ${pl.silver_price_per_carton ?? '-'}
+                                                                                </span>
+                                                                            </div>
+                                                                            <div className="flex justify-between items-center">
+                                                                                <span className="text-gray-600">1000+ {t("pieces") || "pcs"}:</span>
+                                                                                <span className="font-bold text-purple-600">
+                                                                                    ${pl.gold_price_per_carton ?? '-'}
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+                                                        ))}
                                                     </div>
-                                                )}
-                                            </div>
-
+                                                </div>
+                                            )}
                                         </div>
-
-
-
-                                        <Divider />
-
-                                        {/* Price Lists */}
-                                        {priceList.length > 0 && (
-                                            <div>
-                                                <h3 className="text-lg font-bold text-gray-900 mb-3">
-                                                    💰 {t("pricing") || "Pricing"}
-                                                </h3>
-                                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                                                    {priceList.map((pl) => (
-                                                        <div
-                                                            key={pl.id}
-                                                            className="rounded-lg border-2 overflow-hidden hover:shadow-md transition-shadow duration-300"
-                                                        >
-                                                            {/* Price Type Header */}
-                                                            <div className="bg-gradient-to-r from-gray-900 to-gray-700 p-3">
-                                                                <p className="text-white font-bold text-base">
-                                                                    {titleForType(pl.type)}
-                                                                </p>
-                                                            </div>
-
-                                                            {/* Pricing Grid */}
-                                                            <div className="p-3 bg-white grid grid-cols-1 md:grid-cols-2 gap-3">
-
-                                                                {/* Per Piece Pricing */}
-                                                                <div className="bg-blue-50 rounded-lg p-3 border border-blue-200">
-                                                                    <p className="font-bold text-blue-900 mb-2 text-sm flex items-center gap-1">
-                                                                        <span>📦</span>
-                                                                        {t("price_per_piece") || "Price per Piece"}
-                                                                    </p>
-                                                                    <div className="space-y-1 text-sm">
-                                                                        <div className="flex justify-between items-center">
-                                                                            <span className="text-gray-600">{t("standard") || "Standard"}:</span>
-                                                                            <span className="font-bold text-gray-900">
-                                                                                ${pl.std_price_per_piece ?? '-'}
-                                                                            </span>
-                                                                        </div>
-                                                                        <div className="flex justify-between items-center">
-                                                                            <span className="text-gray-600">500+ {t("pieces") || "pcs"}:</span>
-                                                                            <span className="font-bold text-green-600">
-                                                                                ${pl.silver_price_per_piece ?? '-'}
-                                                                            </span>
-                                                                        </div>
-                                                                        <div className="flex justify-between items-center">
-                                                                            <span className="text-gray-600">1000+ {t("pieces") || "pcs"}:</span>
-                                                                            <span className="font-bold text-purple-600">
-                                                                                ${pl.gold_price_per_piece ?? '-'}
-                                                                            </span>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-
-                                                                {/* Per Carton Pricing */}
-                                                                <div className="bg-green-50 rounded-lg p-3 border border-green-200">
-                                                                    <p className="font-bold text-green-900 mb-2 text-sm flex items-center gap-1">
-                                                                        <span>📦</span>
-                                                                        {t("price_per_carton") || "Price per Carton"}
-                                                                    </p>
-                                                                    <div className="space-y-1 text-sm">
-                                                                        <div className="flex justify-between items-center">
-                                                                            <span className="text-gray-600">{t("standard") || "Standard"}:</span>
-                                                                            <span className="font-bold text-gray-900">
-                                                                                ${pl.std_price_per_carton ?? '-'}
-                                                                            </span>
-                                                                        </div>
-                                                                        <div className="flex justify-between items-center">
-                                                                            <span className="text-gray-600">500+ {t("pieces") || "pcs"}:</span>
-                                                                            <span className="font-bold text-green-600">
-                                                                                ${pl.silver_price_per_carton ?? '-'}
-                                                                            </span>
-                                                                        </div>
-                                                                        <div className="flex justify-between items-center">
-                                                                            <span className="text-gray-600">1000+ {t("pieces") || "pcs"}:</span>
-                                                                            <span className="font-bold text-purple-600">
-                                                                                ${pl.gold_price_per_carton ?? '-'}
-                                                                            </span>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-
-                                                            </div>
-
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        )}
-                                    </CardBody>
-                                </Card>
-                            );
-                        })}
+                                    </AccordionItem>
+                                );
+                            })}
+                        </Accordion>
                     </div>
                 )}
             </div>
@@ -565,18 +606,19 @@ const ManagePriceListPage = () => {
             />
 
             <DialogForm
-                size="full"
+                size="5xl"
                 openDialog={editOpen}
                 handleDialogClose={handleEditClose}
                 bodyContent={
                     <AddPriceListComponent
                         data={currentRef.current}
+                        handleClose={handleEditClose}
+                        fetchList={fetchLists}
                     />
                 }
-                className="m-7"
             />
         </div>
     );
 };
 
-export default ManagePriceListPage;
+export default ManagePriceListPage; 

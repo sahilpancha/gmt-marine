@@ -18,7 +18,7 @@ const getPriceListById = async (id: number): Promise<AxiosResponse<ApiResponseMo
 const addPriceList = async (requestBody: any): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
     httpService.post<ApiResponseModel<boolean>>(`${endPointBaseURL}`, requestBody);
 
-const updatePriceList = async (id: number, requestBody: FormData): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
+const updatePriceList = async (id: number, requestBody: any): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>
     httpService.put<ApiResponseModel<boolean>>(`${endPointBaseURL}/${id}`, requestBody);
 
 const deletePriceList = async (id: number): Promise<AxiosResponse<ApiResponseModel<boolean>>> =>

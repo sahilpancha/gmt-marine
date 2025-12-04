@@ -278,6 +278,8 @@
   "no_records_found" : "No records found.",
   "dimensions": "Dimensions",
 
+  "saved_successfully": "Saved successfully.",
+
   "sidebar_user_management": "User Management",
 
   "select_role": "Select Role",
