@@ -227,7 +227,7 @@ const AddPriceListComponent = ({ data, handleClose, fetchList }: Props) => {
         }
 
         if (data && data.id) {
-            try {
+            try { 
                 console.log('Submit Price List (payload):', payload);
                 const response: any = await priceListService.updatePriceList(data.id, payload)
                 // debugger;
