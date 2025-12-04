@@ -9,6 +9,8 @@ import CartDrawer from '@/components/landing-page/CartDrawer';
 import { CartProvider } from '@/contexts/CartContext';
 import { FiShoppingCart } from "react-icons/fi";
 import { FiMessageCircle } from "react-icons/fi";
+import { GrDeliver } from "react-icons/gr";
+import { FaWhatsapp } from "react-icons/fa6";
 import { Toaster } from 'react-hot-toast';
 
 export default function TurkeyLandingPage() {
@@ -85,9 +87,7 @@ export default function TurkeyLandingPage() {
         },
         {
             icon: (
-                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                </svg>
+                <GrDeliver size={27}/>
             ),
             title: "National Delivery",
             items: [
@@ -101,9 +101,10 @@ export default function TurkeyLandingPage() {
         },
         {
             icon: (
-                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                </svg>
+                <FaWhatsapp size={30} />
+                // <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                //     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                // </svg>
             ),
             title: "WhatsApp Support",
             items: [
@@ -643,20 +644,20 @@ export default function TurkeyLandingPage() {
 
                 {/* Our Handles in Your Daily Life */}
                 {/* 
-                <HandlesInDailyLife 
-                    tagline="Real-World Applications"
-                    title="Our Handles in Your Daily Life"
-                    description="Your custom description..."
-                    applications={[
-                      {
-                        image: "/path/to/kitchen.jpg",
-                        title: "Kitchen",
-                        subtitle: "Drawers & Cabinets"
-                      },
-                      // ... 5 more cards
-                    ]}
-                />
-            */}
+                    <HandlesInDailyLife 
+                        tagline="Real-World Applications"
+                        title="Our Handles in Your Daily Life"
+                        description="Your custom description..."
+                        applications={[
+                          {
+                            image: "/path/to/kitchen.jpg",
+                            title: "Kitchen",
+                            subtitle: "Drawers & Cabinets"
+                          },
+                          // ... 5 more cards
+                        ]}
+                    />
+                */}
                 <HandlesInDailyLife />
 
                 <section className="w-full py-8 md:py-12 lg:py-16 bg-white">
