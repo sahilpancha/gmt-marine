@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import priceListService from '@/services/price-list-service';
-import { convertInchValue, convertlbhValue } from "@/utils/common-function";
+import { convertInchValue, convertlbhValue, titleForType } from "@/utils/common-function";
 
 const PriceListPage = () => {
   const [expandedIndex, setExpandedIndex] = useState(0);
@@ -16,14 +16,12 @@ const PriceListPage = () => {
   // Simulating authentication - change to false to see the login state
   const isAuthenticated = true;
 
-  const priceList = {
-    volumeDiscounts: [
+  const discountList = [
       { label: "PVDuv Standard", desc: "All order sizes available" },
       { label: "Custom & Double Finishes", desc: "MOQ 1000+ pieces only" },
       { label: "500+ Pieces Order", desc: "-10% discount (Standard only)" },
       { label: "1000+ Pieces Order", desc: "-20% discount (All finishes)" }
-    ],
-  }
+  ]
 
 
   const data = ''
@@ -203,22 +201,20 @@ const PriceListPage = () => {
                               {/* Order Volume Discounts */}
                               <div className="w-96 sm:w-full md:w-96 bg-white border-3 border-yellow-600 rounded-3xl p-6">
                                 <h3 className="text-xl font-bold text-[#D4B15F] mb-4 text-center">
-                                  ORDER VOLUME DISCOUNTS
+                                  ORDER VOLUME DISCOUNTS 
                                 </h3>
                                 <ul className="text-sm text-gray-800 space-y-3">
                                   <>
-                                    {JSON.stringify(priceList.volumeDiscounts)}
-                                    {priceList.volumeDiscounts.map((item: any, i: any) => {
-                                      { JSON.stringify(item.label) }
-                                      {
+                                    {discountList.map((item: any, i: any) => {
+                                      return (  
                                         <li key={i} className="flex items-start gap-2">
                                           <span className="text-yellow-600 font-bold">•</span>
                                           <div>
                                             <span className="font-bold">{item.label}:</span> {item.desc}
                                           </div>
                                         </li>
-
-                                      }
+                                      );
+                                      
                                     })}
                                   </>
                                 </ul>
@@ -274,7 +270,7 @@ const PriceListPage = () => {
                                           <td className="px-1 py-1 w-2xl text-md font-bold">
                                             <div className="flex items-center gap-2">
                                               {/* <div className={`w-4 h-4 rounded-full ${p.color}`}></div> */}
-                                              <span className="font-medium text-gray-800">{p.type}</span>
+                                              <span className="font-medium text-gray-800">{titleForType(p.type)}</span>
                                             </div>
                                           </td>
 
