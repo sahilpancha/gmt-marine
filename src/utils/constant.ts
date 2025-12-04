@@ -72,3 +72,8 @@ export const pulls = Array.from({ length: 48 }, (_, i) => {
    description: `Crafted with precision and finished in an elegant ${colorNames[i % colorNames.length].toLowerCase()} tone, this pull handle blends timeless design with modern craftsmanship. The smooth surface and refined metallic texture make it ideal for cabinets, wardrobes, and designer furniture. Each piece is engineered for durability, ensuring long-lasting style and comfort in everyday use.`,
    };
 });
+
+export const turkeyLangOpt = [
+    { key: "en", label: "EN" },
+    { key: "tr", label: "TR" },
+]

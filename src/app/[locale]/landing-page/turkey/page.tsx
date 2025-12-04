@@ -9,9 +9,14 @@ import CartDrawer from '@/components/landing-page/CartDrawer';
 import { CartProvider } from '@/contexts/CartContext';
 import { FiShoppingCart } from "react-icons/fi";
 import { FiMessageCircle } from "react-icons/fi";
+import { GrDeliver } from "react-icons/gr";
+import { FaWhatsapp } from "react-icons/fa6";
 import { Toaster } from 'react-hot-toast';
 
 export default function TurkeyLandingPage() {
+    // State for delivery banner
+    const [showDeliveryBanner, setShowDeliveryBanner] = React.useState(true);
+
     // Section 2 
     const offers = [
         {
@@ -85,9 +90,7 @@ export default function TurkeyLandingPage() {
         },
         {
             icon: (
-                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                </svg>
+                <GrDeliver size={27} />
             ),
             title: "National Delivery",
             items: [
@@ -101,9 +104,10 @@ export default function TurkeyLandingPage() {
         },
         {
             icon: (
-                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                </svg>
+                <FaWhatsapp size={30} />
+                // <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                //     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                // </svg>
             ),
             title: "WhatsApp Support",
             items: [
@@ -150,6 +154,106 @@ export default function TurkeyLandingPage() {
     return (
         <CartProvider>
             <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-emerald-50">
+                {/* Free & Fast Delivery Banner */}
+                {showDeliveryBanner && (
+                    <motion.div
+                        initial={{ opacity: 0, y: -50, x: 50 }}
+                        animate={{
+                            opacity: 1,
+                            y: 0,
+                            x: 0,
+                            scale: [1, 1.02, 1]
+                        }}
+                        exit={{ opacity: 0, y: -50, x: 50 }}
+                        transition={{
+                            duration: 0.5,
+                            ease: "easeOut",
+                            scale: {
+                                duration: 2,
+                                repeat: Infinity,
+                                ease: "easeInOut"
+                            }
+                        }}
+                        className="fixed top-5 right-4 z-50 mt-14"
+                    >
+                        {/* Animated ring effect */}
+                        <motion.div
+                            className="absolute inset-0 rounded-2xl"
+                            animate={{
+                                boxShadow: [
+                                    "0 0 0 0px rgba(16, 185, 129, 0.4)",
+                                    "0 0 0 8px rgba(16, 185, 129, 0)",
+                                    "0 0 0 0px rgba(16, 185, 129, 0)"
+                                ]
+                            }}
+                            transition={{
+                                duration: 2,
+                                repeat: Infinity,
+                                ease: "easeInOut"
+                            }}
+                        />
+
+                        <div className="relative bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 border-2 border-emerald-300 rounded-2xl shadow-2xl overflow-hidden max-w-sm">
+                            {/* Decorative background pattern */}
+                            <div className="absolute inset-0 opacity-10">
+                                <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-400 rounded-full blur-3xl"></div>
+                                <div className="absolute bottom-0 left-0 w-24 h-24 bg-teal-400 rounded-full blur-2xl"></div>
+                            </div>
+
+                            {/* Content */}
+                            <div className="relative px-6 py-4 flex items-start gap-4">
+                                {/* Icon */}
+                                <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg">
+                                    <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+                                        <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1v-5a1 1 0 00-.293-.707l-2-2A1 1 0 0015 7h-1z" />
+                                    </svg>
+                                </div>
+
+                                {/* Text Content */}
+                                <div className="flex-1 min-w-0">
+                                    <div className="flex items-center gap-2 mb-1">
+                                        <h3 className="text-lg font-bold text-emerald-900">
+                                            Free & Fast Delivery
+                                        </h3>
+                                        {/* <motion.div
+                                            animate={{ scale: [1, 1.2, 1] }}
+                                            transition={{ duration: 2, repeat: Infinity }}
+                                        >
+                                            <span className="text-xl">🚚</span>
+                                        </motion.div> */}
+                                    </div>
+                                    <p className="text-sm text-emerald-700 leading-relaxed">
+                                        On all orders over <span className="font-bold text-emerald-900">500 DH</span>
+                                    </p>
+                                    <div className="mt-2 flex items-center gap-1.5">
+                                        <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></div>
+                                        <p className="text-xs text-emerald-600 font-medium">
+                                            Delivery throughout Turkey
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* Close Button */}
+                                <motion.button
+                                    whileHover={{ scale: 1.1, rotate: 90 }}
+                                    whileTap={{ scale: 0.9 }}
+                                    onClick={() => setShowDeliveryBanner(false)}
+                                    className="flex-shrink-0 w-8 h-8 bg-white/80 hover:bg-white rounded-full flex items-center justify-center shadow-md hover:shadow-lg transition-all duration-200 group"
+                                    aria-label="Close banner"
+                                >
+                                    <svg className="w-4 h-4 text-emerald-700 group-hover:text-emerald-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </motion.button>
+                            </div>
+
+                            {/* Bottom accent line */}
+                            <div className="h-1 bg-gradient-to-r from-emerald-400 via-teal-400 to-green-400"></div>
+                        </div>
+                    </motion.div>
+                )}
+
                 {/* Hero Section */}
                 <section className="relative overflow-hidden">
                     {/* Decorative Background Elements */}
@@ -343,7 +447,7 @@ export default function TurkeyLandingPage() {
                                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                                 </svg>
                                 <span className="text-xs sm:text-sm font-bold uppercase tracking-wider">
-                                    SPECIAL BULK OFFERS 
+                                    SPECIAL BULK OFFERS
                                 </span>
                             </motion.div>
 
@@ -354,7 +458,7 @@ export default function TurkeyLandingPage() {
                                 transition={{ duration: 0.6, delay: 0.1 }}
                                 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-3 sm:mb-4"
                             >
-                                Exceptional Quantity 
+                                Exceptional Quantity
                                 <br />
                                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-700">
                                     Discounts
@@ -643,20 +747,20 @@ export default function TurkeyLandingPage() {
 
                 {/* Our Handles in Your Daily Life */}
                 {/* 
-                <HandlesInDailyLife 
-                    tagline="Real-World Applications"
-                    title="Our Handles in Your Daily Life"
-                    description="Your custom description..."
-                    applications={[
-                      {
-                        image: "/path/to/kitchen.jpg",
-                        title: "Kitchen",
-                        subtitle: "Drawers & Cabinets"
-                      },
-                      // ... 5 more cards
-                    ]}
-                />
-            */}
+                    <HandlesInDailyLife 
+                        tagline="Real-World Applications"
+                        title="Our Handles in Your Daily Life"
+                        description="Your custom description..."
+                        applications={[
+                          {
+                            image: "/path/to/kitchen.jpg",
+                            title: "Kitchen",
+                            subtitle: "Drawers & Cabinets"
+                          },
+                          // ... 5 more cards
+                        ]}
+                    />
+                */}
                 <HandlesInDailyLife />
 
                 <section className="w-full py-8 md:py-12 lg:py-16 bg-white">
