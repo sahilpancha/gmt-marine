@@ -181,7 +181,7 @@ const PriceListPage = () => {
                         transition={{ duration: 0.3 }}
                         className="overflow-hidden"
                       >
-                        <div className="p-6 pt-4 bg-gradient-to-br from-[#e4f1e7] via-[#e4f1e7] to-[#e4f1e7]">
+                        <div className="p-6 pt-4 bg-green-100 border-t-2">
                           {/* Main Content Grid */}
                           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
                             {/* LEFT SIDE - Technical Diagram & Volume Discounts */}
