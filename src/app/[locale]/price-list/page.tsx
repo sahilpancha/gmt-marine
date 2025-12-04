@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import priceListService from '@/services/price-list-service';
-import { convertlbhValue } from "@/utils/common-function";
+import { convertInchValue, convertlbhValue } from "@/utils/common-function";
 
 const PriceListPage = () => {
   const [expandedIndex, setExpandedIndex] = useState(0);
@@ -17,14 +17,14 @@ const PriceListPage = () => {
   const isAuthenticated = true;
 
   const priceList = {
-      volumeDiscounts: [
-        { label: "PVDuv Standard", desc: "All order sizes available" },
-        { label: "Custom & Double Finishes", desc: "MOQ 1000+ pieces only" },
-        { label: "500+ Pieces Order", desc: "-10% discount (Standard only)" },
-        { label: "1000+ Pieces Order", desc: "-20% discount (All finishes)" }
-      ],
-    }
-    
+    volumeDiscounts: [
+      { label: "PVDuv Standard", desc: "All order sizes available" },
+      { label: "Custom & Double Finishes", desc: "MOQ 1000+ pieces only" },
+      { label: "500+ Pieces Order", desc: "-10% discount (Standard only)" },
+      { label: "1000+ Pieces Order", desc: "-20% discount (All finishes)" }
+    ],
+  }
+
 
   const data = ''
 
@@ -130,7 +130,7 @@ const PriceListPage = () => {
           </div>
 
           {/* Accordion */}
-        
+
           <div className="space-y-4">
             {priceListData.map((item, idx) => {
               console.log("Price List Data : ", priceListData);
@@ -138,18 +138,26 @@ const PriceListPage = () => {
               return (
                 <motion.div
                   key={idx}
-                  className="bg-gray-200 rounded-2xl shadow overflow-hidden"
+                  className="bg-green-100 rounded-2xl shadow overflow-hidden"
                 >
                   {/* Accordion Header */}
                   <button
                     onClick={() => setExpandedIndex(expandedIndex === idx ? -1 : idx)}
-                    className="w-full flex items-center justify-between p-6 text-left hover:bg-white transition-colors"
+                    className="w-full flex items-center justify-between p-6 text-left hover:bg-green-300 transition-colors"
                   >
                     <div>
-                      <h2 className="text-xl font-bold text-gray-900">{item.name}</h2>
-                      <p className="text-sm text-gray-500 mt-1">
-                        {/* {item.specification.type} • Ø{item.specification.diameter} • {item.specification.center} center */}
-                      </p>
+                      <h2 className="text-xl font-bold text-gray-900">{item.product.name}</h2>
+                      {/* <p className="text-sm text-gray-500 mt-1">
+                        {item.specification.type} • Ø{item.specification.diameter} • {item.specification.center} center
+                      </p> */}
+                    </div>
+                    <div className="flex-shrink-0 flex flex-col items-center px-6 py-2 rounded-3xl bg-white/80 backdrop-blur-sm shadow-sm border border-gray-200">
+                      <span className="font-bold text-gray-900 text-base tracking-wide">
+                        {convertlbhValue(item.size.length, item.size.width, item.size.height)}
+                      </span>
+                      <span className="text-xs text-gray-600 mt-0.5">
+                        {convertInchValue(item.size.length, item.size.width, item.size.height)}
+                      </span>
                     </div>
                     <motion.svg
                       animate={{ rotate: expandedIndex === idx ? 180 : 0 }}
@@ -195,21 +203,21 @@ const PriceListPage = () => {
                               {/* Order Volume Discounts */}
                               <div className="w-96 sm:w-full md:w-96 bg-white border-3 border-yellow-600 rounded-3xl p-6">
                                 <h3 className="text-xl font-bold text-[#D4B15F] mb-4 text-center">
-                                  ORDER VOLUME DISCOUNTS  
+                                  ORDER VOLUME DISCOUNTS
                                 </h3>
                                 <ul className="text-sm text-gray-800 space-y-3">
                                   <>
-                                  {JSON.stringify(priceList.volumeDiscounts)}
+                                    {JSON.stringify(priceList.volumeDiscounts)}
                                     {priceList.volumeDiscounts.map((item: any, i: any) => {
-                                      {JSON.stringify(item.label)}
+                                      { JSON.stringify(item.label) }
                                       {
-                                          <li key={i} className="flex items-start gap-2">
-                                            <span className="text-yellow-600 font-bold">•</span>
-                                            <div>
-                                              <span className="font-bold">{item.label}:</span> {item.desc}
-                                            </div>
-                                          </li>
-                                        
+                                        <li key={i} className="flex items-start gap-2">
+                                          <span className="text-yellow-600 font-bold">•</span>
+                                          <div>
+                                            <span className="font-bold">{item.label}:</span> {item.desc}
+                                          </div>
+                                        </li>
+
                                       }
                                     })}
                                   </>
@@ -271,18 +279,18 @@ const PriceListPage = () => {
                                           </td>
 
                                           <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] italic text-gray-600">
-                                            {i=== 0 ? p.std_price_per_piece: 'MOQ: 1000 Pcs'}
+                                            {i === 0 ? p.std_price_per_piece : 'MOQ: 1000 Pcs'}
                                           </td>
                                           <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] bg-gray-50 italic text-gray-600">
-                                           {i === 0 ? p.silver_price_per_piece : 'MOQ: 1000 Pcs'} 
-                                            
+                                            {i === 0 ? p.silver_price_per_piece : 'MOQ: 1000 Pcs'}
+
                                           </td>
                                           <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] font-bold">
                                             {p.gold_price_per_piece}
                                           </td>
 
                                           <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] italic text-gray-600">
-                                            {i === 0? p.std_price_per_carton : 'MOQ: 1000 Pcs'}
+                                            {i === 0 ? p.std_price_per_carton : 'MOQ: 1000 Pcs'}
                                           </td>
                                           <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] bg-gray-50 italic text-gray-600">
                                             {i === 0 ? p.silver_price_per_carton : 'MOQ: 1000 Pcs'}
