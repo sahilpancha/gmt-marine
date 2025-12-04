@@ -58,6 +58,11 @@ section {
   border-top: 1px solid #e5eee9;
 }
 
+.price-list-accordion section {
+  padding: 10px 0 !important;
+  /* border-top: 1px solid #e5eee9; */
+}
+
 .bg-gradient-primary {
   /* background: linear-gradient(135deg, #8DC84B, #ffffff); */
   background: #8dc84b;

@@ -109,3 +109,13 @@ export async function convertCurrency(amount: number, from: string, to: string) 
         return null;
     }
 }
+
+export const titleForType = (type: string) => {
+    switch (type) {
+        case 'standard_finish': return 'PVDuv Standard Finishes';
+        case 'custom_finish': return 'PVDuv Custom Finishes';
+        case 'double_standard_finish': return 'Double Standard PVDuv Finishes';
+        case 'double_custom_finish': return 'Double Customised PVDuv Finishes';
+        default: return type;
+    }
+};

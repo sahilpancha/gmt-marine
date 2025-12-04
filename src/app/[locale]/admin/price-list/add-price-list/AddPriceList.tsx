@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { Formik, Form, Field } from 'formik';
 import { Button, Card, CardBody, CardHeader, Accordion, AccordionItem } from '@heroui/react';
@@ -16,42 +16,87 @@ import priceListService from '@/services/price-list-service';
 
 type PriceListFormValues = Record<string, any>;
 
-const AddPriceListComponent = ({ data }: { data?: any }) => {
+type Props = {
+    data?: any;
+    handleClose?: () => void;
+    fetchList?: () => void;
+};
+const AddPriceListComponent = ({ data, handleClose, fetchList }: Props) => {
     console.log("🚀 ~ AddPriceListComponent ~ data:", data)
-    const t = useTranslations(); 
+    const t = useTranslations();
 
     const [products, setProducts] = React.useState<Array<any>>([]);
     const [sizes, setSizes] = React.useState<Array<any>>([]);
 
+
+    const standardPrice = data ? data.priceList.find((p: any) => p.type === 'standard_finish') : null;
+    const customPrice = data ? data.priceList.find((p: any) => p.type === 'custom_finish') : null;
+    const doubleStandardPrice = data ? data.priceList.find((p: any) => p.type === 'double_standard_finish') : null;
+    const doubleCustomPrice = data ? data.priceList.find((p: any) => p.type === 'double_custom_finish') : null;
+
+
     const initialValues: PriceListFormValues = {
-        product_id: '',
-        size_id: '',
-        technical_diagram: '',
-        carton_length_mm: '',
-        carton_width_mm: '',
-        carton_height_mm: '',
-        quantity_per_carton: '',
-        net_weight_kg: '',
-        gross_weight_kg: '',
+        product_id: data && data.product_id ? String(data.product_id) : '',
+        size_id: data && data.size_id ? String(data.size_id) : '',
+        technical_diagram: data && data.technical_diagram_url ? data.technical_diagram_url : '',
+        carton_length_mm: data && data.carton_length ? Number(data.carton_length) : '',
+        carton_width_mm: data && data.carton_width ? Number(data.carton_width) : '',
+        carton_height_mm: data && data.carton_height ? Number(data.carton_height) : '',
+        quantity_per_carton: data && data.qty_per_carton ? Number(data.qty_per_carton) : '100',
+        net_weight_kg: data && data.net_weight ? Number(data.net_weight) : '',
+        gross_weight_kg: data && data.gross_weight ? Number(data.gross_weight) : '',
         price: {
             pvduv_standard: {
-                piece: { standard: '', pcs500: '', pcs1000: '' },
-                carton: { standard: '', pcs500: '', pcs1000: '' },
+                piece: {
+                    standard: standardPrice ? Number(standardPrice?.std_price_per_piece) || '' : '',
+                    pcs500: standardPrice ? Number(standardPrice?.silver_price_per_piece) || '' : '',
+                    pcs1000: standardPrice ? Number(standardPrice?.gold_price_per_piece) || '' : '',
+                },
+                carton: {
+                    standard: standardPrice ? Number(standardPrice?.std_price_per_carton) || '' : '',
+                    pcs500: standardPrice ? Number(standardPrice?.silver_price_per_carton) || '' : '',
+                    pcs1000: standardPrice ? Number(standardPrice?.gold_price_per_carton) || '' : '',
+                },
             },
             pvduv_custom: {
-                piece: { standard: '', pcs500: '', pcs1000: '' },
-                carton: { standard: '', pcs500: '', pcs1000: '' },
+                piece: {
+                    standard: customPrice ? Number(customPrice?.std_price_per_piece) || '' : '',
+                    pcs500: customPrice ? Number(customPrice?.silver_price_per_piece) || '' : '',
+                    pcs1000: customPrice ? Number(customPrice?.gold_price_per_piece) || '' : ''
+                },
+                carton: {
+                    standard: customPrice ? Number(customPrice?.std_price_per_carton) || '' : '',
+                    pcs500: customPrice ? Number(customPrice?.silver_price_per_carton) || '' : '',
+                    pcs1000: customPrice ? Number(customPrice?.gold_price_per_carton) || '' : ''
+                },
             },
             double_standard: {
-                piece: { standard: '', pcs500: '', pcs1000: '' },
-                carton: { standard: '', pcs500: '', pcs1000: '' },
+                piece: {
+                    standard: doubleStandardPrice ? Number(doubleStandardPrice?.std_price_per_piece) || '' : '',
+                    pcs500: doubleStandardPrice ? Number(doubleStandardPrice?.silver_price_per_piece) || '' : '',
+                    pcs1000: doubleStandardPrice ? Number(doubleStandardPrice?.gold_price_per_piece) || '' : ''
+                },
+                carton: {
+                    standard: doubleStandardPrice ? Number(doubleStandardPrice?.std_price_per_carton) || '' : '',
+                    pcs500: doubleStandardPrice ? Number(doubleStandardPrice?.silver_price_per_carton) || '' : '',
+                    pcs1000: doubleStandardPrice ? Number(doubleStandardPrice?.gold_price_per_carton) || '' : ''
+                },
             },
             double_customized: {
-                piece: { standard: '', pcs500: '', pcs1000: '' },
-                carton: { standard: '', pcs500: '', pcs1000: '' },
+                piece: {
+                    standard: doubleCustomPrice ? Number(doubleCustomPrice?.std_price_per_piece) || '' : '',
+                    pcs500: doubleCustomPrice ? Number(doubleCustomPrice?.silver_price_per_piece) || '' : '',
+                    pcs1000: doubleCustomPrice ? Number(doubleCustomPrice?.gold_price_per_piece) || '' : ''
+                },
+                carton: {
+                    standard: doubleCustomPrice ? Number(doubleCustomPrice?.std_price_per_carton) || '' : '',
+                    pcs500: doubleCustomPrice ? Number(doubleCustomPrice?.silver_price_per_carton) || '' : '',
+                    pcs1000: doubleCustomPrice ? Number(doubleCustomPrice?.gold_price_per_carton) || '' : ''
+                },
             },
         }
     };
+    console.log("🚀 ~ AddPriceListComponent ~ initialValues:", initialValues)
 
     // Yup validation schema
     const numberRequired = (field: string) => Yup.number()
@@ -109,6 +154,12 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
         })();
     }, []);
 
+    useEffect(() => {
+        if (data && data.product_id) {
+            fetchSizes(data.product_id);
+        }
+    }, [data]);
+
     const fetchSizes = React.useCallback(async (product_id?: string | number) => {
         try {
             const response: any = await sizeService.getAllSizes(product_id ? { product_id } : {});
@@ -116,14 +167,16 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                 setSizes(response?.data?.data || []);
             }
         } catch (e) {
-            // ignore
+            console.log("🚀 ~ AddPriceListComponent ~ e:", e)
         }
     }, []);
 
     const handleSubmit = async (values: PriceListFormValues, { setSubmitting, resetForm }: any) => {
         console.log("🚀 ~ handleSubmit ~ values:", values)
+        console.log("🚀 ~ handleSubmit ~ Number(values.size_id[0]):", Number(values.size_id[0]))
         const payload = {
             product_id: Number(values.product_id[0]),
+            size_id: Number(values.size_id[0]),
             technical_diagram_url: values.technical_diagram,
             carton_length: Number(values.carton_length_mm),
             carton_width: Number(values.carton_width_mm),
@@ -172,27 +225,48 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                 }
             ]
         }
-        try {
-            console.log('Submit Price List (payload):', payload);
-            const response: any = await priceListService.addPriceList(payload)
-            if (response?.data?.statusCode === HttpStatusCode.Success) {
-                toast.success(t('saved_successfully'));
-                resetForm();
+
+        if (data && data.id) {
+            try { 
+                console.log('Submit Price List (payload):', payload);
+                const response: any = await priceListService.updatePriceList(data.id, payload)
+                // debugger;
+                if (response?.data?.statusCode === HttpStatusCode.Success) {
+                    toast.success(t('saved_successfully'));
+                    resetForm();
+                    handleClose && handleClose();
+                    fetchList && fetchList();
+                }
+            } catch (e) {
+                toast.error(t('something_went_wrong'));
+            } finally {
+                setSubmitting(false);
             }
-            resetForm()
-        } catch (e) {
-            toast.error(t('something_went_wrong'));
-        } finally {
-            setSubmitting(false);
+        } else {
+
+            try {
+                console.log('Submit Price List (payload):', payload);
+                const response: any = await priceListService.addPriceList(payload)
+                if (response?.data?.statusCode === HttpStatusCode.Success) {
+                    toast.success(t('saved_successfully'));
+                    resetForm();
+                }
+                resetForm()
+            } catch (e) {
+                toast.error(t('something_went_wrong'));
+            } finally {
+                setSubmitting(false);
+            }
         }
+
     };
 
     return (
-        <Card className="shadow-md bg-white">
-            <CardHeader className="pb-2 border-b">
+        <Card className="shadow-none border-none bg-white">
+            <CardHeader className="pb-2 border-b px-6 pt-4">
                 <p className="text-xl font-semibold">{t('add_price_list')}</p>
             </CardHeader>
-            <CardBody className="pt-4">
+            <CardBody className="pt-4 px-6 pb-6">
                 <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={handleSubmit} onReset={() => { }}>
                     {({ handleSubmit, resetForm, isSubmitting, values, setFieldValue, errors }) => {
                         return (
@@ -213,6 +287,10 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                         }}
                                         className="form-input w-full"
                                     />
+                                    {/* {JSON.stringify(sizes.map((s: any) => ({
+                                        // title: s.height ? `${s.length} x ${s.width} x ${s.height}` : `${s.length} x ${s.width}`, 
+                                        value: String(s.id)
+                                    })))} */}
                                     <Field
                                         label={t('select_size')}
                                         placeholder={t('select_size')}
@@ -231,7 +309,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                 {/* Meta fields removed as requested */}
 
                                 {/* Finishes as individual Accordions with pricing inputs */}
-                                <div className="mt-4">
+                                <div className="mt-4 price-list-accordion">
                                     <Accordion
                                         variant="bordered"
                                         selectionMode="multiple"
@@ -262,9 +340,16 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                                 label={`${t('standard')}`}
                                                                 placeholder="0.00"
                                                                 name={`price.${f.key}.piece.standard`}
+                                                                value={values.price[f.key].piece.standard}
                                                                 onChange={(value: any) => {
                                                                     console.log("🚀 ~ AddPriceListComponent ~ e:", value)
                                                                     setFieldValue(`price.${f.key}.piece.standard`, value);
+                                                                    const valueInInt = Number(value);
+
+                                                                    const sil_price = (valueInInt * 0.80).toFixed(2); // 20% discount for 500+
+                                                                    setFieldValue(`price.${f.key}.piece.pcs500`, sil_price);
+                                                                    const gold_price = (valueInInt * 0.70).toFixed(2); // 30% discount for 1000+
+                                                                    setFieldValue(`price.${f.key}.piece.pcs1000`, gold_price);
                                                                 }}
                                                                 component={CustomInput}
                                                             />
@@ -272,6 +357,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                                 <Field
                                                                     type="number"
                                                                     step="0.01"
+                                                                    disabled
                                                                     label={`500+ ${t('pieces')}`}
                                                                     placeholder="0.00"
                                                                     onChange={(value: any) => {
@@ -279,6 +365,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                                         setFieldValue(`price.${f.key}.piece.pcs500`, value);
                                                                     }}
                                                                     name={`price.${f.key}.piece.pcs500`}
+                                                                    value={values.price[f.key].piece.pcs500}
                                                                     component={CustomInput}
                                                                 />
                                                                 <p className="text-[11px] text-gray-500 mt-1">MOQ: 1000 pcs</p>
@@ -287,6 +374,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                                 <Field
                                                                     type="number"
                                                                     step="0.01"
+                                                                    disabled
                                                                     label={`1000+ ${t('pieces')}`}
                                                                     placeholder="0.00"
                                                                     onChange={(value: any) => {
@@ -294,6 +382,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                                         setFieldValue(`price.${f.key}.piece.pcs1000`, value);
                                                                     }}
                                                                     name={`price.${f.key}.piece.pcs1000`}
+                                                                    value={values.price[f.key].piece.pcs1000}
                                                                     component={CustomInput}
                                                                 />
                                                                 <p className="text-[11px] text-gray-500 mt-1">MOQ: 1000 pcs</p>
@@ -313,8 +402,18 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                                     onChange={(value: any) => {
                                                                         console.log("🚀 ~ AddPriceListComponent ~ e:", value)
                                                                         setFieldValue(`price.${f.key}.carton.standard`, value);
+
+                                                                        const valueInInt = Number(value);
+
+                                                                        const sil_price = (valueInInt * 0.80).toFixed(2); // 20% discount for 500+
+                                                                        setFieldValue(`price.${f.key}.carton.pcs500`, sil_price);
+
+                                                                        const gold_price = (valueInInt * 0.70).toFixed(2); // 30% discount for 1000+
+                                                                        setFieldValue(`price.${f.key}.carton.pcs1000`, gold_price);
+
                                                                     }}
                                                                     name={`price.${f.key}.carton.standard`}
+                                                                    value={values.price[f.key].carton.standard}
                                                                     component={CustomInput}
                                                                 />
                                                                 <p className="text-[11px] text-gray-500 mt-1">MOQ: 1000 pcs</p>
@@ -323,6 +422,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                                 <Field
                                                                     type="number"
                                                                     step="0.01"
+                                                                    disabled
                                                                     label={`500+ ${t('pieces')}`}
                                                                     placeholder="0.00"
                                                                     onChange={(value: any) => {
@@ -330,6 +430,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                                         setFieldValue(`price.${f.key}.carton.pcs500`, value);
                                                                     }}
                                                                     name={`price.${f.key}.carton.pcs500`}
+                                                                    value={values.price[f.key].carton.pcs500}
                                                                     component={CustomInput}
                                                                 />
                                                                 <p className="text-[11px] text-gray-500 mt-1">MOQ: 1000 pcs</p>
@@ -338,6 +439,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                                 <Field
                                                                     type="number"
                                                                     step="0.01"
+                                                                    disabled
                                                                     label={`1000+ ${t('pieces')}`}
                                                                     placeholder="0.00"
                                                                     onChange={(value: any) => {
@@ -345,6 +447,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                                         setFieldValue(`price.${f.key}.carton.pcs1000`, value);
                                                                     }}
                                                                     name={`price.${f.key}.carton.pcs1000`}
+                                                                    value={values.price[f.key].carton.pcs1000}
                                                                     component={CustomInput}
                                                                 />
                                                                 <p className="text-[11px] text-gray-500 mt-1">MOQ: 1000 pcs</p>
@@ -399,6 +502,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                     step="1"
                                                     label={(t('carton_length') || 'Carton length') + ' (mm)'}
                                                     placeholder="200"
+                                                    value={values.carton_length_mm}
                                                     onChange={(value: any) => {
                                                         console.log("🚀 ~ AddPriceListComponent ~ e:", value)
                                                         setFieldValue(`carton_length_mm`, value);
@@ -416,6 +520,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                         setFieldValue(`carton_width_mm`, value);
                                                     }}
                                                     name="carton_width_mm"
+                                                    value={values.carton_width_mm}
                                                     component={CustomInput}
                                                 />
                                                 <Field
@@ -424,6 +529,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                     label={(t('carton_height') || 'Carton height') + ' (mm)'}
                                                     placeholder="150"
                                                     name="carton_height_mm"
+                                                    value={values.carton_height_mm}
                                                     onChange={(value: any) => {
                                                         console.log("🚀 ~ AddPriceListComponent ~ e:", value)
                                                         setFieldValue(`carton_height_mm`, value);
@@ -437,6 +543,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                     step="1"
                                                     label={t('quantity_per_carton') || 'Quantity per carton'}
                                                     placeholder="100"
+                                                    value={values.quantity_per_carton}
                                                     name="quantity_per_carton"
                                                     onChange={(value: any) => {
                                                         console.log("🚀 ~ AddPriceListComponent ~ e:", value)
@@ -449,6 +556,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                     step="0.01"
                                                     label={(t('net_weight') || 'Net weight') + ' (kg)'}
                                                     placeholder="14"
+                                                    value={values.net_weight_kg}
                                                     name="net_weight_kg"
                                                     onChange={(value: any) => {
                                                         console.log("🚀 ~ AddPriceListComponent ~ e:", value)
@@ -461,6 +569,7 @@ const AddPriceListComponent = ({ data }: { data?: any }) => {
                                                     step="0.01"
                                                     label={(t('gross_weight') || 'Gross weight') + ' (kg)'}
                                                     placeholder="10"
+                                                    value={values.gross_weight_kg}
                                                     name="gross_weight_kg"
                                                     onChange={(value: any) => {
                                                         console.log("🚀 ~ AddPriceListComponent ~ e:", value)
