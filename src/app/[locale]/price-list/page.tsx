@@ -271,20 +271,21 @@ const PriceListPage = () => {
                                           </td>
 
                                           <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] italic text-gray-600">
-                                            {p.std_price_per_piece}
+                                            {i=== 0 ? p.std_price_per_piece: 'MOQ: 1000 Pcs'}
                                           </td>
                                           <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] bg-gray-50 italic text-gray-600">
-                                            {p.silver_price_per_piece}
+                                           {i === 0 ? p.silver_price_per_piece : 'MOQ: 1000 Pcs'} 
+                                            
                                           </td>
                                           <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] font-bold">
                                             {p.gold_price_per_piece}
                                           </td>
 
                                           <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] italic text-gray-600">
-                                            {p.std_price_per_carton}
+                                            {i === 0? p.std_price_per_carton : 'MOQ: 1000 Pcs'}
                                           </td>
                                           <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] bg-gray-50 italic text-gray-600">
-                                            {p.silver_price_per_carton}
+                                            {i === 0 ? p.silver_price_per_carton : 'MOQ: 1000 Pcs'}
                                           </td>
                                           <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] font-bold text-red-600">
                                             {p.gold_price_per_carton}
