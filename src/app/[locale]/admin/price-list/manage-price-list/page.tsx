@@ -12,7 +12,7 @@ import ConfirmBox from "@/components/ConfirmBox";
 import DialogForm from "@/components/DialogForm";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import AddPriceListComponent from "../add-price-list/AddPriceList";
-import { convertInchValue, convertlbhValue } from "@/utils/common-function";
+import { convertInchValue, convertlbhValue, titleForType } from "@/utils/common-function";
 
 const ManagePriceListPage = () => {
     const t = useTranslations();
@@ -77,15 +77,7 @@ const ManagePriceListPage = () => {
         router.push(`/${params?.locale}/admin/price-list/add-price-list?id=${id}`);
     };
 
-    const titleForType = (type: string) => {
-        switch (type) {
-            case 'standard_finish': return 'PVDuv Standard Finishes';
-            case 'custom_finish': return 'PVDuv Custom Finishes';
-            case 'double_standard_finish': return 'Double Standard PVDuv Finishes';
-            case 'double_custom_finish': return 'Double Customised PVDuv Finishes';
-            default: return type;
-        }
-    };
+    
 
     const getTypeColor = (type: string) => {
         switch (type) {
