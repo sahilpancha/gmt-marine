@@ -9,7 +9,7 @@ import { faFacebookF, faInstagram, faXTwitter } from "@fortawesome/free-brands-s
 import ClientButton from './ClientButton';
 
 export default function Footer({ locale }: { locale: string }) {
-  const t = useTranslations({ locale });
+  const t = useTranslations();
   const pathname = usePathname();
 
   // Check if current path is a landing page
