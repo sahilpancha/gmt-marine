@@ -274,10 +274,10 @@ const PriceListPage = () => {
                                             </div>
                                           </td>
 
-                                          <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] italic text-gray-600">
+                                          <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] text-gray-600">
                                             {i === 0 ? p.std_price_per_piece : 'MOQ: 1000 Pcs'}
                                           </td>
-                                          <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] bg-gray-50 italic text-gray-600">
+                                          <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] bg-gray-50 text-gray-600">
                                             {i === 0 ? p.silver_price_per_piece : 'MOQ: 1000 Pcs'}
 
                                           </td>
@@ -285,10 +285,10 @@ const PriceListPage = () => {
                                             {p.gold_price_per_piece}
                                           </td>
 
-                                          <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] italic text-gray-600">
+                                          <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] text-gray-600">
                                             {i === 0 ? p.std_price_per_carton : 'MOQ: 1000 Pcs'}
                                           </td>
-                                          <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] bg-gray-50 italic text-gray-600">
+                                          <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] bg-gray-50 text-gray-600">
                                             {i === 0 ? p.silver_price_per_carton : 'MOQ: 1000 Pcs'}
                                           </td>
                                           <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] font-bold text-red-600">
