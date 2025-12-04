@@ -158,11 +158,41 @@ export default function TurkeyLandingPage() {
                 {showDeliveryBanner && (
                     <motion.div
                         initial={{ opacity: 0, y: -50, x: 50 }}
-                        animate={{ opacity: 1, y: 0, x: 0 }}
+                        animate={{
+                            opacity: 1,
+                            y: 0,
+                            x: 0,
+                            scale: [1, 1.02, 1]
+                        }}
                         exit={{ opacity: 0, y: -50, x: 50 }}
-                        transition={{ duration: 0.5, ease: "easeOut" }}
+                        transition={{
+                            duration: 0.5,
+                            ease: "easeOut",
+                            scale: {
+                                duration: 2,
+                                repeat: Infinity,
+                                ease: "easeInOut"
+                            }
+                        }}
                         className="fixed top-5 right-4 z-50 mt-10"
                     >
+                        {/* Animated ring effect */}
+                        <motion.div
+                            className="absolute inset-0 rounded-2xl"
+                            animate={{
+                                boxShadow: [
+                                    "0 0 0 0px rgba(16, 185, 129, 0.4)",
+                                    "0 0 0 8px rgba(16, 185, 129, 0)",
+                                    "0 0 0 0px rgba(16, 185, 129, 0)"
+                                ]
+                            }}
+                            transition={{
+                                duration: 2,
+                                repeat: Infinity,
+                                ease: "easeInOut"
+                            }}
+                        />
+
                         <div className="relative bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 border-2 border-emerald-300 rounded-2xl shadow-2xl overflow-hidden max-w-sm">
                             {/* Decorative background pattern */}
                             <div className="absolute inset-0 opacity-10">
