@@ -5,6 +5,8 @@ import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Button, Selectio
 import { usePathname, useSearchParams } from "next/navigation";
 import { useRouter } from "next13-progressbar";
 import { FaGlobe } from "react-icons/fa6";
+import { turkeyLangOpt } from "@/utils/constant";
+
 
 const locales = [
     { key: "en", label: "EN" },
@@ -23,9 +25,9 @@ export default function LanguageDropdown() {
     const router = useRouter();
     const pathname = usePathname() ?? '/';
     const searchParams = useSearchParams();
+    let dropDownOptions;
 
     const [selectedKeys, setSelectedKeys] = React.useState<Selection>(() => new Set([getLocaleFromPath(pathname)]));
-
     // keep selectedKeys in sync with url
     React.useEffect(() => {
         const key = getLocaleFromPath(pathname);
@@ -52,6 +54,19 @@ export default function LanguageDropdown() {
         const key = Array.from(keys)[0] as string | undefined;
         if (key) navigateToLocale(key);
     };
+    
+    switch (true) {
+        case pathname.includes('turkey'):
+            dropDownOptions = turkeyLangOpt;
+            break;
+
+        // case pathname.includes('india'):
+        //     dropDownOptions = indiaLangOpt;
+        //     break;
+
+        default:
+            dropDownOptions = locales;
+    }
 
     return (
         <Dropdown>
@@ -69,7 +84,7 @@ export default function LanguageDropdown() {
                 variant="flat"
                 onSelectionChange={handleSelectionChange}
             >
-                {locales.map((locale) => (
+                {dropDownOptions.map((locale) => (
                     <DropdownItem key={locale.key}>{locale.label}</DropdownItem>
                 ))}
             </DropdownMenu>
