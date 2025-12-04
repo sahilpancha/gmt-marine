@@ -174,7 +174,7 @@ export default function TurkeyLandingPage() {
                                 ease: "easeInOut"
                             }
                         }}
-                        className="fixed top-5 right-4 z-50 mt-10"
+                        className="fixed top-5 right-4 z-50 mt-14"
                     >
                         {/* Animated ring effect */}
                         <motion.div
