@@ -432,6 +432,8 @@ const PriceListPage = () => {
     },
   ];
 
+  const data = ''
+
   return (
     <section className="min-h-screen bg-gray-50 px-6 md:px-8 py-12">
       {!isAuthenticated ? (
@@ -551,17 +553,17 @@ const PriceListPage = () => {
                       transition={{ duration: 0.3 }}
                       className="overflow-hidden"
                     >
-                      <div className="p-6 pt-0 bg-gradient-to-br from-green-50 via-teal-50 to-cyan-50">
+                      <div className="p-6 pt-2 bg-gradient-to-br from-green-50 via-teal-50 to-cyan-50">
                         {/* Main Content Grid */}
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
                           {/* LEFT SIDE - Technical Diagram & Volume Discounts */}
-                          <div className="lg:col-span-5 space-y-6">
+                          <div className="lg:col-span-4 space-y-6">
                             {/* Technical Diagram */}
-                            <div className="bg-white border-3 border-gray-800 rounded-3xl p-6">
-                              <h3 className="text-xl font-bold text-gray-900 mb-4 text-center">
+                            <div className="bg-white w-96 sm:w-full md:w-96 border-3 border-gray-800 rounded-3xl">
+                              <h3 className="text-2xl font-bold text-[#365f47] text-center mt-2">
                                 TECHNICAL DIAGRAM
                               </h3>
-                              <div className="bg-gray-100 rounded-2xl p-6">
+                              <div className="rounded-2xl p-6">
                                 <img
                                   src={item.image}
                                   alt="Technical Diagram"
@@ -571,8 +573,8 @@ const PriceListPage = () => {
                             </div>
 
                             {/* Order Volume Discounts */}
-                            <div className="bg-gradient-to-br from-yellow-100 to-amber-100 border-3 border-yellow-600 rounded-3xl p-6">
-                              <h3 className="text-xl font-bold text-gray-900 mb-4 text-center">
+                            <div className="w-96 sm:w-full md:w-96 bg-white border-3 border-yellow-600 rounded-3xl p-6">
+                              <h3 className="text-xl font-bold text-[#D4B15F] mb-4 text-center">
                                 ORDER VOLUME DISCOUNTS
                               </h3>
                               <ul className="text-sm text-gray-800 space-y-3">
@@ -596,7 +598,7 @@ const PriceListPage = () => {
                                 </div>
                               </div>
                               <div>
-                                <h2 className="text-3xl font-bold text-gray-900">dima handle</h2>
+                                <h2 className="text-3xl font-bold text-[#365f47]">dima handle</h2>
                                 <p className="text-sm text-gray-600 uppercase tracking-wide">
                                   The art of stainless & PVD finishes
                                 </p>
@@ -605,7 +607,7 @@ const PriceListPage = () => {
                           </div>
 
                           {/* RIGHT SIDE - Price Table & Logistics */}
-                          <div className="lg:col-span-7 space-y-6">
+                          <div className="lg:col-span-8 space-y-6">
                             {/* Price Table */}
                             <div className="bg-white border-3 border-gray-800 rounded-3xl overflow-hidden">
                               <div className="overflow-x-auto">
@@ -668,8 +670,8 @@ const PriceListPage = () => {
                             </div>
 
                             {/* Logistic Information */}
-                            <div className="bg-white border-3 border-gray-800 rounded-3xl p-6">
-                              <h3 className="text-xl font-bold text-gray-900 mb-4 text-center">
+                            <div className="bg-white border-3 border-gray-800 rounded-3xl p-6 max-w-lg">
+                              <h3 className="text-xl font-bold text-[#2A4D36] mb-4 text-center">
                                 LOGISTIC INFORMATION
                               </h3>
                               <div className="grid grid-cols-2 gap-4 text-sm">
