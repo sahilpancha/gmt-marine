@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import priceListService from '@/services/price-list-service';
 import { convertInchValue, convertlbhValue, titleForType } from "@/utils/common-function";
+import { Image } from "@heroui/react";
 
 const PriceListPage = () => {
   const [expandedIndex, setExpandedIndex] = useState(0);
@@ -187,7 +188,7 @@ const PriceListPage = () => {
                             {/* LEFT SIDE - Technical Diagram & Volume Discounts */}
                             <div className="lg:col-span-4 space-y-4 sm:space-y-6">
                               {/* Technical Diagram */}
-                              <div className="bg-white w-full border-3 border-gray-800 rounded-3xl">
+                              <div className="bg-white w-full border-3 border-[#365f47] rounded-3xl">
                                 <h3 className="text-xl sm:text-2xl font-bold text-[#365f47] text-center mt-4">
                                   TECHNICAL DIAGRAM
                                 </h3>
@@ -224,15 +225,17 @@ const PriceListPage = () => {
 
                               {/* Logo & Brand */}
                               <div className="flex items-center gap-3 sm:gap-4 justify-center">
-                                <div className="bg-gradient-to-br from-yellow-400 to-amber-500 rounded-full p-2 sm:p-3 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center shadow-lg flex-shrink-0">
-                                  <div className="text-center">
-                                    <div className="text-[10px] sm:text-xs font-bold text-white">PREMIUM</div>
-                                    <div className="text-[10px] sm:text-xs font-bold text-white">QUALITY</div>
-                                  </div>
+                                <div className="rounded-full p-1 sm:p-1.5 w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                                  <Image
+                                    src="/pq_image.png"
+                                    alt="Dima Handle - Premium Quality"
+                                    className="w-full h-full object-cover rounded-full"
+                                  />
                                 </div>
+
                                 <div>
                                   <h2 className="text-2xl sm:text-3xl font-bold text-[#365f47]">dima handle</h2>
-                                  <p className="text-xs sm:text-sm text-gray-600 uppercase tracking-wide">
+                                  <p className="text-xs sm:text-sm text-amber-500 uppercase tracking-wide">
                                     The art of stainless & PVD finishes
                                   </p>
                                 </div>
@@ -242,16 +245,16 @@ const PriceListPage = () => {
                             {/* RIGHT SIDE - Price Table & Logistics */}
                             <div className="lg:col-span-8 space-y-4 sm:space-y-6">
                               {/* Price Table */}
-                              <div className="bg-white border-3 border-gray-800 rounded-2xl sm:rounded-3xl overflow-hidden">
+                              <div className="bg-white border-3 border-[#365f47] rounded-2xl sm:rounded-3xl overflow-hidden">
                                 <div className="overflow-x-auto -mx-4 sm:mx-0">
                                   <table className="w-full min-w-[640px]">
                                     <thead>
                                       <tr className="bg-[#b5d7be] text-white">
                                         <th rowSpan={2} className="px-2 sm:px-3 py-2 sm:py-3 text-black text-center text-sm sm:text-lg font-bold"> FINISH TYPE</th>
-                                        <th colSpan={3} className="px-2 sm:px-3 py-2 sm:py-3 text-center whitespace-nowrap text-black border-b-2 text-sm sm:text-lg font-bold border-l-2 border-gray-700">
+                                        <th colSpan={3} className="px-2 sm:px-3 py-2 sm:py-3 text-center whitespace-nowrap text-black border-b-2 text-sm sm:text-lg font-bold border-l-2 border-[#365f47]">
                                           PRICE PER PIECE (USD)
                                         </th>
-                                        <th colSpan={3} className="px-2 sm:px-3 py-2 sm:py-3 text-center text-black text-sm sm:text-lg font-bold border-b-2 border-l-2 border-gray-700">
+                                        <th colSpan={3} className="px-2 sm:px-3 py-2 sm:py-3 text-center text-black text-sm sm:text-lg font-bold border-b-2 border-l-2 border-[#365f47]">
                                           PRICE PER CARTON (USD)
                                         </th>
                                       </tr>
@@ -272,14 +275,14 @@ const PriceListPage = () => {
                                           <td className="px-1 sm:px-2 py-2 sm:py-3 text-sm sm:text-md font-bold">
                                             <div className="flex items-center gap-2">
                                               {/* <div className={`w-4 h-4 rounded-full ${p.color}`}></div> */}
-                                              <span className="font-medium text-gray-800">{titleForType(p.type)}</span>
+                                              <span className="text-gray-800 font-semibold">{titleForType(p.type)}</span>
                                             </div>
                                           </td>
 
-                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] text-gray-600">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] text-gray-600 font-semibold">
                                             {i === 0 ? p.std_price_per_piece : 'MOQ: 1000 Pcs'}
                                           </td>
-                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] bg-gray-50 text-gray-600">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] bg-gray-50 text-gray-600 font-semibold">
                                             {i === 0 ? p.silver_price_per_piece : 'MOQ: 1000 Pcs'}
 
                                           </td>
@@ -287,13 +290,13 @@ const PriceListPage = () => {
                                             {p.gold_price_per_piece}
                                           </td>
 
-                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] text-gray-600">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] text-gray-600 font-semibold">
                                             {i === 0 ? p.std_price_per_carton : 'MOQ: 1000 Pcs'}
                                           </td>
-                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] bg-gray-50 text-gray-600">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] bg-gray-50 text-gray-600 font-semibold">
                                             {i === 0 ? p.silver_price_per_carton : 'MOQ: 1000 Pcs'}
                                           </td>
-                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] font-bold text-red-600">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] text-red-600 font-semibold">
                                             {p.gold_price_per_carton}
                                           </td>
                                         </tr>
@@ -305,7 +308,7 @@ const PriceListPage = () => {
 
                               <div className="flex flex-col md:flex-row gap-4 sm:gap-6">
                                 {/* Logistic Information */}
-                                <div className="bg-white border-3 border-gray-800 rounded-2xl sm:rounded-3xl p-4 sm:p-6 w-full md:flex-1">
+                                <div className="bg-white border-3 border-[#365f47] rounded-2xl sm:rounded-3xl p-4 sm:p-6 w-full md:flex-1">
                                   <h3 className="text-lg sm:text-xl font-bold text-[#2A4D36] mb-3 sm:mb-4 text-center">
                                     LOGISTIC INFORMATION
                                   </h3>
