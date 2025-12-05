@@ -279,24 +279,24 @@ const PriceListPage = () => {
                                             </div>
                                           </td>
 
-                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] text-gray-600 font-semibold">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-lg sm:text-lg border-l-2 border-[#365f47] text-gray-600 font-semibold">
                                             {i === 0 ? p.std_price_per_piece : 'MOQ: 1000 Pcs'}
                                           </td>
-                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] bg-gray-50 text-gray-600 font-semibold">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-lg sm:text-lg border-l-2 border-[#365f47] bg-gray-50 text-gray-600 font-semibold">
                                             {i === 0 ? p.silver_price_per_piece : 'MOQ: 1000 Pcs'}
 
                                           </td>
-                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] font-bold">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-lg sm:text-lg border-l-2 border-[#365f47] font-bold">
                                             {p.gold_price_per_piece}
                                           </td>
 
-                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] text-gray-600 font-semibold">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-lg sm:text-lg border-l-2 border-[#365f47] text-gray-600 font-semibold">
                                             {i === 0 ? p.std_price_per_carton : 'MOQ: 1000 Pcs'}
                                           </td>
-                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] bg-gray-50 text-gray-600 font-semibold">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-lg sm:text-lg border-l-2 border-[#365f47] bg-gray-50 text-gray-600 font-semibold">
                                             {i === 0 ? p.silver_price_per_carton : 'MOQ: 1000 Pcs'}
                                           </td>
-                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] text-red-600 font-semibold">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-lg sm:text-lg border-l-2 border-[#365f47] text-red-600 font-semibold">
                                             {p.gold_price_per_carton}
                                           </td>
                                         </tr>
@@ -313,25 +313,25 @@ const PriceListPage = () => {
                                     LOGISTIC INFORMATION
                                   </h3>
                                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-sm">
-                                    <div className="flex items-center gap-2 sm:gap-3">
+                                    <div className="flex items-center gap-2 sm:gap-3 col-span-2">
                                       <div className="text-xl sm:text-2xl flex-shrink-0">📦</div>
                                       <div>
                                         <div className="font-bold text-gray-900 text-xs sm:text-sm">Carton size:</div>
-                                        <div className="text-gray-700 text-xs sm:text-sm">{convertlbhValue(item.carton_length, item.carton_width, item.carton_width)} mm</div>
+                                        <div className="text-gray-700 text-lg sm:text-lg">{convertlbhValue(item.carton_length, item.carton_width, item.carton_width)} mm</div>
                                       </div>
                                     </div>
                                     <div className="flex items-center gap-2 sm:gap-3">
                                       <div className="text-xl sm:text-2xl flex-shrink-0">📦</div>
                                       <div>
                                         <div className="font-bold text-gray-900 text-xs sm:text-sm">Quantity:</div>
-                                        <div className="text-gray-700 text-xs sm:text-sm">{item.qty_per_carton}</div>
+                                        <div className="text-gray-700 text-lg sm:text-lg">{item.qty_per_carton}</div>
                                       </div>
                                     </div>
                                     <div className="flex items-center gap-2 sm:gap-3">
                                       <div className="text-xl sm:text-2xl flex-shrink-0">⚖️</div>
                                       <div>
                                         <div className="font-bold text-gray-900 text-xs sm:text-sm">Net weight:</div>
-                                        <div className="text-gray-700 text-xs sm:text-sm">{item.net_weight}</div>
+                                        <div className="text-gray-700 text-lg sm:text-lg">{item.net_weight}</div>
                                       </div>
                                     </div>
                                     <div className="flex items-center gap-2 sm:gap-3">
