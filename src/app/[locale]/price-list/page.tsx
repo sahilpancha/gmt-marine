@@ -301,7 +301,7 @@ const PriceListPage = () => {
                                 </div>
                               </div>
 
-                              <div className="flex sm:flex-col gap-2">
+                              <div className="flex flex-row sm:flex-col md:flex-row lg:flex-row gap-2">
                                 {/* Logistic Information */}
                                 <div className="bg-white border-3 border-gray-800 rounded-3xl p-6 max-w-sm">
                                   <h3 className="text-xl font-bold text-[#2A4D36] mb-4 text-center">
