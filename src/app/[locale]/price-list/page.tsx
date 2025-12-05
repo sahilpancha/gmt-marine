@@ -141,32 +141,34 @@ const PriceListPage = () => {
                   {/* Accordion Header */}
                   <button
                     onClick={() => setExpandedIndex(expandedIndex === idx ? -1 : idx)}
-                    className="w-full flex items-center justify-between p-6 text-left hover:bg-green-300 transition-colors"
+                    className="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 sm:p-6 text-left hover:bg-green-300 transition-colors gap-3 sm:gap-4"
                   >
-                    <div>
-                      <h2 className="text-xl font-bold text-gray-900">{item.product.name}</h2>
+                    <div className="flex-1">
+                      <h2 className="text-lg sm:text-xl font-bold text-gray-900">{item.product.name}</h2>
                       {/* <p className="text-sm text-gray-500 mt-1">
                         {item.specification.type} • Ø{item.specification.diameter} • {item.specification.center} center
                       </p> */}
                     </div>
-                    <div className="flex-shrink-0 flex flex-col items-center px-6 py-2 rounded-3xl bg-white/80 backdrop-blur-sm shadow-sm border border-gray-200">
-                      <span className="font-bold text-gray-900 text-base tracking-wide">
-                        {convertlbhValue(item.size.length, item.size.width, item.size.height)}
-                      </span>
-                      <span className="text-xs text-gray-600 mt-0.5">
-                        {convertInchValue(item.size.length, item.size.width, item.size.height)}
-                      </span>
+                    <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
+                      <div className="flex-1 sm:flex-initial flex flex-col items-center px-3 sm:px-6 py-2 rounded-3xl bg-white/80 backdrop-blur-sm shadow-sm border border-gray-200">
+                        <span className="font-bold text-gray-900 text-sm sm:text-base tracking-wide">
+                          {convertlbhValue(item.size.length, item.size.width, item.size.height)}
+                        </span>
+                        <span className="text-xs text-gray-600 mt-0.5">
+                          {convertInchValue(item.size.length, item.size.width, item.size.height)}
+                        </span>
+                      </div>
+                      <motion.svg
+                        animate={{ rotate: expandedIndex === idx ? 180 : 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 flex-shrink-0"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </motion.svg>
                     </div>
-                    <motion.svg
-                      animate={{ rotate: expandedIndex === idx ? 180 : 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="w-6 h-6 text-gray-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </motion.svg>
                   </button>
 
                   {/* Accordion Content */}
@@ -179,21 +181,21 @@ const PriceListPage = () => {
                         transition={{ duration: 0.3 }}
                         className="overflow-hidden"
                       >
-                        <div className="p-6 pt-4 bg-green-100 border-t-2">
+                        <div className="p-4 sm:p-6 pt-4 bg-green-100 border-t-2">
                           {/* Main Content Grid */}
-                          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+                          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 mb-6 sm:mb-8">
                             {/* LEFT SIDE - Technical Diagram & Volume Discounts */}
-                            <div className="lg:col-span-4 space-y-6">
+                            <div className="lg:col-span-4 space-y-4 sm:space-y-6">
                               {/* Technical Diagram */}
-                              <div className="bg-white w-96 sm:w-full md:w-96 border-3 border-gray-800 rounded-3xl">
-                                <h3 className="text-2xl font-bold text-[#365f47] text-center mt-4">
+                              <div className="bg-white w-full border-3 border-gray-800 rounded-3xl">
+                                <h3 className="text-xl sm:text-2xl font-bold text-[#365f47] text-center mt-4">
                                   TECHNICAL DIAGRAM
                                 </h3>
-                                <div className="rounded-2xl p-6">
+                                <div className="rounded-2xl p-4 sm:p-6">
                                   <img
                                     src={`${process.env.NEXT_IMAGE_URL}${item.technical_diagram_url}`}
                                     alt="Technical Diagram"
-                                    className="w-full h-auto sm:w-full object-contain rounded-md"
+                                    className="w-full h-auto object-contain rounded-md"
                                   />
                                 </div>
                               </div>
@@ -221,16 +223,16 @@ const PriceListPage = () => {
                               </div> */}
 
                               {/* Logo & Brand */}
-                              <div className="flex items-center gap-4 justify-center">
-                                <div className="bg-gradient-to-br from-yellow-400 to-amber-500 rounded-full p-3 w-20 h-20 flex items-center justify-center shadow-lg">
+                              <div className="flex items-center gap-3 sm:gap-4 justify-center">
+                                <div className="bg-gradient-to-br from-yellow-400 to-amber-500 rounded-full p-2 sm:p-3 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center shadow-lg flex-shrink-0">
                                   <div className="text-center">
-                                    <div className="text-xs font-bold text-white">PREMIUM</div>
-                                    <div className="text-xs font-bold text-white">QUALITY</div>
+                                    <div className="text-[10px] sm:text-xs font-bold text-white">PREMIUM</div>
+                                    <div className="text-[10px] sm:text-xs font-bold text-white">QUALITY</div>
                                   </div>
                                 </div>
                                 <div>
-                                  <h2 className="text-3xl font-bold text-[#365f47]">dima handle</h2>
-                                  <p className="text-sm text-gray-600 uppercase tracking-wide">
+                                  <h2 className="text-2xl sm:text-3xl font-bold text-[#365f47]">dima handle</h2>
+                                  <p className="text-xs sm:text-sm text-gray-600 uppercase tracking-wide">
                                     The art of stainless & PVD finishes
                                   </p>
                                 </div>
@@ -238,60 +240,60 @@ const PriceListPage = () => {
                             </div>
 
                             {/* RIGHT SIDE - Price Table & Logistics */}
-                            <div className="lg:col-span-8 space-y-6">
+                            <div className="lg:col-span-8 space-y-4 sm:space-y-6">
                               {/* Price Table */}
-                              <div className="bg-white border-3 border-gray-800 rounded-3xl overflow-hidden">
-                                <div className="overflow-x-auto">
-                                  <table className="w-full">
+                              <div className="bg-white border-3 border-gray-800 rounded-2xl sm:rounded-3xl overflow-hidden">
+                                <div className="overflow-x-auto -mx-4 sm:mx-0">
+                                  <table className="w-full min-w-[640px]">
                                     <thead>
                                       <tr className="bg-[#b5d7be] text-white">
-                                        <th rowSpan={2} className="px-3 py-3 text-black text-center text-lg font-bold "> FINISH TYPE</th>
-                                        <th colSpan={3} className="px-3 py-3 text-center whitespace-nowrap text-black border-b-2 text-lg font-bold border-l-2 border-gray-700">
+                                        <th rowSpan={2} className="px-2 sm:px-3 py-2 sm:py-3 text-black text-center text-sm sm:text-lg font-bold"> FINISH TYPE</th>
+                                        <th colSpan={3} className="px-2 sm:px-3 py-2 sm:py-3 text-center whitespace-nowrap text-black border-b-2 text-sm sm:text-lg font-bold border-l-2 border-gray-700">
                                           PRICE PER PIECE (USD)
                                         </th>
-                                        <th colSpan={3} className="px-3 py-3 text-center text-black text-lg font-bold border-b-2 border-l-2 border-gray-700">
+                                        <th colSpan={3} className="px-2 sm:px-3 py-2 sm:py-3 text-center text-black text-sm sm:text-lg font-bold border-b-2 border-l-2 border-gray-700">
                                           PRICE PER CARTON (USD)
                                         </th>
                                       </tr>
                                       <tr className="bg-[#b5d7be] text-gray-900 text-xs">
                                         {/* <th>FINISHES TYPE</th> */}
-                                        <th className="px-2 py-2 text-center text-lg whitespace-nowrap font-bold border-l-2 border-[#365f47]">STANDARD</th>
-                                        <th className="px-2 py-2 text-center text-lg whitespace-nowrap font-bold border-l-2 border-[#365f47]">500+ PCS</th>
-                                        <th className="px-2 py-2 text-center text-lg whitespace-nowrap font-bold border-l-2 border-[#365f47]">1000+ PCS</th>
-                                        <th className="px-2 py-2 text-center text-lg whitespace-nowrap font-bold border-l-2 border-[#365f47]">STANDARD</th>
-                                        <th className="px-2 py-2 text-center text-lg whitespace-nowrap font-bold border-l-2 border-[#365f47]">500+ PCS</th>
-                                        <th className="px-2 py-2 text-center text-lg whitespace-nowrap font-bold border-l-2 border-[#365f47]">1000+ PCS</th>
+                                        <th className="px-1 sm:px-2 py-2 text-center text-sm sm:text-lg whitespace-nowrap font-bold border-l-2 border-[#365f47]">STANDARD</th>
+                                        <th className="px-1 sm:px-2 py-2 text-center text-sm sm:text-lg whitespace-nowrap font-bold border-l-2 border-[#365f47]">500+ PCS</th>
+                                        <th className="px-1 sm:px-2 py-2 text-center text-sm sm:text-lg whitespace-nowrap font-bold border-l-2 border-[#365f47]">1000+ PCS</th>
+                                        <th className="px-1 sm:px-2 py-2 text-center text-sm sm:text-lg whitespace-nowrap font-bold border-l-2 border-[#365f47]">STANDARD</th>
+                                        <th className="px-1 sm:px-2 py-2 text-center text-sm sm:text-lg whitespace-nowrap font-bold border-l-2 border-[#365f47]">500+ PCS</th>
+                                        <th className="px-1 sm:px-2 py-2 text-center text-sm sm:text-lg whitespace-nowrap font-bold border-l-2 border-[#365f47]">1000+ PCS</th>
                                       </tr>
                                     </thead>
 
                                     <tbody>
                                       {item.priceList.map((p: any, i: any) => (
                                         <tr key={i} className="border-t-2 border-[#365f47] hover:bg-gray-50">
-                                          <td className="px-1 py-1 w-2xl text-md font-bold">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-sm sm:text-md font-bold">
                                             <div className="flex items-center gap-2">
                                               {/* <div className={`w-4 h-4 rounded-full ${p.color}`}></div> */}
                                               <span className="font-medium text-gray-800">{titleForType(p.type)}</span>
                                             </div>
                                           </td>
 
-                                          <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] text-gray-600">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] text-gray-600">
                                             {i === 0 ? p.std_price_per_piece : 'MOQ: 1000 Pcs'}
                                           </td>
-                                          <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] bg-gray-50 text-gray-600">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] bg-gray-50 text-gray-600">
                                             {i === 0 ? p.silver_price_per_piece : 'MOQ: 1000 Pcs'}
 
                                           </td>
-                                          <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] font-bold">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] font-bold">
                                             {p.gold_price_per_piece}
                                           </td>
 
-                                          <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] text-gray-600">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] text-gray-600">
                                             {i === 0 ? p.std_price_per_carton : 'MOQ: 1000 Pcs'}
                                           </td>
-                                          <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] bg-gray-50 text-gray-600">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] bg-gray-50 text-gray-600">
                                             {i === 0 ? p.silver_price_per_carton : 'MOQ: 1000 Pcs'}
                                           </td>
-                                          <td className="px-2 py-3 text-center text-sm border-l-2 border-[#365f47] font-bold text-red-600">
+                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-xs sm:text-sm border-l-2 border-[#365f47] font-bold text-red-600">
                                             {p.gold_price_per_carton}
                                           </td>
                                         </tr>
@@ -301,55 +303,55 @@ const PriceListPage = () => {
                                 </div>
                               </div>
 
-                              <div className="flex flex-row sm:flex-col md:flex-row lg:flex-row gap-2">
+                              <div className="flex flex-col md:flex-row gap-4 sm:gap-6">
                                 {/* Logistic Information */}
-                                <div className="bg-white border-3 border-gray-800 rounded-3xl p-6 max-w-sm">
-                                  <h3 className="text-xl font-bold text-[#2A4D36] mb-4 text-center">
+                                <div className="bg-white border-3 border-gray-800 rounded-2xl sm:rounded-3xl p-4 sm:p-6 w-full md:flex-1">
+                                  <h3 className="text-lg sm:text-xl font-bold text-[#2A4D36] mb-3 sm:mb-4 text-center">
                                     LOGISTIC INFORMATION
                                   </h3>
-                                  <div className="grid grid-cols-2 gap-4 text-sm">
-                                    <div className="flex items-center gap-3">
-                                      <div className="text-2xl">📦</div>
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-sm">
+                                    <div className="flex items-center gap-2 sm:gap-3">
+                                      <div className="text-xl sm:text-2xl flex-shrink-0">📦</div>
                                       <div>
-                                        <div className="font-bold text-gray-900">Carton size:</div>
-                                        <div className="text-gray-700">{convertlbhValue(item.carton_length, item.carton_width, item.carton_width)} mm</div>
+                                        <div className="font-bold text-gray-900 text-xs sm:text-sm">Carton size:</div>
+                                        <div className="text-gray-700 text-xs sm:text-sm">{convertlbhValue(item.carton_length, item.carton_width, item.carton_width)} mm</div>
                                       </div>
                                     </div>
-                                    <div className="flex items-center gap-3">
-                                      <div className="text-2xl">📦</div>
+                                    <div className="flex items-center gap-2 sm:gap-3">
+                                      <div className="text-xl sm:text-2xl flex-shrink-0">📦</div>
                                       <div>
-                                        <div className="font-bold text-gray-900">Quantity:</div>
-                                        <div className="text-gray-700">{item.qty_per_carton}</div>
+                                        <div className="font-bold text-gray-900 text-xs sm:text-sm">Quantity:</div>
+                                        <div className="text-gray-700 text-xs sm:text-sm">{item.qty_per_carton}</div>
                                       </div>
                                     </div>
-                                    <div className="flex items-center gap-3">
-                                      <div className="text-2xl">⚖️</div>
+                                    <div className="flex items-center gap-2 sm:gap-3">
+                                      <div className="text-xl sm:text-2xl flex-shrink-0">⚖️</div>
                                       <div>
-                                        <div className="font-bold text-gray-900">Net weight:</div>
-                                        <div className="text-gray-700">{item.net_weight}</div>
+                                        <div className="font-bold text-gray-900 text-xs sm:text-sm">Net weight:</div>
+                                        <div className="text-gray-700 text-xs sm:text-sm">{item.net_weight}</div>
                                       </div>
                                     </div>
-                                    <div className="flex items-center gap-3">
-                                      <div className="text-2xl">⚖️</div>
+                                    <div className="flex items-center gap-2 sm:gap-3">
+                                      <div className="text-xl sm:text-2xl flex-shrink-0">⚖️</div>
                                       <div>
-                                        <div className="font-bold text-gray-900">Gross weight:</div>
-                                        <div className="text-gray-700">{item.gross_weight} {item.gross_weight_unit}</div>
+                                        <div className="font-bold text-gray-900 text-xs sm:text-sm">Gross weight:</div>
+                                        <div className="text-gray-700 text-xs sm:text-sm">{item.gross_weight} {item.gross_weight_unit}</div>
                                       </div>
                                     </div>
                                   </div>
                                 </div>
-                                
+
                                 {/* Order Volume Discounts */}
-                                <div className="w-96 sm:w-full md:w-96 bg-white border-3 border-yellow-600 rounded-3xl p-6">
-                                  <h3 className="text-xl font-bold text-[#D4B15F] mb-4 text-center">
+                                <div className="w-full md:flex-1 bg-white border-3 border-yellow-600 rounded-2xl sm:rounded-3xl p-4 sm:p-6">
+                                  <h3 className="text-lg sm:text-xl font-bold text-[#D4B15F] mb-3 sm:mb-4 text-center">
                                     ORDER VOLUME DISCOUNTS
                                   </h3>
-                                  <ul className="text-sm text-gray-800 space-y-3">
+                                  <ul className="text-xs sm:text-sm text-gray-800 space-y-2 sm:space-y-3">
                                     <>
                                       {discountList.map((item: any, i: any) => {
                                         return (
                                           <li key={i} className="flex items-start gap-2">
-                                            <span className="text-yellow-600 font-bold">•</span>
+                                            <span className="text-yellow-600 font-bold flex-shrink-0">•</span>
                                             <div>
                                               <span className="font-bold">{item.label}:</span> {item.desc}
                                             </div>
