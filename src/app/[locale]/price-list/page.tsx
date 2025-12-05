@@ -6,7 +6,7 @@ import { convertInchValue, convertlbhValue, titleForType } from "@/utils/common-
 import { Image } from "@heroui/react";
 
 const PriceListPage = () => {
-  const [expandedIndex, setExpandedIndex] = useState(0);
+  const [expandedIndices, setExpandedIndices] = useState<number[]>([]);
 
   const handleDownloadPDF = () => {
     window.open("/dima-handle-price-list-2.pdf", "_blank");
@@ -40,8 +40,11 @@ const PriceListPage = () => {
     try {
       const response = await priceListService.getAllPriceLists("", { page: 1, limit: 10 });
       console.log("🚀 ~ getPriceList ~ response:", response.data.data)
-      setPriceListData(response.data.data)
-      console.log("Got all data : ", priceListData);
+      const data = response.data.data || [];
+      setPriceListData(data)
+      // Open all accordions by default when data is loaded
+      setExpandedIndices(data.map((_: any, i: number) => i));
+      console.log("Got all data : ", data);
     } catch (error: any) {
       console.error('Price List Fetch Error:', error?.message);
     }
@@ -141,7 +144,11 @@ const PriceListPage = () => {
                 >
                   {/* Accordion Header */}
                   <button
-                    onClick={() => setExpandedIndex(expandedIndex === idx ? -1 : idx)}
+                    onClick={() => {
+                      setExpandedIndices((prev) =>
+                        prev.includes(idx) ? prev.filter((x) => x !== idx) : [...prev, idx]
+                      );
+                    }}
                     className="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 sm:p-6 text-left hover:bg-green-300 transition-colors gap-3 sm:gap-4"
                   >
                     <div className="flex-1">
@@ -160,7 +167,7 @@ const PriceListPage = () => {
                         </span>
                       </div>
                       <motion.svg
-                        animate={{ rotate: expandedIndex === idx ? 180 : 0 }}
+                        animate={{ rotate: expandedIndices.includes(idx) ? 180 : 0 }}
                         transition={{ duration: 0.3 }}
                         className="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 flex-shrink-0"
                         fill="none"
@@ -174,7 +181,7 @@ const PriceListPage = () => {
 
                   {/* Accordion Content */}
                   <AnimatePresence>
-                    {expandedIndex === idx && (
+                    {expandedIndices.includes(idx) && (
                       <motion.div
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
