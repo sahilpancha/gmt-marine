@@ -174,10 +174,23 @@ const PriceListPage = () => {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                       </motion.svg>
                     </div> */}
-                    <div className="p-4 w-full sm:p-6 pt-4 bg-green-100 rounded-2xl">
+                    <div className="p-4 w-full sm:p-6 pt-4  rounded-2xl bg-green-100 hover:bg-green-300">
                       {/* Heading */}
                       <div>
-                        <h2 className="text-center">Product Description & Price</h2>
+                        <div className="flex justify-between">
+                          <div></div>
+                          <h2 className="text-center">Product Description & Price</h2>
+                          <motion.svg
+                            animate={{ rotate: expandedIndices.includes(idx) ? 180 : 0 }}
+                            transition={{ duration: 0.3 }}
+                            className="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 flex-shrink-0"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                          </motion.svg>
+                        </div>
                         <div className="flex items-center justify-center w-full gap-3 mb-6">
                           <div className="flex items-center flex-1 justify-end">
                             <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#0f281e] to-[#0f281e]"></div>
