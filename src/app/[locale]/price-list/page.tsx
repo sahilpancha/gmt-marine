@@ -151,11 +151,8 @@ const PriceListPage = () => {
                     }}
                     className="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 sm:p-6 text-left hover:bg-green-300 transition-colors gap-3 sm:gap-4"
                   >
-                    <div className="flex-1">
+                    {/* <div className="flex-1">
                       <h2 className="text-lg sm:text-xl font-bold text-gray-900">{item.product.name}</h2>
-                      {/* <p className="text-sm text-gray-500 mt-1">
-                        {item.specification.type} • Ø{item.specification.diameter} • {item.specification.center} center
-                      </p> */}
                     </div>
                     <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
                       <div className="flex-1 sm:flex-initial flex flex-col items-center px-3 sm:px-6 py-2 rounded-3xl bg-white/80 backdrop-blur-sm shadow-sm border border-gray-200">
@@ -176,7 +173,29 @@ const PriceListPage = () => {
                       >
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                       </motion.svg>
+                    </div> */}
+                    <div className="p-4 w-full sm:p-6 pt-4 bg-green-100 rounded-2xl">
+                      {/* Heading */}
+                      <div>
+                        <h2 className="text-center">Product Description & Price</h2>
+                        <div className="flex items-center justify-center w-full gap-3 mb-6">
+                          <div className="flex items-center flex-1 justify-end">
+                            <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#0f281e] to-[#0f281e]"></div>
+                            <div className="w-1.5 h-1.5 bg-[#0f281e] rotate-45 -ml-[3px]"></div>
+                          </div>
+
+                          <h2 className="text-[#0f281e] font-sans text-lg md:text-xl font-medium whitespace-nowrap px-1">
+                            {`${item.product.name} ${convertlbhValue(item.size.length, item.size.width, item.size.height)} (0.47 inch X 1.5 inch)`}
+                          </h2>
+
+                          <div className="flex items-center flex-1 justify-start">
+                            <div className="w-1.5 h-1.5 bg-[#0f281e] rotate-45 -mr-[3px]"></div>
+                            <div className="h-[1.5px] w-full bg-gradient-to-l from-transparent via-[#0f281e] to-[#0f281e]"></div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
+
                   </button>
 
                   {/* Accordion Content */}
@@ -191,22 +210,25 @@ const PriceListPage = () => {
                       >
                         <div className="p-4 sm:p-6 pt-4 bg-green-100 border-t-2">
                           {/* Heading */}
-                          <div className="flex items-center justify-center w-full gap-3 mb-6">
-                            <div className="flex items-center flex-1 justify-end">
-                              <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#0f281e] to-[#0f281e]"></div>
-                              <div className="w-1.5 h-1.5 bg-[#0f281e] rotate-45 -ml-[3px]"></div>
+                          {/* <div>
+                            <h2 className="text-center">Product Description & Price</h2>
+                            <div className="flex items-center justify-center w-full gap-3 mb-6">
+                              <div className="flex items-center flex-1 justify-end">
+                                <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#0f281e] to-[#0f281e]"></div>
+                                <div className="w-1.5 h-1.5 bg-[#0f281e] rotate-45 -ml-[3px]"></div>
+                              </div>
+
+                              <h2 className="text-[#0f281e] font-sans text-lg md:text-xl font-medium whitespace-nowrap px-1">
+                                Hobbit Knob 12mm X 40mm (0.47 inch X 1.5 inch)
+                              </h2>
+
+                              <div className="flex items-center flex-1 justify-start">
+                                <div className="w-1.5 h-1.5 bg-[#0f281e] rotate-45 -mr-[3px]"></div>
+                                <div className="h-[1.5px] w-full bg-gradient-to-l from-transparent via-[#0f281e] to-[#0f281e]"></div>
+                              </div>
                             </div>
+                          </div> */}
 
-                            <h2 className="text-[#0f281e] font-sans text-lg md:text-xl font-medium whitespace-nowrap px-1">
-                              Hobbit Knob 12mm X 40mm (0.47 inch X 1.5 inch)
-                            </h2>
-
-                            <div className="flex items-center flex-1 justify-start">
-                              <div className="w-1.5 h-1.5 bg-[#0f281e] rotate-45 -mr-[3px]"></div>
-                              <div className="h-[1.5px] w-full bg-gradient-to-l from-transparent via-[#0f281e] to-[#0f281e]"></div>
-                            </div>
-
-                          </div>
                           {/* Main Content Grid */}
                           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 mb-6 sm:mb-8">
                             {/* LEFT SIDE - Technical Diagram & Volume Discounts */}
