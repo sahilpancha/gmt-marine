@@ -12,11 +12,12 @@ import { FiMessageCircle } from "react-icons/fi";
 import { GrDeliver } from "react-icons/gr";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Toaster } from 'react-hot-toast';
+import { useTranslations } from 'next-intl';
 
 export default function TurkeyLandingPage() {
+    const t = useTranslations();
     // State for delivery banner
     const [showDeliveryBanner, setShowDeliveryBanner] = React.useState(true);
-
     // Section 2 
     const offers = [
         {
@@ -283,17 +284,17 @@ export default function TurkeyLandingPage() {
                                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                                     </svg>
                                     <span className="text-xs sm:text-sm font-medium text-emerald-800">
-                                        Delivery throughout Turkey
+                                        {t('turkey_landing_page_s1_title1')}
                                     </span>
                                 </motion.div>
 
                                 {/* Main Heading */}
                                 <div className="space-y-3 sm:space-y-4">
                                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight">
-                                        <span className="text-slate-900">Handles & Hardware</span>
+                                        <span className="text-slate-900">{t('turkey_landing_page_s1_title2')}</span>
                                         <br />
                                         <span className="text-emerald-600 relative inline-block">
-                                            Luxury
+                                            {t('turkey_landing_page_s1_title2_2')}
                                             {/* <svg className="absolute -bottom-1 sm:-bottom-2 left-0 w-full h-2 sm:h-3 text-emerald-300" viewBox="0 0 200 12" preserveAspectRatio="none">
                                                 <path d="M0,7 Q50,0 100,7 T200,7" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" />
                                             </svg> */}
@@ -301,8 +302,8 @@ export default function TurkeyLandingPage() {
                                     </h1>
 
                                     <p className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-xl">
-                                        Transform your spaces with our exclusive collection of door handles, drawer pulls and premium hardware accessories.
-                                        <span className="font-semibold text-slate-800"> European quality, competitive turkey prices.</span>
+                                        {t('turkey_landing_page_s1_title3')}
+                                        <span className="font-semibold text-slate-800"> {t('turkey_landing_page_s1_title3_2')}</span>
                                     </p>
                                 </div>
 
@@ -316,7 +317,7 @@ export default function TurkeyLandingPage() {
                                         <svg className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                                         </svg>
-                                        See the Catalog
+                                        {t('turkey_landing_page_s1_button1')}
                                         <svg className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                         </svg>
@@ -330,7 +331,7 @@ export default function TurkeyLandingPage() {
                                         <svg className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
-                                        Need Help ?
+                                        {t('turkey_landing_page_s1_button2')}
                                     </motion.button>
                                 </div>
 
@@ -343,8 +344,8 @@ export default function TurkeyLandingPage() {
                                             </svg>
                                         </div>
                                         <div>
-                                            <p className="font-semibold text-slate-900 text-sm sm:text-base">Quality Guaranteed</p>
-                                            <p className="text-xs sm:text-sm text-slate-600">Certified Products</p>
+                                            <p className="font-semibold text-slate-900 text-sm sm:text-base">{t('turkey_landing_page_s1_badge1_title')}</p>
+                                            <p className="text-xs sm:text-sm text-slate-600">{t('turkey_landing_page_s1_badge1_des')}</p>
                                         </div>
                                     </div>
 
@@ -356,8 +357,8 @@ export default function TurkeyLandingPage() {
                                             </svg>
                                         </div>
                                         <div>
-                                            <p className="font-semibold text-slate-900 text-sm sm:text-base">Fast Delivery </p>
-                                            <p className="text-xs sm:text-sm text-slate-600">Throughout Turkey</p>
+                                            <p className="font-semibold text-slate-900 text-sm sm:text-base">{t('turkey_landing_page_s1_badge2_title')}</p>
+                                            <p className="text-xs sm:text-sm text-slate-600">{t('turkey_landing_page_s1_badge2_des')}</p>
                                         </div>
                                     </div>
 
@@ -369,8 +370,8 @@ export default function TurkeyLandingPage() {
                                             </svg>
                                         </div>
                                         <div>
-                                            <p className="font-semibold text-slate-900 text-sm sm:text-base">FREE delivery</p>
-                                            <p className="text-xs sm:text-sm text-slate-600">on orders over 500 DH</p>
+                                            <p className="font-semibold text-slate-900 text-sm sm:text-base">{t('turkey_landing_page_s1_badge3_title')}</p>
+                                            <p className="text-xs sm:text-sm text-slate-600">{t('turkey_landing_page_s1_badge3_title')}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -410,7 +411,7 @@ export default function TurkeyLandingPage() {
                                     className="hidden sm:block absolute -bottom-4 sm:-bottom-6 -left-4 sm:-left-6 bg-white rounded-xl sm:rounded-2xl shadow-2xl p-4 sm:p-6 backdrop-blur-sm"
                                 >
                                     <div className="flex items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
-                                        <span className="text-xl sm:text-3xl font-bold text-slate-900">5.0</span>
+                                        <span className="text-xl sm:text-3xl font-bold text-slate-900">{t('turkey_landing_page_s1_image_badge_title')}</span>
                                         <div className="flex gap-0.5">
                                             {[...Array(5)].map((_, i) => (
                                                 <svg key={i} className="w-3 h-3 sm:w-4 sm:h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
@@ -419,7 +420,7 @@ export default function TurkeyLandingPage() {
                                             ))}
                                         </div>
                                     </div>
-                                    <p className="text-[10px] sm:text-xs text-slate-600 leading-tight">Over 500 satisfied<br className="sm:hidden" /> customers in Turkey</p>
+                                    <p className="text-[10px] sm:text-xs text-slate-600 leading-tight">Over 500 satisfied<br className="sm:hidden" /> {t('turkey_landing_page_s1_badge3_des')}</p>
                                 </motion.div>
                             </motion.div>
                         </div>
