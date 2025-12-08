@@ -185,7 +185,7 @@ const PriceListPage = () => {
                           </div>
 
                           <h2 className="text-[#0f281e] font-sans text-lg md:text-xl font-medium whitespace-nowrap px-1">
-                            {`${item.product.name} ${convertlbhValue(item.size.length, item.size.width, item.size.height)} (0.47 inch X 1.5 inch)`}
+                            {`${item.product.name} ${convertlbhValue(item.size.length, item.size.width, item.size.height)}`}
                           </h2>
 
                           <div className="flex items-center flex-1 justify-start">
