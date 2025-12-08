@@ -190,6 +190,23 @@ const PriceListPage = () => {
                         className="overflow-hidden"
                       >
                         <div className="p-4 sm:p-6 pt-4 bg-green-100 border-t-2">
+                          {/* Heading */}
+                          <div className="flex items-center justify-center w-full gap-3 mb-6">
+                            <div className="flex items-center flex-1 justify-end">
+                              <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#0f281e] to-[#0f281e]"></div>
+                              <div className="w-1.5 h-1.5 bg-[#0f281e] rotate-45 -ml-[3px]"></div>
+                            </div>
+
+                            <h2 className="text-[#0f281e] font-sans text-lg md:text-xl font-medium whitespace-nowrap px-1">
+                              Hobbit Knob 12mm X 40mm (0.47 inch X 1.5 inch)
+                            </h2>
+
+                            <div className="flex items-center flex-1 justify-start">
+                              <div className="w-1.5 h-1.5 bg-[#0f281e] rotate-45 -mr-[3px]"></div>
+                              <div className="h-[1.5px] w-full bg-gradient-to-l from-transparent via-[#0f281e] to-[#0f281e]"></div>
+                            </div>
+
+                          </div>
                           {/* Main Content Grid */}
                           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 mb-6 sm:mb-8">
                             {/* LEFT SIDE - Technical Diagram & Volume Discounts */}
@@ -231,7 +248,7 @@ const PriceListPage = () => {
                               </div> */}
 
                               {/* Logo & Brand */}
-                              <div className="flex items-center gap-3 sm:gap-4 justify-center">
+                              <div className="hidden md:flex lg:flex xl:flex items-center gap-3 sm:gap-4 justify-center">
                                 <div className="rounded-full p-1 sm:p-1.5 w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center flex-shrink-0 overflow-hidden">
                                   <Image
                                     src="/pq_image.png"
