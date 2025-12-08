@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useCart } from '@/contexts/CartContext';
 import { Product, ProductColor } from '@/types/cart';
 import toast from 'react-hot-toast';
+import { useTranslations } from 'next-intl';
 
 // Sample product data based on the images
 const availableColors: ProductColor[] = [
@@ -55,6 +56,7 @@ const products: Product[] = [
 
 // Product Card Component
 function ProductCard({ product }: { product: Product }) {
+    const t = useTranslations();
     const { addToCart } = useCart();
     const [selectedColor, setSelectedColor] = useState<ProductColor>(product.availableColors[0]);
     const [quantity, setQuantity] = useState(1);
@@ -95,12 +97,12 @@ function ProductCard({ product }: { product: Product }) {
                             <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                             </svg>
-                            Premium
+                            {t('Premium')}
                         </div>
                     )}
                     {product.inStock && (
                         <div className="px-2 sm:px-3 py-1 bg-emerald-500 text-white rounded-full text-xs font-semibold">
-                            ✓ En stock
+                            ✓ {t('inStock')}
                         </div>
                     )}
                 </div>
@@ -128,7 +130,7 @@ function ProductCard({ product }: { product: Product }) {
                 {/* Color Selection Dropdown */}
                 <div className="mb-4">
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Choisissez votre finition PVDuv :
+                        {t('turkey_landing_page_s7_dropdown_title')} :
                     </label>
                     <div className="relative">
                         <button
@@ -178,12 +180,12 @@ function ProductCard({ product }: { product: Product }) {
                         <span className="text-2xl sm:text-3xl font-bold text-emerald-600">{product.price} DH</span>
                         <span className="text-sm sm:text-base text-gray-500">TTC</span>
                     </div>
-                    <p className="text-xs sm:text-sm text-gray-500 mt-1">par pièce</p>
+                    <p className="text-xs sm:text-sm text-gray-500 mt-1">{t('per_piece')}</p>
                 </div>
 
                 {/* Quantity Controls */}
                 <div className="mb-4">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Quantité :</label>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t('quantity')} :</label>
                     <div className="flex items-center gap-3 bg-gray-50 border-2 border-gray-300 rounded-lg p-1 w-fit">
                         <button
                             onClick={decrementQuantity}
@@ -225,7 +227,7 @@ function ProductCard({ product }: { product: Product }) {
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
-                    Ajouter au panier
+                    {t('addToCart')}
                 </motion.button>
             </div>
         </motion.div>
@@ -234,6 +236,8 @@ function ProductCard({ product }: { product: Product }) {
 
 // Main Product Catalog Section
 export default function ProductCatalog() {
+    const t = useTranslations();
+    
     const containerVariants = {
         hidden: { opacity: 0 },
         visible: {
@@ -266,7 +270,7 @@ export default function ProductCatalog() {
                             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                         </svg>
                         <span className="text-xs sm:text-sm font-medium text-emerald-800">
-                            Produits Premium
+                            {(t('turkey_landing_page_s7_badge'))}
                         </span>
                     </motion.div>
 
@@ -277,7 +281,7 @@ export default function ProductCatalog() {
                         transition={{ duration: 0.6, delay: 0.1 }}
                         className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-4 sm:mb-6"
                     >
-                        Notre Catalogue de Poignées
+                        {(t('turkey_landing_page_s7_title'))}
                     </motion.h2>
 
                     <motion.p
@@ -287,7 +291,7 @@ export default function ProductCatalog() {
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed"
                     >
-                        Découvrez notre sélection de poignées premium disponibles en 48 finitions PVDuv
+                        {(t('turkey_landing_page_s7_des'))}
                     </motion.p>
                 </div>
 

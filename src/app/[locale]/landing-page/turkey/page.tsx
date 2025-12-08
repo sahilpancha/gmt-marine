@@ -22,7 +22,7 @@ export default function TurkeyLandingPage() {
     const offers = [
         {
             discount: '10%',
-            range: '100 - 499 pieces',
+            range: `100 - 499 ${t('pieces')}`,
             color: 'from-orange-400 to-orange-500',
             bgColor: 'bg-orange-50',
             borderColor: 'border-orange-200',
@@ -31,7 +31,7 @@ export default function TurkeyLandingPage() {
         },
         {
             discount: '20%',
-            range: '500 - 999 pieces',
+            range: `500 - 999 ${t('pieces')}`,
             color: 'from-orange-500 to-orange-600',
             bgColor: 'bg-orange-100',
             borderColor: 'border-orange-300',
@@ -40,7 +40,7 @@ export default function TurkeyLandingPage() {
         },
         {
             discount: '30%',
-            range: '1000+ pieces',
+            range: `1000+ ${t('pieces')}`,
             color: 'from-orange-600 to-orange-700',
             bgColor: 'bg-orange-50',
             borderColor: 'border-orange-200',
@@ -79,13 +79,13 @@ export default function TurkeyLandingPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
             ),
-            title: "Multiple Payment Options",
+            title: `${t('turkey_landing_page_s3_card1_title')}`,
             items: [
-                "Cash on Delivery (COD)",
-                "Bank Transfer",
-                "Secure Card Payment"
+                `${t('turkey_landing_page_s3_card1_point1')}`,
+                `${t('turkey_landing_page_s3_card1_point2')}`,
+                `${t('turkey_landing_page_s3_card1_point3')}`,
             ],
-            description: "Choose your preferred method at checkout",
+            description: `${t('turkey_landing_page_s3_card1_des')}`,
             bgColor: "bg-emerald-50",
             iconColor: "text-emerald-600"
         },
@@ -93,11 +93,11 @@ export default function TurkeyLandingPage() {
             icon: (
                 <GrDeliver size={27} />
             ),
-            title: "National Delivery",
+            title: `${t('turkey_landing_page_s3_card2_title')}`,
             items: [
-                "Delivery to all cities in Turkey",
-                "within 2-5 business days.",
-                "Real-time tracking included."
+                `${t('turkey_landing_page_s3_card2_point1')}`,
+                `${t('turkey_landing_page_s3_card2_point2')}`,
+                `${t('turkey_landing_page_s3_card2_point3')}`,
             ],
             description: "",
             bgColor: "bg-emerald-50",
@@ -110,11 +110,11 @@ export default function TurkeyLandingPage() {
                 //     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                 // </svg>
             ),
-            title: "WhatsApp Support",
+            title: `${t('turkey_landing_page_s3_card3_title')}`,
             items: [
-                "Our team is available on",
-                "WhatsApp to advise you and",
-                "answer your questions."
+                `${t('turkey_landing_page_s3_card3_point1')}`,
+                `${t('turkey_landing_page_s3_card3_point2')}`,
+                `${t('turkey_landing_page_s3_card3_point3')}`,
             ],
             description: "",
             bgColor: "bg-emerald-50",
@@ -125,19 +125,19 @@ export default function TurkeyLandingPage() {
     // Section 4
     const sectionFourFeatures = [
         {
-            text: "Premium finishes: Gold, Chrome, Matte Black",
+            text: `${t('turkey_landing_page_s4_point1')}`,
             icon: "✦"
         },
         {
-            text: "Durable materials: Brass, Stainless Steel",
+            text: `${t('turkey_landing_page_s4_point2')}`,
             icon: "●"
         },
         {
-            text: "Modern and traditional designs",
+            text: `${t('turkey_landing_page_s4_point3')}`,
             icon: "●"
         },
         {
-            text: "100% satisfaction guarantee",
+            text: `${t('turkey_landing_page_s4_point4')}`,
             icon: "●"
         }
     ];
@@ -151,6 +151,41 @@ export default function TurkeyLandingPage() {
             }
         }
     };
+
+    // Section 5
+    const cards = [
+        {
+            image: "/landing-page/living_room.avif",
+            title: `${t('turkey_landing_page_s5_card1_title')}`,
+            subtitle: `${t('turkey_landing_page_s5_card1_des')}`
+        },
+        {
+            image: "/landing-page/office.avif",
+            title: `${t('turkey_landing_page_s5_card2_title')}`,
+            subtitle: `${t('turkey_landing_page_s5_card2_des')}`
+        },
+        {
+            image: "/landing-page/wardrobe.avif",
+            title: "Wardrobe",
+            subtitle: "Cabinets & Wardrobes"
+        },
+        {
+            image: "/landing-page/bedroom.avif",
+            title: "Bedroom",
+            subtitle: "Dressers & Nightstands"
+        },
+        {
+            image: "/landing-page/storage_room.avif",
+            title: "Storage Room",
+            subtitle: "Vanities & Storage"
+        },
+        {
+            image: "/landing-page/living_room.avif",
+            title: "Living Room",
+            subtitle: "Furniture & Cabinets"
+        }
+    ]
+
 
     return (
         <CartProvider>
@@ -215,7 +250,7 @@ export default function TurkeyLandingPage() {
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-2 mb-1">
                                         <h3 className="text-lg font-bold text-emerald-900">
-                                            Free & Fast Delivery
+                                            {t('turkey_landing_page_floating_badge_title')}
                                         </h3>
                                         {/* <motion.div
                                             animate={{ scale: [1, 1.2, 1] }}
@@ -225,12 +260,12 @@ export default function TurkeyLandingPage() {
                                         </motion.div> */}
                                     </div>
                                     <p className="text-sm text-emerald-700 leading-relaxed">
-                                        On all orders over <span className="font-bold text-emerald-900">500 DH</span>
+                                        {t('turkey_landing_page_floating_badge_des')} <span className="font-bold text-emerald-900">{t('turkey_landing_page_floating_badge_des2')}</span>
                                     </p>
                                     <div className="mt-2 flex items-center gap-1.5">
                                         <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></div>
                                         <p className="text-xs text-emerald-600 font-medium">
-                                            Delivery throughout Turkey
+                                            {t('turkey_landing_page_floating_badge_point')}
                                         </p>
                                     </div>
                                 </div>
@@ -448,7 +483,7 @@ export default function TurkeyLandingPage() {
                                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                                 </svg>
                                 <span className="text-xs sm:text-sm font-bold uppercase tracking-wider">
-                                    SPECIAL BULK OFFERS
+                                    {t('turkey_landing_page_s2_badge')}
                                 </span>
                             </motion.div>
 
@@ -459,10 +494,10 @@ export default function TurkeyLandingPage() {
                                 transition={{ duration: 0.6, delay: 0.1 }}
                                 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-3 sm:mb-4"
                             >
-                                Exceptional Quantity
+                                {t('turkey_landing_page_s2_title')}
                                 <br />
                                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-700">
-                                    Discounts
+                                    {t('turkey_landing_page_s2_title2')}
                                 </span>
                             </motion.h2>
 
@@ -473,7 +508,7 @@ export default function TurkeyLandingPage() {
                                 transition={{ duration: 0.6, delay: 0.2 }}
                                 className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto"
                             >
-                                The more you order, the more you save! Discover our tiered pricing.
+                                {t('turkey_landing_page_s2_des')}
                             </motion.p>
                         </div>
 
@@ -498,7 +533,7 @@ export default function TurkeyLandingPage() {
                                         {offer.popular && (
                                             <div className="absolute top-0 right-0 z-20">
                                                 <div className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-2 rounded-bl-3xl text-xs sm:text-sm font-bold shadow-sm uppercase tracking-wider">
-                                                    Popular
+                                                    {t('turkey_landing_page_s2_popular')}
                                                 </div>
                                             </div>
                                         )}
@@ -511,7 +546,7 @@ export default function TurkeyLandingPage() {
                                                 {offer.discount}
                                             </div>
                                             <div className="text-sm sm:text-base text-slate-500 font-medium">
-                                                discount
+                                                {t('discount')}
                                             </div>
                                         </div>
 
@@ -548,7 +583,7 @@ export default function TurkeyLandingPage() {
                                         </svg>
                                     </div>
                                     <p className="leading-relaxed text-left sm:text-center">
-                                        <span className="font-semibold text-slate-900">Discounts are applied automatically</span> based on your total order quantity.
+                                        <span className="font-semibold text-slate-900">{t('turkey_landing_page_s2_des2')}</span> {t('turkey_landing_page_s2_des2_2')}
                                     </p>
                                 </div>
                             </div>
@@ -620,6 +655,7 @@ export default function TurkeyLandingPage() {
                     </div>
                 </section>
 
+                {/* Section 4 */}
                 <section className="relative py-12 sm:py-16 lg:py-24 bg-gradient-to-br from-slate-50 via-white to-gray-50 overflow-hidden">
                     {/* Decorative Background Elements */}
                     <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -678,22 +714,22 @@ export default function TurkeyLandingPage() {
                                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                                     </svg>
                                     <span className="text-xs sm:text-sm font-medium text-emerald-800">
-                                        Modern Turkey Style
+                                        {t('turkey_landing_page_s4_badge')}
                                     </span>
                                 </motion.div>
 
                                 {/* Main Heading */}
                                 <div className="space-y-4">
                                     <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight">
-                                        <span className="text-slate-900">Excellence for Your</span>
+                                        <span className="text-slate-900">{t('turkey_landing_page_s4_title')} </span>
                                         <br />
                                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-emerald-800">
-                                            Interior
+                                            {t('turkey_landing_page_s4_title2')}
                                         </span>
                                     </h2>
 
                                     <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                                        Our handles and accessories combine traditional Turkey craftsmanship with European quality standards. Each piece is selected for its durability and exceptional aesthetics.
+                                        {t('turkey_landing_page_s4_des')}
                                     </p>
                                 </div>
 
@@ -734,7 +770,7 @@ export default function TurkeyLandingPage() {
                                         whileTap={{ scale: 0.95 }}
                                         className="group px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-xl font-semibold shadow-lg hover:shadow-emerald-500/50 transition-all duration-300 flex items-center gap-2 text-sm sm:text-base"
                                     >
-                                        <span>Découvrir Notre Collection</span>
+                                        <span>{t('turkey_landing_page_s4_button')}</span>
                                         <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                         </svg>
@@ -746,40 +782,33 @@ export default function TurkeyLandingPage() {
                     </div>
                 </section>
 
+                {/* Section 5 */}
                 {/* Our Handles in Your Daily Life */}
-                {/* 
-                    <HandlesInDailyLife 
-                        tagline="Real-World Applications"
-                        title="Our Handles in Your Daily Life"
-                        description="Your custom description..."
-                        applications={[
-                          {
-                            image: "/path/to/kitchen.jpg",
-                            title: "Kitchen",
-                            subtitle: "Drawers & Cabinets"
-                          },
-                          // ... 5 more cards
-                        ]}
-                    />
-                */}
-                <HandlesInDailyLife />
+                <HandlesInDailyLife
+                    tagline={`${t('turkey_landing_page_s5_badge')}`}
+                    title={`${t('turkey_landing_page_s5_title')}`}
+                    description={`${t('turkey_landing_page_s5_des')}`}
+                    applications={cards}
+                    buttonName={`${t('turkey_landing_page_s5_button')}`}
+                />
 
+                {/* Section 6 */}
                 <section className="w-full py-8 md:py-12 lg:py-16 bg-white">
                     <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                         {/* Top area */}
                         <div className="text-center mb-10 md:mb-12 lg:mb-16">
                             <div className="inline-block px-3 py-1 mb-4 md:mb-6 rounded-full bg-gray-100">
                                 <span className="text-xs md:text-sm font-medium text-gray-600 tracking-wider">
-                                    Catalogue Complet
+                                    {t('turkey_landing_page_s6_badge')}
                                 </span>
                             </div>
 
                             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-light text-gray-900 mb-4 md:mb-6">
-                                Notre Collection
+                                {t('turkey_landing_page_s6_title')}
                             </h1>
 
                             <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-2xl mx-auto px-4">
-                                Découvrez nos 13 produits disponibles en 48 finitions PVDuv premium
+                                {t('turkey_landing_page_s6_des')}
                             </p>
                         </div>
 
@@ -788,11 +817,11 @@ export default function TurkeyLandingPage() {
                             <div className="bg-gray-50 rounded-2xl md:rounded-3xl p-6 md:p-8 lg:p-10 shadow-lg">
                                 <div className="mb-6 md:mb-8 lg:mb-10 text-center">
                                     <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold text-gray-900 mb-2 md:mb-3">
-                                        48 Finitions PVDuv Disponibles
+                                        {t('turkey_landing_page_s6_title2')}
                                     </h2>
 
                                     <p className="text-gray-600 text-sm sm:text-base md:text-lg max-w-3xl mx-auto">
-                                        Chaque produit est disponible dans toutes ces finitions premium
+                                        {t('turkey_landing_page_s6_des2')}
                                     </p>
                                 </div>
 
@@ -823,7 +852,7 @@ export default function TurkeyLandingPage() {
                                 <div className="text-center">
                                     <p className="text-sm sm:text-base text-gray-700 italic px-4">
                                         <span className="inline-block mr-2">🌸</span>
-                                        Or, Argent, Noir, Bronze, Cuivre et bien plus… Sélectionnez votre finition préférée lors de l'ajout au panier
+                                        {t('turkey_landing_page_s6_des3')}
                                     </p>
                                 </div>
                             </div>
@@ -831,6 +860,7 @@ export default function TurkeyLandingPage() {
                     </div>
                 </section>
 
+                {/* Section 7 */}
                 {/* Product Catalog Section */}
                 <ProductCatalog />
 
@@ -855,11 +885,11 @@ export default function TurkeyLandingPage() {
                     {/* Content */}
                     <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 text-center">
                         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-                            Ready to Transform Your Space?
+                            {t('turkey_landing_page_s8_title')}
                         </h2>
 
                         <p className="text-white/90 text-base sm:text-lg md:text-xl mb-8">
-                            Order now and enjoy free shipping on orders over 500 MAD
+                            {t('turkey_landing_page_s8_des')}
                         </p>
 
                         {/* Buttons */}
@@ -868,14 +898,14 @@ export default function TurkeyLandingPage() {
                                 href="#catalog"
                                 className="inline-flex items-center gap-2 bg-white text-emerald-700 px-6 py-3 rounded-lg font-semibold shadow hover:shadow-lg transition transform hover:-translate-y-1"
                             >
-                                <span className="text-lg"><FiShoppingCart /></span> View Catalog
+                                <span className="text-lg"><FiShoppingCart /></span> {t('turkey_landing_page_s8_button')}
                             </a>
 
                             <a
                                 href="#contact"
                                 className="inline-flex items-center gap-2 border border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-emerald-700 transition transform hover:-translate-y-1"
                             >
-                                <span className="text-lg"><FiMessageCircle /></span> Contact Us
+                                <span className="text-lg"><FiMessageCircle /></span> {t('turkey_landing_page_s8_button2')}
                             </a>
                         </div>
                     </div>

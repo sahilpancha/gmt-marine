@@ -76,7 +76,8 @@ export default function HandlesInDailyLife({
       title: "Living Room",
       subtitle: "Furniture & Cabinets"
     }
-  ]
+  ],
+  buttonName = "Explore All Applications"
 }) {
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -167,7 +168,7 @@ export default function HandlesInDailyLife({
             whileTap={{ scale: 0.95 }}
             className="group px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-xl font-semibold shadow-lg hover:shadow-emerald-500/50 transition-all duration-300 flex items-center justify-center gap-2 text-sm sm:text-base mx-auto"
           >
-            <span>Explore All Applications</span>
+            <span>{buttonName}</span>
             <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>

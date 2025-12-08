@@ -642,6 +642,11 @@
   "cta_b5": "Devrim niteliğinde teknoloji ile rekabet avantajı",
   "cta_button": "Devrime katılın. Dima Handle ortağı olun.",
 
+  "turkey_landing_page_floating_badge_title": "Ücretsiz ve Hızlı Teslimat",
+  "turkey_landing_page_floating_badge_des": "Tüm siparişlerde",
+  "turkey_landing_page_floating_badge_des2": "500 DH üzeri",
+  "turkey_landing_page_floating_badge_point": "Tüm Türkiye'ye teslimat",
+
   "turkey_landing_page_s1_title1": "Türkiye genelinde teslimat",
   "turkey_landing_page_s1_title2": "Lüks Kapı Kolları ve",
   "turkey_landing_page_s1_title2_2": "Donanımlar",
@@ -653,18 +658,79 @@
   
   "turkey_landing_page_s1_badge1_title": "Kalite Garantili",
   "turkey_landing_page_s1_badge1_des": "Sertifikalı Ürünler",
-  
   "turkey_landing_page_s1_badge2_title": "Hızlı Teslimat",
   "turkey_landing_page_s1_badge2_des": "Türkiye Genelinde",
-  
   "turkey_landing_page_s1_badge3_title": "Ücretsiz Teslimat",
   "turkey_landing_page_s1_badge3_des": "Türkiye’de 500’den fazla mutlu müşteri",
   
   "turkey_landing_page_s1_image_badge_title": "5.0",
 
+  "turkey_landing_page_s2_badge": "ÖZEL TOPTAN TEKLİFLER",
+  "turkey_landing_page_s2_title": "Olağanüstü Adet",
+  "turkey_landing_page_s2_title2": "İndirimleri",
+  "turkey_landing_page_s2_des": "Ne kadar çok sipariş verirseniz, o kadar çok tasarruf edersiniz! Kademeli fiyatlandırmamızı keşfedin.",
+  "turkey_landing_page_s2_popular": "popüler",
+  "turkey_landing_page_s2_des2": "İndirimler otomatik olarak uygulanır",
+  "turkey_landing_page_s2_des2_2": "toplam sipariş miktarınıza göre.",
 
+  "turkey_landing_page_s3_card1_title": "Birden Fazla Ödeme Seçeneği",
+  "turkey_landing_page_s3_card1_point1": "Kapıda Ödeme (COD)",
+  "turkey_landing_page_s3_card1_point2": "Banka Havalesi",
+  "turkey_landing_page_s3_card1_point3": "Güvenli Kart Ödemesi",
+  "turkey_landing_page_s3_card1_des": "Ödeme sırasında tercih ettiğiniz yöntemi seçin",
 
+  "turkey_landing_page_s3_card2_title": "Ülke Geneline Teslimat",
+  "turkey_landing_page_s3_card2_point1": "Türkiye'nin tüm şehirlerine teslimat",
+  "turkey_landing_page_s3_card2_point2": "2-5 iş günü içinde.",
+  "turkey_landing_page_s3_card2_point3": "Gerçek zamanlı kargo takibi dahildir.",
 
+  "turkey_landing_page_s3_card3_title": "WhatsApp Desteği",
+  "turkey_landing_page_s3_card3_point1": "Ekibimiz WhatsApp üzerinden",
+  "turkey_landing_page_s3_card3_point2": "size yardımcı olmak ve",
+  "turkey_landing_page_s3_card3_point3": "sorularınızı yanıtlamak için hazırdır.",
+
+  "turkey_landing_page_s4_badge": "Modern Türkiye Stili",
+  "turkey_landing_page_s4_title": "Eviniz İçin",
+  "turkey_landing_page_s4_title2": "Mükemmellik",
+  "turkey_landing_page_s4_des": "Kulp ve aksesuarlarımız geleneksel Türkiye işçiliğini Avrupa kalite standartlarıyla birleştirir. Her parça dayanıklılığı ve üstün estetiği için özenle seçilmiştir.",
+  "turkey_landing_page_s4_point1": "Premium kaplamalar: Altın, Krom, Mat Siyah",
+  "turkey_landing_page_s4_point2": "Dayanıklı malzemeler: Pirinç, Paslanmaz Çelik",
+  "turkey_landing_page_s4_point3": "Modern ve geleneksel tasarımlar",
+  "turkey_landing_page_s4_point4": "100% memnuniyet garantisi",
+  "turkey_landing_page_s4_button": "Koleksiyonumuzu Keşfedin",
+
+  "turkey_landing_page_s5_badge" : "Gerçek Hayat Kullanımları",
+  "turkey_landing_page_s5_title" : "Gündelik Hayatınızda Kulplarımız",
+  "turkey_landing_page_s5_des" : "Kulplarımız tüm alanlara uyum sağlar: mutfak, ofis, gardırop, dolaplar, ahşap ve seramik tepsiler, yatak odası, banyo...",
+  "turkey_landing_page_s5_button" : "Tüm Kullanımları Keşfedin",
+
+  "turkey_landing_page_s5_card1_title" : "Mutfak",
+  "turkey_landing_page_s5_card1_des" : "Çekmeceler & Dolaplar",
+  "turkey_landing_page_s5_card2_title" : "Ofis",
+  "turkey_landing_page_s5_card2_des" : "Çalışma Çekmeceleri",
+
+  "turkey_landing_page_s6_badge" : "Tam Katalog",
+  "turkey_landing_page_s6_title" : "Koleksiyonumuz",
+  "turkey_landing_page_s6_des" : "48 premium PVDuv kaplama ile sunulan 13 ürünümüzü keşfedin",
+  "turkey_landing_page_s6_title2" : "48 PVDuv Kaplama Mevcut",
+  "turkey_landing_page_s6_des2" : "Her ürün bu premium kaplamaların tamamında mevcuttur",
+  "turkey_landing_page_s6_des3" : "Altın, Gümüş, Siyah, Bronz, Bakır ve daha fazlası… Sepete eklerken tercih ettiğiniz kaplamayı seçin.",
+
+  "turkey_landing_page_s7_badge" : "Premium Ürünler",
+  "turkey_landing_page_s7_title" : "Kulp Kataloğumuz",
+  "turkey_landing_page_s7_des" : "48 PVDuv kaplama seçeneğiyle sunulan premium kulplarımızı keşfedin",
+  "turkey_landing_page_s7_dropdown_title": "PVDuv kaplamanızı seçin",
+
+  "turkey_landing_page_s8_title" : "Alanınızı Dönüştürmeye Hazır mısınız?",
+  "turkey_landing_page_s8_des" : "Şimdi sipariş verin ve 500 MAD üzeri alışverişlerde ücretsiz kargo avantajından yararlanın",
+  "turkey_landing_page_s8_button" : "Kataloğu Görüntüle",
+  "turkey_landing_page_s8_button2" : "Bizimle İletişime Geçin",
+
+  "per_piece": "adet başına",
+  "quantity": "Adet",
+  "addToCart": "Sepete Ekle",
+  "premium": "Premium",
+  "inStock": "Stokta",
   "rights": "Tüm hakları saklıdır.",
   "error_not_authorized": "Bu sayfaya erişim izniniz yok.",
   "no_data_found": "Veri bulunamadı",
