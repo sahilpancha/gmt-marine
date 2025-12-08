@@ -5,8 +5,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '@/contexts/CartContext';
 import Image from 'next/image';
 import CheckoutForm from './CheckoutForm';
+import { useTranslations } from 'next-intl';
 
 export default function CartDrawer() {
+    const t = useTranslations();
     const { cartItems, isCartOpen, closeCart, removeFromCart, updateQuantity, getTotalPrice } = useCart();
     const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 
@@ -43,7 +45,7 @@ export default function CartDrawer() {
                                 <svg className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                                 </svg>
-                                <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Votre Panier</h2>
+                                <h2 className="text-xl sm:text-2xl font-bold text-gray-900">{t('homepage_drawer_title')}</h2>
                             </div>
                             <button
                                 onClick={closeCart}
@@ -66,13 +68,13 @@ export default function CartDrawer() {
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                                         </svg>
                                     </div>
-                                    <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-2">Votre panier est vide</h3>
-                                    <p className="text-sm sm:text-base text-gray-600 mb-6">Ajoutez des produits pour commencer</p>
+                                    <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-2">{t('homepage_drawer_empty_title')}</h3>
+                                    <p className="text-sm sm:text-base text-gray-600 mb-6">{t('homepage_drawer_empty_title2')}</p>
                                     <button
                                         onClick={closeCart}
                                         className="px-6 py-3 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-xl font-semibold hover:shadow-lg transition-all duration-300"
                                     >
-                                        Découvrir le catalogue
+                                        {t('homepage_drawer_button3')}
                                     </button>
                                 </div>
                             ) : (
@@ -180,16 +182,16 @@ export default function CartDrawer() {
                                 {/* Totals */}
                                 <div className="space-y-2 mb-4">
                                     <div className="flex justify-between text-sm sm:text-base text-gray-600">
-                                        <span>Sous-total ({cartItems.length} {cartItems.length === 1 ? 'article' : 'articles'})</span>
+                                        <span>{t('homepage_drawer_sub_title')} ({cartItems.length} {cartItems.length === 1 ? `${t('item')}` : `${t('items')}`})</span>
                                         <span className="font-semibold">{subtotal.toFixed(2)} DH TTC</span>
                                     </div>
                                     <div className="flex justify-between text-sm sm:text-base text-gray-600">
-                                        <span>Livraison</span>
+                                        <span>{t('homepage_drawer_sub_title2')}</span>
                                         <span className="font-semibold">{subtotal >= deliveryThreshold ? 'GRATUITE' : '20 DH TTC'}</span>
                                     </div>
                                     <div className="pt-2 border-t border-gray-300">
                                         <div className="flex justify-between text-lg sm:text-xl font-bold text-gray-900">
-                                            <span>TOTAL FINAL</span>
+                                            <span>{t('homepage_drawer_total')}</span>
                                             <span className="text-emerald-600">
                                                 {(subtotal + (subtotal >= deliveryThreshold ? 0 : 20)).toFixed(2)} DH TTC
                                             </span>
@@ -205,7 +207,7 @@ export default function CartDrawer() {
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                                     </svg>
-                                    Finaliser la commande
+                                    {t('homepage_drawer_button')}
                                 </button>
 
                                 {/* Payment Info */}
@@ -213,7 +215,7 @@ export default function CartDrawer() {
                                     <svg className="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 20 20">
                                         <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
                                     </svg>
-                                    Paiement à la livraison en espèces
+                                    {t('homepage_drawer_button2')}
                                 </p>
                             </div>
                         )}
