@@ -248,7 +248,7 @@ const PriceListPage = () => {
                               </div> */}
 
                               {/* Logo & Brand */}
-                              <div className="hidden md:flex lg:flex xl:flex items-center gap-3 sm:gap-4 justify-center">
+                              <div className="hidden lg:flex items-center gap-3 sm:gap-4 justify-center">
                                 <div className="rounded-full p-1 sm:p-1.5 w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center flex-shrink-0 overflow-hidden">
                                   <Image
                                     src="/pq_image.png"
