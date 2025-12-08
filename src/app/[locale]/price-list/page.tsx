@@ -208,7 +208,7 @@ const PriceListPage = () => {
                         transition={{ duration: 0.3 }}
                         className="overflow-hidden"
                       >
-                        <div className="p-4 sm:p-6 pt-4 bg-green-100 border-t-2">
+                        <div className="p-4 sm:p-6 pt-4 bg-green-100">
                           {/* Heading */}
                           {/* <div>
                             <h2 className="text-center">Product Description & Price</h2>
