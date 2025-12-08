@@ -303,8 +303,8 @@ const PriceListPage = () => {
                                             </div>
                                           </td>
 
-                                          <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-lg sm:text-lg border-l-2 border-[#365f47] text-gray-600 font-semibold">
-                                            {i === 0 ? p.std_price_per_piece : 'MOQ: 1000 Pcs'}
+                                          <td className="px-3 sm:px-3 py-2 sm:py-3 text-center text-lg sm:text-lg border-l-2 border-[#365f47] text-gray-600 font-semibold">
+                                            {i === 0 ? p.std_price_per_piece : <><p className="whitespace-normal">MOQ: <br /> 1000 Pcs</p></>}
                                           </td>
                                           <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-lg sm:text-lg border-l-2 border-[#365f47] bg-gray-50 text-gray-600 font-semibold">
                                             {i === 0 ? p.silver_price_per_piece : 'MOQ: 1000 Pcs'}
@@ -315,7 +315,7 @@ const PriceListPage = () => {
                                           </td>
 
                                           <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-lg sm:text-lg border-l-2 border-[#365f47] text-gray-600 font-semibold">
-                                            {i === 0 ? p.std_price_per_carton : 'MOQ: 1000 Pcs'}
+                                            {i === 0 ? p.std_price_per_carton : <><p className="whitespace-normal">MOQ: <br /> 1000 Pcs</p></>}
                                           </td>
                                           <td className="px-1 sm:px-2 py-2 sm:py-3 text-center text-lg sm:text-lg border-l-2 border-[#365f47] bg-gray-50 text-gray-600 font-semibold">
                                             {i === 0 ? p.silver_price_per_carton : 'MOQ: 1000 Pcs'}
