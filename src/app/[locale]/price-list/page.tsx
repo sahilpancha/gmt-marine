@@ -390,9 +390,9 @@ const PriceListPage = () => {
                                   </ul>
                                 </div>
 
-                                {/* Logo & Brand Mobile*/}
-                                <div className="flex lg:hidden items-center gap-3 sm:gap-4 justify-center">
-                                  <div className="rounded-full p-1 sm:p-1.5 w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                                {/* Logo & Brand - Responsive (Mobile & Tablet) */}
+                                <div className="flex lg:hidden items-center gap-3 sm:gap-5 justify-center mt-2 sm:mt-0">
+                                  <div className="rounded-full p-1 w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center flex-shrink-0 overflow-hidden">
                                     <Image
                                       src="/pq_image.png"
                                       alt="Dima Handle - Premium Quality"
@@ -401,8 +401,8 @@ const PriceListPage = () => {
                                   </div>
 
                                   <div>
-                                    <h2 className="text-2xl sm:text-3xl font-bold text-[#365f47]">dima handle</h2>
-                                    <p className="text-xs sm:text-sm text-amber-500 uppercase tracking-wide">
+                                    <h2 className="text-xl sm:text-2xl font-bold text-[#365f47]">dima handle</h2>
+                                    <p className="text-[10px] sm:text-xs text-amber-500 uppercase tracking-wide">
                                       The art of stainless & PVD finishes
                                     </p>
                                   </div>
