@@ -12,6 +12,7 @@ export interface Product {
     dimensions: string;
     price: number;
     image: string;
+    finishes: string;
     availableColors: ProductColor[];
     isPremium?: boolean;
     inStock?: boolean;

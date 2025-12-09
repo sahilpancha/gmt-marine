@@ -1,5 +1,5 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import HandlesInDailyLife from '@/components/landing-page/HandlesInDailyLife';
@@ -13,11 +13,87 @@ import { GrDeliver } from "react-icons/gr";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Toaster } from 'react-hot-toast';
 import { useTranslations } from 'next-intl';
+import productService from '@/services/product-service';
+import { DateTimeToDate_String } from '@/utils/dateFormat';
+import { Digits, HttpStatusCode } from '@/utils/enums';
+import { Pagination } from '@/models/base-type';
+import { PAGINATION } from '@/utils/constant';
+import finishService from '@/services/finish-service';
+
+
+
+interface IFilter {
+    search: string;
+    country?: string;
+}
+
+const initialState: IFilter = {
+    search: '',
+};
 
 export default function TurkeyLandingPage() {
     const t = useTranslations();
     // State for delivery banner
     const [showDeliveryBanner, setShowDeliveryBanner] = React.useState(true);
+    const [products, setProducts] = useState<Array<any>>([])
+    const totalCountRef = React.useRef(Digits.One);
+    const pageRef = React.useRef<Pagination>(PAGINATION);
+    const formRef = React.useRef<any>(null);
+    const [finishes, setFinishes] = React.useState<any[]>([]);
+
+
+    React.useEffect(() => {
+        (async function fetchAllResellerOrders() {
+            fetchAllProducts(formRef.current?.values || initialState);
+            await fetchFinishes();
+        })();
+        return () => {
+            setProducts([]);
+        };
+    }, []);
+
+    const fetchFinishes = async () => {
+        try {
+            const response: any = await finishService.getAllFinishes();
+            if (response?.data?.statusCode === HttpStatusCode.Success) {
+                setFinishes(response?.data?.data || []);
+            }
+        } catch (error) {
+            console.error('Error fetching finishes:', error);
+        }
+    };
+    const fetchAllProducts = async (filter: IFilter) => {
+        await productService
+            .getAllProducts(
+                filter?.search ? filter?.search : '',
+                pageRef.current,
+                'turkey',
+            )
+            .then((response: any) => {
+                if (response?.data?.statusCode === HttpStatusCode.Success) {
+                    totalCountRef.current = response?.data?.data?.total;
+                    const responseData = response?.data?.data?.rows;
+                    console.log("🚀 ~ fetchAllProducts ~ responseData:", responseData)
+
+                    const mapResponseToColumns = (res: any, index: number) => {
+                        return {
+                            id: Number(res.id),
+                            index: index + 1,
+                            name: res?.name ?? '',
+                            description: res?.description ?? '',
+                            price: res?.price ?? '',
+                            primary_image: res?.primary_image ?? '',
+                            secondary_image: res?.secondary_image ?? '',
+                            color_id: res?.color_id ?? '',
+                            createdAt: res?.createdAt ? DateTimeToDate_String(res?.createdAt) : ``,
+                        };
+                    };
+
+                    const customResponse = responseData.map(mapResponseToColumns);
+                    setProducts(customResponse);
+                }
+            });
+    };
     // Section 2 
     const offers = [
         {
@@ -186,6 +262,8 @@ export default function TurkeyLandingPage() {
         }
     ]
 
+    console.log("Products : ", products);
+    
 
     return (
         <CartProvider>
@@ -861,7 +939,7 @@ export default function TurkeyLandingPage() {
                 </section>
 
                 {/* Section 7 */}
-                {/* Product Catalog Section */}
+                {/* Product Catalog Section Product Cards*/}
                 <ProductCatalog />
 
                 {/* Floating Cart Button */}
