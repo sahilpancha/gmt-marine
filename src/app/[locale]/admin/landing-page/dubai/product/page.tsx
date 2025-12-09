@@ -1,7 +1,7 @@
 'use client';
 
-import AddUpdateProduct from '@/app/[locale]/admin/landing-page/turkey/product/AddUpdateProduct';
 import ConfirmBox from '@/components/ConfirmBox';
+import CustomAddUpdateProduct from '@/components/CustomAddUpdateProduct';
 import DialogForm from '@/components/CustomDialogue';
 import CustomTable from '@/components/CustomTable';
 import { CustomInput } from '@/FormikFields';
@@ -171,10 +171,45 @@ const Product = () => {
     await fetchAllProducts(filter || initialState);
   };
 
-  const handleSubmit = () => {
-    fetchAllProducts({} as IFilter)
-    handleDialogClose();
-  }
+  // const handleSubmit = () => {
+  //   fetchAllProducts({} as IFilter)
+  //   handleDialogClose();
+  // }
+
+  const handleProductSubmit = async (values: any) => {
+      const dataToSave: any = {
+        name: values?.name,
+        description: values?.description,
+        price: parseFloat(values?.price) || 0,
+        color: values?.color[0],
+        primary_image: values?.primary_image,
+        secondary_image: values?.secondary_image,
+      };
+  
+      console.log("Result : ", dataToSave);
+  
+      if (productRef.current?.id) {
+        // Update existing product
+        const response: any = await productService.updateProduct(
+          Number(productRef.current.id),
+          dataToSave
+        );
+        if (response?.data.statusCode === HttpStatusCode.Success) {
+          toast.success(response?.data?.message);
+          await fetchAllProducts({} as IFilter);
+          handleDialogClose();
+        }
+      } else {
+        // Add new product
+        const response: any = await productService.addProduct(dataToSave);
+        if (response?.data.statusCode === HttpStatusCode.Success) {
+          toast.success(response?.data?.message);
+          await fetchAllProducts({} as IFilter);
+          handleDialogClose();
+        }
+      }
+    };
+
 
   return (
     <>
@@ -261,9 +296,9 @@ const Product = () => {
         title={productRef.current?.id ? `${t('update')} ${t('sidebar_product')}` : `${t('add')} ${t('sidebar_product')}`}
         openDialog={open}
         handleDialogClose={handleDialogClose}
-        bodyContent={<AddUpdateProduct
+        bodyContent={<CustomAddUpdateProduct
           product={productRef.current}
-          onSubmit={handleSubmit}
+          onSubmit={handleProductSubmit}
           handleDialogClose={handleDialogClose}
         />}
       />

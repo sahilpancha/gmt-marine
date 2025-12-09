@@ -1,7 +1,6 @@
 import CustomSelect from '@/components/CustomSelect';
 import { CustomInput, CustomTextArea } from '@/FormikFields';
 import CustomDropzoneInput from '@/FormikFields/CustomDropzoneInput';
-import productService from '@/services/product-service';
 import uploadService from '@/services/upload-service';
 import { HttpStatusCode } from '@/utils/enums';
 import { Button, ModalBody, ModalFooter } from '@heroui/react';
@@ -11,21 +10,47 @@ import React from 'react';
 import toast from 'react-hot-toast';
 import * as Yup from "yup";
 
-interface ProductFormProps {
-    product: any;
-    onSubmit?: () => void;
-    handleDialogClose: () => void;
-
+interface ProductFormValues {
+    name: string;
+    description: string;
+    price: string | number;
+    color: string | string[];
+    primary_image: string | null;
+    secondary_image: string | null;
 }
 
-const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, handleDialogClose, onSubmit }) => {
+interface ProductFormProps {
+    product?: any; // Existing product data for edit mode
+    onSubmit: (values: ProductFormValues) => Promise<void>; // Custom submit handler
+    handleDialogClose: () => void;
+    colors?: Array<{ value: string; name: string }>; // Optional custom colors
+    showColorField?: boolean; // Toggle color field visibility
+    additionalFields?: React.ReactNode; // Allow custom fields to be added
+    customValidationSchema?: any; // Optional custom validation
+    imageUrlPrefix?: string; // For preview URLs
+}
+
+const CustomAddUpdateProduct: React.FC<ProductFormProps> = ({ 
+    product, 
+    handleDialogClose, 
+    onSubmit,
+    colors,
+    showColorField = true,
+    additionalFields,
+    customValidationSchema,
+    imageUrlPrefix = process.env.NEXT_IMAGE_URL
+}) => {
     const t = useTranslations();
-    const COLORS = [
+    
+    const DEFAULT_COLORS = [
         { value: 'gold_brushed', name: "GREEN 01 - Gold Brushed" },
         { value: 'rose_gold', name: "GREEN 02 - Rose Gold" },
         { value: 'light_gold', name: "GREEN 03 - Light Gold" },
-    ]
-    const initialState: any = {
+    ];
+
+    const colorOptions = colors || DEFAULT_COLORS;
+
+    const initialState: ProductFormValues = {
         name: "",
         description: "",
         price: "",
@@ -34,61 +59,80 @@ const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, handleDialogClo
         secondary_image: null,
     };
 
-    const newProduct = { ...product };
-    const getData = () => (product ? newProduct : initialState);
-
-    const handleSubmit = async (value: any) => {
-        debugger
-        const dataToSave: any = {
-            name: value?.name,
-            description: value?.description,
-            price: parseFloat(value?.price) || 0,
-            color: value?.color[0],
-            primary_image: value?.primary_image,
-            secondary_image: value?.secondary_image,
+    const getData = (): ProductFormValues => {
+        if (product) {
+            return {
+                name: product.name || "",
+                description: product.description || "",
+                price: product.price || "",
+                color: product.color || "",
+                primary_image: product.primary_image || null,
+                secondary_image: product.secondary_image || null,
+            };
         }
-        console.log("Values : ", value)
-        return
-        if (product && product.id) {
-            const response: any = await productService.updateProduct(Number(product.id), dataToSave);
-            if (response?.data.statusCode === HttpStatusCode.Success) {
-                toast.success(response?.data?.message);
-                onSubmit?.();
-            }
-        } else {
-            const response: any = await productService.addProduct(dataToSave);
-            if (response?.data.statusCode === HttpStatusCode.Success) {
-                toast.success(response?.data?.message);
-                onSubmit?.();
-            }
-        }
-
+        return initialState;
     };
 
-    const ProductSchema = Yup.object().shape({
-        name: Yup.string().required(t('validation_required')).min(3, t('validation_min', { min: 3 })),
+    const handleFormSubmit = async (values: ProductFormValues) => {
+        try {
+            await onSubmit(values);
+        } catch (error) {
+            console.error('Form submission error:', error);
+            toast.error(t('error_occurred') || 'An error occurred');
+        }
+    };
+
+    const defaultValidationSchema = Yup.object().shape({
+        name: Yup.string()
+            .required(t('validation_required'))
+            .min(3, t('validation_min', { min: 3 })),
         description: Yup.string()
             .required(t('validation_required'))
             .min(10, t('validation_min', { min: 10 })),
         price: Yup.number()
             .required(t('validation_required'))
             .positive(t('validation_positive')),
-        color: Yup.array()
-            .of(Yup.string())
-            .min(1, "Select at least one Color"),
+        ...(showColorField && {
+            color: Yup.array()
+                .of(Yup.string())
+                .min(1, "Select at least one Color"),
+        }),
         primary_image: Yup.string()
             .required(t('validation_required')),
         secondary_image: Yup.string()
             .required(t('validation_required')),
     });
 
+    const validationSchema = customValidationSchema || defaultValidationSchema;
+
+    const handleImageUpload = async (
+        file: File | null, 
+        setFieldValue: (field: string, value: any) => void,
+        fieldName: string
+    ) => {
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        try {
+            const response: any = await uploadService.singleUpload(formData);
+            if (response?.data.statusCode === HttpStatusCode.Success) {
+                const uploadedPath = response.data.data.filePath;
+                setFieldValue(fieldName, uploadedPath);
+                toast.success(response?.data?.message);
+            }
+        } catch (error) {
+            console.error('Upload error:', error);
+            toast.error(t('upload_failed') || 'Upload failed');
+        }
+    };
+
     return (
-
-
         <Formik
             initialValues={getData()}
-            onSubmit={handleSubmit}
-            validationSchema={ProductSchema}
+            onSubmit={handleFormSubmit}
+            validationSchema={validationSchema}
             enableReinitialize
         >
             {(props) => {
@@ -106,7 +150,7 @@ const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, handleDialogClo
                             />
 
                             <Field
-                                label={`${t('description')}`}
+                                label={t('description')}
                                 name="description"
                                 value={values?.description}
                                 onChange={(value: string) => setFieldValue("description", value)}
@@ -114,7 +158,7 @@ const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, handleDialogClo
                             />
 
                             <Field
-                                label={`${t('price')}`}
+                                label={t('price')}
                                 type="number"
                                 name="price"
                                 value={values?.price}
@@ -122,79 +166,63 @@ const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, handleDialogClo
                                 component={CustomInput}
                             />
 
-                            <Field
-                                name="color"
-                                isRequired
-                                label="Color"
-                                placeholder='Color'
-                                options={COLORS?.map((color: any) => ({
-                                    title: color?.name,
-                                    value: color?.value,
-                                }))}
-                                value={values.color}
-                                onChange={(value: string) => setFieldValue("color", value)}
-                                component={CustomSelect}
-                            />
+                            {showColorField && (
+                                <Field
+                                    name="color"
+                                    isRequired
+                                    label="Color"
+                                    placeholder='Color'
+                                    options={colorOptions?.map((color: any) => ({
+                                        title: color?.name,
+                                        value: color?.value,
+                                    }))}
+                                    value={values.color}
+                                    onChange={(value: string) => setFieldValue("color", value)}
+                                    component={CustomSelect}
+                                />
+                            )}
+
+                            {additionalFields}
 
                             <div className="flex mx-2 gap-6 justify-start">
                                 <div className="flex flex-col items-start">
                                     <Field
-                                        label={`${t('primary_image')}`}
+                                        label={t('primary_image')}
                                         name="primary_image"
                                         value={values?.primary_image}
                                         accept="image/*"
                                         preview={
                                             values?.primary_image
-                                                ? process.env.NEXT_IMAGE_URL + values?.primary_image
+                                                ? imageUrlPrefix + values?.primary_image
                                                 : ''
                                         }
-                                        onChange={async (file: File | null) => {
-                                            if (!file) return;
-
-                                            const formData = new FormData();
-                                            formData.append("file", file);
-
-                                            const response: any = await uploadService.singleUpload(formData);
-                                            if (response?.data.statusCode === HttpStatusCode.Success) {
-                                                const uploadedPath = response.data.data.filePath;
-                                                setFieldValue("primary_image", uploadedPath);
-                                                toast.success(response?.data?.message);
-                                            }
-                                        }}
+                                        onChange={(file: File | null) => 
+                                            handleImageUpload(file, setFieldValue, "primary_image")
+                                        }
                                         component={CustomDropzoneInput}
                                     />
                                 </div>
 
                                 <div className="flex flex-col items-start">
                                     <Field
-                                        label={`${t('secondary_image')}`}
+                                        label={t('secondary_image')}
                                         name="secondary_image"
                                         value={values?.secondary_image}
                                         accept="image/*"
                                         preview={
                                             values?.secondary_image
-                                                ? process.env.NEXT_IMAGE_URL + values?.secondary_image
+                                                ? imageUrlPrefix + values?.secondary_image
                                                 : ''
                                         }
-                                        onChange={async (file: File | null) => {
-                                            if (!file) return;
-
-                                            const formData = new FormData();
-                                            formData.append("file", file);
-
-                                            const response: any = await uploadService.singleUpload(formData);
-                                            if (response?.data.statusCode === HttpStatusCode.Success) {
-                                                const uploadedPath = response.data.data.filePath;
-                                                setFieldValue("secondary_image", uploadedPath);
-                                                toast.success(response?.data?.message);
-                                            }
-                                        }}
+                                        onChange={(file: File | null) => 
+                                            handleImageUpload(file, setFieldValue, "secondary_image")
+                                        }
                                         component={CustomDropzoneInput}
                                     />
                                 </div>
                             </div>
-
                         </ModalBody>
+                        
                         <ModalFooter>
                             <Button color="danger" variant="solid" onPress={handleDialogClose}>
                                 {t('close')}
@@ -203,13 +231,11 @@ const AddUpdateProduct: React.FC<ProductFormProps> = ({ product, handleDialogClo
                                 {product?.id ? t('update') : t('add')}
                             </Button>
                         </ModalFooter>
-
                     </Form>
                 );
             }}
         </Formik>
-
     );
 };
 
-export default AddUpdateProduct;
+export default CustomAddUpdateProduct;
