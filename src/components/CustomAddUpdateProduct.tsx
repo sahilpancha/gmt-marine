@@ -1,3 +1,4 @@
+'use client'
 import CustomSelect from '@/components/CustomSelect';
 import { CustomInput, CustomTextArea } from '@/FormikFields';
 import CustomDropzoneInput from '@/FormikFields/CustomDropzoneInput';
@@ -14,7 +15,7 @@ interface ProductFormValues {
     name: string;
     description: string;
     price: string | number;
-    color: string | string[];
+    color: Array<string | number>;
     primary_image: string | null;
     secondary_image: string | null;
 }
@@ -23,7 +24,7 @@ interface ProductFormProps {
     product?: any; // Existing product data for edit mode
     onSubmit: (values: ProductFormValues) => Promise<void>; // Custom submit handler
     handleDialogClose: () => void;
-    colors?: Array<{ value: string; name: string }>; // Optional custom colors
+    colors?: Array<any>; // Optional custom colors
     showColorField?: boolean; // Toggle color field visibility
     additionalFields?: React.ReactNode; // Allow custom fields to be added
     customValidationSchema?: any; // Optional custom validation
@@ -42,36 +43,44 @@ const CustomAddUpdateProduct: React.FC<ProductFormProps> = ({
 }) => {
     const t = useTranslations();
     
+
     const DEFAULT_COLORS = [
-        { value: 'gold_brushed', name: "GREEN 01 - Gold Brushed" },
-        { value: 'rose_gold', name: "GREEN 02 - Rose Gold" },
-        { value: 'light_gold', name: "GREEN 03 - Light Gold" },
+        { id: 1, name: 'GREEN-01', color_id: 'GREEN-01' },
+        { id: 2, name: 'GREEN-02', color_id: 'GREEN-02' },
+        { id: 3, name: 'GREEN-03', color_id: 'GREEN-03' },
     ];
 
     const colorOptions = colors || DEFAULT_COLORS;
+    console.log("🚀 ~ CustomAddUpdateProduct ~ colorOptions:", colorOptions)
 
     const initialState: ProductFormValues = {
         name: "",
         description: "",
         price: "",
-        color: "",
+        color: [],
         primary_image: null,
         secondary_image: null,
     };
+    
+    // const selectedColor = colorOptions.find((color: any) => color.id === product.color_id);
+    console.log("🚀 ~ CustomAddUpdateProduct ~ product:", product)
+    // console.log("🚀 ~ CustomAddUpdateProduct ~ selectedColor:", selectedColor)
+
+    
 
     const getData = (): ProductFormValues => {
-        if (product) {
+        if (product) {            
             return {
                 name: product.name || "",
                 description: product.description || "",
                 price: product.price || "",
-                color: product.color || "",
+                color: product.color_id ? [String(product.color_id)] : [],
                 primary_image: product.primary_image || null,
                 secondary_image: product.secondary_image || null,
             };
         }
         return initialState;
-    };
+    };    
 
     const handleFormSubmit = async (values: ProductFormValues) => {
         try {
@@ -165,7 +174,6 @@ const CustomAddUpdateProduct: React.FC<ProductFormProps> = ({
                                 onChange={(value: string) => setFieldValue("price", value)}
                                 component={CustomInput}
                             />
-
                             {showColorField && (
                                 <Field
                                     name="color"
@@ -174,10 +182,10 @@ const CustomAddUpdateProduct: React.FC<ProductFormProps> = ({
                                     placeholder='Color'
                                     options={colorOptions?.map((color: any) => ({
                                         title: color?.name,
-                                        value: color?.value,
+                                        value: String(color?.color_id ?? color?.id ?? ''),
                                     }))}
                                     value={values.color}
-                                    onChange={(value: string) => setFieldValue("color", value)}
+                                    onChange={(value: any) => setFieldValue("color", value)}
                                     component={CustomSelect}
                                 />
                             )}

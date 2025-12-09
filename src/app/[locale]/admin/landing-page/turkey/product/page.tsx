@@ -6,6 +6,7 @@ import DialogForm from '@/components/CustomDialogue';
 import CustomTable from '@/components/CustomTable';
 import { CustomInput } from '@/FormikFields';
 import { IColumn, Pagination } from '@/models/base-type';
+import finishService from '@/services/finish-service';
 import productService from '@/services/product-service';
 import { PAGINATION } from '@/utils/constant';
 import { DateTimeToDate_String } from '@/utils/dateFormat';
@@ -19,6 +20,7 @@ import toast from 'react-hot-toast';
 
 interface IFilter {
   search: string;
+  country?: string;
 }
 
 interface IOrderTableRow {
@@ -55,13 +57,15 @@ const Product = () => {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<number>();
   const [products, setProducts] = useState<Array<ProductModel>>([])
-
+  const [finishes, setFinishes] = React.useState<any[]>([]);
+  
   const handleDialogOpen = () => setOpen(true);
   const handleDialogClose = () => setOpen(false);
 
   React.useEffect(() => {
     (async function fetchAllResellerOrders() {
       fetchAllProducts(formRef.current?.values || initialState);
+      await fetchFinishes();
     })();
     return () => {
       setProducts([]);
@@ -73,11 +77,14 @@ const Product = () => {
       .getAllProducts(
         filter?.search ? filter?.search : '',
         pageRef.current,
+        'turkey',
       )
       .then((response: any) => {
         if (response?.data?.statusCode === HttpStatusCode.Success) {
           totalCountRef.current = response?.data?.data?.total;
           const responseData = response?.data?.data?.rows;
+          console.log("🚀 ~ fetchAllProducts ~ responseData:", responseData)
+          
           const mapResponseToColumns = (res: any, index: number) => {
             return {
               id: Number(res.id),
@@ -87,6 +94,7 @@ const Product = () => {
               price: res?.price ?? '',
               primary_image: res?.primary_image ?? '',
               secondary_image: res?.secondary_image ?? '',
+              color_id: res?.color_id ?? '',
               createdAt: res?.createdAt ? DateTimeToDate_String(res?.createdAt) : ``,
             };
           };
@@ -175,14 +183,27 @@ const Product = () => {
   //   fetchAllProducts({} as IFilter)
   //   handleDialogClose();
   // }
+
+  const fetchFinishes = async () => {
+      try {
+        const response: any = await finishService.getAllFinishes();
+        if (response?.data?.statusCode === HttpStatusCode.Success) {
+          setFinishes(response?.data?.data || []);
+        }
+      } catch (error) {
+        console.error('Error fetching finishes:', error);
+      }
+    };
+    
   const handleProductSubmit = async (values: any) => {
     const dataToSave: any = {
       name: values?.name,
       description: values?.description,
       price: parseFloat(values?.price) || 0,
-      color: values?.color[0],
+      color_id: Number(values?.color[0]),
       primary_image: values?.primary_image,
       secondary_image: values?.secondary_image,
+      country : "turkey"
     };
 
     console.log("Result : ", dataToSave);
@@ -302,6 +323,7 @@ const Product = () => {
         bodyContent={<CustomAddUpdateProduct
           product={productRef.current}
           onSubmit={handleProductSubmit}
+          colors={finishes}
           handleDialogClose={handleDialogClose}
         />}
       />
