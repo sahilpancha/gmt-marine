@@ -38,12 +38,12 @@ export default function AdminNav({ locale }: { locale: string }) {
             href: '#', label: 'landing_page', role: ['admin'], isDropdown: true, children: [
                 {
                     href: '#', label: 'turkey', role: ['admin'], isDropdown: true, children: [
-                        { href: `/${locale}/admin/landing-page/turkey/product`, label: 'add_price_list', role: ['admin'] },
+                        { href: `/${locale}/admin/landing-page/turkey/product`, label: 'add_product', role: ['admin'] },
                     ]
                 },
                 {
                     href: '#', label: 'dubai', role: ['admin'], isDropdown: true, children: [
-                        { href: `/${locale}/admin/landing-page/dubai/product`, label: 'add_price_list', role: ['admin'] },
+                        { href: `/${locale}/admin/landing-page/dubai/product`, label: 'add_product', role: ['admin'] },
                     ]
                 },
             ]

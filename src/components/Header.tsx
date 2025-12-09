@@ -35,6 +35,24 @@ export default function Header({ locale }: { locale: string }) {
             setNavGap("lg:gap-36");
         }
     }, [userData]);
+
+    // Compute the appropriate home href.
+    // If the current pathname includes a landing-page segment (with or without locale prefix),
+    // return the landing-page root for that country: `/landing-page/{country}`.
+    // Otherwise return the regular localized home `/${locale}`.
+    const getHomeHref = () => {
+        if (!pathname) return `/${locale}`;
+        const idx = pathname.indexOf('/landing-page/');
+        if (idx !== -1) {
+            const remainder = pathname.slice(idx); // starts with /landing-page/...
+            const parts = remainder.split('/').filter(Boolean); // ['landing-page','turkey',...]
+            if (parts.length >= 2) {
+                return `/${locale}/${parts[0]}/${parts[1]}`;
+            }
+            return `/${parts[0]}`;
+        }
+        return `/${locale}`;
+    };
     return (
         <>
             <header className="sticky w-full top-0 z-30 bg-[#E2F9CB] backdrop-blur-sm border-b border-[#e5eee9]">
@@ -47,7 +65,7 @@ export default function Header({ locale }: { locale: string }) {
                                 <span className='text-xl'>dima handle</span>
                                 <span className="text-green-500 text-xl">.eco</span>
                             </Link> */}
-                            <Link href={`/${locale}`}>
+                            <Link href={getHomeHref()}>
                                 <img src="/logo-single-line.png" alt="dima handle" className="h-8" />
                             </Link>
 
