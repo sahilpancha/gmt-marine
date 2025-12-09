@@ -132,7 +132,6 @@ export default function ProductCatalog() {
                     };
 
                     const customResponse = responseData.map(mapResponseToColumns);
-                    debugger;
                     setProducts(customResponse);
                 }
             });

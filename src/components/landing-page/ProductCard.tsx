@@ -94,7 +94,6 @@ export function ProductCard({ product, finishes }: { product: any, finishes: any
         const color = finishes.find((ob: any) => ob.id === colorId );
         console.log("🚀 ~ ProductCard ~ color:", color)
         setSelectedColor(color)
-        debugger
 
     }, [product])
 
@@ -198,8 +197,8 @@ export function ProductCard({ product, finishes }: { product: any, finishes: any
                 {/* Price */}
                 <div className="mb-4">
                     <div className="flex items-baseline gap-2">
-                        <span className="text-2xl sm:text-3xl font-bold text-emerald-600">{product.price} DH</span>
-                        <span className="text-sm sm:text-base text-gray-500">TTC</span>
+                        <span className="text-2xl sm:text-3xl font-bold text-emerald-600">{product.price} ₺</span>
+                        {/* <span className="text-sm sm:text-base text-gray-500">TTC</span> */}
                     </div>
                     <p className="text-xs sm:text-sm text-gray-500 mt-1">{t('per_piece')}</p>
                 </div>
