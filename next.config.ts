@@ -5,7 +5,16 @@ const nextConfig: NextConfig = {
     eslint: {
         ignoreDuringBuilds: true,
     },
-    images: {},
+    images: {
+        remotePatterns: [
+            {
+                protocol: "http",
+                hostname: "localhost",
+                port: "8001",
+                pathname: "/uploads/**",
+            },
+        ],
+    },
     experimental: {},
     env: {
         NEXT_BASE_URL: "https://api.dimahandle.eco/api",
