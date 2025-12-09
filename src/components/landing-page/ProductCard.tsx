@@ -100,6 +100,7 @@ export function ProductCard({ product, finishes }: { product: any, finishes: any
     const incrementQuantity = () => setQuantity((prev) => prev + 1);
     const decrementQuantity = () => setQuantity((prev) => (prev > 1 ? prev - 1 : 1));
 
+    
     return (
         <motion.div
             initial={{ opacity: 0, y: 30 }}
