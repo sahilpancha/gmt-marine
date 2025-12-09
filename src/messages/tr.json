@@ -260,7 +260,6 @@
 
   "add_new": "Yeni Ekle",
   "pricing": "Fiyatlandırma",
-  
 
   "price_list": "Fiyat Listesi",
   "add_price_list": "Fiyat Listesi Ekle",
@@ -652,17 +651,17 @@
   "turkey_landing_page_s1_title2_2": "Donanımlar",
   "turkey_landing_page_s1_title3": "Özel kapı kolları, çekmece kulpları ve premium donanım aksesuarları koleksiyonumuzla yaşam alanlarınızı dönüştürün.",
   "turkey_landing_page_s1_title3_2": "Avrupa kalitesi, rekabetçi Türkiye fiyatları.",
-  
+
   "turkey_landing_page_s1_button1": "Kataloğu Gör",
   "turkey_landing_page_s1_button2": "Yardıma mı ihtiyacınız var?",
-  
+
   "turkey_landing_page_s1_badge1_title": "Kalite Garantili",
   "turkey_landing_page_s1_badge1_des": "Sertifikalı Ürünler",
   "turkey_landing_page_s1_badge2_title": "Hızlı Teslimat",
   "turkey_landing_page_s1_badge2_des": "Türkiye Genelinde",
   "turkey_landing_page_s1_badge3_title": "Ücretsiz Teslimat",
   "turkey_landing_page_s1_badge3_des": "Türkiye’de 500’den fazla mutlu müşteri",
-  
+
   "turkey_landing_page_s1_image_badge_title": "5.0",
 
   "turkey_landing_page_s2_badge": "ÖZEL TOPTAN TEKLİFLER",
@@ -699,32 +698,42 @@
   "turkey_landing_page_s4_point4": "100% memnuniyet garantisi",
   "turkey_landing_page_s4_button": "Koleksiyonumuzu Keşfedin",
 
-  "turkey_landing_page_s5_badge" : "Gerçek Hayat Kullanımları",
-  "turkey_landing_page_s5_title" : "Gündelik Hayatınızda Kulplarımız",
-  "turkey_landing_page_s5_des" : "Kulplarımız tüm alanlara uyum sağlar: mutfak, ofis, gardırop, dolaplar, ahşap ve seramik tepsiler, yatak odası, banyo...",
-  "turkey_landing_page_s5_button" : "Tüm Kullanımları Keşfedin",
+  "turkey_landing_page_s5_badge": "Gerçek Hayat Kullanımları",
+  "turkey_landing_page_s5_title": "Gündelik Hayatınızda Kulplarımız",
+  "turkey_landing_page_s5_des": "Kulplarımız tüm alanlara uyum sağlar: mutfak, ofis, gardırop, dolaplar, ahşap ve seramik tepsiler, yatak odası, banyo...",
+  "turkey_landing_page_s5_button": "Tüm Kullanımları Keşfedin",
 
-  "turkey_landing_page_s5_card1_title" : "Mutfak",
-  "turkey_landing_page_s5_card1_des" : "Çekmeceler & Dolaplar",
-  "turkey_landing_page_s5_card2_title" : "Ofis",
-  "turkey_landing_page_s5_card2_des" : "Çalışma Çekmeceleri",
+  "turkey_landing_page_s5_card1_title": "Mutfak",
+  "turkey_landing_page_s5_card1_des": "Çekmeceler & Dolaplar",
+  "turkey_landing_page_s5_card2_title": "Ofis",
+  "turkey_landing_page_s5_card2_des": "Çalışma Çekmeceleri",
 
-  "turkey_landing_page_s6_badge" : "Tam Katalog",
-  "turkey_landing_page_s6_title" : "Koleksiyonumuz",
-  "turkey_landing_page_s6_des" : "48 premium PVDuv kaplama ile sunulan 13 ürünümüzü keşfedin",
-  "turkey_landing_page_s6_title2" : "48 PVDuv Kaplama Mevcut",
-  "turkey_landing_page_s6_des2" : "Her ürün bu premium kaplamaların tamamında mevcuttur",
-  "turkey_landing_page_s6_des3" : "Altın, Gümüş, Siyah, Bronz, Bakır ve daha fazlası… Sepete eklerken tercih ettiğiniz kaplamayı seçin.",
+  "turkey_landing_page_s6_badge": "Tam Katalog",
+  "turkey_landing_page_s6_title": "Koleksiyonumuz",
+  "turkey_landing_page_s6_des": "48 premium PVDuv kaplama ile sunulan 13 ürünümüzü keşfedin",
+  "turkey_landing_page_s6_title2": "48 PVDuv Kaplama Mevcut",
+  "turkey_landing_page_s6_des2": "Her ürün bu premium kaplamaların tamamında mevcuttur",
+  "turkey_landing_page_s6_des3": "Altın, Gümüş, Siyah, Bronz, Bakır ve daha fazlası… Sepete eklerken tercih ettiğiniz kaplamayı seçin.",
 
-  "turkey_landing_page_s7_badge" : "Premium Ürünler",
-  "turkey_landing_page_s7_title" : "Kulp Kataloğumuz",
-  "turkey_landing_page_s7_des" : "48 PVDuv kaplama seçeneğiyle sunulan premium kulplarımızı keşfedin",
+  "turkey_landing_page_s7_badge": "Premium Ürünler",
+  "turkey_landing_page_s7_title": "Kulp Kataloğumuz",
+  "turkey_landing_page_s7_des": "48 PVDuv kaplama seçeneğiyle sunulan premium kulplarımızı keşfedin",
   "turkey_landing_page_s7_dropdown_title": "PVDuv kaplamanızı seçin",
 
-  "turkey_landing_page_s8_title" : "Alanınızı Dönüştürmeye Hazır mısınız?",
-  "turkey_landing_page_s8_des" : "Şimdi sipariş verin ve 500 MAD üzeri alışverişlerde ücretsiz kargo avantajından yararlanın",
-  "turkey_landing_page_s8_button" : "Kataloğu Görüntüle",
-  "turkey_landing_page_s8_button2" : "Bizimle İletişime Geçin",
+  "turkey_landing_page_s8_title": "Alanınızı Dönüştürmeye Hazır mısınız?",
+  "turkey_landing_page_s8_des": "Şimdi sipariş verin ve 500 MAD üzeri alışverişlerde ücretsiz kargo avantajından yararlanın",
+  "turkey_landing_page_s8_button": "Kataloğu Görüntüle",
+  "turkey_landing_page_s8_button2": "Bizimle İletişime Geçin",
+
+  "homepage_drawer_title": "Alışveriş Sepetiniz",
+  "homepage_drawer_empty_title": "Sepetiniz boş",
+  "homepage_drawer_empty_title2": "Başlamak için ürün ekleyin",
+  "homepage_drawer_sub_title": "Ara Toplam",
+  "homepage_drawer_sub_title2": "Teslimat",
+  "homepage_drawer_total": "Toplam",
+  "homepage_drawer_button": "Siparişi Tamamla",
+  "homepage_drawer_button2": "Kapıda Ödeme",
+  "homepage_drawer_button3": "Kataloğu Keşfet",
 
   "landing_page": "Açılış Sayfası",
   "india": "Hindistan",
