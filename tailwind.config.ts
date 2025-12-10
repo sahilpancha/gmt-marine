@@ -10,20 +10,42 @@ const config: Config = {
         extend: {
             colors: {
                 primary: {
-                    // DEFAULT: "#0F512D",
-                    DEFAULT: "#8DC84B",
-                    50: "#e3facc",
+                    DEFAULT: "#DE4538",
+                    50: "#fde8e6",
+                    100: "#fbd1cd",
+                    200: "#f7a39b",
+                    300: "#f37569",
+                    400: "#ef4737",
+                    500: "#DE4538",
+                    600: "#b2372d",
+                    700: "#862922",
+                    800: "#5a1b17",
+                    900: "#2e0e0c",
+                    foreground: "#ffffff"
+                },
+                secondary: {
+                    DEFAULT: "#30384A",
+                    50: "#e8e9ed",
+                    100: "#d1d4db",
+                    200: "#a3a9b7",
+                    300: "#757e93",
+                    400: "#47536f",
+                    500: "#30384A",
+                    600: "#262d3b",
+                    700: "#1d222c",
+                    800: "#13171e",
+                    900: "#0a0b0f",
                     foreground: "#ffffff"
                 },
                 text: {
-                    DEFAULT: "#000000",
+                    DEFAULT: "#30384A",
                     secondary: "#5b6a67",
                     muted: "#7f8c8a",
-                    link: "#0c68ff",
-                    danger: "#fc0303"
+                    link: "#DE4538",
+                    danger: "#DE4538"
                 },
                 background: {
-                    DEFAULT: "#F7F3EE",
+                    DEFAULT: "#ffffff",
                 }
             }
         },
@@ -33,26 +55,27 @@ const config: Config = {
         heroui({
         themes: {
             light: {
-                extend: "light", // <- inherit default values from dark theme
+                extend: "light",
                 colors: {
                     background: {
-                        DEFAULT: "#F7F3EE",
-                        foreground: "#111418"
+                        DEFAULT: "#ffffff",
+                        foreground: "#30384A"
                     },
                     primary: {
-                        DEFAULT: "#8DC84B",
-                        50: "#e3facc",
+                        DEFAULT: "#DE4538",
+                        50: "#fde8e6",
                         foreground: "#ffffff"
                     },
                     secondary: {
-                        DEFAULT: "#0c68ff",
-                        50: "#0c68ff",
+                        DEFAULT: "#30384A",
+                        50: "#e8e9ed",
+                        foreground: "#ffffff"
                     },
                     danger: {
-                        DEFAULT: '#fc0303',
-                        50: '#ffd4d4'
+                        DEFAULT: '#DE4538',
+                        50: '#fde8e6'
                     },
-                    focus: "#F182F6",
+                    focus: "#DE4538",
                 },
             },
         },

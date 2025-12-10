@@ -10,16 +10,16 @@ import { Toaster } from "react-hot-toast";
 import { Provider } from "react-redux";
 
 export function Providers({ children }: { children: React.ReactNode }) {
-    const router = useRouter();
+    const router = useRouter(); 
     return (
         <Provider store={store}>
             <Toaster position="bottom-right" />
             <HeroUIProvider navigate={router.push}>
-                <Next13ProgressBar height="5px" color="#8DC84B" options={{ showSpinner: false }} showOnShallow />
+                <Next13ProgressBar height="5px" color="#DE4538" options={{ showSpinner: false }} showOnShallow />
                 {children}
-                <RouteAware hideOn={['reseller', 'admin', 'agent', 'after-signup', 'became-a-partner']}>
+                {/* <RouteAware hideOn={['reseller', 'admin', 'agent', 'after-signup', 'became-a-partner']}>
                     <WhatsAppButton />
-                </RouteAware>
+                </RouteAware> */}
             </HeroUIProvider>
         </Provider>
     );

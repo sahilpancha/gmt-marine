@@ -17,9 +17,8 @@ html {
 
 body {
   margin: 0;
-  background: #f7f3ee;
-  color: #111418;
-  /* font-family: "Quando", serif; */
+  background: #ffffff;
+  color: #30384A;
   font-family: "Poppins", sans-serif;
 }
 
@@ -33,17 +32,17 @@ body {
 
 main::-webkit-scrollbar {
   width: 10px;
-  background: #8dc84b;
+  background: #DE4538;
 }
 
 main::-webkit-scrollbar-track {
-  background-color: #e3facc !important;
+  background-color: #fde8e6 !important;
   border-radius: 10px;
   padding: 0px 2px;
 }
 
 main::-webkit-scrollbar-thumb {
-  background: #8dc84b;
+  background: #DE4538;
   border-radius: 10px;
 }
 
@@ -65,12 +64,12 @@ section {
 
 .bg-gradient-primary {
   /* background: linear-gradient(135deg, #8DC84B, #ffffff); */
-  background: #8dc84b;
+  background: #DE4538;
   color: #fcfcfc;
 }
 
 .bg-gradient-primary:hover {
-  background: #8dc84b;
+  background: #e76459;
   color: #fcfcfc;
 }
 

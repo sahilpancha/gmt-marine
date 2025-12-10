@@ -7,8 +7,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faPhone, faGlobe } from "@fortawesome/free-solid-svg-icons";
 import { faFacebookF, faInstagram, faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import ClientButton from './ClientButton';
+import Image from 'next/image';
 
-export default function Footer({ locale }: { locale: string }) {
+export default function Footer() {
   const t = useTranslations();
   const pathname = usePathname();
 
@@ -19,127 +20,184 @@ export default function Footer({ locale }: { locale: string }) {
   if (isLandingPage) return null;
 
   return (
-    <footer className="bg-[#709547] pt-10 text-white">
-      <div className="container mx-auto px-6 md:px-12 border-b border-gray-300 pb-3.5">
+    <footer className="bg-secondary pt-12 text-white">
+      <div className="container mx-auto px-6 md:px-12 pb-10">
         {/* Main footer */}
-        <div className="flex flex-wrap -mx-4 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10">
 
-          {/* Footer Column 1 */}
-          <div className="w-[160px] sm:w-1/2 md:w-1/4 px-4 mb-8 md:mb-0">
-            <Link href={`/${locale}`}>
-              <img src="/logo-removebg-preview-white.png" alt="logo" className="mb-4 w-[160px] " />
-            </Link>
-            <p className="text-[16px] mb-5 text-white ">
-              {t('foot_desc')}
+          {/* Footer Column 1 - Company Info */}
+          <div>
+            {/* <div className="flex items-center mb-4">
+              <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary-600 rounded-lg flex items-center justify-center shadow-lg">
+                <span className="text-white font-bold text-xl">G</span>
+              </div>
+              <div className="ml-3">
+                <span className="text-white font-bold text-lg block leading-tight">GMT Marine</span>
+                <span className="text-primary-100 text-xs font-semibold">Machinery Parts</span>
+              </div>
+            </div> */}
+            {/* Logo */}
+            <div className="flex items-center bg-amber-50 rounded-lg p-4 mb-4 shadow-lg w-max">
+              <Link href={`/`} className="flex items-center gap-3">
+                <div className="flex items-center">
+                  <div className="flex items-center justify-center ">
+                    <Image
+                      src="/img/gmt-logo.png"
+                      alt="GMT Marine Logo"
+                      height={100}
+                      width={100}
+                    />
+                  </div>
+                  <div className="ml-3">
+                    <span className="text-secondary font-bold text-xl block leading-tight">GMT Marine</span>
+                    <span className="text-primary text-xs font-semibold">Machinery Parts</span>
+                  </div>
+                </div>
+              </Link>
+            </div>
+            <p className="text-[15px] mb-5 text-gray-300 leading-relaxed">
+              Your trusted partner for premium marine machinery parts and equipment, delivering quality and reliability worldwide.
             </p>
             <ClientButton
               as={Link}
-              href={`/${locale}/auth-agent/login`}
+              href={`/contact`}
               variant="solid"
-              className="bg-white text-[#709547] "
-            // className="bg-gradient-primary font-medium rounded-1 text-[14px] p-5 text-white"
+              className="bg-primary hover:bg-primary-600 text-white font-semibold rounded-lg px-6 py-2.5 transition-all duration-300 shadow-md hover:shadow-lg"
             >
-              {t('foot_as_agent')}
+              Get in Touch
             </ClientButton>
-
-            {/* <Link className="text-[16px] mb-5 text-white " href={'/en/auth-agent/login'}>{t('foot_as_agent')}</Link> */}
           </div>
 
-          {/* Footer Column 2 */}
-          <div className="w-full sm:w-1/2 md:w-1/4 px-4 mb-8 md:mb-0">
-            <h4 className="text-[18px] font-bold capitalize mb-[35px] text-white relative after:content-[''] after:absolute after:left-0 after:bottom-[-10px] after:bg-white after:h-[2px] after:w-[50px]">
-              {t('foot_company')}
+          {/* Footer Column 2 - Quick Links */}
+          <div>
+            <h4 className="text-[18px] font-bold mb-6 text-white relative after:content-[''] after:absolute after:left-0 after:bottom-[-10px] after:bg-primary after:h-[2px] after:w-[50px]">
+              Quick Links
             </h4>
-            <ul className="list-none">
-              <li className="mb-2.5">
-                <Link href={`/${locale}/about`} className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
-                  {t('foot_about')}
+            <ul className="list-none space-y-3">
+              <li>
+                <Link href={`/`} className="text-gray-300 hover:text-primary font-light text-[15px] transition-all duration-300 flex items-center group">
+                  <span className="mr-2 group-hover:mr-3 transition-all">›</span>
+                  Home
                 </Link>
               </li>
-              <li className="mb-2.5">
-                <Link href={`/${locale}/one-perfect-design`} className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
-                  {t('foot_design')}
+              <li>
+                <Link href={`/products`} className="text-gray-300 hover:text-primary font-light text-[15px] transition-all duration-300 flex items-center group">
+                  <span className="mr-2 group-hover:mr-3 transition-all">›</span>
+                  Products
                 </Link>
               </li>
-              <li className="mb-2.5">
-                <Link href={`/${locale}/finishes`} className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
-                  {t('foot_finishes')}
+              <li>
+                <Link href={`/workshop`} className="text-gray-300 hover:text-primary font-light text-[15px] transition-all duration-300 flex items-center group">
+                  <span className="mr-2 group-hover:mr-3 transition-all">›</span>
+                  Workshop
+                </Link>
+              </li>
+              <li>
+                <Link href={`/new-arrivals`} className="text-gray-300 hover:text-primary font-light text-[15px] transition-all duration-300 flex items-center group">
+                  <span className="mr-2 group-hover:mr-3 transition-all">›</span>
+                  New Arrivals
+                </Link>
+              </li>
+              <li>
+                <Link href={`/updates`} className="text-gray-300 hover:text-primary font-light text-[15px] transition-all duration-300 flex items-center group">
+                  <span className="mr-2 group-hover:mr-3 transition-all">›</span>
+                  Updates
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Footer Column 3 */}
-          <div className="w-full sm:w-1/2 md:w-1/4 px-4 mb-8 md:mb-0">
-            <h4 className=" text-white  text-[18px] font-bold capitalize mb-[35px] relative after:content-[''] after:absolute after:left-0 after:bottom-[-10px] after:bg-white after:h-[2px] after:w-[50px]">
-              {t('foot_get_help')}
+          {/* Footer Column 3 - Support */}
+          <div>
+            <h4 className="text-[18px] font-bold mb-6 text-white relative after:content-[''] after:absolute after:left-0 after:bottom-[-10px] after:bg-primary after:h-[2px] after:w-[50px]">
+              Resources
             </h4>
-            <ul className="list-none">
-              <li className="mb-2.5">
-                <Link href={`/${locale}/warranty-certification`} className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
-                  {t('foot_warranty')}
+            <ul className="list-none space-y-3">
+              <li>
+                <Link href={`/contact`} className="text-gray-300 hover:text-primary font-light text-[15px] transition-all duration-300 flex items-center group">
+                  <span className="mr-2 group-hover:mr-3 transition-all">›</span>
+                  Contact Us
                 </Link>
               </li>
-              <li className="mb-2.5">
-                <Link href={`/${locale}/contact`} className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
-                  {t('foot_contact')}
+              <li>
+                <Link href={`/about`} className="text-gray-300 hover:text-primary font-light text-[15px] transition-all duration-300 flex items-center group">
+                  <span className="mr-2 group-hover:mr-3 transition-all">›</span>
+                  About Us
                 </Link>
               </li>
-              <li className="mb-2.5">
-                <Link href={`/${locale}/became-a-partner/login`} className="text-white font-light text-[16px] capitalize hover:pl-2 transition-all">
-                  {t('contact_cta1')}
+              <li>
+                <Link href={`/faq`} className="text-gray-300 hover:text-primary font-light text-[15px] transition-all duration-300 flex items-center group">
+                  <span className="mr-2 group-hover:mr-3 transition-all">›</span>
+                  FAQ
+                </Link>
+              </li>
+              <li>
+                <Link href={`/privacy-policy`} className="text-gray-300 hover:text-primary font-light text-[15px] transition-all duration-300 flex items-center group">
+                  <span className="mr-2 group-hover:mr-3 transition-all">›</span>
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href={`/terms`} className="text-gray-300 hover:text-primary font-light text-[15px] transition-all duration-300 flex items-center group">
+                  <span className="mr-2 group-hover:mr-3 transition-all">›</span>
+                  Terms of Service
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Footer Column 4 */}
-          <div className="w-full sm:w-1/2 md:w-1/4 px-4 mb-8 md:mb-0">
-            <h4 className=" text-white text-[18px] font-bold capitalize mb-[35px] relative after:content-[''] after:absolute after:left-0 after:bottom-[-10px] after:bg-white after:h-[2px] after:w-[50px]">
-              {t('foot_follow_us')}
+          {/* Footer Column 4 - Contact Info */}
+          <div>
+            <h4 className="text-[18px] font-bold mb-6 text-white relative after:content-[''] after:absolute after:left-0 after:bottom-[-10px] after:bg-primary after:h-[2px] after:w-[50px]">
+              Contact Info
             </h4>
-            <div className="text-[15px] text-white pb-2 space-y-2">
-              <h4 className="flex items-center gap-2">
-                <FontAwesomeIcon icon={faEnvelope} />
-                partners@dimahandle.eco
-              </h4>
+            <div className="space-y-4">
+              <div className="flex items-start gap-3">
+                <FontAwesomeIcon icon={faEnvelope} className="text-primary mt-1" />
+                <div>
+                  <p className="text-gray-400 text-xs mb-1">Email</p>
+                  <a href="mailto:info@gmtmarine.com" className="text-white hover:text-primary transition-colors text-[15px]">
+                    info@gmtmarine.com
+                  </a>
+                </div>
+              </div>
 
-              <h4 className="flex items-center gap-2">
-                <FontAwesomeIcon icon={faPhone} />
-                {t('foot_whatsapp')}
-              </h4>
+              <div className="flex items-start gap-3">
+                <FontAwesomeIcon icon={faPhone} className="text-primary mt-1" />
+                <div>
+                  <p className="text-gray-400 text-xs mb-1">Phone</p>
+                  <a href="tel:+1234567890" className="text-white hover:text-primary transition-colors text-[15px]">
+                    +1 (234) 567-890
+                  </a>
+                </div>
+              </div>
 
-              <h4 className="flex items-center gap-2">
-                <FontAwesomeIcon icon={faGlobe} />
-                EN / FR / TR
-              </h4>
-            </div>
-
-            <div className="flex flex-wrap">
-              <Link
-                href="#"
-                target="_blank"
-                className="flex h-8 w-8 sm:h-9 sm:w-9 md:h-7 md:w-7 items-center justify-center bg-white text-[#709547] rounded-full mr-2.5 mb-2.5"
-              >
-                <FontAwesomeIcon icon={faFacebookF} className="text-[14px] sm:text-[15px] md:text-[12px]" />
-              </Link>
-
-              <Link
-                href="#"
-                target="_blank"
-                className="flex h-8 w-8 sm:h-9 sm:w-9 md:h-7 md:w-7 items-center justify-center bg-white text-[#709547] rounded-full mr-2.5 mb-2.5"
-              >
-                <FontAwesomeIcon icon={faInstagram} className="text-[14px] sm:text-[15px] md:text-[12px]" />
-              </Link>
-
-              <Link
-                href="#"
-                target="_blank"
-                className="flex h-8 w-8 sm:h-9 sm:w-9 md:h-7 md:w-7 items-center justify-center bg-white text-[#709547] rounded-full mr-2.5 mb-2.5"
-              >
-                <FontAwesomeIcon icon={faXTwitter} className="text-[14px] sm:text-[15px] md:text-[12px]" />
-              </Link>
-
+              <div className="pt-4">
+                <p className="text-gray-400 text-sm mb-3">Follow Us</p>
+                <div className="flex gap-3">
+                  <Link
+                    href="#"
+                    target="_blank"
+                    className="flex h-10 w-10 items-center justify-center bg-primary hover:bg-primary-600 text-white rounded-lg transition-all duration-300 hover:scale-110"
+                  >
+                    <FontAwesomeIcon icon={faFacebookF} className="text-[16px]" />
+                  </Link>
+                  <Link
+                    href="#"
+                    target="_blank"
+                    className="flex h-10 w-10 items-center justify-center bg-primary hover:bg-primary-600 text-white rounded-lg transition-all duration-300 hover:scale-110"
+                  >
+                    <FontAwesomeIcon icon={faInstagram} className="text-[16px]" />
+                  </Link>
+                  <Link
+                    href="#"
+                    target="_blank"
+                    className="flex h-10 w-10 items-center justify-center bg-primary hover:bg-primary-600 text-white rounded-lg transition-all duration-300 hover:scale-110"
+                  >
+                    <FontAwesomeIcon icon={faXTwitter} className="text-[16px]" />
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -147,13 +205,25 @@ export default function Footer({ locale }: { locale: string }) {
       </div>
 
       {/* Copy-right */}
-      <div className="bg-white py-2.5">
-        <h6 className="text-center text-gray-700 text-[15px] font-light">
-          {t('copyright_sentance')}
-        </h6>
-        {/* <h6 className="text-center text-gray-700 text-[15px] font-light">
-          © {year} dima handle — B2B only • dimahandle.eco
-        </h6> */}
+      <div className="border-t border-secondary-600 py-5 bg-secondary-800">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-gray-400 text-[14px] text-center md:text-left">
+              © {new Date().getFullYear()} GMT Marine Machinery Parts. All rights reserved.
+            </p>
+            <div className="flex gap-6 text-[14px]">
+              <Link href="/privacy-policy" className="text-gray-400 hover:text-primary transition-colors">
+                Privacy
+              </Link>
+              <Link href="/terms" className="text-gray-400 hover:text-primary transition-colors">
+                Terms
+              </Link>
+              <Link href="/sitemap" className="text-gray-400 hover:text-primary transition-colors">
+                Sitemap
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
     </footer>
   )
